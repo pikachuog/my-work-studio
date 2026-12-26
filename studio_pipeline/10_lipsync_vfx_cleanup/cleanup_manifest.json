@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-001",
+  "video_gen_manifest_ref": "09_video_generation/video_gen_manifest.json",
+  "vo_manifest_ref": "04_voiceover/vo_manifest.json",
+  "consistency_audit_ref": "12_consistency_librarian/consistency_audit_log.json",
+  "items": [
+    {
+      "shot_id": "SH-01-01",
+      "source_clip": "09_video_generation/video_clips/SH-01-01.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-01-01.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-01-01_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-01-02",
+      "source_clip": "09_video_generation/video_clips/SH-01-02.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-01-02.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-01-02_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-02-01",
+      "source_clip": "09_video_generation/video_clips/SH-02-01.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-02-01.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-02-01_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-02-02",
+      "source_clip": "09_video_generation/video_clips/SH-02-02.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-02-02.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-02-02_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-03-01",
+      "source_clip": "09_video_generation/video_clips/SH-03-01.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-03-01.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-03-01_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-03-02",
+      "source_clip": "09_video_generation/video_clips/SH-03-02.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-03-02.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [
+        "Removed rectangular edge around expression panel",
+        "Refined wireframe face mesh"
+      ],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-03-02_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-04-01",
+      "source_clip": "09_video_generation/video_clips/SH-04-01.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-04-01.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-04-01_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-04-02",
+      "source_clip": "09_video_generation/video_clips/SH-04-02.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-04-02.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-04-02_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-05-01",
+      "source_clip": "09_video_generation/video_clips/SH-05-01.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-05-01.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish",
+        "vignette_feather"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [
+        "Removed rectangular edge around expression panel",
+        "Refined wireframe face mesh"
+      ],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-05-01_clean.mp4",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-05-02",
+      "source_clip": "09_video_generation/video_clips/SH-05-02.mp4",
+      "vo_audio_ref": "04_voiceover/audio_vo/VO-05-02.wav",
+      "needs_lipsync": false,
+      "lip_sync_tool": null,
+      "sync_offset_frames": 0,
+      "cleanup_actions": [
+        "safe_margin_overlay",
+        "fade_polish"
+      ],
+      "deflicker": false,
+      "stabilize": true,
+      "upscale_target": "1080x1920",
+      "resolved_issues": [],
+      "output_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-05-02_clean.mp4",
+      "status": "approved"
+    }
+  ],
+  "qa_status": "pass"
+}

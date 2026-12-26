@@ -1,0 +1,86 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "STB-002",
+  "style_codename": "Crisp Toon-3D Explainer (Spare Earths)",
+  "scale_policy": "reduced_diorama_v2",
+  "global_rules": {
+    "ink_outline_hex": "#15171C",
+    "outline_thickness_scale": 0.78,
+    "shading": "2-step / 3-step MeshToonMaterial with NearestFilter DataTexture ramps",
+    "micro_grain": "15-22% procedural matte speckle/grain CanvasTexture",
+    "target_hero_frame_width": "38%-56% (pulled back ~25-30% vs v1 5s hook)"
+  },
+  "characters": [
+    {
+      "id": "CHR-01",
+      "name": "Sandy (Sandcastle Mascot)",
+      "archetype": "Charming Toon Object-as-Character (Spare Earths mascot DNA)",
+      "palette": {
+        "body": "#EEDDBF",
+        "skirt": "#D8B47E",
+        "flag": "#D64F39",
+        "eye_white": "#F8FAFC",
+        "pupil": "#1B1F26",
+        "sunglasses": "#1C232B"
+      },
+      "proportions": "Fat cylindrical turret (r=0.72..0.86, h=1.52) with 6 rounded crenellations, large outlined eyes, dopey oval mouth, wooden pole red pennant flag.",
+      "states": ["wide_eyed", "squinting_thinking", "wave_slumped", "sunglasses_retired"]
+    },
+    {
+      "id": "CHR-02",
+      "name": "Sleeved Proxy Hand",
+      "archetype": "Spare Earths stylized human hand proxy (no uncanny face!)",
+      "palette": { "sleeve": "#D64F39", "cuff": "#F7D33E", "skin": "#E6B89C" },
+      "usage": "Drops beach bucket in SC-02 and places tiny red impurity / dust speck in SC-08."
+    }
+  ],
+  "hero_props": [
+    {
+      "id": "PROP-01",
+      "name": "Chunky Unbranded Smartphone",
+      "palette": { "chassis": "#3C4343", "screen_off": "#1D252E", "screen_cyan": "#52BBF3", "pcb": "#2E9978", "block_red": "#D64F39", "block_blue": "#3B7BC2" },
+      "note": "Internal cavity recessed cleanly below TRUE_SCREEN_Z so zero z-fighting/bleed when opaque."
+    },
+    {
+      "id": "PROP-02",
+      "name": "Silicon Processor Chip (SoC)",
+      "palette": { "die": "#1C3B63", "core_glow": "#F7D33E", "gold_pins": "#F4C323" },
+      "note": "Hero visual thread connecting beach sand -> ingot -> wafer -> EUV -> finished phone."
+    },
+    {
+      "id": "PROP-03",
+      "name": "Electric Arc Furnace (Cutaway Acrylic)",
+      "palette": { "shell": "#4D555E", "molten": "#F57C20", "core_hot": "#F7D33E", "carbon_rods": "#232830", "quartz": "#F2F7FA" }
+    },
+    {
+      "id": "PROP-04",
+      "name": "Midpoint Analogy Bathtub of Sand",
+      "palette": { "tub": "#F8FAFC", "feet": "#F4C323", "sand": "#EEDDBF", "bad_speck": "#D64F39" }
+    },
+    {
+      "id": "PROP-05",
+      "name": "Distillation Towers & Glass Coils",
+      "palette": { "glass": "#CBEBF8", "gas_cyan": "#52BBF3", "pure_bars": "#D4DEE6", "frame": "#3C4343" }
+    },
+    {
+      "id": "PROP-06",
+      "name": "Czochralski Crystal Puller (Cutaway)",
+      "palette": { "crucible": "#525B64", "molten": "#F57C20", "ingot": "#B8C7D4", "seed": "#52BBF3", "glow_ring": "#F7D33E" }
+    },
+    {
+      "id": "PROP-07",
+      "name": "Mirror-Flat Silicon Wafer & Diamond Wire",
+      "palette": { "wafer": "#DCE6F0", "iridescent_blue": "#52BBF3", "wire": "#F7D33E", "dies": "#2E9978" }
+    },
+    {
+      "id": "PROP-08",
+      "name": "EUV Lithography Mirror Chamber",
+      "palette": { "housing": "#DCE4EA", "mirrors": "#7CCCF5", "euv_beam": "#A855F7", "beam_core": "#E0C3FC", "transistor_gold": "#F7D33E" }
+    },
+    {
+      "id": "PROP-09",
+      "name": "Fab Cost Props (Tiny Town, Water Tank, Dust Speck)",
+      "palette": { "houses": "#EEDDBF", "roofs": "#D64F39", "power_bolt": "#F7D33E", "water_tank": "#52BBF3", "dust": "#6E5956" }
+    }
+  ]
+}

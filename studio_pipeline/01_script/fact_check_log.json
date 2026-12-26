@@ -1,0 +1,44 @@
+{
+  "project_id": "PRJ-001",
+  "script_version": "2.0.0",
+  "updated_at": "2026-12-23",
+  "fact_check_summary": "4/4 peer-reviewed scientific claims verified; speculative dream-replay smartphone premise explicitly framed as hypothetical.",
+  "claims": [
+    {
+      "claim_id": "FC-01",
+      "scene_id": "SC-02",
+      "vo_id": "VO-02-01",
+      "statement": "Neuroscientists decoded rough visual categories straight out of sleeping brains using fMRI.",
+      "status": "verified",
+      "source": "Horikawa, T., Tamaki, M., Miyawaki, Y., & Kamitani, Y. (2013). Neural decoding of visual imagery during sleep. Science, 340(6132), 639-642.",
+      "note": "Accurately qualified as 'rough visual categories' (not crisp HD video)."
+    },
+    {
+      "claim_id": "FC-02",
+      "scene_id": "SC-02",
+      "vo_id": "VO-02-02",
+      "statement": "Later AI models decoded awake brain scans into blurry, recognizable scenes.",
+      "status": "verified",
+      "source": "Takagi, Y., & Nishimoto, S. (2023). High-resolution image reconstruction with latent diffusion models from human brain activity. CVPR 2023.",
+      "note": "Explicitly distinguishes awake visual fMRI scans from sleep decoding to avoid overclaiming."
+    },
+    {
+      "claim_id": "FC-03",
+      "scene_id": "SC-04",
+      "vo_id": "VO-04-01",
+      "statement": "Real dreams evaporate within minutes after waking up.",
+      "status": "verified",
+      "source": "Nir, Y., & Tononi, G. (2010). Dreaming and the brain: from phenomenology to neurophysiology. Trends in Cognitive Sciences, 14(2), 88-100.",
+      "note": "Consistent with rapid post-awakening memory decay / reduced prefrontal consolidation."
+    },
+    {
+      "claim_id": "FC-04",
+      "scene_id": "SC-04",
+      "vo_id": "VO-04-02",
+      "statement": "Human memory rewrites itself during recall (reconsolidation & misinformation susceptibility).",
+      "status": "verified",
+      "source": "Nader, K., Schafe, G. E., & Le Doux, J. E. (2000). Nature, 406; Loftus, E. F. (2005). Learning & Memory, 12(4), 361-366.",
+      "note": "Grounded mechanism applied carefully as a speculative consequence of watching AI reconstructions."
+    }
+  ]
+}

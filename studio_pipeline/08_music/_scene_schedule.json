@@ -1,0 +1,107 @@
+{
+  "total_sec": 76.085,
+  "scenes": [
+    {
+      "scene_id": "SC-01",
+      "start_sec": 0.0,
+      "end_sec": 11.656,
+      "duration_sec": 11.656
+    },
+    {
+      "scene_id": "SC-02",
+      "start_sec": 11.656,
+      "end_sec": 29.495,
+      "duration_sec": 17.839
+    },
+    {
+      "scene_id": "SC-03",
+      "start_sec": 29.495,
+      "end_sec": 45.267,
+      "duration_sec": 15.772
+    },
+    {
+      "scene_id": "SC-04",
+      "start_sec": 45.267,
+      "end_sec": 61.345,
+      "duration_sec": 16.078
+    },
+    {
+      "scene_id": "SC-05",
+      "start_sec": 61.345,
+      "end_sec": 76.085,
+      "duration_sec": 14.74
+    }
+  ],
+  "vo": [
+    {
+      "vo_id": "VO-01-01",
+      "scene_id": "SC-01",
+      "start_sec": 0.25,
+      "duration_sec": 6.223,
+      "end_sec": 6.473
+    },
+    {
+      "vo_id": "VO-01-02",
+      "scene_id": "SC-01",
+      "start_sec": 6.923,
+      "duration_sec": 4.383,
+      "end_sec": 11.306
+    },
+    {
+      "vo_id": "VO-02-01",
+      "scene_id": "SC-02",
+      "start_sec": 11.906,
+      "duration_sec": 8.215,
+      "end_sec": 20.121
+    },
+    {
+      "vo_id": "VO-02-02",
+      "scene_id": "SC-02",
+      "start_sec": 20.521,
+      "duration_sec": 8.624,
+      "end_sec": 29.145
+    },
+    {
+      "vo_id": "VO-03-01",
+      "scene_id": "SC-03",
+      "start_sec": 29.745,
+      "duration_sec": 6.459,
+      "end_sec": 36.204
+    },
+    {
+      "vo_id": "VO-03-02",
+      "scene_id": "SC-03",
+      "start_sec": 36.584,
+      "duration_sec": 8.333,
+      "end_sec": 44.917
+    },
+    {
+      "vo_id": "VO-04-01",
+      "scene_id": "SC-04",
+      "start_sec": 45.567,
+      "duration_sec": 5.633,
+      "end_sec": 51.2
+    },
+    {
+      "vo_id": "VO-04-02",
+      "scene_id": "SC-04",
+      "start_sec": 51.62,
+      "duration_sec": 9.375,
+      "end_sec": 60.995
+    },
+    {
+      "vo_id": "VO-05-01",
+      "scene_id": "SC-05",
+      "start_sec": 61.695,
+      "duration_sec": 5.89,
+      "end_sec": 67.585
+    },
+    {
+      "vo_id": "VO-05-02",
+      "scene_id": "SC-05",
+      "start_sec": 68.235,
+      "duration_sec": 4.65,
+      "end_sec": 72.885
+    }
+  ]
+}

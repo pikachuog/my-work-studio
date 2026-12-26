@@ -1,0 +1,71 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-001",
+  "style_guide_ref": "00_orchestrator/global_style_guide.md",
+  "script_ref": "01_script/script.md",
+  "characters": [
+    {
+      "character_id": "CHR-01",
+      "name": "Nolan",
+      "role": "protagonist_and_narrator_avatar",
+      "appears_in_scenes": ["SC-01", "SC-04", "SC-05"],
+      "visual_profile": {
+        "age_range": "27-32",
+        "silhouette_and_scale": "Average lean build, clean geometric shoulders, short neatly tousled dark-slate hair with subtle side part, recognizable upper-body silhouette in 9:16 cuts",
+        "face_and_hair": "Warm matte skin (#E8B89A), dark-slate minimalist eyebrows, calm expressive dark eyes, light clean jawline stubble, short dark navy-charcoal hair (#1E293B)",
+        "wardrobe": "Soft slate-teal matte cotton crew-neck sleep tee (#334155) with subtle cream collar trim (#F1F5F9), dark midnight pajama joggers (#0F172A)",
+        "materials_and_textures": "Soft matte cotton jersey, flat editorial vector-like fills with subtle paper grain texture",
+        "props": ["minimalist unbranded dark-bezel smartphone emitting soft cyan glow (#38BDF8)"],
+        "color_tokens": {
+          "primary": "#334155",
+          "secondary": "#0F172A",
+          "accent": "#38BDF8"
+        },
+        "expression_range": [
+          "sleepy_neutral",
+          "curious_focused",
+          "mildly_concerned",
+          "surprised_awake",
+          "quiet_unease",
+          "pensive_resolve"
+        ]
+      },
+      "foley_wardrobe_notes": {
+        "footwear": "barefoot on matte bedroom rug / wood floor",
+        "outer_fabric": "soft cotton crew-neck t-shirt and light duvet bedding rustle",
+        "accessories_noise": "silent glass smartphone screen tap, no watch or metal jewelry"
+      },
+      "voice_profile": {
+        "voice_actor_or_model": "edge-tts:en-US-ChristopherNeural",
+        "gender_presentation": "male_deep",
+        "tone": "calm, authoritative, slightly nocturnal, restrained clinical tension",
+        "pacing_wpm": 140,
+        "accent": "neutral_american",
+        "reference_audio": "04_voiceover/audio_vo/VO-01-01.wav"
+      },
+      "consistency_locks": {
+        "style_lock": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette",
+        "prompt_anchor": "Nolan, late-20s man in 2D editorial vector style, warm matte skin (#E8B89A), short dark charcoal neatly tousled hair with side part (#1E293B), subtle jawline stubble, calm dark eyes, wearing a matte slate crew-neck cotton sleep shirt (#334155) with pale cream collar trim (#F1F5F9), holding an unbranded sleek dark smartphone glowing soft cyan (#38BDF8)",
+        "negative_prompt": "photorealistic skin pores, anime eyes, messy sketch lines, extra limbs, deformed hands, inconsistent outfit, trademarked phone logo, Apple logo, readable gibberish text, harsh neon clipping, watermark",
+        "seed": 20261222,
+        "reference_images": {
+          "turnaround": "02_character_design/refs/CHR-01_turnaround.png",
+          "expressions": "02_character_design/refs/CHR-01_expressions.png",
+          "hero_frame": "09_video_generation/frames/SH-01-01.png",
+          "prop_detail": "",
+          "vertical_check": "09_video_generation/frames/SH-05-01.png"
+        }
+      },
+      "variants": [],
+      "status": "approved"
+    }
+  ],
+  "gate_2_status": {
+    "all_script_characters_covered": "pass",
+    "anchors_and_negatives_locked": "pass",
+    "distinct_silhouettes_and_palette": "pass",
+    "ref_prompts_complete": "pass",
+    "vo_and_foley_hooks_filled": "pass",
+    "rights_and_style_clean": "pass"
+  }
+}

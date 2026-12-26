@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>PRJ-001 — SC-01 Stylized 3D Motion</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #060B16;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  canvas#gl {
+    position: absolute; inset: 0; width: 1080px; height: 1920px; display: block;
+  }
+  .vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, rgba(6,11,22,0) 42%, rgba(4,8,18,0.68) 100%);
+  }
+  #top-badge {
+    position: absolute; top: 248px; left: 0; right: 0;
+    display: flex; justify-content: center; pointer-events: none; z-index: 20; opacity: 0;
+  }
+  #top-badge-inner {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 12px 26px; border-radius: 999px;
+    background: rgba(9, 15, 29, 0.72);
+    border: 1.5px solid rgba(56, 189, 248, 0.40);
+    color: #E2E8F0; font-size: 23px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+  #top-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #38BDF8; box-shadow: 0 0 14px #38BDF8;
+  }
+  #caption-wrap {
+    position: absolute; left: 72px; right: 72px; bottom: 265px;
+    display: flex; justify-content: center; pointer-events: none; z-index: 20;
+  }
+  #caption-pill {
+    background: rgba(7, 13, 25, 0.76);
+    border: 1.5px solid rgba(56, 189, 248, 0.30);
+    backdrop-filter: blur(10px);
+    border-radius: 26px; padding: 18px 34px;
+    color: #F8FAFC; font-size: 42px; font-weight: 700;
+    line-height: 1.24; text-align: center; letter-spacing: -0.01em;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    opacity: 0; transform: translateY(18px);
+  }
+  #caption-pill .hl { color: #38BDF8; }
+  #caption-pill .am { color: #F59E0B; }
+  #fade-curtain {
+    position: absolute; inset: 0; background: #050912;
+    pointer-events: none; z-index: 50; opacity: 0;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="vignette"></div>
+<div id="top-badge"><div id="top-badge-inner"><span id="top-dot"></span><span id="top-badge-text">07:00 · BEDROOM</span></div></div>
+<div id="caption-wrap"><div id="caption-pill"></div></div>
+<div id="fade-curtain"></div>
+
+<script type="module">
+import * as THREE from "./node_modules/three/build/three.module.js";
+
+const W = 1080, H = 1920;
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.18;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x060b16);
+scene.fog = new THREE.FogExp2(0x060b16, 0.042);
+
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 120);
+
+// --- Helper math ---
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function lerp(a, b, t) { return a + (b - a) * clamp(t); }
+function easeOutCubic(t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); }
+function easeInOutCubic(t) { t = clamp(t); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+
+// --- Lighting (Moody Lemmino/Fern nocturnal balance: amber left vs cyan screen) ---
+const hemi = new THREE.HemisphereLight(0x3b6399, 0x090e1c, 0.55);
+scene.add(hemi);
+
+const ambKey = new THREE.PointLight(0xf59e0b, 38, 22, 1.5);
+ambKey.position.set(-4.2, 3.0, -0.8);
+scene.add(ambKey);
+
+const cyanBounce = new THREE.PointLight(0x38bdf8, 42, 20, 1.6);
+cyanBounce.position.set(0.8, 1.8, 1.6);
+scene.add(cyanBounce);
+
+const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.9);
+rimLight.position.set(3, 6, -5);
+scene.add(rimLight);
+
+// --- Infinite subtle dark matte floor + architectural perspective grid ---
+const floorGeo = new THREE.PlaneGeometry(80, 120);
+const floorMat = new THREE.MeshStandardMaterial({
+  color: 0x0a1222, roughness: 0.38, metalness: 0.42
+});
+const floor = new THREE.Mesh(floorGeo, floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.02;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(64, 48, 0x1e3a5f, 0x122238);
+grid.position.y = 0.0;
+grid.material.opacity = 0.34;
+grid.material.transparent = true;
+scene.add(grid);
+
+// --- GROUP 1: Stylized 3D Minimalist Bedroom (Act 1) ---
+const bedGroup = new THREE.Group();
+scene.add(bedGroup);
+
+const woodMat = new THREE.MeshStandardMaterial({ color: 0x2a201d, roughness: 0.72, metalness: 0.08 });
+const quiltMat = new THREE.MeshStandardMaterial({ color: 0x1b2e4b, roughness: 0.85, metalness: 0.05 });
+const pillowMat = new THREE.MeshStandardMaterial({ color: 0x2e4568, roughness: 0.88, metalness: 0.04 });
+const slateWallMat = new THREE.MeshStandardMaterial({ color: 0x0f1a2e, roughness: 0.9, metalness: 0.05 });
+
+// Platform bed frame
+const frame = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.46, 6.2), woodMat);
+frame.position.set(0, 0.23, -1.6);
+bedGroup.add(frame);
+
+// Mattress / duvet
+const duvet = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.62, 5.7), quiltMat);
+duvet.position.set(0, 0.76, -1.55);
+bedGroup.add(duvet);
+
+// Headboard
+const headboard = new THREE.Mesh(new THREE.BoxGeometry(5.8, 2.5, 0.28), woodMat);
+headboard.position.set(0, 1.35, -4.65);
+bedGroup.add(headboard);
+
+// Two minimalist pillows
+const pilL = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.42, 1.15), pillowMat);
+pilL.position.set(-1.18, 1.24, -3.7);
+pilL.rotation.x = 0.14;
+bedGroup.add(pilL);
+
+const pilR = pilL.clone();
+pilR.position.x = 1.18;
+bedGroup.add(pilR);
+
+// Architectural room back wall + glowing dawn blind slats
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 14, 0.3), slateWallMat);
+backWall.position.set(0, 6.8, -5.2);
+bedGroup.add(backWall);
+
+// Dawn window glow frame on right wall
+const winGlowMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.38 });
+const winBack = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 6.2), winGlowMat);
+winBack.position.set(5.4, 4.1, -5.02);
+bedGroup.add(winBack);
+for (let i = 0; i < 12; i++) {
+  const slat = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.18, 0.1), slateWallMat);
+  slat.position.set(5.4, 1.4 + i * 0.49, -4.96);
+  bedGroup.add(slat);
+}
+
+// Nightstand + glowing amber lamp
+const stand = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.85, 1.4), woodMat);
+stand.position.set(-3.95, 0.92, -3.65);
+bedGroup.add(stand);
+
+const lampStem = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.08, 0.11, 1.1, 16),
+  new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.7 })
+);
+lampStem.position.set(-3.95, 1.9, -3.65);
+bedGroup.add(lampStem);
+
+const shadeMat = new THREE.MeshStandardMaterial({
+  color: 0xfde68a, emissive: 0xf59e0b, emissiveIntensity: 1.9, roughness: 0.45, side: THREE.DoubleSide
+});
+const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.76, 0.95, 24, 1, true), shadeMat);
+shade.position.set(-3.95, 2.75, -3.65);
+bedGroup.add(shade);
+
+// Floating holographic 3D clock canvas texture (flips 06:59 -> 07:00!)
+const clockCanvas = document.createElement("canvas");
+clockCanvas.width = 512; clockCanvas.height = 220;
+const clkCtx = clockCanvas.getContext("2d");
+const clockTex = new THREE.CanvasTexture(clockCanvas);
+clockTex.colorSpace = THREE.SRGBColorSpace;
+function drawClockTex(str, pulse) {
+  clkCtx.clearRect(0, 0, 512, 220);
+  clkCtx.fillStyle = "rgba(7, 13, 25, 0.92)";
+  clkCtx.strokeStyle = `rgba(245, 158, 11, ${0.45 + 0.4 * pulse})`;
+  clkCtx.lineWidth = 8;
+  clkCtx.beginPath();
+  clkCtx.roundRect(12, 12, 488, 196, 36);
+  clkCtx.fill();
+  clkCtx.stroke();
+  clkCtx.fillStyle = "#FCD34D";
+  clkCtx.font = "700 124px Consolas, monospace";
+  clkCtx.textAlign = "center";
+  clkCtx.textBaseline = "middle";
+  clkCtx.fillText(str, 256, 116);
+  clockTex.needsUpdate = true;
+}
+drawClockTex("06:59", 0);
+const clockMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(1.45, 0.62, 0.14),
+  [slateWallMat, slateWallMat, slateWallMat, slateWallMat, new THREE.MeshBasicMaterial({ map: clockTex }), slateWallMat]
+);
+clockMesh.position.set(-3.85, 1.72, -2.95);
+clockMesh.rotation.y = 0.35;
+bedGroup.add(clockMesh);
+
+// --- HERO 3D SMARTPHONE MONOLITH (live animated CanvasTexture screen!) ---
+const phoneGroup = new THREE.Group();
+scene.add(phoneGroup);
+
+const phoneScreenCanvas = document.createElement("canvas");
+phoneScreenCanvas.width = 512; phoneScreenCanvas.height = 1024;
+const scrCtx = phoneScreenCanvas.getContext("2d");
+const phoneScreenTex = new THREE.CanvasTexture(phoneScreenCanvas);
+phoneScreenTex.colorSpace = THREE.SRGBColorSpace;
+
+const chassisMat = new THREE.MeshStandardMaterial({
+  color: 0x162235, roughness: 0.24, metalness: 0.85
+});
+const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.62, 3.30, 0.13), chassisMat);
+phoneGroup.add(chassis);
+
+// Thin glowing cyan bevel rim
+const rimGeo = new THREE.BoxGeometry(1.68, 3.36, 0.08);
+const rimMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28 });
+const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+phoneGroup.add(rimMesh);
+
+const screenMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.48, 3.12),
+  new THREE.MeshBasicMaterial({ map: phoneScreenTex })
+);
+screenMesh.position.z = 0.068;
+phoneGroup.add(screenMesh);
+
+function drawPhoneScreen(t) {
+  const ctx = scrCtx;
+  const w = 512, h = 1024;
+  ctx.fillStyle = "#060c18";
+  ctx.fillRect(0, 0, w, h);
+
+  // Outer glow border
+  const awake = easeOutCubic((t - 1.9) / 0.6);
+  ctx.strokeStyle = `rgba(56, 189, 248, ${0.18 + 0.42 * awake})`;
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.roundRect(14, 14, w - 28, h - 28, 46); ctx.stroke();
+
+  if (awake < 0.02) return;
+
+  ctx.save();
+  ctx.globalAlpha = awake;
+
+  // Status bar
+  const dotOp = 0.55 + 0.45 * Math.sin(t * 4.5);
+  ctx.fillStyle = `rgba(244, 63, 94, ${dotOp})`;
+  ctx.beginPath(); ctx.arc(60, 74, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#94A3B8";
+  ctx.font = "700 22px 'Segoe UI', sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("SLEEP SYNC · 07:00", 80, 82);
+  ctx.fillStyle = "#38BDF8";
+  ctx.textAlign = "right";
+  ctx.fillText("14:02", 456, 82);
+
+  // Dream portal preview rectangle
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(42, 130, 428, 320, 28); ctx.clip();
+  const sky = ctx.createLinearGradient(0, 130, 0, 450);
+  sky.addColorStop(0, "#050b16"); sky.addColorStop(1, "#12294a");
+  ctx.fillStyle = sky; ctx.fillRect(42, 130, 428, 320);
+
+  // Warm amber doorway vanishing glow
+  const dg = ctx.createRadialGradient(256, 272, 12, 256, 272, 140);
+  dg.addColorStop(0, "rgba(253,230,138,0.95)");
+  dg.addColorStop(0.45, "rgba(245,158,11,0.4)");
+  dg.addColorStop(1, "rgba(245,158,11,0)");
+  ctx.fillStyle = dg; ctx.fillRect(42, 130, 428, 320);
+
+  // Scrolling arches inside thumbnail
+  for (let i = 0; i < 6; i++) {
+    const z = ((t * 0.55 + i / 6) % 1.0);
+    const p = z * z;
+    const aw = 24 + p * 235;
+    const ah = 30 + p * 210;
+    ctx.strokeStyle = `rgba(56, 189, 248, ${Math.sin(z * Math.PI) * 0.9})`;
+    ctx.lineWidth = 2 + p * 4;
+    ctx.beginPath();
+    ctx.arc(256, 290 + p * 35, aw, Math.PI, 0, false);
+    ctx.lineTo(256 + aw, 290 + ah);
+    ctx.moveTo(256 - aw, 290 + p * 35);
+    ctx.lineTo(256 - aw, 290 + ah);
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#FDE68A";
+  ctx.fillRect(240, 242, 32, 60);
+  ctx.restore();
+
+  ctx.strokeStyle = "rgba(56,189,248,0.6)"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(42, 130, 428, 320, 28); ctx.stroke();
+
+  // Title "Last Night"
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#64748B";
+  ctx.font = "700 20px 'Segoe UI', sans-serif";
+  ctx.fillText("FILE NAME", 256, 520);
+
+  const fullName = "Last Night";
+  const count = t < 5.7 ? fullName.length : Math.floor(clamp((t - 5.95) / 0.85) * fullName.length + 0.001);
+  ctx.fillStyle = "#F8FAFC";
+  ctx.font = "800 66px 'Segoe UI', sans-serif";
+  ctx.fillText(fullName.slice(0, count), 256, 594);
+
+  ctx.fillStyle = "#38BDF8";
+  ctx.font = "600 24px 'Segoe UI', sans-serif";
+  ctx.fillText("REM Replay · Neural Capture", 256, 642);
+
+  // Pulsing cyan waveform bars
+  for (let i = 0; i < 30; i++) {
+    const norm = i / 29;
+    const env = Math.sin(norm * Math.PI);
+    const wave = 0.45 * Math.abs(Math.sin(t * 5.2 + i * 0.5)) + 0.38 * Math.abs(Math.cos(t * 3.2 - i * 0.3)) + 0.17;
+    const bh = 10 + env * wave * 88;
+    ctx.fillStyle = (i > 11 && i < 19) ? "#7DD3FC" : "#38BDF8";
+    ctx.beginPath();
+    ctx.roundRect(62 + i * 13.1, 742 - bh / 2, 7.5, bh, 4);
+    ctx.fill();
+  }
+
+  // Play button + expanding ring
+  const rc = (t * 0.72) % 1;
+  ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - rc) * 0.85})`;
+  ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.arc(256, 878, 52 + rc * 48, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.fillStyle = "#0F2642";
+  ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(256, 878, 52, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = "#E0F2FE";
+  ctx.beginPath();
+  ctx.moveTo(244, 858); ctx.lineTo(244, 898); ctx.lineTo(280, 878);
+  ctx.closePath(); ctx.fill();
+
+  ctx.restore();
+  phoneScreenTex.needsUpdate = true;
+}
+
+// --- GROUP 2: REAL 3D INFINITE DREAM ARCHWAY CORRIDOR (emerges behind phone in Act 2!) ---
+const dreamGroup = new THREE.Group();
+scene.add(dreamGroup);
+
+const archMeshes = [];
+const NUM_ARCHES = 12;
+const archMatBase = new THREE.MeshStandardMaterial({
+  color: 0x16263d, emissive: 0x38bdf8, emissiveIntensity: 0.45, roughness: 0.35, metalness: 0.65
+});
+for (let i = 0; i < NUM_ARCHES; i++) {
+  const mat = archMatBase.clone();
+  const torus = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.10, 12, 48, Math.PI), mat);
+  const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 3.6, 12), mat);
+  const legR = legL.clone();
+  legL.position.set(-3.2, -1.8, 0);
+  legR.position.set(3.2, -1.8, 0);
+  const g = new THREE.Group();
+  g.add(torus, legL, legR);
+  dreamGroup.add(g);
+  archMeshes.push({ group: g, mat, baseIdx: i });
+}
+
+// Distant glowing warm amber 3D doorway monolith inside corridor
+const amberDoorMat = new THREE.MeshBasicMaterial({ color: 0xfde68a });
+const amberDoor = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.8, 0.12), amberDoorMat);
+amberDoor.position.set(0, 1.4, -36);
+dreamGroup.add(amberDoor);
+const doorHaloLight = new THREE.PointLight(0xf59e0b, 65, 32, 1.4);
+doorHaloLight.position.set(0, 1.6, -34);
+dreamGroup.add(doorHaloLight);
+
+// Floating translucent 3D geometric memory shards (octahedrons + cubes)
+const shards = [];
+const shardMatCyan = new THREE.MeshStandardMaterial({
+  color: 0x7dd3fc, emissive: 0x38bdf8, emissiveIntensity: 0.65,
+  roughness: 0.15, metalness: 0.4, transparent: true, opacity: 0.78
+});
+const shardMatAmber = new THREE.MeshStandardMaterial({
+  color: 0xfde68a, emissive: 0xf59e0b, emissiveIntensity: 0.75,
+  roughness: 0.18, metalness: 0.35, transparent: true, opacity: 0.80
+});
+for (let i = 0; i < 28; i++) {
+  const s = (i * 16807) % 2147483647;
+  const r1 = (s % 1000) / 1000;
+  const r2 = ((i * 7331 + 193) % 1000) / 1000;
+  const geo = i % 2 === 0 ? new THREE.OctahedronGeometry(0.16 + r1 * 0.18) : new THREE.BoxGeometry(0.18 + r1 * 0.18, 0.18 + r1 * 0.18, 0.18 + r1 * 0.18);
+  const mesh = new THREE.Mesh(geo, i % 4 === 0 ? shardMatAmber : shardMatCyan);
+  const ang = r1 * Math.PI * 2;
+  const rad = 2.0 + r2 * 3.8;
+  const z = -2 - (i / 28) * 30;
+  scene.add(mesh);
+  shards.push({ mesh, ang, rad, z, spd: 0.4 + r2 * 0.6, rotSpd: 0.6 + r1 * 1.1 });
+}
+
+// --- Real 3D Atmospheric Particle Field (160 dust/neural motes) ---
+const PCOUNT = 160;
+const pPos = new Float32Array(PCOUNT * 3);
+const pBase = [];
+for (let i = 0; i < PCOUNT; i++) {
+  const x = ((Math.sin(i * 12.9898) * 43758.5453) % 1);
+  const y = ((Math.sin(i * 78.233) * 43758.5453) % 1);
+  const z = ((Math.sin(i * 39.425) * 43758.5453) % 1);
+  const bx = (Math.abs(x) - 0.5) * 14;
+  const by = Math.abs(y) * 7 + 0.3;
+  const bz = -28 + Math.abs(z) * 36;
+  pBase.push([bx, by, bz]);
+  pPos[i*3] = bx; pPos[i*3+1] = by; pPos[i*3+2] = bz;
+}
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({ color: 0x7dd3fc, size: 0.065, transparent: true, opacity: 0.62 });
+const particles = new THREE.Points(pGeo, pMat);
+scene.add(particles);
+
+// --- VO-synced Captions ---
+const captions = [
+  { start: 0.25, end: 2.10, html: 'You wake up at <span class="am">seven.</span>' },
+  { start: 2.15, end: 5.55, html: 'Your phone already has a <span class="hl">14-minute</span> video waiting.' },
+  { start: 5.91, end: 8.05, html: 'File name: <span class="am">Last Night.</span>' },
+  { start: 8.10, end: 10.35, html: "It's a replay of your <span class=\"hl\">dream.</span>" },
+];
+
+// --- Deterministic frame renderer ---
+window.renderFrame = function(t) {
+  // Global fade in / out
+  const fadeIn = 1 - easeOutCubic(t / 0.45);
+  const fadeOut = easeInOutCubic((t - 10.12) / 0.47);
+  document.getElementById("fade-curtain").style.opacity = Math.max(fadeIn, fadeOut).toFixed(3);
+
+  // Clock texture flip at 0.68s
+  const clockPulse = t >= 0.68 ? Math.exp(-(t - 0.68) * 3.5) : 0;
+  drawClockTex(t >= 0.68 ? "07:00" : "06:59", clockPulse);
+
+  // Phone screen live texture update
+  drawPhoneScreen(t);
+
+  // Ambient lamp warm breathing
+  ambKey.intensity = 34 + 6 * Math.sin(t * 2.2);
+  shadeMat.emissiveIntensity = 1.7 + 0.3 * Math.sin(t * 2.2);
+
+  // Transition curve (bedroom recedes & dissolves into 3D dream archway tunnel at 5.2s–6.3s)
+  const dreamMix = easeInOutCubic((t - 5.15) / 1.05);
+  bedGroup.visible = dreamMix < 0.99;
+  bedGroup.position.y = -dreamMix * 4.5;
+  bedGroup.position.z = -dreamMix * 12;
+
+  dreamGroup.visible = dreamMix > 0.01;
+  dreamGroup.position.y = lerp(-2.5, 1.5, dreamMix);
+  for (const a of archMeshes) {
+    const zFlow = ((t * 4.6 + a.baseIdx * 3.0) % 36.0);
+    a.group.position.z = -36 + zFlow;
+    a.group.rotation.z = Math.sin(t * 0.45 + a.baseIdx * 0.5) * 0.09;
+    const vis = Math.sin((zFlow / 36.0) * Math.PI);
+    a.mat.opacity = clamp(vis * dreamMix * 1.15);
+    a.mat.transparent = true;
+    a.mat.emissiveIntensity = 0.25 + 0.55 * vis;
+  }
+
+  // Phone monolith rises off duvet -> floats smoothly face-on in front of infinite 3D corridor!
+  const rise = easeInOutCubic((t - 1.85) / 1.8);
+  const faceOn = easeInOutCubic((t - 4.75) / 1.15);
+  if (t < 5.3) {
+    phoneGroup.position.set(
+      lerp(1.25, 0.0, faceOn),
+      lerp(1.18, 2.38, rise) + Math.sin(t * 2.0) * 0.07 * rise,
+      lerp(-1.25, 0.2, faceOn)
+    );
+    phoneGroup.rotation.set(
+      lerp(-1.38, -0.04, rise),
+      lerp(-0.28, 0.08 * Math.sin(t * 1.2), faceOn),
+      lerp(0.10, 0.0, faceOn)
+    );
+  } else {
+    phoneGroup.position.set(
+      Math.sin(t * 0.9) * 0.14,
+      2.36 + Math.sin(t * 1.6) * 0.09,
+      0.2 + Math.sin(t * 0.5) * 0.18
+    );
+    phoneGroup.rotation.set(
+      Math.sin(t * 0.7) * 0.05,
+      Math.sin(t * 0.85) * 0.15,
+      Math.cos(t * 0.65) * 0.025
+    );
+  }
+  const phoneAwake = easeOutCubic((t - 1.9) / 0.6);
+  rimMat.opacity = 0.08 + 0.42 * phoneAwake * (0.85 + 0.15 * Math.sin(t * 3.8));
+  cyanBounce.intensity = 10 + 48 * phoneAwake;
+  cyanBounce.position.set(phoneGroup.position.x, phoneGroup.position.y, phoneGroup.position.z + 1.3);
+
+  // Orbiting 3D camera choreography
+  if (t < 5.15) {
+    const u = easeInOutCubic(t / 5.15);
+    camera.position.set(lerp(-3.2, 1.35, u), lerp(4.1, 2.85, u), lerp(9.2, 5.4, u));
+    camera.lookAt(lerp(-0.4, 0.25, u), lerp(1.55, 2.1, u), lerp(-1.8, -0.8, u));
+  } else {
+    const u = easeInOutCubic((t - 5.15) / 5.44);
+    camera.position.set(
+      lerp(1.35, -0.55, u) + Math.sin(t * 0.55) * 0.35,
+      lerp(2.85, 2.48, u),
+      lerp(5.4, 6.2, u)
+    );
+    camera.lookAt(0, 2.30, -3.5);
+  }
+
+  // Animate 3D geometric memory shards
+  for (const s of shards) {
+    s.mesh.visible = dreamMix > 0.05 || t > 2.6;
+    const zPos = ((s.z + t * s.spd * 2.2 + 32) % 32) - 28;
+    const ang = s.ang + t * s.spd * 0.35;
+    s.mesh.position.set(Math.cos(ang) * s.rad, 2.3 + Math.sin(ang) * (s.rad * 0.65), zPos);
+    s.mesh.rotation.x = t * s.rotSpd;
+    s.mesh.rotation.y = t * s.rotSpd * 0.8;
+    const sc = lerp(0.01, 1.0, Math.max(dreamMix, easeOutCubic((t - 2.6) / 1.5)));
+    s.mesh.scale.setScalar(sc);
+  }
+
+  // Animate floating dust/neural particles
+  const posAttr = pGeo.attributes.position;
+  for (let i = 0; i < PCOUNT; i++) {
+    const [bx, by, bz] = pBase[i];
+    posAttr.setXYZ(i, bx + Math.sin(t * 0.6 + i) * 0.28, by + Math.cos(t * 0.5 + i * 0.7) * 0.22, bz + ((t * 1.1) % 6) - 3);
+  }
+  posAttr.needsUpdate = true;
+
+  renderer.render(scene, camera);
+
+  // Top safe-zone badge
+  const badgeNode = document.getElementById("top-badge");
+  document.getElementById("top-badge-text").textContent = t < 5.3 ? "07:00  ·  BEDROOM" : "LAST NIGHT  ·  14:02";
+  badgeNode.style.opacity = (clamp((t - 0.4) / 0.4) * (1 - clamp((t - 10.0) / 0.4))).toFixed(3);
+
+  // Kinetic VO-synced captions
+  const capPill = document.getElementById("caption-pill");
+  const activeCap = captions.find(c => t >= c.start && t <= c.end);
+  if (activeCap) {
+    if (capPill.dataset.key !== activeCap.html) {
+      capPill.innerHTML = activeCap.html;
+      capPill.dataset.key = activeCap.html;
+    }
+    const cin = easeOutCubic((t - activeCap.start) / 0.22);
+    const cout = 1 - easeInOutCubic((t - (activeCap.end - 0.18)) / 0.18);
+    capPill.style.opacity = Math.min(cin, cout).toFixed(3);
+    capPill.style.transform = `translateY(${((1 - cin) * 18).toFixed(1)}px)`;
+  } else {
+    capPill.style.opacity = "0";
+  }
+};
+
+window.renderFrame(0.0);
+window.__SCENE_READY = true;
+</script>
+</body>
+</html>

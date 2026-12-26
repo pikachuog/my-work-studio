@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "STB-002",
+  "title": "How Beach Sand Becomes Your Phone's Brain",
+  "style_codename": "Crisp Toon-3D Explainer (Spare Earths)",
+  "scale_policy": "reduced_diorama_v2",
+  "scale_notes": "Hero props 38-56% frame width; cameras pulled back ~25-30% vs v1 5s hook; callouts 58px; captions 58px; refined ink outlines.",
+  "video_specs": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "preferred_fps_note": "30 fps approved draft/production default for CPU SwiftShader rendering (or 60 fps if parallel benchmark is fast); H.264 avc1 bt709 tv.",
+    "codec": "h264",
+    "color_space": "bt709"
+  },
+  "audio_specs": {
+    "sample_rate_hz": 48000,
+    "bit_depth": 24,
+    "channels": "stereo",
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0,
+    "music_ducking_db": -9.0,
+    "primary_tts_provider": "elevenlabs",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam",
+    "model_id": "eleven_multilingual_v2"
+  },
+  "stage_status": {
+    "00_orchestrator": "pass",
+    "01_script": "pass",
+    "04_voiceover": "pass",
+    "02_character_design": "pass",
+    "07_environment": "pass",
+    "03_storyboard": "pass",
+    "09_video_generation": "pass",
+    "10_lipsync_vfx_cleanup": "pass",
+    "08_music": "pass",
+    "05_sound_effects": "pass",
+    "11_editor_assembly": "pass",
+    "12_consistency_librarian": "pass",
+    "06_qa_reports": "pass",
+    "assets_final": "pass"
+  }
+}

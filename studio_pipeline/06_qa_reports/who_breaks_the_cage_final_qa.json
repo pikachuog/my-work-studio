@@ -1,0 +1,47 @@
+{
+  "project_id": "who_breaks_the_cage",
+  "title": "WHO BREAKS THE CAGE? — Locked Iron Vault Door (Sound Master)",
+  "final_mp4": "projects/who_breaks_the_cage/who_breaks_the_cage_60fps_SOUND_MASTER.mp4",
+  "master_audio_wav": "projects/who_breaks_the_cage/sound_design/who_breaks_the_cage_audio_master.wav",
+  "bundle_zip": "projects/who_breaks_the_cage/who_breaks_the_cage_sound_master_bundle.zip",
+  "qa_status": "pass_with_minor_notes",
+  "qa_stage_1_keyframes": {
+    "checked_frames": [
+      "01_open_2s.png",
+      "02_mid_14s.png",
+      "03_jam_16.8s.png",
+      "04_drop_30.5s.png",
+      "05_win_38.0s.png"
+    ],
+    "result": "pass_with_minor_notes",
+    "findings": "Sharp typography, consistent stick-figure proportions, clear semantic colors (white/grey/red/gold), blazing golden doorway climax cleanly framed."
+  },
+  "qa_stage_2_audio_sync_and_waveform": {
+    "sound_design_standard": "3-Layer (AMB-VAULT-001 + 10 ElevenLabs Foley/SFX + MUS-CAGE-001 original D-minor->D-major score)",
+    "conduit_headroom_fixed": "SFX-CONDUIT-001 lowered from -8.5 dB to -12.5 dB before 29.8s drop",
+    "timeline_preview": "projects/who_breaks_the_cage/sound_design/sound_design_timeline_preview.png",
+    "hard_stop_dropout_verified": "16.5s deadbolt jam cleanly strips music to eerie vault resonance",
+    "outro_taper_verified": "Smooth 2.5s exponential fade-out to zero at 40.000s (no pop/cutoff)"
+  },
+  "qa_stage_3_final_export": {
+    "video_codec": "h264 (lossless stream copy from original 60 FPS render)",
+    "resolution": "1080x1920",
+    "aspect_ratio": "9:16",
+    "pix_fmt": "yuv420p",
+    "fps": 60,
+    "duration_sec": 40.0,
+    "file_size_bytes": 10570478,
+    "bitrate_bps": 2114095,
+    "audio_codec": "aac",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "integrated_lufs": -13.8,
+    "lra_lu": 8.0,
+    "peak_dbfs_aac": -0.6
+  },
+  "minor_notes": [
+    "AAC lossy encoding raised decoded sample peak to -0.6 dBFS (slightly above -1.0 dBTP WAV target); zero audible clipping.",
+    "Original upstream silent MP4 has minor edge-cropping of zoomed-in lane status text ('JAMMED'/'ESCAPED') during close-ups at 1.85x/1.72x zoom (left intact via lossless -c:v copy)."
+  ],
+  "rights_safety": "All Foley/SFX generated live via authenticated ElevenLabs SFX API; underscore MUS-CAGE-001 synthesized procedurally in Python (100% original/copyright-free)."
+}

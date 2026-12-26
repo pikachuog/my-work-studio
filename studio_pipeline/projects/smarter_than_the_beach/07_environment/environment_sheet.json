@@ -1,0 +1,34 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "STB-002",
+  "global_exposure": "Daylight Standard (mean luminance 140-175/255; zero muddy shadows)",
+  "environments": [
+    {
+      "id": "ENV-01",
+      "name": "Cartoon Beach Diorama",
+      "preset": "Sunny Beach Adaptation",
+      "dominant_60": "#ABDBF1 sky / #EEDDBF sand",
+      "secondary_30": "#52BBF3 sea / #BC8F58 wet shoreline",
+      "accent_10": "#F26C21 towel / #D64F39 flag / #F7D33E chip glow",
+      "used_in": ["SC-01 (Hook)", "SC-02 (Bucket Fail)", "SC-09 (Retired Bookend)"]
+    },
+    {
+      "id": "ENV-02",
+      "name": "Studio Test Bay (Industrial Cutaway)",
+      "preset": "Studio Test Bay (Spare Earths cleanest!)",
+      "dominant_60": "#C9E5E8 aqua studio wall / #DCEFF7 soft horizon",
+      "secondary_30": "#EEDDBF warm grid floor",
+      "accent_10": "#F57C20 furnace molten / #52BBF3 gas / #D64F39 alerts",
+      "used_in": ["SC-03 (Arc Furnace)", "SC-04 (Bathtub + Distillation)", "SC-05 (Czochralski)", "SC-06 (Wafer Slice)", "SC-08 (Fab Cost Trade-Off)"]
+    },
+    {
+      "id": "ENV-03",
+      "name": "Cleanroom EUV Optical Bay",
+      "preset": "Cleanroom Studio Light",
+      "dominant_60": "#D6ECF2 crisp white-cyan bay",
+      "secondary_30": "#C5D4DE floor grid / #3C4343 housings",
+      "accent_10": "#A855F7 EUV 13.5nm beam / #F7D33E transistor traces / #52BBF3 mirrors",
+      "used_in": ["SC-07 (EUV Lithography + Transistor Grid)"]
+    }
+  ]
+}

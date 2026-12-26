@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "elevenlabs": {
+      "url": "https://api.elevenlabs.io/v1/mcp"
+    },
+    "figma": {
+      "serverUrl": "https://mcp.figma.com/mcp",
+      "headers": {
+        "X-Figma-Plugin-Bundle": "figma_prod@2_2_211"
+      }
+    },
+    "gemini-api-docs": {
+      "serverUrl": "https://gemini-api-docs-mcp.dev",
+      "tools": {
+        "gemini_search_docs": {
+          "eager": true
+        },
+        "gemini_get_doc": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

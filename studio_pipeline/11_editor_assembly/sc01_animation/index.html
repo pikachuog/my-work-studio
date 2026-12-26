@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>PRJ-001 — SC-01 Animated Explainer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0F172A;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0B1222;
+  }
+  svg#scene {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+  /* Subtle filmic editorial grain overlay */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: radial-gradient(rgba(248,250,252,0.7) 0.7px, transparent 0.7px);
+    background-size: 6px 6px;
+    mix-blend-mode: overlay;
+  }
+  /* Clean lower safe-zone captions below hero phone play button */
+  #caption-wrap {
+    position: absolute;
+    left: 72px;
+    right: 72px;
+    bottom: 215px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 20;
+  }
+  #caption-pill {
+    background: rgba(11, 18, 34, 0.78);
+    border: 1.5px solid rgba(56, 189, 248, 0.28);
+    backdrop-filter: blur(8px);
+    border-radius: 26px;
+    padding: 18px 34px;
+    color: #F8FAFC;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.24;
+    text-align: center;
+    letter-spacing: -0.01em;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  #caption-pill .hl {
+    color: #38BDF8;
+  }
+  #caption-pill .am {
+    color: #F59E0B;
+  }
+  /* Top safe-zone micro tag (top 12% = 230px cleared -> top: 248px) */
+  #top-badge {
+    position: absolute;
+    top: 248px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 20;
+    opacity: 0;
+  }
+  #top-badge-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.80);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    color: #E2E8F0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  #top-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #38BDF8;
+    box-shadow: 0 0 14px #38BDF8;
+  }
+  #fade-curtain {
+    position: absolute;
+    inset: 0;
+    background: #0B1222;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="scene" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0B1325" />
+        <stop offset="55%" stop-color="#14223B" />
+        <stop offset="100%" stop-color="#0E1729" />
+      </linearGradient>
+      <linearGradient id="dawnWindow" x1="0" y1="0" x2="0" y2="1">
+        <stop id="winStop1" offset="0%" stop-color="#1E3A5F" />
+        <stop id="winStop2" offset="100%" stop-color="#5BA4CF" />
+      </linearGradient>
+      <linearGradient id="sunBeam" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.28" />
+        <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.06" />
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+      </linearGradient>
+      <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.90" />
+        <stop offset="28%" stop-color="#F59E0B" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="phoneGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.72" />
+        <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="phoneCone" x1="0.5" y1="1" x2="0.5" y2="0">
+        <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55" />
+        <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="duvetGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#223552" />
+        <stop offset="100%" stop-color="#111C30" />
+      </linearGradient>
+      <linearGradient id="portalSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#070E1C" />
+        <stop offset="100%" stop-color="#132544" />
+      </linearGradient>
+      <radialGradient id="doorAmber" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FDE68A" stop-opacity="1" />
+        <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="faceCyanGrad" cx="72%" cy="62%" r="60%">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.48" />
+        <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="touchDotGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.95" />
+        <stop offset="42%" stop-color="#7DD3FC" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+      </radialGradient>
+      <clipPath id="windowClip">
+        <rect x="786" y="434" width="240" height="602" rx="4" />
+      </clipPath>
+      <clipPath id="headClip">
+        <rect x="432" y="790" width="156" height="196" rx="74" />
+      </clipPath>
+      <clipPath id="screenClip">
+        <rect x="214" y="424" width="652" height="1080" rx="58" />
+      </clipPath>
+      <clipPath id="thumbClip">
+        <rect x="260" y="548" width="560" height="390" rx="34" />
+      </clipPath>
+      <clipPath id="eyeClipL">
+        <rect id="eyeRectL" x="458" y="886" width="38" height="24" rx="12" />
+      </clipPath>
+      <clipPath id="eyeClipR">
+        <rect id="eyeRectR" x="524" y="886" width="38" height="24" rx="12" />
+      </clipPath>
+    </defs>
+
+    <!-- ============================================================ -->
+    <!-- ACT 1: ANIMATED DAWN BEDROOM + NOLAN WAKING (0.0s – 5.85s)   -->
+    <!-- ============================================================ -->
+    <g id="bedroom-world">
+      <!-- Room background wall -->
+      <rect x="-120" y="-120" width="1320" height="2160" fill="url(#wallGrad)" />
+      <!-- Subtle perspective corner line -->
+      <line x1="720" y1="0" x2="720" y2="1460" stroke="#090F1E" stroke-width="5" opacity="0.55" />
+      <!-- Floor -->
+      <polygon points="0,1450 1080,1450 1080,1960 0,1960" fill="#0B1322" />
+      <line x1="0" y1="1450" x2="1080" y2="1450" stroke="#1E293B" stroke-width="4" />
+
+      <!-- Window + blinds (right wall, sun properly clipped inside window!) -->
+      <g id="window-group">
+        <rect x="772" y="420" width="268" height="630" rx="8" fill="#09101E" />
+        <g clip-path="url(#windowClip)">
+          <rect x="786" y="434" width="240" height="602" rx="4" fill="url(#dawnWindow)" />
+          <!-- Animated horizon sun glow cleanly clipped to glass -->
+          <circle id="window-sun" cx="906" cy="900" r="145" fill="#FDE68A" opacity="0.24" />
+          <!-- Horizontal blind slats -->
+          <g id="blinds-slats"></g>
+        </g>
+        <!-- Volumetric sunbeams streaming across bedroom -->
+        <g id="sunbeams-group" opacity="0.55">
+          <polygon points="786,440 1026,440 310,1290 -100,1290" fill="url(#sunBeam)" />
+          <polygon points="786,580 1026,580 420,1460 120,1460" fill="url(#sunBeam)" opacity="0.45" />
+        </g>
+      </g>
+
+      <!-- Wall framed minimalist artwork (background parallax) -->
+      <g id="wall-art" opacity="0.88">
+        <rect x="190" y="510" width="210" height="270" rx="8" fill="#0E1729" stroke="#24344D" stroke-width="5" />
+        <path d="M225,730 L275,620 L315,675 L345,645 L370,730 Z" fill="#1E2F4A" />
+        <circle cx="330" cy="575" r="22" fill="#334155" />
+      </g>
+
+      <!-- Bedside ambient lamp glow behind nightstand -->
+      <circle id="lamp-halo" cx="152" cy="950" r="300" fill="url(#lampGlow)" />
+
+      <!-- Platform bed headboard -->
+      <rect x="240" y="990" width="690" height="295" rx="18" fill="#2A201D" />
+      <rect x="256" y="1006" width="658" height="260" rx="12" fill="#332723" />
+
+      <!-- Pillows -->
+      <rect x="292" y="1055" width="250" height="122" rx="44" fill="#334766" />
+      <rect x="572" y="1055" width="250" height="122" rx="44" fill="#2B3D59" />
+
+      <!-- Floating nightstand + animated lamp + digital clock -->
+      <g id="nightstand-group">
+        <rect x="44" y="1148" width="206" height="86" rx="12" fill="#2E2320" />
+        <rect x="58" y="1164" width="178" height="52" rx="6" fill="#231A18" />
+        <rect x="122" y="1186" width="50" height="8" rx="4" fill="#64748B" />
+        <!-- Bedside Lamp -->
+        <rect x="108" y="1126" width="88" height="22" rx="10" fill="#1E293B" />
+        <rect x="145" y="1028" width="14" height="102" fill="#334155" />
+        <polygon points="88,1034 216,1034 190,938 114,938" fill="#FDE68A" />
+        <polygon points="88,1034 216,1034 190,938 114,938" fill="none" stroke="#F59E0B" stroke-width="4" />
+        <!-- Digital Alarm Clock (flips 06:59 -> 07:00, safely inside left frame!) -->
+        <g id="clock-group" transform="translate(88, 1090)">
+          <rect x="0" y="0" width="112" height="56" rx="12" fill="#0B1222" stroke="#334155" stroke-width="3" />
+          <text id="clock-text" x="56" y="38" text-anchor="middle" fill="#F59E0B" font-size="28" font-weight="700" font-family="Consolas, monospace">06:59</text>
+        </g>
+      </g>
+
+      <!-- ==================================================== -->
+      <!-- ARTICULATED 2D CHARACTER: NOLAN (CHR-01)             -->
+      <!-- ==================================================== -->
+      <g id="nolan-rig">
+        <!-- Back torso shadow -->
+        <ellipse cx="512" cy="1280" rx="158" ry="34" fill="#08101E" opacity="0.55" />
+
+        <!-- Articulated Upper Body (breathes & leans forward toward phone!) -->
+        <g id="nolan-torso">
+          <!-- Left Shoulder / Arm (reaches down toward resting phone) -->
+          <g id="nolan-arm-l">
+            <path d="M402,1028 C372,1085 370,1175 415,1235" stroke="#E8B89A" stroke-width="54" stroke-linecap="round" fill="none" />
+            <path d="M398,1026 C380,1064 374,1095 376,1122" stroke="#334155" stroke-width="70" stroke-linecap="round" fill="none" />
+            <!-- Hand resting gently -->
+            <ellipse cx="424" cy="1248" rx="30" ry="20" fill="#E8B89A" />
+          </g>
+
+          <!-- Shirt / Torso (slate matte cotton #334155 + cream collar trim #F1F5F9) -->
+          <path d="M405,1012 C425,990 595,990 618,1012 L636,1255 L386,1255 Z" fill="#334155" />
+          <!-- Subtle screen bounce light on shirt front -->
+          <path id="shirt-glow" d="M440,1030 L618,1012 L636,1255 L485,1255 Z" fill="#38BDF8" opacity="0.0" />
+          <!-- Cream collar ring -->
+          <path d="M456,1004 Q510,1064 564,1004" fill="none" stroke="#F1F5F9" stroke-width="14" stroke-linecap="round" />
+          <!-- Neck -->
+          <rect x="476" y="950" width="68" height="72" rx="28" fill="#D9A384" />
+          <rect x="476" y="968" width="68" height="22" rx="11" fill="#C48B6B" opacity="0.45" />
+
+          <!-- Right Arm (articulated to reach toward glowing phone!) -->
+          <g id="nolan-arm-r">
+            <path d="M618,1032 C666,1092 678,1162 686,1222" stroke="#E8B89A" stroke-width="52" stroke-linecap="round" fill="none" />
+            <path d="M616,1030 C642,1066 654,1098 660,1124" stroke="#334155" stroke-width="68" stroke-linecap="round" fill="none" />
+            <!-- Hand reaching -->
+            <ellipse cx="688" cy="1232" rx="30" ry="20" fill="#E8B89A" />
+          </g>
+
+          <!-- Head Group (pivots cleanly at neck for turning/nodding!) -->
+          <g id="nolan-head">
+            <!-- Ears -->
+            <ellipse cx="426" cy="900" rx="20" ry="28" fill="#D9A384" />
+            <ellipse cx="594" cy="900" rx="20" ry="28" fill="#D9A384" />
+            <!-- Face base -->
+            <rect x="432" y="790" width="156" height="196" rx="74" fill="#E8B89A" />
+            <!-- Subtle cyan face lighting bounce clipped cleanly to head silhouette -->
+            <rect id="face-cyan-bounce" x="432" y="790" width="156" height="196" fill="url(#faceCyanGrad)" clip-path="url(#headClip)" opacity="0" />
+            <!-- Subtle warm amber lamp rim on left cheek -->
+            <path d="M446,850 C432,895 436,938 456,964" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.55" />
+            <!-- Light jawline stubble -->
+            <path d="M440,916 C444,968 474,988 510,988 C546,988 576,968 580,916 C568,948 544,962 510,962 C476,962 452,948 440,916 Z" fill="#94A3B8" opacity="0.30" />
+
+            <!-- Short dark charcoal hair with side part (#1E293B) -->
+            <path d="M424,864 C416,784 468,750 526,754 C578,758 606,792 598,864 C590,828 564,808 538,808 C504,808 486,824 464,824 C446,824 434,840 424,864 Z" fill="#1E293B" />
+            <path d="M484,768 Q530,774 568,804" stroke="#334155" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7" />
+
+            <!-- Eyes (animated blink + pupil gaze tracking toward phone!) -->
+            <g id="eyes-group">
+              <!-- Left eye -->
+              <g clip-path="url(#eyeClipL)">
+                <ellipse cx="477" cy="898" rx="18" ry="12" fill="#F8FAFC" />
+                <circle id="pupil-l" cx="480" cy="899" r="7.5" fill="#0F172A" />
+                <circle id="glint-l" cx="482" cy="896" r="2.6" fill="#FFFFFF" />
+              </g>
+              <!-- Left closed eyelid line -->
+              <path id="lid-l" d="M459,899 Q477,908 495,899" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" fill="none" />
+
+              <!-- Right eye -->
+              <g clip-path="url(#eyeClipR)">
+                <ellipse cx="543" cy="898" rx="18" ry="12" fill="#F8FAFC" />
+                <circle id="pupil-r" cx="546" cy="899" r="7.5" fill="#0F172A" />
+                <circle id="glint-r" cx="548" cy="896" r="2.6" fill="#FFFFFF" />
+              </g>
+              <!-- Right closed eyelid line -->
+              <path id="lid-r" d="M525,899 Q543,908 561,899" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round" fill="none" />
+            </g>
+
+            <!-- Eyebrows (expressive raise on phone alert!) -->
+            <path id="brow-l" d="M456,868 Q476,858 496,866" stroke="#1E293B" stroke-width="8" stroke-linecap="round" fill="none" />
+            <path id="brow-r" d="M524,866 Q544,858 564,868" stroke="#1E293B" stroke-width="8" stroke-linecap="round" fill="none" />
+
+            <!-- Nose -->
+            <path d="M510,894 L505,926 Q510,933 517,926" stroke="#B98265" stroke-width="4" stroke-linecap="round" fill="none" />
+            <!-- Mouth (soft line -> slight surprised oval) -->
+            <path id="mouth-path" d="M490,950 Q510,954 530,950" stroke="#7A4B3A" stroke-width="5" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+      </g>
+
+      <!-- Bed mattress & cozy matte duvet across lower bed -->
+      <rect x="200" y="1248" width="760" height="238" rx="34" fill="url(#duvetGrad)" />
+      <path d="M200,1298 Q420,1258 640,1290 Q820,1315 960,1274 L960,1338 Q780,1362 560,1336 Q350,1316 200,1350 Z" fill="#2A4061" opacity="0.72" />
+      <!-- Bed frame base -->
+      <rect x="190" y="1460" width="780" height="58" rx="12" fill="#2B211E" />
+
+      <!-- Glowing unbranded smartphone resting on duvet (lights up at t=2.05s!) -->
+      <g id="bed-phone-group" transform="translate(742, 1296)">
+        <ellipse id="phone-bed-halo" cx="0" cy="-16" rx="180" ry="110" fill="url(#phoneGlow)" opacity="0" />
+        <polygon id="phone-bed-cone" points="-56,-12 56,-12 190,-360 -290,-360" fill="url(#phoneCone)" opacity="0" />
+        <ellipse cx="0" cy="14" rx="76" ry="22" fill="#070C17" opacity="0.65" />
+        <polygon points="-72,2 40,-18 76,2 -36,22" fill="#0B1222" stroke="#334155" stroke-width="4" />
+        <polygon id="phone-bed-screen" points="-58,2 34,-14 62,1 -30,17" fill="#1E293B" />
+      </g>
+
+      <!-- Floating spring notification badge above phone ("NEW FILE · 14:02") -->
+      <g id="phone-notif-badge" opacity="0" transform="translate(760, 935)">
+        <rect x="-132" y="-56" width="264" height="84" rx="22" fill="#0B1325" stroke="#38BDF8" stroke-width="3" />
+        <!-- Tiny pulsing ring -->
+        <circle id="notif-ring" cx="-88" cy="-14" r="18" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.7" />
+        <polygon points="-94,-24 -94,-4 -76,-14" fill="#38BDF8" />
+        <text x="-52" y="-19" fill="#38BDF8" font-size="20" font-weight="700" letter-spacing="1.6">NEW FILE</text>
+        <text x="-52" y="11" fill="#F8FAFC" font-size="28" font-weight="700">14:02</text>
+      </g>
+
+      <!-- Floating ambient dawn dust motes -->
+      <g id="dust-motes"></g>
+    </g>
+
+    <!-- ============================================================ -->
+    <!-- ACT 2: HERO PHONE REPLAY UI + LIVE DREAM PORTAL (5.5–10.59s) -->
+    <!-- ============================================================ -->
+    <g id="phone-pov-world" opacity="0">
+      <!-- Dark blurred midnight bedroom backdrop -->
+      <rect x="0" y="0" width="1080" height="1920" fill="#09101F" />
+      <circle cx="140" cy="640" r="360" fill="url(#lampGlow)" opacity="0.34" />
+      <circle cx="540" cy="960" r="560" fill="url(#phoneGlow)" opacity="0.38" />
+
+      <!-- Phone device chassis (scales/floats gently with Nolan's breathing hands!) -->
+      <g id="hero-phone">
+        <!-- Outer subtle glow -->
+        <rect x="188" y="396" width="704" height="1136" rx="80" fill="#38BDF8" opacity="0.11" />
+        <!-- Dark metallic unbranded chassis -->
+        <rect x="196" y="404" width="688" height="1120" rx="74" fill="#0E1729" stroke="#334155" stroke-width="6" />
+        <!-- Minimal speaker bar -->
+        <rect x="492" y="432" width="96" height="8" rx="4" fill="#1E293B" />
+
+        <!-- Phone Screen Content -->
+        <g clip-path="url(#screenClip)">
+          <rect x="214" y="424" width="652" height="1080" fill="#070D1B" />
+
+          <!-- Status strip -->
+          <circle id="rec-dot" cx="292" cy="492" r="8" fill="#F43F5E" />
+          <text x="314" y="500" fill="#94A3B8" font-size="22" font-weight="700" letter-spacing="2">SLEEP SYNC  ·  07:00</text>
+          <text x="802" y="500" text-anchor="end" fill="#38BDF8" font-size="22" font-weight="700">14:02</text>
+
+          <!-- ANIMATED DREAM THUMBNAIL PORTAL (TRUE SCROLLING ARCHWAY CORRIDOR!) -->
+          <g clip-path="url(#thumbClip)">
+            <rect x="260" y="548" width="560" height="390" fill="url(#portalSky)" />
+            <!-- Warm amber doorway light at vanishing point -->
+            <circle id="portal-amber-glow" cx="540" cy="706" r="165" fill="url(#doorAmber)" opacity="0.88" />
+            <rect x="520" y="668" width="40" height="76" rx="4" fill="#FDE68A" />
+            <!-- Scrolling perspective archways injected/animated by JS -->
+            <g id="portal-arches"></g>
+            <!-- Floating dream shards inside thumbnail -->
+            <g id="portal-shards"></g>
+            <!-- Scan shimmer sweep line -->
+            <rect id="portal-scanline" x="260" y="548" width="560" height="4" fill="#7DD3FC" opacity="0.35" />
+          </g>
+          <rect x="260" y="548" width="560" height="390" rx="34" fill="none" stroke="#38BDF8" stroke-width="2.5" opacity="0.55" />
+
+          <!-- File Name Reveal: "Last Night" -->
+          <text x="540" y="1014" text-anchor="middle" fill="#64748B" font-size="22" font-weight="700" letter-spacing="3.5">FILE NAME</text>
+          <text id="filename-text" x="540" y="1086" text-anchor="middle" fill="#F8FAFC" font-size="68" font-weight="800" letter-spacing="-0.02em"></text>
+          <text id="sub-file-meta" x="540" y="1132" text-anchor="middle" fill="#38BDF8" font-size="26" font-weight="600" opacity="0">REM Replay · Neural Capture</text>
+
+          <!-- Live Multi-Harmonic Animated Cyan Waveform -->
+          <g id="waveform-bars"></g>
+
+          <!-- Scrub progress bar -->
+          <rect x="292" y="1294" width="496" height="8" rx="4" fill="#1E293B" />
+          <rect id="progress-fill" x="292" y="1294" width="0" height="8" rx="4" fill="#38BDF8" />
+
+          <!-- Breathing Play Button + Ripple Ring -->
+          <g id="play-btn-group" transform="translate(540, 1404)">
+            <circle id="play-ripple" cx="0" cy="0" r="62" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0" />
+            <circle cx="0" cy="0" r="56" fill="#0F2642" stroke="#38BDF8" stroke-width="3.5" />
+            <polygon points="-14,-22 -14,22 24,0" fill="#7DD3FC" />
+          </g>
+          <!-- Sleek editorial touch-focus reticle gliding onto Play button (replaces clunky cartoon hands) -->
+          <g id="hover-thumb">
+            <circle cx="540" cy="1404" r="34" fill="url(#touchDotGrad)" opacity="0.85" />
+            <circle cx="540" cy="1404" r="16" fill="none" stroke="#F8FAFC" stroke-width="2.5" opacity="0.92" />
+            <circle cx="540" cy="1404" r="5" fill="#FFFFFF" />
+          </g>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <div class="grain"></div>
+  <div id="top-badge"><div id="top-badge-inner"><span id="top-dot"></span><span id="top-badge-text">07:00 · SLEEP SYNC</span></div></div>
+  <div id="caption-wrap"><div id="caption-pill"></div></div>
+  <div id="fade-curtain"></div>
+</div>
+
+<script>
+const SVG_NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent = null) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function clamp(x, a = 0, b = 1) { return Math.max(a, Math.min(b, x)); }
+function lerp(a, b, t) { return a + (b - a) * clamp(t); }
+function easeOutCubic(t) { t = clamp(t); return 1 - Math.pow(1 - t, 3); }
+function easeInOutCubic(t) { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function easeOutBack(t) {
+  t = clamp(t);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+
+// --- Seeded deterministic dust motes ---
+const dustGroup = document.getElementById("dust-motes");
+const motes = [];
+for (let i = 0; i < 28; i++) {
+  const s = (i * 9301 + 49297) % 233280;
+  const rx = s / 233280;
+  const s2 = ((i + 7) * 9301 + 49297) % 233280;
+  const ry = s2 / 233280;
+  const c = el("circle", {
+    r: (2.2 + (i % 4) * 1.4).toFixed(1),
+    fill: i % 3 === 0 ? "#FDE68A" : "#7DD3FC",
+    opacity: "0.35"
+  }, dustGroup);
+  motes.push({ node: c, x: 120 + rx * 860, y: 360 + ry * 1120, speed: 12 + (i % 5) * 7, phase: i * 0.9 });
+}
+
+// --- Window blinds slats ---
+const blindsG = document.getElementById("blinds-slats");
+for (let y = 456; y < 1020; y += 34) {
+  el("rect", { x: 786, y, width: 240, height: 11, fill: "#0F1B30", opacity: "0.86" }, blindsG);
+}
+
+// --- Scrolling 3D-perspective dream portal archways ---
+const archG = document.getElementById("portal-arches");
+const NUM_ARCHES = 7;
+const archNodes = [];
+for (let i = 0; i < NUM_ARCHES; i++) {
+  const path = el("path", { fill: "none", stroke: "#38BDF8", "stroke-linecap": "round" }, archG);
+  archNodes.push(path);
+}
+
+// --- Dream thumbnail floating shards ---
+const shardG = document.getElementById("portal-shards");
+const shards = [];
+for (let i = 0; i < 16; i++) {
+  const r = el("rect", {
+    width: 10 + (i % 3) * 7, height: 10 + (i % 3) * 7, rx: 2,
+    fill: i % 4 === 0 ? "#F59E0B" : "#38BDF8",
+    opacity: "0.55"
+  }, shardG);
+  shards.push({ node: r, ang: i * 0.78, radBase: 55 + (i % 5) * 44, spd: 0.4 + (i % 4) * 0.16 });
+}
+
+// --- Live waveform bars ---
+const waveG = document.getElementById("waveform-bars");
+const NUM_BARS = 38;
+const waveBars = [];
+for (let i = 0; i < NUM_BARS; i++) {
+  const bx = 294 + i * 13.1;
+  const b = el("rect", { x: bx, y: 1200, width: 7, height: 20, rx: 3.5, fill: "#38BDF8" }, waveG);
+  waveBars.push(b);
+}
+
+// --- VO-SYNCED CAPTIONS (measured from real edge-tts VO-01-01 & VO-01-02!) ---
+const captions = [
+  { start: 0.25, end: 2.10, html: 'You wake up at <span class="am">seven.</span>' },
+  { start: 2.15, end: 5.55, html: 'Your phone already has a <span class="hl">14-minute</span> video waiting.' },
+  { start: 5.91, end: 8.05, html: 'File name: <span class="am">Last Night.</span>' },
+  { start: 8.10, end: 10.35, html: "It's a replay of your <span class=\"hl\">dream.</span>" },
+];
+
+// Deterministic timeline frame renderer (t in seconds, 0..10.592)
+window.TOTAL_DURATION = 10.592;
+window.renderFrame = function(t) {
+  // --- Global fade curtain ---
+  const fadeIn = 1 - easeOutCubic(t / 0.45);
+  const fadeOut = easeInOutCubic((t - 10.12) / 0.47);
+  document.getElementById("fade-curtain").style.opacity = Math.max(fadeIn, fadeOut).toFixed(3);
+
+  // --- Scene switch cross-transition (5.30s -> 5.92s smooth dolly swoop into phone!) ---
+  const actMix = easeInOutCubic((t - 5.32) / 0.56);
+  const bedEl = document.getElementById("bedroom-world");
+  const povEl = document.getElementById("phone-pov-world");
+
+  // Camera dolly inside bedroom: gently zooms toward Nolan & glowing phone
+  const camScale = 1.0 + 0.05 * easeInOutCubic(t / 3.0) + 0.34 * easeInOutCubic((t - 4.8) / 1.0);
+  const camX = -105 * easeInOutCubic((t - 4.8) / 1.0);
+  const camY = -240 * easeInOutCubic((t - 4.8) / 1.0);
+  bedEl.setAttribute("transform", `translate(${540 + camX}, ${960 + camY}) scale(${camScale.toFixed(4)}) translate(-540, -960)`);
+  bedEl.style.opacity = (1 - actMix).toFixed(3);
+
+  // POV phone emerges smoothly
+  const povScale = lerp(0.86, 1.0, actMix) + 0.025 * Math.sin(t * 0.8);
+  const povFloatY = Math.sin(t * 1.4) * 7;
+  povEl.style.opacity = actMix.toFixed(3);
+  document.getElementById("hero-phone").setAttribute(
+    "transform",
+    `translate(540, ${(960 + povFloatY).toFixed(1)}) scale(${povScale.toFixed(4)}) translate(-540, -960)`
+  );
+
+  // --- Dawn light brightening + subtle lamp flicker ---
+  const dawnProg = easeOutCubic(t / 4.2);
+  document.getElementById("window-sun").setAttribute("cy", lerp(960, 770, dawnProg).toFixed(1));
+  document.getElementById("window-sun").setAttribute("opacity", lerp(0.16, 0.34, dawnProg).toFixed(3));
+  const lampFlicker = 0.86 + 0.14 * Math.sin(t * 2.1) * Math.sin(t * 0.7 + 1.2);
+  document.getElementById("lamp-halo").setAttribute("opacity", lampFlicker.toFixed(3));
+  // Clock flips 06:59 -> 07:00 cleanly at t=0.68s
+  const clockNode = document.getElementById("clock-text");
+  if (t >= 0.68) {
+    clockNode.textContent = "07:00";
+    const pop = 1 + 0.18 * Math.exp(-(t - 0.68) * 9);
+    document.getElementById("clock-group").setAttribute("transform", `translate(${88 + 56*(1-pop)}, ${1090 + 28*(1-pop)}) scale(${pop.toFixed(3)})`);
+  } else {
+    clockNode.textContent = "06:59";
+    document.getElementById("clock-group").setAttribute("transform", "translate(88, 1090)");
+  }
+
+  // --- Dust motes floating organically ---
+  for (const m of motes) {
+    const mx = m.x + Math.sin(t * 0.6 + m.phase) * 18;
+    const my = m.y - ((t * m.speed) % 160);
+    const op = 0.16 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.4 + m.phase));
+    m.node.setAttribute("cx", mx.toFixed(1));
+    m.node.setAttribute("cy", my.toFixed(1));
+    m.node.setAttribute("opacity", op.toFixed(3));
+  }
+
+  // --- Nolan animation: breathing, waking eyes opening, blinking, head turn, arm reaching ---
+  const breath = Math.sin(t * 2.1) * 5.5;
+  const leanFwd = easeInOutCubic((t - 2.1) / 1.4) * 16;
+  document.getElementById("nolan-torso").setAttribute("transform", `translate(${leanFwd * 0.4}, ${breath.toFixed(2)})`);
+
+  // Eyes open smoothly at 0.55s–1.10s, natural blink at 3.55s!
+  let eyeOpen = easeOutCubic((t - 0.55) / 0.55);
+  const blink = Math.exp(-Math.pow((t - 3.55) / 0.08, 2));
+  eyeOpen = clamp(eyeOpen * (1 - blink));
+  const eh = Math.max(0.5, 24 * eyeOpen);
+  const ey = 898 - eh / 2;
+  document.getElementById("eyeRectL").setAttribute("y", ey.toFixed(2));
+  document.getElementById("eyeRectL").setAttribute("height", eh.toFixed(2));
+  document.getElementById("eyeRectR").setAttribute("y", ey.toFixed(2));
+  document.getElementById("eyeRectR").setAttribute("height", eh.toFixed(2));
+  document.getElementById("lid-l").style.opacity = (1 - eyeOpen).toFixed(3);
+  document.getElementById("lid-r").style.opacity = (1 - eyeOpen).toFixed(3);
+
+  // Gaze tracks right & down toward glowing phone after t=1.9s!
+  const lookPhone = easeInOutCubic((t - 1.85) / 0.65);
+  const headTilt = lerp(-6, 9, lookPhone) + Math.sin(t * 1.1) * 0.8;
+  document.getElementById("nolan-head").setAttribute("transform", `rotate(${headTilt.toFixed(2)} 510 960) translate(${(lookPhone * 10).toFixed(1)}, ${(lookPhone * 6).toFixed(1)})`);
+  const pxOff = lerp(0, 6.5, lookPhone);
+  const pyOff = lerp(0, 4.5, lookPhone);
+  document.getElementById("pupil-l").setAttribute("cx", (477 + pxOff).toFixed(2));
+  document.getElementById("pupil-l").setAttribute("cy", (897 + pyOff).toFixed(2));
+  document.getElementById("pupil-r").setAttribute("cx", (543 + pxOff).toFixed(2));
+  document.getElementById("pupil-r").setAttribute("cy", (897 + pyOff).toFixed(2));
+  document.getElementById("glint-l").setAttribute("cx", (479 + pxOff).toFixed(2));
+  document.getElementById("glint-r").setAttribute("cx", (545 + pxOff).toFixed(2));
+
+  // Eyebrows raise in surprise when phone wakes at t=2.05s
+  const surprise = easeOutBack((t - 2.05) / 0.45);
+  const browLift = -9 * surprise;
+  document.getElementById("brow-l").setAttribute("transform", `translate(0, ${browLift.toFixed(2)})`);
+  document.getElementById("brow-r").setAttribute("transform", `translate(0, ${browLift.toFixed(2)})`);
+  // Mouth opens subtly on realization
+  const mOpen = clamp((t - 2.2) / 0.5) * 8;
+  document.getElementById("mouth-path").setAttribute("d", `M490,950 Q510,${(954 + mOpen).toFixed(1)} 530,950`);
+
+  // Right arm reaches smoothly toward the glowing phone!
+  const reach = easeInOutCubic((t - 2.4) / 1.5);
+  document.getElementById("nolan-arm-r").setAttribute("transform", `rotate(${(-reach * 18).toFixed(2)} 618 1032)`);
+
+  // --- Phone on bed wakes up with cyan glow cone + notification spring pop! ---
+  const pWake = easeOutCubic((t - 1.95) / 0.55);
+  const pPulse = 0.88 + 0.12 * Math.sin(t * 4.5);
+  document.getElementById("phone-bed-halo").setAttribute("opacity", (pWake * pPulse).toFixed(3));
+  document.getElementById("phone-bed-cone").setAttribute("opacity", (pWake * 0.85 * pPulse).toFixed(3));
+  document.getElementById("phone-bed-screen").setAttribute("fill", t > 1.95 ? "#7DD3FC" : "#1E293B");
+  // Clean face bounce opacity + subtle glow
+  document.getElementById("face-cyan-bounce").setAttribute("opacity", (pWake * 0.72 * pPulse).toFixed(3));
+  document.getElementById("shirt-glow").setAttribute("opacity", (pWake * 0.16 * pPulse).toFixed(3));
+
+  const badgePop = easeOutBack((t - 2.35) / 0.45);
+  const bOp = clamp((t - 2.35) / 0.22);
+  document.getElementById("phone-notif-badge").setAttribute("opacity", bOp.toFixed(3));
+  document.getElementById("phone-notif-badge").setAttribute(
+    "transform",
+    `translate(778, ${(925 - 16 * badgePop + Math.sin(t * 3.0) * 5).toFixed(1)}) scale(${lerp(0.65, 1.0, badgePop).toFixed(3)})`
+  );
+  const nRing = 15 + ((t * 18) % 14);
+  document.getElementById("notif-ring").setAttribute("r", nRing.toFixed(1));
+  document.getElementById("notif-ring").setAttribute("opacity", (0.9 - ((t * 18) % 14) / 14).toFixed(3));
+
+  // --- ACT 2: HERO PHONE LIVE ANIMATION ---
+  // Recording indicator dot gentle pulse
+  document.getElementById("rec-dot").setAttribute("opacity", (0.55 + 0.45 * Math.sin(t * 4.2)).toFixed(3));
+
+  // Scrolling 3D-perspective dream corridor arches!
+  for (let i = 0; i < NUM_ARCHES; i++) {
+    const z = ((t * 0.48 + i / NUM_ARCHES) % 1.0); // 0=far vanishing point -> 1=near camera
+    const p = Math.pow(z, 2.2);
+    const w = 32 + p * 360;
+    const h = 42 + p * 340;
+    const cy = 706 + p * 180;
+    const d = `M${(540 - w).toFixed(1)},${(cy + h).toFixed(1)} L${(540 - w).toFixed(1)},${(cy - h * 0.15).toFixed(1)} A${w.toFixed(1)},${(w * 0.72).toFixed(1)} 0 0,1 ${(540 + w).toFixed(1)},${(cy - h * 0.15).toFixed(1)} L${(540 + w).toFixed(1)},${(cy + h).toFixed(1)}`;
+    archNodes[i].setAttribute("d", d);
+    archNodes[i].setAttribute("stroke-width", (1.5 + p * 4.2).toFixed(2));
+    archNodes[i].setAttribute("opacity", (Math.sin(z * Math.PI) * 0.85).toFixed(3));
+  }
+
+  // Dream shards orbiting softly
+  for (const sh of shards) {
+    const a = sh.ang + t * sh.spd;
+    const rad = sh.radBase * (0.9 + 0.15 * Math.sin(t * 1.1 + sh.ang));
+    const sx = 540 + Math.cos(a) * rad * 1.45;
+    const sy = 716 + Math.sin(a) * rad * 0.85;
+    sh.node.setAttribute("x", sx.toFixed(1));
+    sh.node.setAttribute("y", sy.toFixed(1));
+    sh.node.setAttribute("opacity", (0.28 + 0.42 * (0.5 + 0.5 * Math.sin(t * 2 + sh.ang))).toFixed(3));
+  }
+
+  // Portal scan line sweeping smoothly
+  const scanY = 548 + ((t * 110) % 386);
+  document.getElementById("portal-scanline").setAttribute("y", scanY.toFixed(1));
+
+  // Typewriter reveal: "Last Night" right on VO cue (5.91s -> 6.85s)
+  const fullName = "Last Night";
+  const chars = Math.floor(clamp((t - 6.05) / 0.85) * fullName.length + 0.001);
+  document.getElementById("filename-text").textContent = fullName.slice(0, chars);
+  document.getElementById("sub-file-meta").setAttribute("opacity", easeOutCubic((t - 6.95) / 0.5).toFixed(3));
+
+  // Live multi-harmonic waveform pulsing dynamically!
+  for (let i = 0; i < NUM_BARS; i++) {
+    const norm = i / (NUM_BARS - 1);
+    const env = Math.sin(norm * Math.PI);
+    const wave =
+      0.45 * Math.abs(Math.sin(t * 5.2 + i * 0.48)) +
+      0.35 * Math.abs(Math.cos(t * 3.1 - i * 0.27)) +
+      0.20;
+    const bh = 10 + env * wave * 88 * (0.55 + 0.45 * clamp((t - 5.6) / 0.6));
+    waveBars[i].setAttribute("y", (1216 - bh / 2).toFixed(1));
+    waveBars[i].setAttribute("height", bh.toFixed(1));
+    waveBars[i].setAttribute("opacity", (0.35 + 0.65 * env).toFixed(3));
+    waveBars[i].setAttribute("fill", i > 14 && i < 24 && Math.sin(t * 4) > 0.2 ? "#7DD3FC" : "#38BDF8");
+  }
+
+  // Subtle progress bar fill preview
+  const pBar = clamp((t - 5.8) / 4.8) * 140;
+  document.getElementById("progress-fill").setAttribute("width", pBar.toFixed(1));
+
+  // Sleek touch reticle glides smoothly onto center of Play button & hovers
+  const thumbGlide = easeInOutCubic((t - 6.8) / 2.0);
+  const thumbHover = Math.sin(t * 3.0) * 3;
+  document.getElementById("hover-thumb").setAttribute(
+    "transform",
+    `translate(${lerp(135, 0, thumbGlide).toFixed(1)}, ${(lerp(95, 0, thumbGlide) + thumbHover).toFixed(1)})`
+  );
+  document.getElementById("hover-thumb").style.opacity = easeOutCubic((t - 6.5) / 0.5).toFixed(3);
+
+  // Play button breathing ripple pulse
+  const rCycle = (t * 0.72) % 1.0;
+  document.getElementById("play-ripple").setAttribute("r", (56 + rCycle * 52).toFixed(1));
+  document.getElementById("play-ripple").setAttribute("opacity", ((1 - rCycle) * 0.75).toFixed(3));
+
+  // --- Top safe-zone micro badge ---
+  const badgeNode = document.getElementById("top-badge");
+  const badgeText = document.getElementById("top-badge-text");
+  badgeText.textContent = t < 5.55 ? "07:00  ·  BEDROOM" : "LAST NIGHT  ·  14:02";
+  const topOp = clamp((t - 0.5) / 0.4) * (1 - clamp((t - 10.0) / 0.4));
+  badgeNode.style.opacity = topOp.toFixed(3);
+
+  // --- Kinetic VO-synced captions ---
+  const capPill = document.getElementById("caption-pill");
+  const activeCap = captions.find(c => t >= c.start && t <= c.end);
+  if (activeCap) {
+    if (capPill.dataset.key !== activeCap.html) {
+      capPill.innerHTML = activeCap.html;
+      capPill.dataset.key = activeCap.html;
+    }
+    const cin = easeOutCubic((t - activeCap.start) / 0.22);
+    const cout = 1 - easeInOutCubic((t - (activeCap.end - 0.18)) / 0.18);
+    const op = Math.min(cin, cout);
+    capPill.style.opacity = op.toFixed(3);
+    capPill.style.transform = `translateY(${((1 - cin) * 18).toFixed(1)}px)`;
+  } else {
+    capPill.style.opacity = "0";
+  }
+};
+
+// Render initial frame for manual preview
+window.renderFrame(0.0);
+</script>
+</body>
+</html>

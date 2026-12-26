@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-001",
+  "canonical_assets": {
+    "characters": [
+      {
+        "asset_id": "CHR-01",
+        "source_manifest": "02_character_design/character_sheet.json",
+        "version": "1.0",
+        "seed": 20261222,
+        "approved_refs": [
+          "02_character_design/refs/CHR-01_turnaround.png",
+          "02_character_design/refs/CHR-01_expressions.png"
+        ],
+        "approved_by_qa": true
+      }
+    ],
+    "environments": [
+      {
+        "asset_id": "ENV-01",
+        "source_manifest": "07_environment/environment_sheet.json",
+        "version": "1.0",
+        "seed": 20261223,
+        "approved_refs": [
+          "07_environment/refs/ENV-01_bedroom.png"
+        ],
+        "approved_by_qa": true
+      },
+      {
+        "asset_id": "ENV-02",
+        "source_manifest": "07_environment/environment_sheet.json",
+        "version": "1.0",
+        "seed": 20261224,
+        "approved_refs": [
+          "07_environment/refs/ENV-02_lab.png"
+        ],
+        "approved_by_qa": true
+      },
+      {
+        "asset_id": "ENV-03",
+        "source_manifest": "07_environment/environment_sheet.json",
+        "version": "1.0",
+        "seed": 20261225,
+        "approved_refs": [
+          "07_environment/refs/ENV-03_dream.png"
+        ],
+        "approved_by_qa": true
+      }
+    ],
+    "audio_music": [
+      "08_music/audio_music/MUS-DREAM-001.wav"
+    ],
+    "audio_sfx": [
+      "05_sound_effects/audio_sfx/AMB-BEDROOM-001.wav",
+      "05_sound_effects/audio_sfx/AMB-LAB-001.wav",
+      "05_sound_effects/audio_sfx/AMB-DREAM-001.wav",
+      "05_sound_effects/audio_sfx/FOLEY-LOCK-001.wav",
+      "05_sound_effects/audio_sfx/HUD-SCAN-TICK-001.wav",
+      "05_sound_effects/audio_sfx/HUD-WAKE-TICK-001.wav",
+      "05_sound_effects/audio_sfx/SFX-DREAM-SHIMMER-001.wav",
+      "05_sound_effects/audio_sfx/TRANS-SWEEP-001.wav"
+    ],
+    "video_clips": [
+      "09_video_generation/video_clips/SH-01-01.mp4",
+      "09_video_generation/video_clips/SH-01-02.mp4",
+      "09_video_generation/video_clips/SH-02-01.mp4",
+      "09_video_generation/video_clips/SH-02-02.mp4",
+      "09_video_generation/video_clips/SH-03-01.mp4",
+      "09_video_generation/video_clips/SH-03-02.mp4",
+      "09_video_generation/video_clips/SH-04-01.mp4",
+      "09_video_generation/video_clips/SH-04-02.mp4",
+      "09_video_generation/video_clips/SH-05-01.mp4",
+      "09_video_generation/video_clips/SH-05-02.mp4"
+    ]
+  },
+  "updated_at": "2026-12-22T21:00:08Z"
+}

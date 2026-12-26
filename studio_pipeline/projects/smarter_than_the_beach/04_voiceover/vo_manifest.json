@@ -1,0 +1,99 @@
+{
+  "project_id": "STB-002",
+  "voice": "Liam (TX3LPaxmHKxFdv7VOQHJ)",
+  "total_duration_sec": 69.44,
+  "total_words": 218,
+  "avg_speech_wpm": 195.5,
+  "lines": [
+    {
+      "vo_id": "VO-01",
+      "scene_id": "SC-01",
+      "start_sec": 0.08,
+      "end_sec": 1.965,
+      "duration_sec": 1.885,
+      "tempo": 1.0,
+      "text": "Your phone's brain is made from sand.",
+      "wpm": 222.8
+    },
+    {
+      "vo_id": "VO-02",
+      "scene_id": "SC-01",
+      "start_sec": 2.585,
+      "end_sec": 4.44,
+      "duration_sec": 1.855,
+      "tempo": 1.0,
+      "text": "And it's still smarter than the beach.",
+      "wpm": 226.4
+    },
+    {
+      "vo_id": "VO-03",
+      "scene_id": "SC-02",
+      "start_sec": 4.6,
+      "end_sec": 13.498,
+      "duration_sec": 8.898,
+      "tempo": 1.2,
+      "text": "So scoop up a bucket and melt it, right? But regular beach sand is packed with junk: iron, dust, and crushed shells. One stray metal atom ruins the chip.",
+      "wpm": 195.5
+    },
+    {
+      "vo_id": "VO-04",
+      "scene_id": "SC-03",
+      "start_sec": 13.598,
+      "end_sec": 22.68,
+      "duration_sec": 9.082,
+      "tempo": 1.2,
+      "text": "So factories grab high-purity quartz rock and bake it with carbon past two thousand degrees. That strips out oxygen and leaves shiny silicon, about ninety-eight percent pure.",
+      "wpm": 178.4
+    },
+    {
+      "vo_id": "VO-05",
+      "scene_id": "SC-04",
+      "start_sec": 22.78,
+      "end_sec": 32.806,
+      "duration_sec": 10.026,
+      "tempo": 1.2,
+      "text": "But for a processor, ninety-eight percent is basically mud. Like spotting one wrong speck in a whole bathtub of sand. So they turn it into gas and distill it repeatedly until it's nine-nines pure.",
+      "wpm": 203.5
+    },
+    {
+      "vo_id": "VO-06",
+      "scene_id": "SC-05",
+      "start_sec": 32.906,
+      "end_sec": 42.364,
+      "duration_sec": 9.458,
+      "tempo": 1.2,
+      "text": "But the atoms are still scrambled. So they melt it again, dip in one tiny seed crystal, and slowly spin-pull it upward into a single flawless pillar. That's the Czochralski process.",
+      "wpm": 196.7
+    },
+    {
+      "vo_id": "VO-07",
+      "scene_id": "SC-06",
+      "start_sec": 42.464,
+      "end_sec": 55.828,
+      "duration_sec": 13.364,
+      "tempo": 1.2,
+      "text": "Diamond wires slice that pillar into mirror-flat wafers. But how do you pack billions of switches onto a fingernail? So machines bounce invisible extreme ultraviolet light at thirteen-point-five nanometers through mirrors, printing microscopic transistors.",
+      "wpm": 152.6
+    },
+    {
+      "vo_id": "VO-08",
+      "scene_id": "SC-08",
+      "start_sec": 55.928,
+      "end_sec": 63.725,
+      "duration_sec": 7.797,
+      "tempo": 1.2,
+      "text": "So what's the catch? One advanced fab uses enough power for a small town, drinks millions of gallons of water a day, and a single speck of dust can kill a wafer.",
+      "wpm": 246.2
+    },
+    {
+      "vo_id": "VO-09",
+      "scene_id": "SC-09",
+      "start_sec": 64.165,
+      "end_sec": 68.72,
+      "duration_sec": 4.555,
+      "tempo": 1.12,
+      "text": "Turns out, turning sand into a genius takes a miracle. So the beach gets to stay retired.",
+      "wpm": 223.9
+    }
+  ]
+}

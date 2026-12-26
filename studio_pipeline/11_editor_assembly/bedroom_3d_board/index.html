@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>PRJ-001 — Detailed 3D Bedroom & Character Storyboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #0d1320; font-family: "Segoe UI", system-ui, sans-serif; }
+  canvas#gl { width: 1280px; height: 720px; display: block; }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 54%, rgba(5,10,20,0.48) 100%);
+  }
+  #label {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    padding: 8px 22px; border-radius: 999px;
+    background: rgba(6,12,24,0.68); border: 1px solid rgba(255,255,255,0.14);
+    color: #f8fafc; font-size: 18px; font-weight: 600; letter-spacing: 0.02em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+    backdrop-filter: blur(10px); display: none; white-space: nowrap;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/sc01_3d/node_modules/three/build/three.module.js",
+    "three/addons/": "/sc01_3d/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="gl" width="1280" height="720"></canvas>
+<div id="vignette"></div>
+<div id="label"></div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+
+const W = 1280, H = 720;
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x182235);
+const camera = new THREE.PerspectiveCamera(46, W / H, 0.05, 80);
+
+// --- Paths ---
+const BASE = "/bedroom_3d_board/assets";
+const texLoader = new THREE.TextureLoader();
+const gltfLoader = new GLTFLoader();
+const rgbeLoader = new RGBELoader();
+
+function loadPBR(folder, repeatX = 1, repeatY = 1, tint = 0xffffff, rough = 1.0, metal = 0.0) {
+  const map = texLoader.load(`${BASE}/textures/${folder}/Diffuse.jpg`);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(repeatX, repeatY);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const nor = texLoader.load(`${BASE}/textures/${folder}/nor_gl.jpg`);
+  nor.wrapS = nor.wrapT = THREE.RepeatWrapping;
+  nor.repeat.set(repeatX, repeatY);
+  const rgh = texLoader.load(`${BASE}/textures/${folder}/Rough.jpg`);
+  rgh.wrapS = rgh.wrapT = THREE.RepeatWrapping;
+  rgh.repeat.set(repeatX, repeatY);
+  return new THREE.MeshStandardMaterial({
+    color: tint, map, normalMap: nor, roughnessMap: rgh,
+    roughness: rough, metalness: metal
+  });
+}
+
+// Helper: load GLTF, scale to target height (or width), rest bottom flush on y = floorY
+async function placeModel(id, { pos = [0, 0, 0], rotY = 0, targetH = null, targetW = null, floorY = 0, cast = true, recv = true, parent = roomGroup }) {
+  const gltf = await gltfLoader.loadAsync(`${BASE}/models/${id}/${id}.gltf`);
+  const obj = gltf.scene;
+  obj.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  let scale = 1.0;
+  if (targetH !== null && size.y > 0.0001) scale = targetH / size.y;
+  else if (targetW !== null && size.x > 0.0001) scale = targetW / size.x;
+  obj.scale.setScalar(scale);
+  obj.rotation.y = rotY;
+  obj.updateMatrixWorld(true);
+  const box2 = new THREE.Box3().setFromObject(obj);
+  const center = box2.getCenter(new THREE.Vector3());
+  obj.position.set(pos[0] - center.x, floorY - box2.min.y, pos[2] - center.z);
+  obj.traverse(n => {
+    if (n.isMesh) {
+      n.castShadow = cast;
+      n.receiveShadow = recv;
+    }
+  });
+  parent.add(obj);
+  return { obj, box: new THREE.Box3().setFromObject(obj) };
+}
+
+// --- Load HDRI environment map for authentic PBR lighting & glass/wood reflections ---
+try {
+  const hdr = await rgbeLoader.loadAsync(`${BASE}/hdri/studio_small_09.hdr`);
+  hdr.mapping = THREE.EquirectangularReflectionMapping;
+  scene.environment = hdr;
+  scene.environmentIntensity = 0.24;
+} catch (e) {
+  console.warn("HDRI fallback:", e);
+}
+
+// --- Room Architecture (Real Detailed Modern Bedroom: 5.6m x 3.2m x 5.2m) ---
+const roomGroup = new THREE.Group();
+scene.add(roomGroup);
+
+const floorMat = loadPBR("laminate_floor", 3.5, 3.5, 0xc8b29b, 0.72, 0.04);
+const wallMat  = loadPBR("blue_plaster_wall", 2.5, 1.4, 0x8ea0b5, 0.92, 0.0);
+const wallSideMat = loadPBR("blue_plaster_wall", 2.5, 1.4, 0x7d8fa4, 0.92, 0.0);
+const rugMat   = loadPBR("dirty_carpet", 2.2, 1.6, 0x7689a0, 0.96, 0.0);
+const trimMat  = new THREE.MeshStandardMaterial({ color: 0x3b2f28, roughness: 0.65, metalness: 0.05 });
+const ceilMat  = new THREE.MeshStandardMaterial({ color: 0xd8dee6, roughness: 0.92 });
+// Procedural woven linen material for curtains (replaces missing fabric_pattern_07/Diffuse.jpg 404)
+function makeLinenCurtainMat() {
+  const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+  const gx = c.getContext("2d");
+  gx.fillStyle = "#9ab0c7"; gx.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 4) {
+    gx.fillStyle = y % 8 === 0 ? "rgba(255,255,255,0.06)" : "rgba(15,23,42,0.05)";
+    gx.fillRect(0, y, 256, 2);
+  }
+  for (let x = 0; x < 256; x += 6) {
+    gx.fillStyle = x % 12 === 0 ? "rgba(255,255,255,0.05)" : "rgba(15,23,42,0.04)";
+    gx.fillRect(x, 0, 2, 256);
+  }
+  const map = new THREE.CanvasTexture(c);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(3, 5);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const nor = texLoader.load(`${BASE}/textures/fabric_pattern_07/nor_gl.jpg`);
+  nor.wrapS = nor.wrapT = THREE.RepeatWrapping; nor.repeat.set(2, 3);
+  const rgh = texLoader.load(`${BASE}/textures/fabric_pattern_07/Rough.jpg`);
+  rgh.wrapS = rgh.wrapT = THREE.RepeatWrapping; rgh.repeat.set(2, 3);
+  return new THREE.MeshStandardMaterial({ color: 0xbfd0e2, map, normalMap: nor, roughnessMap: rgh, roughness: 0.94, metalness: 0.0 });
+}
+const curtainMat = makeLinenCurtainMat();
+
+const RW = 6.2, RH = 3.1, RD = 5.6;
+// Floor
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+roomGroup.add(floor);
+
+// Ceiling
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), ceilMat);
+ceil.rotation.x = Math.PI / 2;
+ceil.position.y = RH;
+roomGroup.add(ceil);
+
+// Back wall (-Z = -2.8)
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(RW, RH, 0.14), wallMat);
+backWall.position.set(0, RH / 2, -RD / 2);
+backWall.receiveShadow = true;
+roomGroup.add(backWall);
+
+// Left wall (-X = -3.1)
+const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, RH, RD), wallSideMat);
+leftWall.position.set(-RW / 2, RH / 2, 0);
+leftWall.receiveShadow = true;
+roomGroup.add(leftWall);
+
+// Right wall (+X = 3.1) with REAL FRAMED MORNING WINDOW OPENING!
+const rightTop = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.62, RD), wallSideMat);
+rightTop.position.set(RW / 2, RH - 0.31, 0);
+const rightBot = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.78, RD), wallSideMat);
+rightBot.position.set(RW / 2, 0.39, 0);
+const rightFront = new THREE.Mesh(new THREE.BoxGeometry(0.14, RH, 1.55), wallSideMat);
+rightFront.position.set(RW / 2, RH / 2, RD / 2 - 0.775);
+const rightBack = new THREE.Mesh(new THREE.BoxGeometry(0.14, RH, 1.55), wallSideMat);
+rightBack.position.set(RW / 2, RH / 2, -RD / 2 + 0.775);
+[rightTop, rightBot, rightFront, rightBack].forEach(m => { m.receiveShadow = true; m.castShadow = true; roomGroup.add(m); });
+
+// Exterior bright golden-blue morning sky backdrop outside window
+const skyCanvas = document.createElement("canvas");
+skyCanvas.width = 512; skyCanvas.height = 512;
+const sctx = skyCanvas.getContext("2d");
+const sg = sctx.createLinearGradient(0, 0, 0, 512);
+sg.addColorStop(0, "#7ec4f5"); sg.addColorStop(0.55, "#c7e2f8"); sg.addColorStop(0.85, "#fde68a"); sg.addColorStop(1, "#f59e0b");
+sctx.fillStyle = sg; sctx.fillRect(0, 0, 512, 512);
+const skyTex = new THREE.CanvasTexture(skyCanvas);
+skyTex.colorSpace = THREE.SRGBColorSpace;
+const skyPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 3.0), new THREE.MeshBasicMaterial({ map: skyTex }));
+skyPlane.rotation.y = -Math.PI / 2;
+skyPlane.position.set(RW / 2 + 0.55, 1.65, 0);
+roomGroup.add(skyPlane);
+
+// Window mullions & sill
+const winSill = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 2.75), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45 }));
+winSill.position.set(RW / 2 - 0.06, 0.80, 0);
+roomGroup.add(winSill);
+const mullV = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.72, 0.06), trimMat);
+mullV.position.set(RW / 2, 1.63, 0);
+const mullH = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 2.55), trimMat);
+mullH.position.set(RW / 2, 1.78, 0);
+roomGroup.add(mullV, mullH);
+// Morning wooden venetian blinds (partially open for dramatic striped sunlight!)
+for (let i = 0; i < 9; i++) {
+  const slat = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.015, 2.48), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 }));
+  slat.position.set(RW / 2 - 0.05, 2.42 - i * 0.075, 0);
+  slat.rotation.z = 0.35;
+  slat.castShadow = true;
+  roomGroup.add(slat);
+}
+// Draped fabric curtains framing both sides of the window
+const curtRod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 3.4, 12), trimMat);
+curtRod.rotation.x = Math.PI / 2;
+curtRod.position.set(RW / 2 - 0.16, 2.66, 0);
+roomGroup.add(curtRod);
+for (const side of [-1.42, 1.42]) {
+  const curt = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 2.62, 16, 1, false), curtainMat);
+  curt.scale.set(0.45, 1.0, 1.35);
+  curt.position.set(RW / 2 - 0.16, 1.33, side);
+  curt.castShadow = true; curt.receiveShadow = true;
+  roomGroup.add(curt);
+}
+
+// Baseboards for authentic interior finish
+const bbBack = new THREE.Mesh(new THREE.BoxGeometry(RW, 0.12, 0.04), trimMat);
+bbBack.position.set(0, 0.06, -RD / 2 + 0.09);
+const bbLeft = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, RD), trimMat);
+bbLeft.position.set(-RW / 2 + 0.09, 0.06, 0);
+roomGroup.add(bbBack, bbLeft);
+
+// Area rug under bed
+const rug = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.018, 2.7), rugMat);
+rug.position.set(0.1, 0.009, -0.75);
+rug.receiveShadow = true;
+roomGroup.add(rug);
+
+// --- LIGHTING: Dramatic Golden-Hour Morning Key + Crisp Shadows + Cozy Lamp + Dynamic Cool Phone Bounce ---
+const hemi = new THREE.HemisphereLight(0x9bc4f2, 0x241d1a, 0.28);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight(0xffdfb0, 3.9);
+// Aimed directly through the right window center onto the seated man, bedsheet, and nightstand
+sun.position.set(7.26, 2.43, 1.63);
+sun.target.position.set(-0.45, 0.75, -1.45);
+scene.add(sun.target);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 2.0;
+sun.shadow.camera.far = 12.5;
+sun.shadow.camera.left = -3.2;
+sun.shadow.camera.right = 3.2;
+sun.shadow.camera.top = 2.6;
+sun.shadow.camera.bottom = -2.4;
+sun.shadow.bias = -0.0003;
+sun.shadow.normalBias = 0.02;
+sun.shadow.radius = 2.8;
+scene.add(sun);
+
+// Subtle cool window-sky ambient bounce (soft rim separation, keeps darks rich)
+const skyBounce = new THREE.DirectionalLight(0x7fb5ef, 0.42);
+skyBounce.position.set(-2.5, 2.2, 2.8);
+skyBounce.castShadow = false;
+scene.add(skyBounce);
+
+// Warm practical bedside lamp light (focused cozy pool, doesn't wash out shadows!)
+const lampLight = new THREE.PointLight(0xff9f45, 1.75, 3.8, 2.0);
+lampLight.position.set(-1.35, 1.06, -2.18);
+lampLight.castShadow = false;
+scene.add(lampLight);
+
+// Dynamic cool cyan bounce from the glowing dream phone (tight falloff onto hands, face, nightstand!)
+const phoneLight = new THREE.PointLight(0x38bdf8, 2.2, 2.6, 2.1);
+phoneLight.position.set(-1.18, 0.79, -2.02);
+phoneLight.castShadow = false;
+scene.add(phoneLight);
+
+// Soft radial contact AO shadow decals for true grounded contact weight
+function makeContactShadow(rx, rz, opacity = 0.55) {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+  const gx = c.getContext("2d");
+  const g = gx.createRadialGradient(64, 64, 4, 64, 64, 60);
+  g.addColorStop(0.0, `rgba(4,8,16,${opacity})`);
+  g.addColorStop(0.45, `rgba(4,8,16,${opacity * 0.55})`);
+  g.addColorStop(1.0, "rgba(4,8,16,0.0)");
+  gx.fillStyle = g; gx.fillRect(0, 0, 128, 128);
+  const tx = new THREE.CanvasTexture(c);
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(rx, rz),
+    new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, opacity: 1.0 })
+  );
+  m.rotation.x = -Math.PI / 2;
+  return m;
+}
+// Contact shadows under nightstand & potted plant on floor/rug
+const aoNightstand = makeContactShadow(0.85, 0.68, 0.58);
+aoNightstand.position.set(-1.32, 0.022, -2.18);
+roomGroup.add(aoNightstand);
+const aoPlant = makeContactShadow(0.56, 0.56, 0.52);
+aoPlant.position.set(-1.95, 0.022, -2.25);
+roomGroup.add(aoPlant);
+
+// Volumetric golden morning light shafts streaming through the window
+const beamGroup = new THREE.Group();
+const beamCanvas = document.createElement("canvas"); beamCanvas.width = 256; beamCanvas.height = 256;
+const bx = beamCanvas.getContext("2d");
+const bg = bx.createLinearGradient(0, 0, 256, 0);
+bg.addColorStop(0.0, "rgba(255,226,170,0.0)");
+bg.addColorStop(0.18, "rgba(255,226,170,0.14)");
+bg.addColorStop(0.75, "rgba(255,226,170,0.05)");
+bg.addColorStop(1.0, "rgba(255,226,170,0.0)");
+bx.fillStyle = bg; bx.fillRect(0, 0, 256, 256);
+const beamTex = new THREE.CanvasTexture(beamCanvas);
+const beamMat = new THREE.MeshBasicMaterial({
+  map: beamTex, transparent: true, opacity: 0.42,
+  blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+});
+for (let i = 0; i < 3; i++) {
+  const bPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.35), beamMat);
+  bPlane.position.set(1.15 - i * 0.4, 1.48 - i * 0.2, -0.58 - i * 0.42);
+  bPlane.rotation.set(0.18, 0.36, -0.22);
+  beamGroup.add(bPlane);
+}
+roomGroup.add(beamGroup);
+
+// Floating golden dust motes drifting lazily in morning sunbeam
+const dustCount = 90;
+const dustPos = new Float32Array(dustCount * 3);
+for (let i = 0; i < dustCount; i++) {
+  dustPos[i * 3 + 0] = -1.6 + Math.random() * 4.2;
+  dustPos[i * 3 + 1] = 0.55 + Math.random() * 1.9;
+  dustPos[i * 3 + 2] = -2.3 + Math.random() * 2.8;
+}
+const dustGeo = new THREE.BufferGeometry();
+dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+// Soft radial bokeh dot texture shared by dust motes & dream orbs (zero square pixels!)
+const orbCanvas = document.createElement("canvas"); orbCanvas.width = 64; orbCanvas.height = 64;
+const octx = orbCanvas.getContext("2d");
+const og = octx.createRadialGradient(32, 32, 2, 32, 32, 30);
+og.addColorStop(0.0, "rgba(255,255,255,1.0)");
+og.addColorStop(0.32, "rgba(186,230,253,0.75)");
+og.addColorStop(1.0, "rgba(56,189,248,0.0)");
+octx.fillStyle = og; octx.fillRect(0, 0, 64, 64);
+const orbTex = new THREE.CanvasTexture(orbCanvas);
+
+const dustMotes = new THREE.Points(
+  dustGeo,
+  new THREE.PointsMaterial({ map: orbTex, color: 0xffe8b6, size: 0.036, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+roomGroup.add(dustMotes);
+
+// --- LOAD ALL REAL POLY HAVEN CC0 BEDROOM FURNITURE & PROPS (all parented inside roomGroup!) ---
+await Promise.all([
+  placeModel("GothicBed_01",            { pos: [0.20, 0, -1.55], rotY: 0,           targetW: 1.95 }),
+  placeModel("ClassicNightstand_01",    { pos: [-1.32, 0, -2.18], rotY: 0,          targetH: 0.64 }),
+  placeModel("mid_century_lounge_chair",{ pos: [2.05, 0, 0.72],  rotY: -2.25,       targetH: 0.86 }),
+  placeModel("wooden_bookshelf_worn",   { pos: [-2.72, 0, -1.25], rotY: Math.PI/2,  targetH: 1.92 }),
+  placeModel("modern_wooden_cabinet",   { pos: [-2.66, 0, 1.15], rotY: Math.PI/2,   targetH: 0.82 }),
+  placeModel("potted_plant_01",         { pos: [2.35, 0, -2.05], rotY: 0.5,         targetH: 1.18 }),
+  placeModel("potted_plant_04",         { pos: [-1.95, 0, -2.25], rotY: -0.4,       targetH: 0.72 }),
+  placeModel("modern_ceiling_lamp_01",  { pos: [0.0, 0, -0.4],   rotY: 0,           targetH: 0.42, floorY: RH - 0.42, cast: false }),
+  placeModel("hanging_picture_frame_01",{ pos: [0.20, 0, -2.70], rotY: 0,           targetH: 0.72, floorY: 1.56, cast: false }),
+  placeModel("hanging_picture_frame_02",{ pos: [-0.95, 0, -2.70], rotY: 0,          targetH: 0.56, floorY: 1.66, cast: false }),
+  placeModel("wall_clock",              { pos: [1.35, 0, -2.70], rotY: 0,           targetH: 0.40, floorY: 1.88, cast: false }),
+]);
+
+// Custom minimalist framed artwork canvases inside picture frames (prevents black missing-texture frames)
+function addArtPlane(x, y, z, w, h, palette) {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+  const gx = c.getContext("2d");
+  const g = gx.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0, palette[0]); g.addColorStop(1, palette[1]);
+  gx.fillStyle = g; gx.fillRect(0, 0, 512, 512);
+  gx.fillStyle = palette[2];
+  gx.beginPath(); gx.arc(340, 145, 58, 0, Math.PI*2); gx.fill();
+  gx.fillStyle = palette[3];
+  gx.beginPath(); gx.moveTo(0, 512); gx.lineTo(170, 260); gx.lineTo(310, 380); gx.lineTo(430, 285); gx.lineTo(512, 512); gx.closePath(); gx.fill();
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx }));
+  m.position.set(x, y, z);
+  roomGroup.add(m);
+}
+addArtPlane(0.20, 1.92, -2.69, 0.44, 0.56, ["#142a47", "#38bdf8", "#fde68a", "#0f172a"]);
+addArtPlane(-0.95, 1.94, -2.69, 0.62, 0.41, ["#1e293b", "#f59e0b", "#fef3c7", "#0f172a"]);
+
+// Tabletop props sitting precisely on nightstand & cabinet
+const nsTopY = 0.64;
+await Promise.all([
+  placeModel("alarm_clock_01",    { pos: [-1.52, 0, -2.24], rotY: 0.36,  targetH: 0.155, floorY: nsTopY }),
+  placeModel("desk_lamp_arm_01",  { pos: [-1.36, 0, -2.36], rotY: 0.45,  targetH: 0.52, floorY: nsTopY - 0.04 }),
+  placeModel("throw_pillows_01",  { pos: [0.22, 0, -2.18],  rotY: 0.0,   targetW: 1.05, floorY: 0.56 }),
+  placeModel("classic_laptop",    { pos: [-2.66, 0, 1.02],  rotY: Math.PI/2 + 0.15, targetW: 0.38, floorY: 0.82 }),
+  placeModel("ceramic_vase_02",   { pos: [-2.62, 0, 1.48],  rotY: 0.2,   targetH: 0.28, floorY: 0.82 }),
+]);
+
+// Solid matte brass/iron desk-lamp pedestal base so desk_lamp_arm_01 is visibly grounded on the nightstand!
+const lampBase = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.068, 0.076, 0.032, 32),
+  new THREE.MeshStandardMaterial({ color: 0x222730, roughness: 0.42, metalness: 0.72 })
+);
+lampBase.position.set(-1.36, nsTopY + 0.004, -2.36);
+lampBase.castShadow = true; lampBase.receiveShadow = true;
+const lampCollar = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.016, 0.022, 0.045, 16),
+  new THREE.MeshStandardMaterial({ color: 0xb0894f, roughness: 0.32, metalness: 0.85 })
+);
+lampCollar.position.set(-1.36, nsTopY + 0.030, -2.36);
+lampCollar.castShadow = true;
+roomGroup.add(lampBase, lampCollar);
+
+// Removed coffeeMug.glb (contained baked floating tabletop slab)
+
+
+// Subtle warm glowing 07:00 dial overlay on alarm_clock_01 front
+const acCan = document.createElement("canvas"); acCan.width = 256; acCan.height = 256;
+const actx = acCan.getContext("2d");
+actx.fillStyle = "#0b1322"; actx.beginPath(); actx.arc(128, 128, 120, 0, Math.PI*2); actx.fill();
+actx.fillStyle = "#fde68a"; actx.font = "700 66px Consolas, monospace"; actx.textAlign = "center"; actx.textBaseline = "middle";
+actx.fillText("07:00", 128, 130);
+const acTex = new THREE.CanvasTexture(acCan); acTex.colorSpace = THREE.SRGBColorSpace;
+const acDial = new THREE.Mesh(new THREE.CircleGeometry(0.054, 32), new THREE.MeshBasicMaterial({ map: acTex }));
+acDial.position.set(-1.502, nsTopY + 0.070, -2.192);
+acDial.rotation.y = 0.36;
+roomGroup.add(acDial);
+
+// --- REALISTIC ROUNDED BEVELED TITANIUM/GLASS SMARTPHONE (rests flat naturally on nightstand!) ---
+function makeRoundedShape(w, h, r) {
+  const s = new THREE.Shape();
+  const hw = w / 2, hh = h / 2;
+  s.moveTo(-hw + r, -hh);
+  s.lineTo(hw - r, -hh); s.quadraticCurveTo(hw, -hh, hw, -hh + r);
+  s.lineTo(hw, hh - r);  s.quadraticCurveTo(hw, hh, hw - r, hh);
+  s.lineTo(-hw + r, hh); s.quadraticCurveTo(-hw, hh, -hw, hh - r);
+  s.lineTo(-hw, -hh + r); s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
+  return s;
+}
+
+const phoneGroup = new THREE.Group();
+const pW = 0.079, pH = 0.163, pD = 0.0085, pR = 0.012;
+const phoneCanvas = document.createElement("canvas");
+phoneCanvas.width = 512; phoneCanvas.height = 1056;
+const pctx = phoneCanvas.getContext("2d");
+pctx.fillStyle = "#060c18"; pctx.fillRect(0, 0, 512, 1056);
+pctx.strokeStyle = "rgba(56,189,248,0.35)"; pctx.lineWidth = 4;
+pctx.beginPath(); pctx.roundRect(14, 14, 484, 1028, 52); pctx.stroke();
+pctx.fillStyle = "#02050b"; pctx.beginPath(); pctx.roundRect(198, 28, 116, 30, 15); pctx.fill();
+pctx.fillStyle = "#e2e8f0"; pctx.font = "700 24px 'Segoe UI', sans-serif";
+pctx.textAlign = "left"; pctx.fillText("7:00", 50, 50);
+pctx.fillStyle = "#94a3b8"; pctx.fillRect(422, 34, 34, 16); pctx.fillStyle = "#38bdf8"; pctx.fillRect(424, 36, 26, 12);
+pctx.fillStyle = "#f43f5e"; pctx.beginPath(); pctx.arc(62, 110, 8, 0, Math.PI*2); pctx.fill();
+pctx.fillStyle = "#94a3b8"; pctx.font = "700 22px 'Segoe UI', sans-serif";
+pctx.fillText("SLEEP SYNC", 80, 118);
+pctx.fillStyle = "#38bdf8"; pctx.textAlign = "right"; pctx.fillText("14:02", 456, 118);
+pctx.save(); pctx.beginPath(); pctx.roundRect(38, 154, 436, 338, 28); pctx.clip();
+const pg = pctx.createLinearGradient(0, 154, 0, 492);
+pg.addColorStop(0, "#050b16"); pg.addColorStop(1, "#122b4f");
+pctx.fillStyle = pg; pctx.fillRect(38, 154, 436, 338);
+const ag = pctx.createRadialGradient(256, 308, 10, 256, 308, 145);
+ag.addColorStop(0, "#fde68a"); ag.addColorStop(0.45, "rgba(245,158,11,0.45)"); ag.addColorStop(1, "rgba(245,158,11,0)");
+pctx.fillStyle = ag; pctx.fillRect(38, 154, 436, 338);
+for (let i = 0; i < 6; i++) {
+  const z = (i + 0.5) / 6;
+  const aw = 26 + z * z * 215;
+  pctx.strokeStyle = `rgba(56,189,248,${0.32 + 0.62 * z})`;
+  pctx.lineWidth = 2.5 + z * 3.5;
+  pctx.beginPath(); pctx.arc(256, 318 + z * 28, aw, Math.PI, 0, false); pctx.stroke();
+}
+pctx.fillStyle = "#fde68a"; pctx.fillRect(240, 272, 32, 62);
+pctx.restore();
+pctx.textAlign = "center";
+pctx.fillStyle = "#64748b"; pctx.font = "700 21px 'Segoe UI', sans-serif"; pctx.fillText("LAST NIGHT'S DREAM", 256, 558);
+pctx.fillStyle = "#f8fafc"; pctx.font = "800 62px 'Segoe UI', sans-serif"; pctx.fillText("Last Night", 256, 628);
+pctx.fillStyle = "#38bdf8"; pctx.font = "600 25px 'Segoe UI', sans-serif"; pctx.fillText("REM Replay · 14m 02s", 256, 676);
+for (let i = 0; i < 30; i++) {
+  const env = Math.sin((i / 29) * Math.PI);
+  const bh = 14 + env * (28 + 56 * Math.abs(Math.sin(i * 0.65)));
+  pctx.fillStyle = i > 11 && i < 19 ? "#7dd3fc" : "#38bdf8";
+  pctx.beginPath(); pctx.roundRect(62 + i * 13.1, 774 - bh / 2, 7.5, bh, 4); pctx.fill();
+}
+pctx.strokeStyle = "rgba(56,189,248,0.45)"; pctx.lineWidth = 3;
+pctx.beginPath(); pctx.arc(256, 908, 76, 0, Math.PI*2); pctx.stroke();
+pctx.fillStyle = "#0f2642"; pctx.strokeStyle = "#38bdf8"; pctx.lineWidth = 5;
+pctx.beginPath(); pctx.arc(256, 908, 52, 0, Math.PI*2); pctx.fill(); pctx.stroke();
+pctx.fillStyle = "#f0f9ff"; pctx.beginPath(); pctx.moveTo(244, 886); pctx.lineTo(244, 930); pctx.lineTo(282, 908); pctx.closePath(); pctx.fill();
+pctx.fillStyle = "rgba(248,250,252,0.55)"; pctx.beginPath(); pctx.roundRect(184, 1020, 144, 8, 4); pctx.fill();
+
+const phoneTex = new THREE.CanvasTexture(phoneCanvas);
+phoneTex.colorSpace = THREE.SRGBColorSpace;
+
+const chassisGeo = new THREE.ExtrudeGeometry(makeRoundedShape(pW, pH, pR), {
+  depth: pD, bevelEnabled: true, bevelThickness: 0.0018, bevelSize: 0.0016, bevelSegments: 4
+});
+chassisGeo.center();
+const titaniumMat = new THREE.MeshStandardMaterial({ color: 0x262e3a, roughness: 0.24, metalness: 0.90 });
+const pBody = new THREE.Mesh(chassisGeo, titaniumMat);
+pBody.castShadow = true; pBody.receiveShadow = true;
+
+const screenGeo = new THREE.ShapeGeometry(makeRoundedShape(pW - 0.006, pH - 0.006, pR - 0.002));
+const uv = screenGeo.attributes.uv;
+const pos = screenGeo.attributes.position;
+for (let i = 0; i < pos.count; i++) {
+  uv.setXY(i, (pos.getX(i) + (pW - 0.006)/2) / (pW - 0.006), (pos.getY(i) + (pH - 0.006)/2) / (pH - 0.006));
+}
+const pScreen = new THREE.Mesh(
+  screenGeo,
+  new THREE.MeshPhysicalMaterial({
+    map: phoneTex, emissiveMap: phoneTex, emissive: new THREE.Color(0xffffff), emissiveIntensity: 0.65,
+    roughness: 0.08, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.05
+  })
+);
+pScreen.position.z = pD / 2 + 0.0019;
+
+const btnMat = new THREE.MeshStandardMaterial({ color: 0x3b4656, roughness: 0.22, metalness: 0.92 });
+const pwrBtn = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.022, 0.0032), btnMat);
+pwrBtn.position.set(pW / 2 + 0.0016, 0.024, 0);
+const volUp = new THREE.Mesh(new THREE.BoxGeometry(0.0022, 0.015, 0.0032), btnMat);
+volUp.position.set(-pW / 2 - 0.0016, 0.032, 0);
+const volDn = volUp.clone(); volDn.position.y = 0.012;
+
+phoneGroup.add(pBody, pScreen, pwrBtn, volUp, volDn);
+phoneGroup.position.set(-1.24, nsTopY + pD / 2 + 0.002, -2.12);
+phoneGroup.rotation.set(-Math.PI / 2, 0, 0.28);
+scene.add(phoneGroup);
+
+// Tabletop contact AO shadows under phone, alarm clock & lamp base
+const aoPhone = makeContactShadow(0.14, 0.23, 0.72);
+aoPhone.position.set(-1.24, nsTopY + 0.0014, -2.12);
+aoPhone.rotation.z = 0.28;
+roomGroup.add(aoPhone);
+const aoClock = makeContactShadow(0.19, 0.16, 0.78);
+aoClock.position.set(-1.52, nsTopY + 0.0014, -2.24);
+roomGroup.add(aoClock);
+const aoLamp = makeContactShadow(0.24, 0.24, 0.82);
+aoLamp.position.set(-1.36, nsTopY + 0.0014, -2.36);
+roomGroup.add(aoLamp);
+
+// Grounded contact shadow beneath the seated man's hips/thighs on the white bedsheet
+const aoHeroSeat = makeContactShadow(0.58, 0.48, 0.58);
+aoHeroSeat.position.set(-0.62, 0.565, -1.48);
+roomGroup.add(aoHeroSeat);
+
+// --- CASUAL-WEAR RIGGED HUMAN 3D AVATAR (Casual_Male.glb, CC0 Quaternius) ---
+const charGltf = await gltfLoader.loadAsync(`${BASE}/characters/Casual_Male.glb`);
+const hero = charGltf.scene;
+const matOverrides = {
+  Skin:  new THREE.MeshStandardMaterial({ color: 0xdfb08c, roughness: 0.78, metalness: 0.0, envMapIntensity: 0.55 }),
+  Shirt: new THREE.MeshStandardMaterial({ color: 0x3b628c, roughness: 0.88, metalness: 0.0, envMapIntensity: 0.50 }),
+  Pants: new THREE.MeshStandardMaterial({ color: 0x3a3f4a, roughness: 0.90, metalness: 0.0, envMapIntensity: 0.45 }),
+  Belt:  new THREE.MeshStandardMaterial({ color: 0x26262a, roughness: 0.65, metalness: 0.15, envMapIntensity: 0.50 }),
+  Hair:  new THREE.MeshStandardMaterial({ color: 0x33241c, roughness: 0.82, metalness: 0.0, envMapIntensity: 0.45 }),
+  Face:  new THREE.MeshStandardMaterial({ color: 0x1a202c, roughness: 0.45, metalness: 0.0, envMapIntensity: 0.40 }),
+};
+hero.traverse(n => {
+  if (n.isMesh) {
+    n.castShadow = true;
+    n.receiveShadow = true;
+    const mName = n.material?.name || "";
+    const matched = Object.keys(matOverrides).find(k => mName.toLowerCase().includes(k.toLowerCase()));
+    if (matched) {
+      n.material = matOverrides[matched];
+    } else if (n.material && n.material.isMeshStandardMaterial) {
+      n.material.envMapIntensity = 0.55;
+      n.material.needsUpdate = true;
+    }
+  }
+});
+hero.updateMatrixWorld(true);
+const hbox = new THREE.Box3().setFromObject(hero);
+hero.scale.setScalar(1.36 / Math.max(0.01, hbox.getSize(new THREE.Vector3()).y));
+hero.updateMatrixWorld(true);
+scene.add(hero);
+
+const bones = {};
+hero.traverse(o => { if (o.isBone) bones[o.name] = o; });
+function getBone(...names) {
+  for (const nm of names) { if (bones[nm]) return bones[nm]; }
+  return null;
+}
+const restQuat = new Map();
+Object.values(bones).forEach(b => restQuat.set(b, b.quaternion.clone()));
+function resetBonesToRest() {
+  restQuat.forEach((q, b) => b.quaternion.copy(q));
+}
+
+// Snapshot deterministic Idle & SitDown bone poses ONCE on load (zero mixer state drift across frames!)
+const mixer = new THREE.AnimationMixer(hero);
+const clipIdle = THREE.AnimationClip.findByName(charGltf.animations, "Idle") || charGltf.animations[0];
+const clipSit  = THREE.AnimationClip.findByName(charGltf.animations, "SitDown") || charGltf.animations[0];
+
+function snapshotPose(clip, timeSec) {
+  mixer.stopAllAction();
+  resetBonesToRest();
+  const act = mixer.clipAction(clip);
+  act.loop = THREE.LoopOnce;
+  act.clampWhenFinished = true;
+  act.reset().play();
+  mixer.setTime(timeSec);
+  hero.updateMatrixWorld(true);
+  const snap = new Map();
+  Object.values(bones).forEach(b => {
+    snap.set(b, { p: b.position.clone(), q: b.quaternion.clone(), s: b.scale.clone() });
+  });
+  return snap;
+}
+function applyPoseSnapshot(snap) {
+  snap.forEach((t, b) => {
+    b.position.copy(t.p);
+    b.quaternion.copy(t.q);
+    b.scale.copy(t.s);
+  });
+}
+
+const idlePoseSnap = snapshotPose(clipIdle, 0.15);
+const sitPoseSnap  = snapshotPose(clipSit, Math.max(0.05, clipSit.duration - 0.04));
+
+function applyAdditiveBoneDelta(names, rx = 0, ry = 0, rz = 0) {
+  const b = getBone(...names);
+  if (!b) return;
+  if (rx) b.rotateX(rx);
+  if (ry) b.rotateY(ry);
+  if (rz) b.rotateZ(rz);
+}
+
+function poseCharacterStanding() {
+  applyPoseSnapshot(idlePoseSnap);
+  hero.rotation.set(0, 0.30, 0);
+  hero.position.set(0, 0, 0);
+  hero.updateMatrixWorld(true);
+  const hb = new THREE.Box3().setFromObject(hero);
+  hero.position.y -= hb.min.y;
+  hero.updateMatrixWorld(true);
+}
+
+// Natural seated pose from static SitDown snapshot + zero-drift additive head/arm motion
+function poseCharacterSittingOnBed(opts = {}) {
+  const {
+    spineLean = 0.08,
+    neckYaw = -0.14,
+    headPitch = 0.20,
+    headYaw = -0.16,
+    breath = 0.0,
+    leftReach = 0.0,
+  } = opts;
+  applyPoseSnapshot(sitPoseSnap);
+
+  // Subtle natural head turn, gaze down toward phone, breathing & arm reach (zero accumulation!)
+  applyAdditiveBoneDelta(["Neck"], spineLean * 0.35 + breath * 0.015, neckYaw, 0);
+  applyAdditiveBoneDelta(["Head"], headPitch + breath * 0.02, headYaw, 0);
+  if (leftReach > 0.001) {
+    applyAdditiveBoneDelta(["UpperArmL"], -leftReach * 0.30, 0, leftReach * 0.08);
+    applyAdditiveBoneDelta(["LowerArmL"], -leftReach * 0.14, 0, 0);
+  }
+
+  // Position seated squarely on the LEFT EDGE of the mattress so hips rest flush & shins hang cleanly
+  hero.rotation.set(0, -1.42, 0);
+  hero.position.set(-0.68, 0.0, -1.48);
+  hero.updateMatrixWorld(true);
+
+  const hipBone = getBone("Hips");
+  if (hipBone) {
+    const hipW = new THREE.Vector3();
+    hipBone.getWorldPosition(hipW);
+    hero.position.y += (0.615 - hipW.y + breath * 0.005);
+  }
+  hero.updateMatrixWorld(true);
+}
+window.poseCharacterSittingOnBed = poseCharacterSittingOnBed;
+
+// Sleek holographic dream rings & soft luminous orbs rising off the phone (replaces blocky cubes!)
+const dreamFX = new THREE.Group();
+const dreamRings = [];
+for (let i = 0; i < 4; i++) {
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.14 + i * 0.09, 0.0055, 12, 64),
+    new THREE.MeshBasicMaterial({
+      color: i % 2 === 0 ? 0x38bdf8 : 0xfde68a,
+      transparent: true, opacity: 0.0,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    })
+  );
+  ring.rotation.x = Math.PI / 2;
+  dreamFX.add(ring);
+  dreamRings.push(ring);
+}
+const orbCount = 46;
+const orbPos = new Float32Array(orbCount * 3);
+const orbData = [];
+for (let i = 0; i < orbCount; i++) {
+  orbData.push({ ang: Math.random() * Math.PI * 2, rad: 0.06 + Math.random() * 0.34, spd: 0.55 + Math.random() * 0.9, h: 0.1 + Math.random() * 1.15 });
+  orbPos[i * 3] = -1.24; orbPos[i * 3 + 1] = nsTopY + 0.08; orbPos[i * 3 + 2] = -2.12;
+}
+const orbGeo = new THREE.BufferGeometry();
+orbGeo.setAttribute("position", new THREE.BufferAttribute(orbPos, 3));
+const orbMat = new THREE.PointsMaterial({
+  map: orbTex, size: 0.095, transparent: true, opacity: 0.0,
+  blending: THREE.AdditiveBlending, depthWrite: false
+});
+const dreamOrbs = new THREE.Points(orbGeo, orbMat);
+dreamFX.add(dreamOrbs);
+
+// Vertical translucent cyan hologram column cone above the phone screen
+const holoCone = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.46, 0.075, 1.35, 32, 1, true),
+  new THREE.MeshBasicMaterial({
+    color: 0x38bdf8, transparent: true, opacity: 0.0,
+    blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+  })
+);
+holoCone.position.set(-1.24, nsTopY + 0.69, -2.12);
+dreamFX.add(holoCone);
+dreamFX.visible = false;
+scene.add(dreamFX);
+
+function updateDreamFX(t, progress) {
+  const u = Math.max(0, Math.min(1, progress));
+  dreamFX.visible = u > 0.01;
+  if (!dreamFX.visible) return;
+  dreamRings.forEach((ring, i) => {
+    const cyc = ((u * 1.15 + i * 0.25) % 1.0);
+    ring.position.set(-1.24, nsTopY + 0.05 + cyc * 1.18, -2.12);
+    ring.scale.setScalar(0.55 + cyc * 1.45);
+    ring.rotation.z = t * (0.4 + i * 0.12);
+    ring.material.opacity = Math.sin(cyc * Math.PI) * 0.68 * Math.min(1, u * 1.5);
+  });
+  const arr = orbGeo.attributes.position.array;
+  for (let i = 0; i < orbCount; i++) {
+    const d = orbData[i];
+    const ang = d.ang + t * d.spd;
+    const lift = ((u * 0.9 + (i / orbCount)) % 1.0);
+    const r = d.rad * (0.35 + lift * 1.15);
+    arr[i * 3 + 0] = -1.24 + Math.cos(ang) * r;
+    arr[i * 3 + 1] = nsTopY + 0.05 + lift * 1.28;
+    arr[i * 3 + 2] = -2.12 + Math.sin(ang) * r;
+  }
+  orbGeo.attributes.position.needsUpdate = true;
+  orbMat.opacity = 0.85 * Math.min(1, u * 1.6);
+  holoCone.material.opacity = 0.075 * Math.min(1, u * 1.4);
+}
+
+// Studio floor disc for clean Character Turnaround shot
+const studioFloor = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.6, 1.6, 0.04, 48),
+  new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.25 })
+);
+studioFloor.position.set(0, -0.02, 0);
+studioFloor.receiveShadow = true;
+studioFloor.visible = false;
+scene.add(studioFloor);
+
+// Shot selector API
+window.renderShot = function(shotName) {
+  roomGroup.visible = true;
+  dreamFX.visible = false;
+  studioFloor.visible = false;
+  phoneGroup.visible = true;
+  aoHeroSeat.visible = true;
+  // Realistic smartphone ALWAYS rests naturally centered flat on the walnut nightstand!
+  phoneGroup.position.set(-1.24, nsTopY + pD / 2 + 0.002, -2.12);
+  phoneGroup.rotation.set(-Math.PI / 2, 0, 0.28);
+  scene.fog = new THREE.FogExp2(0x0c1422, 0.048);
+  const lbl = document.getElementById("label");
+
+  if (shotName === "char_board") {
+    roomGroup.visible = false;
+    phoneGroup.visible = false;
+    studioFloor.visible = true;
+    hero.visible = true;
+    scene.background = new THREE.Color(0x101724);
+    scene.fog = null;
+    poseCharacterStanding();
+    camera.fov = 36; camera.updateProjectionMatrix();
+    camera.position.set(0.0, 1.05, 2.75);
+    camera.lookAt(0, 0.80, 0);
+    lbl.textContent = "CHR-01  ·  CASUAL WEAR 3D CHARACTER (Casual_Male.glb)";
+    lbl.style.display = "block";
+  } else if (shotName === "room_wide") {
+    hero.visible = false;
+    aoHeroSeat.visible = false;
+    camera.fov = 48; camera.updateProjectionMatrix();
+    camera.position.set(2.35, 1.65, 2.25);
+    camera.lookAt(-0.55, 0.95, -1.35);
+    lbl.textContent = "ENV-01  ·  GOLDEN-HOUR BEDROOM (2048px Soft Shadows + Contact AO + Sunbeams)";
+    lbl.style.display = "block";
+  } else if (shotName === "opening_wake") {
+    hero.visible = true;
+    poseCharacterSittingOnBed({ spineLean: 0.06, neckYaw: -0.08, headYaw: -0.10, headPitch: 0.14 });
+    updatePhoneScreen(2.2);
+    phoneLight.intensity = 1.6;
+    camera.fov = 42; camera.updateProjectionMatrix();
+    camera.position.set(-2.22, 1.32, 0.24);
+    camera.lookAt(-0.84, 0.90, -1.66);
+    lbl.textContent = "SH-01-01  ·  00:00  ·  Rule-of-Thirds Morning Establishing Shot";
+    lbl.style.display = "block";
+  } else if (shotName === "notice_phone") {
+    hero.visible = true;
+    poseCharacterSittingOnBed({ spineLean: 0.16, neckYaw: -0.16, headYaw: -0.18, headPitch: 0.24, leftReach: 0.22 });
+    updatePhoneScreen(4.8);
+    phoneLight.intensity = 2.6;
+    camera.fov = 42; camera.updateProjectionMatrix();
+    // Clean front-left 3/4 reaction shot: glowing phone in lower-left, FULL man's face & shoulders on right!
+    camera.position.set(-1.98, 1.24, -0.58);
+    camera.lookAt(-0.98, 0.96, -1.78);
+    lbl.textContent = "SH-01-02  ·  00:03  ·  Clean Front-3/4 Reaction Shot";
+    lbl.style.display = "block";
+  } else if (shotName === "phone_closeup") {
+    hero.visible = true;
+    poseCharacterSittingOnBed({ spineLean: 0.22, headPitch: 0.28, leftReach: 0.35 });
+    updatePhoneScreen(7.4);
+    phoneLight.intensity = 2.9;
+    camera.fov = 32; camera.updateProjectionMatrix();
+    camera.position.set(-1.04, 0.81, -1.80);
+    camera.lookAt(-1.26, nsTopY + 0.015, -2.14);
+    lbl.textContent = "SH-01-03  ·  00:06  ·  Low-Angle Beveled Phone Macro";
+    lbl.style.display = "block";
+  } else if (shotName === "dream_transition") {
+    hero.visible = true;
+    poseCharacterSittingOnBed({ spineLean: 0.12, headPitch: -0.02, headYaw: -0.12, leftReach: 0.12 });
+    updatePhoneScreen(9.8);
+    updateDreamFX(9.8, 0.82);
+    phoneLight.intensity = 3.2;
+    scene.fog = new THREE.FogExp2(0x081224, 0.068);
+    camera.fov = 42; camera.updateProjectionMatrix();
+    camera.position.set(-2.02, 1.46, 0.05);
+    camera.lookAt(-1.02, 0.98, -1.86);
+    lbl.textContent = "SH-01-04  ·  00:10  ·  Holographic Dream Reveal";
+    lbl.style.display = "block";
+  }
+  renderer.shadowMap.needsUpdate = true;
+  renderer.render(scene, camera);
+};
+
+// Dynamic live phone screen updater for animated SC-01
+function updatePhoneScreen(t) {
+  const w = 512, h = 1056;
+  const awake = Math.max(0, Math.min(1, (t - 1.55) / 0.55));
+  pctx.fillStyle = "#060c18"; pctx.fillRect(0, 0, w, h);
+  if (awake < 0.02) { phoneTex.needsUpdate = true; return; }
+  pctx.save(); pctx.globalAlpha = awake;
+  pctx.strokeStyle = "rgba(56,189,248,0.40)"; pctx.lineWidth = 4;
+  pctx.beginPath(); pctx.roundRect(14, 14, 484, 1028, 52); pctx.stroke();
+  pctx.fillStyle = "#02050b"; pctx.beginPath(); pctx.roundRect(198, 28, 116, 30, 15); pctx.fill();
+  pctx.fillStyle = "#e2e8f0"; pctx.font = "700 24px 'Segoe UI', sans-serif";
+  pctx.textAlign = "left"; pctx.fillText("7:00", 50, 50);
+  pctx.fillStyle = "#94a3b8"; pctx.fillRect(422, 34, 34, 16); pctx.fillStyle = "#38bdf8"; pctx.fillRect(424, 36, 26, 12);
+  const dotA = 0.5 + 0.5 * Math.sin(t * 5.0);
+  pctx.fillStyle = `rgba(244,63,94,${dotA})`; pctx.beginPath(); pctx.arc(62, 110, 8, 0, Math.PI*2); pctx.fill();
+  pctx.fillStyle = "#94a3b8"; pctx.font = "700 22px 'Segoe UI', sans-serif"; pctx.fillText("SLEEP SYNC", 80, 118);
+  pctx.fillStyle = "#38bdf8"; pctx.textAlign = "right"; pctx.fillText("14:02", 456, 118);
+  // Live scrolling dream portal inside thumbnail
+  pctx.save(); pctx.beginPath(); pctx.roundRect(38, 154, 436, 338, 28); pctx.clip();
+  const pg = pctx.createLinearGradient(0, 154, 0, 492);
+  pg.addColorStop(0, "#050b16"); pg.addColorStop(1, "#122b4f");
+  pctx.fillStyle = pg; pctx.fillRect(38, 154, 436, 338);
+  const ag = pctx.createRadialGradient(256, 308, 10, 256, 308, 145);
+  ag.addColorStop(0, "#fde68a"); ag.addColorStop(0.45, "rgba(245,158,11,0.45)"); ag.addColorStop(1, "rgba(245,158,11,0)");
+  pctx.fillStyle = ag; pctx.fillRect(38, 154, 436, 338);
+  for (let i = 0; i < 6; i++) {
+    const z = ((t * 0.52 + i / 6) % 1.0);
+    const aw = 26 + z * z * 215;
+    pctx.strokeStyle = `rgba(56,189,248,${Math.sin(z * Math.PI) * 0.92})`;
+    pctx.lineWidth = 2.5 + z * 3.5;
+    pctx.beginPath(); pctx.arc(256, 318 + z * 28, aw, Math.PI, 0, false); pctx.stroke();
+  }
+  pctx.fillStyle = "#fde68a"; pctx.fillRect(240, 272, 32, 62);
+  pctx.restore();
+  pctx.textAlign = "center";
+  pctx.fillStyle = "#64748b"; pctx.font = "700 21px 'Segoe UI', sans-serif"; pctx.fillText("LAST NIGHT'S DREAM", 256, 558);
+  pctx.fillStyle = "#f8fafc"; pctx.font = "800 62px 'Segoe UI', sans-serif"; pctx.fillText("Last Night", 256, 628);
+  pctx.fillStyle = "#38bdf8"; pctx.font = "600 25px 'Segoe UI', sans-serif"; pctx.fillText("REM Replay · 14m 02s", 256, 676);
+  // Live pulsing waveform
+  for (let i = 0; i < 30; i++) {
+    const env = Math.sin((i / 29) * Math.PI);
+    const wave = 0.45 * Math.abs(Math.sin(t * 5.2 + i * 0.5)) + 0.38 * Math.abs(Math.cos(t * 3.1 - i * 0.3)) + 0.17;
+    const bh = 12 + env * wave * 84;
+    pctx.fillStyle = i > 11 && i < 19 ? "#7dd3fc" : "#38bdf8";
+    pctx.beginPath(); pctx.roundRect(62 + i * 13.1, 774 - bh / 2, 7.5, bh, 4); pctx.fill();
+  }
+  // Breathing Play ripple
+  const rc = (t * 0.72) % 1;
+  pctx.strokeStyle = `rgba(56,189,248,${(1 - rc) * 0.85})`; pctx.lineWidth = 3.5;
+  pctx.beginPath(); pctx.arc(256, 908, 52 + rc * 42, 0, Math.PI*2); pctx.stroke();
+  pctx.fillStyle = "#0f2642"; pctx.strokeStyle = "#38bdf8"; pctx.lineWidth = 5;
+  pctx.beginPath(); pctx.arc(256, 908, 52, 0, Math.PI*2); pctx.fill(); pctx.stroke();
+  pctx.fillStyle = "#f0f9ff"; pctx.beginPath(); pctx.moveTo(244, 886); pctx.lineTo(244, 930); pctx.lineTo(282, 908); pctx.closePath(); pctx.fill();
+  pctx.fillStyle = "rgba(248,250,252,0.55)"; pctx.beginPath(); pctx.roundRect(184, 1020, 144, 8, 4); pctx.fill();
+  pctx.restore();
+  phoneTex.needsUpdate = true;
+}
+
+const easeIO = x => { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; };
+const lerpN = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+
+// Smooth animated Opening Scene timeline (0.0 -> 10.592s) with TRUE live dynamic shadows!
+window.renderTime = function(t) {
+  roomGroup.visible = true;
+  studioFloor.visible = false;
+  phoneGroup.visible = true;
+  hero.visible = true;
+  aoHeroSeat.visible = true;
+  phoneGroup.position.set(-1.24, nsTopY + pD / 2 + 0.002, -2.12);
+  phoneGroup.rotation.set(-Math.PI / 2, 0, 0.28);
+  updatePhoneScreen(t);
+  const wakeGlow = Math.max(0, Math.min(1, (t - 1.50) / 0.65));
+  phoneLight.intensity = 0.08 + 2.85 * wakeGlow * (0.94 + 0.06 * Math.sin(t * 4.5));
+  lampLight.intensity = 1.75 + 0.12 * Math.sin(t * 1.4);
+
+  // Subtle floating dust drift inside sunbeams
+  const dArr = dustGeo.attributes.position.array;
+  for (let i = 0; i < dustCount; i++) {
+    dArr[i * 3 + 1] += Math.sin(t * 0.7 + i * 1.3) * 0.0005;
+  }
+  dustGeo.attributes.position.needsUpdate = true;
+
+  const breath = Math.sin(t * 2.1);
+  const lbl = document.getElementById("label");
+
+  if (t < 3.25) {
+    // Shot 1: Wide rule-of-thirds establishing dolly push — waking up in golden-hour light
+    const u = easeIO(t / 3.25);
+    const wake = easeIO((t - 0.35) / 1.0);
+    const turn = easeIO((t - 1.45) / 1.15);
+    poseCharacterSittingOnBed({
+      spineLean: lerpN(0.18, 0.06, wake) + lerpN(0.0, 0.10, turn),
+      neckYaw: lerpN(0.08, -0.14, turn),
+      headYaw: lerpN(0.12, -0.16, turn),
+      headPitch: lerpN(0.18, 0.04, wake) + lerpN(0.0, 0.18, turn),
+      breath,
+      leftReach: 0.0
+    });
+    updateDreamFX(t, 0.0);
+    scene.fog = new THREE.FogExp2(0x0c1422, 0.042);
+    camera.fov = 42; camera.updateProjectionMatrix();
+    camera.position.set(lerpN(-2.30, -1.86, u), lerpN(1.36, 1.24, u), lerpN(0.32, -0.26, u));
+    camera.lookAt(lerpN(-0.82, -0.96, u), lerpN(0.94, 0.90, u), lerpN(-1.60, -1.76, u));
+    lbl.textContent = t < 1.85 ? "You wake up at seven." : "Your phone lights up on the nightstand.";
+  } else if (t < 5.95) {
+    // Shot 2: Clean front-left 3/4 reaction shot (phone glowing lower-left, FULL man's sunlit face right!)
+    const u = easeIO((t - 3.25) / 2.70);
+    poseCharacterSittingOnBed({
+      spineLean: lerpN(0.14, 0.22, u),
+      neckYaw: lerpN(-0.14, -0.18, u),
+      headYaw: lerpN(-0.16, -0.20, u),
+      headPitch: lerpN(0.18, 0.26, u),
+      breath,
+      leftReach: lerpN(0.06, 0.30, u)
+    });
+    updateDreamFX(t, 0.0);
+    scene.fog = new THREE.FogExp2(0x0c1422, 0.046);
+    camera.fov = 42; camera.updateProjectionMatrix();
+    camera.position.set(lerpN(-2.12, -1.86, u), lerpN(1.28, 1.20, u), lerpN(-0.34, -0.68, u));
+    camera.lookAt(lerpN(-0.92, -0.98, u), lerpN(1.03, 0.96, u), lerpN(-1.72, -1.82, u));
+    lbl.textContent = "A 14-minute video is already waiting.";
+  } else if (t < 8.55) {
+    // Shot 3: Graceful low-angle gliding macro across walnut nightstand onto beveled smartphone
+    const u = easeIO((t - 5.95) / 2.60);
+    poseCharacterSittingOnBed({ spineLean: 0.22, headPitch: 0.28, breath, leftReach: 0.32 });
+    updateDreamFX(t, 0.0);
+    scene.fog = new THREE.FogExp2(0x091220, 0.052);
+    camera.fov = 32; camera.updateProjectionMatrix();
+    camera.position.set(lerpN(-1.00, -1.21, u), lerpN(0.84, 0.78, u), lerpN(-1.76, -1.91, u));
+    camera.lookAt(-1.26, nsTopY + 0.015, -2.14);
+    lbl.textContent = "File name: Last Night  ·  14:02";
+  } else {
+    // Shot 4: Smooth crane-pull reveal with rising holographic dream rings & luminous orbs
+    const u = easeIO((t - 8.55) / 2.04);
+    poseCharacterSittingOnBed({
+      spineLean: lerpN(0.20, 0.08, u),
+      neckYaw: -0.10,
+      headYaw: -0.12,
+      headPitch: lerpN(0.24, -0.06, u),
+      breath,
+      leftReach: lerpN(0.22, 0.08, u)
+    });
+    updateDreamFX(t, u);
+    phoneLight.intensity = 2.8 + 0.8 * u;
+    scene.fog = new THREE.FogExp2(0x07101f, lerpN(0.048, 0.072, u));
+    camera.fov = 42; camera.updateProjectionMatrix();
+    camera.position.set(lerpN(-1.72, -2.10, u), lerpN(1.12, 1.48, u), lerpN(-0.82, 0.14, u));
+    camera.lookAt(lerpN(-1.08, -0.96, u), lerpN(0.86, 1.00, u), -1.88);
+    lbl.textContent = "It's a replay of your dream.";
+  }
+  lbl.style.display = t > 0.25 ? "block" : "none";
+  // CRITICAL: Re-bake shadow map every frame so moving hero & arms cast TRUE live shadows!
+  renderer.shadowMap.needsUpdate = true;
+  renderer.render(scene, camera);
+};
+
+window.renderShot("room_wide");
+window.__BOARD_READY = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "project": "WHO BREAKS THE CAGE? \u2014 Locked Iron Vault Door",
+  "total_duration_seconds": 40.0,
+  "fps": 60,
+  "total_frames": 2400,
+  "scenes": [
+    {
+      "scene": 1,
+      "name": "The Trap \u2014 Establishing the Vaults",
+      "start": "00:00.0",
+      "end": "00:04.0",
+      "camera": "Slow push-in (0.94x -> 1.00x), 3-lane wide"
+    },
+    {
+      "scene": 2,
+      "name": "First Attempts \u2014 Diverging Mindsets",
+      "start": "00:04.0",
+      "end": "00:11.0",
+      "camera": "3-lane wide comparison"
+    },
+    {
+      "scene": 3,
+      "name": "Escalation \u2014 Red Fury (Anger)",
+      "start": "00:11.0",
+      "end": "00:18.5",
+      "camera": "Dynamic close-up zoom (1.85x) on Lane 2 + impact shake"
+    },
+    {
+      "scene": 4,
+      "name": "The Contrast \u2014 Wide Check-In",
+      "start": "00:18.5",
+      "end": "00:22.8",
+      "camera": "Smooth pull-back to 3-lane wide"
+    },
+    {
+      "scene": 5,
+      "name": "The Discovery \u2014 Counterweight Lever",
+      "start": "00:22.8",
+      "end": "00:29.8",
+      "camera": "Tracking close-up zoom (1.90x) on Lane 3 left wall"
+    },
+    {
+      "scene": 6,
+      "name": "Climax \u2014 The Vault Opens",
+      "start": "00:29.8",
+      "end": "00:34.5",
+      "camera": "Wide 3-lane payoff showing golden light flood"
+    },
+    {
+      "scene": 7,
+      "name": "Hero Ending & CTA",
+      "start": "00:34.5",
+      "end": "00:40.0",
+      "camera": "Hero push-in (1.72x) on backlit golden silhouette"
+    }
+  ]
+}

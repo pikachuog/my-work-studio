@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "source_archive": "Level 1 to 6 Blueprint.zip",
+  "extracted_root": "00_orchestrator/level_1_to_6_blueprint",
+  "levels": [
+    {
+      "level": "L1",
+      "skill_id": "l1-forkedlives-stickman",
+      "name": "ForkedLives 2.5D/3D Stickman Parallel Timeline",
+      "blueprint": "00_orchestrator/level_1_to_6_blueprint/L1_stickman_skill/FORKEDLIVES_3D_STYLE_BLUEPRINT.md",
+      "engine": "00_orchestrator/level_1_to_6_blueprint/L1_stickman_skill/stickman_engine.py",
+      "ref_dir": "00_orchestrator/level_1_to_6_blueprint/L1_stickman_skill/ref",
+      "ref_count": 13,
+      "resolution": "1080x1920",
+      "fps": 60,
+      "duration_window_sec": "14.5-16.0",
+      "best_for": ["parallel-timeline comparisons", "parenting/habit compounding", "emotional amber payoff"],
+      "agents": ["orchestrator_agent", "script_agent", "char_design_agent", "env_agent", "storyboard_agent", "video_gen_agent", "lipsync_vfx_agent", "editor_agent", "qa_director_agent", "consistency_agent"]
+    },
+    {
+      "level": "L2",
+      "skill_id": "l2-vox-collage-3d",
+      "name": "Vox Paper Collage & 2.5D Corkboard",
+      "blueprint": "00_orchestrator/level_1_to_6_blueprint/L2_vox_skill/VOX_COLLAGE_3D_BLUEPRINT.md",
+      "engine": "00_orchestrator/level_1_to_6_blueprint/L2_vox_skill/vox_collage_engine.mjs",
+      "ref_dir": "00_orchestrator/level_1_to_6_blueprint/L2_vox_skill/ref",
+      "ref_count": 14,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "duration_window_sec": "26-55",
+      "best_for": ["investigative explainers", "history/business", "archival paper/tape/yarn corkboards"],
+      "agents": ["orchestrator_agent", "script_agent", "env_agent", "storyboard_agent", "video_gen_agent", "lipsync_vfx_agent", "editor_agent", "qa_director_agent", "consistency_agent"]
+    },
+    {
+      "level": "L3",
+      "skill_id": "l3-kurzgesagt-vector",
+      "name": "Kurzgesagt Flat-Vector & Gradient 2.5D/3D",
+      "blueprint": "00_orchestrator/level_1_to_6_blueprint/L3_kurzgesagt_skill/KURZGESAGT_STYLE_BLUEPRINT.md",
+      "engine": "00_orchestrator/level_1_to_6_blueprint/L3_kurzgesagt_skill/kurzgesagt_engine.mjs",
+      "ref_dir": "00_orchestrator/level_1_to_6_blueprint/L3_kurzgesagt_skill/ref",
+      "ref_count": 14,
+      "resolution": "1080x1920",
+      "fps": 60,
+      "duration_window_sec": "54-60",
+      "best_for": ["cosmology & biology", "scale shifts", "outline-free geometric infographics"],
+      "agents": ["orchestrator_agent", "script_agent", "char_design_agent", "env_agent", "storyboard_agent", "video_gen_agent", "lipsync_vfx_agent", "editor_agent", "qa_director_agent", "consistency_agent"]
+    },
+    {
+      "level": "L4",
+      "skill_id": "l4-johnny-harris-map",
+      "name": "Johnny Harris Geopolitical 3D/2.5D Map Storytelling",
+      "blueprint": "00_orchestrator/level_1_to_6_blueprint/L4_Johnny_Harris_map_skill/MAP_3D_STYLE_BLUEPRINT.md",
+      "engine": "00_orchestrator/level_1_to_6_blueprint/L4_Johnny_Harris_map_skill/map_animation_engine.mjs",
+      "ref_dir": "00_orchestrator/level_1_to_6_blueprint/L4_Johnny_Harris_map_skill/ref",
+      "ref_count": 14,
+      "resolution": "1080x1920",
+      "fps": 30,
+      "duration_window_sec": "25-47",
+      "best_for": ["geopolitics & borders", "satellite-to-vector zoom-outs", "3D flight/network arcs & radar"],
+      "agents": ["orchestrator_agent", "script_agent", "env_agent", "storyboard_agent", "video_gen_agent", "lipsync_vfx_agent", "editor_agent", "qa_director_agent", "consistency_agent"]
+    },
+    {
+      "level": "L5",
+      "skill_id": "l5-fern-docu-3d",
+      "name": "Fern Cinematic 3D Documentary Reconstruction",
+      "blueprint": "00_orchestrator/level_1_to_6_blueprint/L5_fern_skill/DOCU_3D_RECONSTRUCTION_BLUEPRINT.md",
+      "engine": "00_orchestrator/level_1_to_6_blueprint/L5_fern_skill/docu_3d_engine.mjs",
+      "ref_dir": "00_orchestrator/level_1_to_6_blueprint/L5_fern_skill/ref",
+      "ref_count": 14,
+      "resolution": "1920x818 / 1920x960 / 1080x1920",
+      "fps": 25,
+      "duration_window_sec": "30-330",
+      "best_for": ["white-clay reconstructions", "faceless mannequin noir", "volumetric spotlight dioramas"],
+      "agents": ["orchestrator_agent", "script_agent", "char_design_agent", "env_agent", "storyboard_agent", "video_gen_agent", "lipsync_vfx_agent", "editor_agent", "qa_director_agent", "consistency_agent"]
+    },
+    {
+      "level": "L6",
+      "skill_id": "l6-zackd-cutaway-3d",
+      "name": "Zack D. Films 3D Explainer & Physics Cutaway",
+      "blueprint": "00_orchestrator/level_1_to_6_blueprint/L6_zack_d_skill/ZACKDFILMS_3D_BLUEPRINT.md",
+      "engine": "00_orchestrator/level_1_to_6_blueprint/L6_zack_d_skill/zackd_3d_engine.mjs",
+      "ref_dir": "00_orchestrator/level_1_to_6_blueprint/L6_zack_d_skill/ref",
+      "ref_count": 14,
+      "resolution": "1080x1920 / 2160x3840",
+      "fps": 30,
+      "duration_window_sec": "26-39",
+      "best_for": ["what-if physics", "soil/object cutaways", "slow-mo impacts & macro tabletop sims"],
+      "agents": ["orchestrator_agent", "script_agent", "char_design_agent", "env_agent", "storyboard_agent", "video_gen_agent", "lipsync_vfx_agent", "editor_agent", "qa_director_agent", "consistency_agent"]
+    }
+  ]
+}

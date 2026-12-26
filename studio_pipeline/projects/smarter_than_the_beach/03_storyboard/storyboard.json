@@ -1,0 +1,140 @@
+{
+  "project_id": "STB-002",
+  "scale_policy": "reduced_diorama_v2",
+  "shots": [
+    {
+      "id": "SH-01",
+      "scene": "SC-01",
+      "env": "ENV-01",
+      "name": "Hook X-Ray Phone",
+      "start": 0.0,
+      "end": 1.033
+    },
+    {
+      "id": "SH-02",
+      "scene": "SC-01",
+      "env": "ENV-01",
+      "name": "Sand Spiral To Chip",
+      "start": 1.033,
+      "end": 1.985
+    },
+    {
+      "id": "SH-03",
+      "scene": "SC-01",
+      "env": "ENV-01",
+      "name": "Hook Twist Pause Click",
+      "start": 1.985,
+      "end": 2.545
+    },
+    {
+      "id": "SH-04",
+      "scene": "SC-01",
+      "env": "ENV-01",
+      "name": "Hook Wave Punchline",
+      "start": 2.545,
+      "end": 4.55
+    },
+    {
+      "id": "SH-05",
+      "scene": "SC-02",
+      "env": "ENV-01",
+      "name": "Bucket Fail & Impurities",
+      "start": 4.55,
+      "end": 13.548
+    },
+    {
+      "id": "SH-06",
+      "scene": "SC-03",
+      "env": "ENV-02",
+      "name": "Quartz + 2000C Furnace",
+      "start": 13.548,
+      "end": 22.73
+    },
+    {
+      "id": "SH-07",
+      "scene": "SC-04",
+      "env": "ENV-02",
+      "name": "98% Mud Verdict",
+      "start": 22.73,
+      "end": 26.467
+    },
+    {
+      "id": "SH-08",
+      "scene": "SC-04",
+      "env": "ENV-02",
+      "name": "Bathtub Analogy (1 in 1B)",
+      "start": 26.467,
+      "end": 29.232
+    },
+    {
+      "id": "SH-09",
+      "scene": "SC-04",
+      "env": "ENV-02",
+      "name": "Gas Distillation 9N",
+      "start": 29.232,
+      "end": 32.856
+    },
+    {
+      "id": "SH-10",
+      "scene": "SC-05",
+      "env": "ENV-02",
+      "name": "Czochralski Crystal Pull",
+      "start": 32.856,
+      "end": 42.414
+    },
+    {
+      "id": "SH-11",
+      "scene": "SC-06",
+      "env": "ENV-02",
+      "name": "Diamond Wire Wafer Slice",
+      "start": 42.414,
+      "end": 46.051
+    },
+    {
+      "id": "SH-12",
+      "scene": "SC-07",
+      "env": "ENV-03",
+      "name": "EUV 13.5nm Lithography",
+      "start": 46.051,
+      "end": 55.878
+    },
+    {
+      "id": "SH-13",
+      "scene": "SC-08",
+      "env": "ENV-02",
+      "name": "Fab Cost Trade-Off",
+      "start": 55.878,
+      "end": 63.745
+    },
+    {
+      "id": "SH-14",
+      "scene": "SC-09",
+      "env": "ENV-01",
+      "name": "Retired Beach Bookend",
+      "start": 63.745,
+      "end": 69.44
+    }
+  ],
+  "cues": {
+    "brain": 0.64,
+    "sand": 1.534,
+    "beach_hit": 3.995,
+    "junk": 8.458,
+    "ruins": 12.899,
+    "furnace_2000": 17.012,
+    "silicon_98": 21.55,
+    "mud": 25.272,
+    "bathtub": 27.517,
+    "nine_nines": 23.976,
+    "seed": 36.718,
+    "czochralski": 41.439,
+    "wafers": 44.654,
+    "euv": 50.798,
+    "nm_135": 52.036,
+    "transistors": 55.172,
+    "power": 58.696,
+    "water": 61.028,
+    "dust": 62.701,
+    "retired": 68.302
+  }
+}

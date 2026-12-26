@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>PRJ-001 — What If Your Phone Could Replay Your Dreams? (Full 3D Film)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: #050a14; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  canvas#gl { width: 1280px; height: 720px; display: block; }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(4,8,18,0.52) 100%);
+  }
+  #fade {
+    position: absolute; inset: 0; pointer-events: none;
+    background: #050a14; opacity: 0;
+  }
+  #hud-tag {
+    position: absolute; top: 24px; left: 28px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(6,12,24,0.55); border: 1px solid rgba(125,211,252,0.22);
+    color: rgba(226,232,240,0.92); font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; backdrop-filter: blur(8px); display: none;
+  }
+  #sub-wrap {
+    position: absolute; left: 0; right: 0; bottom: 38px;
+    display: flex; justify-content: center; align-items: center;
+    pointer-events: none; padding: 0 90px;
+  }
+  #sub-line {
+    text-align: center;
+    font-size: 32px; font-weight: 800; line-height: 1.22;
+    letter-spacing: -0.01em;
+    color: rgba(248,250,252,0.96);
+    text-shadow: 0 3px 16px rgba(0,0,0,0.92), 0 1px 4px rgba(0,0,0,0.95);
+    padding: 6px 18px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(5,10,20,0.0) 0%, rgba(5,10,20,0.42) 100%);
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  #sub-line .w { display: inline-block; margin: 0 5px; transform-origin: center bottom; transition: none; color: rgba(226,232,240,0.72); }
+  #sub-line .w.past { color: rgba(248,250,252,0.96); }
+  #sub-line .w.active { color: #38bdf8; transform: scale(1.08); text-shadow: 0 0 18px rgba(56,189,248,0.55), 0 3px 12px rgba(0,0,0,0.95); }
+  #sub-line .w.active.warm { color: #fde68a; text-shadow: 0 0 18px rgba(253,230,138,0.5), 0 3px 12px rgba(0,0,0,0.95); }
+  #sub-line .w.hi.past { color: #bae6fd; }
+  #end-card {
+    position: absolute; inset: 0; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    opacity: 0; color: #f8fafc; text-align: center;
+  }
+  #end-card .q { font-size: 36px; font-weight: 700; letter-spacing: 0.01em; color: #e2e8f0; text-shadow: 0 4px 24px rgba(0,0,0,0.8); }
+  #end-card .sub { margin-top: 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.24em; color: #38bdf8; text-transform: uppercase; opacity: 0.85; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/sc01_3d/node_modules/three/build/three.module.js",
+    "three/addons/": "/sc01_3d/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="gl" width="1280" height="720"></canvas>
+<div id="vignette"></div>
+<div id="hud-tag"></div>
+<div id="sub-wrap"><div id="sub-line"></div></div>
+<div id="end-card">
+  <div class="q">Which version came from you?</div>
+  <div class="sub">PRJ-001 · Antigravity Mini Studio</div>
+</div>
+<div id="fade"></div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+
+const W = 1280, H = 720;
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c1422);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
+
+const BASE = "/bedroom_3d_board/assets";
+const texLoader = new THREE.TextureLoader();
+const gltfLoader = new GLTFLoader();
+const rgbeLoader = new RGBELoader();
+
+// Load locked captions & scene schedule
+const CAP_DATA = await (await fetch("/full_movie/captions.json")).json();
+const SCENES = Object.fromEntries(CAP_DATA.scenes.map(s => [s.scene_id, s]));
+const PHRASES = CAP_DATA.phrases;
+const TOTAL_SEC = CAP_DATA.total_sec;
+
+// Helpers
+const easeIO = x => { x = Math.max(0, Math.min(1, x)); return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+const easeOut = x => { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
+const lerpN = (a, b, t) => a + (b - a) * Math.max(0, Math.min(1, t));
+const clamp01 = x => Math.max(0, Math.min(1, x));
+
+function loadPBR(folder, rx = 1, ry = 1, tint = 0xffffff, rough = 1.0, metal = 0.0) {
+  const map = texLoader.load(`${BASE}/textures/${folder}/Diffuse.jpg`);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(rx, ry); map.colorSpace = THREE.SRGBColorSpace;
+  const nor = texLoader.load(`${BASE}/textures/${folder}/nor_gl.jpg`);
+  nor.wrapS = nor.wrapT = THREE.RepeatWrapping; nor.repeat.set(rx, ry);
+  const rgh = texLoader.load(`${BASE}/textures/${folder}/Rough.jpg`);
+  rgh.wrapS = rgh.wrapT = THREE.RepeatWrapping; rgh.repeat.set(rx, ry);
+  return new THREE.MeshStandardMaterial({ color: tint, map, normalMap: nor, roughnessMap: rgh, roughness: rough, metalness: metal });
+}
+
+function makeContactShadow(rx, rz, opacity = 0.6) {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+  const g = c.getContext("2d");
+  const gr = g.createRadialGradient(64, 64, 4, 64, 64, 60);
+  gr.addColorStop(0.0, `rgba(4,8,16,${opacity})`);
+  gr.addColorStop(0.45, `rgba(4,8,16,${opacity * 0.55})`);
+  gr.addColorStop(1.0, "rgba(4,8,16,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(rx, rz),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })
+  );
+  m.rotation.x = -Math.PI / 2;
+  return m;
+}
+
+// Soft radial bokeh dot texture (shared by dust motes + dream orbs)
+const orbCanvas = document.createElement("canvas"); orbCanvas.width = 64; orbCanvas.height = 64;
+const octx = orbCanvas.getContext("2d");
+const og = octx.createRadialGradient(32, 32, 2, 32, 32, 30);
+og.addColorStop(0.0, "rgba(255,255,255,1)"); og.addColorStop(0.32, "rgba(186,230,253,0.75)"); og.addColorStop(1.0, "rgba(56,189,248,0)");
+octx.fillStyle = og; octx.fillRect(0, 0, 64, 64);
+const orbTex = new THREE.CanvasTexture(orbCanvas);
+
+// HDRI Environment
+try {
+  const hdr = await rgbeLoader.loadAsync(`${BASE}/hdri/studio_small_09.hdr`);
+  hdr.mapping = THREE.EquirectangularReflectionMapping;
+  scene.environment = hdr;
+  scene.environmentIntensity = 0.28;
+} catch (e) {}
+
+// Shared scene lighting (modulated per scene: golden-hour SC-01, dark clinical SC-02, surreal SC-03, twilight SC-04, midnight SC-05)
+const hemi = new THREE.HemisphereLight(0x9bc4f2, 0x241d1a, 0.32);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight(0xffdfb0, 3.8);
+sun.position.set(7.26, 2.43, 1.63);
+sun.target.position.set(-0.45, 0.75, -1.45);
+scene.add(sun.target);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1536, 1536);
+sun.shadow.camera.near = 2.0; sun.shadow.camera.far = 12.5;
+sun.shadow.camera.left = -3.2; sun.shadow.camera.right = 3.2;
+sun.shadow.camera.top = 2.6; sun.shadow.camera.bottom = -2.4;
+sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.02; sun.shadow.radius = 2.6;
+scene.add(sun);
+
+const skyBounce = new THREE.DirectionalLight(0x7fb5ef, 0.45);
+skyBounce.position.set(-2.5, 2.2, 2.8);
+scene.add(skyBounce);
+
+const lampLight = new THREE.PointLight(0xff9f45, 1.75, 3.8, 2.0);
+lampLight.position.set(-1.35, 1.06, -2.18);
+scene.add(lampLight);
+
+const phoneLight = new THREE.PointLight(0x38bdf8, 2.2, 2.8, 2.0);
+phoneLight.position.set(-1.18, 0.80, -2.02);
+scene.add(phoneLight);
+
+// =====================================================================
+// ENV-01: DETAILED PBR BEDROOM + REALISTIC ETHAN + BEVELED SMARTPHONE
+// =====================================================================
+const bedroomGroup = new THREE.Group();
+scene.add(bedroomGroup);
+
+async function placeModel(id, { pos=[0,0,0], rotY=0, targetH=null, targetW=null, floorY=0, cast=true, recv=true }) {
+  const gltf = await gltfLoader.loadAsync(`${BASE}/models/${id}/${id}.gltf`);
+  const obj = gltf.scene;
+  obj.updateMatrixWorld(true);
+  const sz = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
+  let scale = 1.0;
+  if (targetH !== null && sz.y > 0.0001) scale = targetH / sz.y;
+  else if (targetW !== null && sz.x > 0.0001) scale = targetW / sz.x;
+  obj.scale.setScalar(scale); obj.rotation.y = rotY; obj.updateMatrixWorld(true);
+  const b2 = new THREE.Box3().setFromObject(obj);
+  const c = b2.getCenter(new THREE.Vector3());
+  obj.position.set(pos[0] - c.x, floorY - b2.min.y, pos[2] - c.z);
+  obj.traverse(n => { if (n.isMesh) { n.castShadow = cast; n.receiveShadow = recv; } });
+  bedroomGroup.add(obj);
+  return obj;
+}
+
+const floorMat = loadPBR("laminate_floor", 3.5, 3.5, 0xc8b29b, 0.72, 0.04);
+const wallMat  = loadPBR("blue_plaster_wall", 2.5, 1.4, 0x8ea0b5, 0.92, 0.0);
+const wallSideMat = loadPBR("blue_plaster_wall", 2.5, 1.4, 0x7d8fa4, 0.92, 0.0);
+const rugMat   = loadPBR("dirty_carpet", 2.2, 1.6, 0x7689a0, 0.96, 0.0);
+const trimMat  = new THREE.MeshStandardMaterial({ color: 0x3b2f28, roughness: 0.65, metalness: 0.05 });
+
+// Procedural woven linen curtain material (zero 404!)
+const linenCan = document.createElement("canvas"); linenCan.width = 256; linenCan.height = 256;
+const lx = linenCan.getContext("2d"); lx.fillStyle = "#9ab0c7"; lx.fillRect(0,0,256,256);
+for (let y=0;y<256;y+=4){lx.fillStyle=y%8===0?"rgba(255,255,255,0.06)":"rgba(15,23,42,0.05)";lx.fillRect(0,y,256,2);}
+for (let x=0;x<256;x+=6){lx.fillStyle=x%12===0?"rgba(255,255,255,0.05)":"rgba(15,23,42,0.04)";lx.fillRect(x,0,2,256);}
+const linenMap = new THREE.CanvasTexture(linenCan); linenMap.wrapS = linenMap.wrapT = THREE.RepeatWrapping; linenMap.repeat.set(3,5); linenMap.colorSpace = THREE.SRGBColorSpace;
+const curtainMat = new THREE.MeshStandardMaterial({
+  color: 0xbfd0e2, map: linenMap,
+  normalMap: texLoader.load(`${BASE}/textures/fabric_pattern_07/nor_gl.jpg`),
+  roughnessMap: texLoader.load(`${BASE}/textures/fabric_pattern_07/Rough.jpg`),
+  roughness: 0.94
+});
+
+const RW = 6.2, RH = 3.1, RD = 5.6;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), floorMat);
+floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; bedroomGroup.add(floor);
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), new THREE.MeshStandardMaterial({ color: 0xd8dee6, roughness: 0.92 }));
+ceil.rotation.x = Math.PI/2; ceil.position.y = RH; bedroomGroup.add(ceil);
+const backWall = new THREE.Mesh(new THREE.BoxGeometry(RW, RH, 0.14), wallMat);
+backWall.position.set(0, RH/2, -RD/2); backWall.receiveShadow = true; bedroomGroup.add(backWall);
+const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, RH, RD), wallSideMat);
+leftWall.position.set(-RW/2, RH/2, 0); leftWall.receiveShadow = true; bedroomGroup.add(leftWall);
+
+// Right wall with framed morning window opening + blinds + curtains
+const rightParts = [
+  [0.14, 0.62, RD, RW/2, RH-0.31, 0],
+  [0.14, 0.78, RD, RW/2, 0.39, 0],
+  [0.14, RH, 1.55, RW/2, RH/2, RD/2-0.775],
+  [0.14, RH, 1.55, RW/2, RH/2, -RD/2+0.775],
+];
+for (const [w,h,d,x,y,z] of rightParts) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), wallSideMat);
+  m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true; bedroomGroup.add(m);
+}
+const skyCan = document.createElement("canvas"); skyCan.width=256; skyCan.height=256;
+const sgx = skyCan.getContext("2d");
+const sgr = sgx.createLinearGradient(0,0,0,256);
+sgr.addColorStop(0,"#7ec4f5"); sgr.addColorStop(0.55,"#c7e2f8"); sgr.addColorStop(0.85,"#fde68a"); sgr.addColorStop(1,"#f59e0b");
+sgx.fillStyle = sgr; sgx.fillRect(0,0,256,256);
+const skyTex = new THREE.CanvasTexture(skyCan); skyTex.colorSpace = THREE.SRGBColorSpace;
+const skyMat = new THREE.MeshBasicMaterial({ map: skyTex, color: 0xffffff });
+const skyPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.0,3.0), skyMat);
+skyPlane.rotation.y = -Math.PI/2; skyPlane.position.set(RW/2+0.55, 1.65, 0); bedroomGroup.add(skyPlane);
+
+for (let i=0;i<9;i++) {
+  const slat = new THREE.Mesh(new THREE.BoxGeometry(0.07,0.015,2.48), new THREE.MeshStandardMaterial({color:0xe2e8f0,roughness:0.6}));
+  slat.position.set(RW/2-0.05, 2.42-i*0.075, 0); slat.rotation.z = 0.35; slat.castShadow = true; bedroomGroup.add(slat);
+}
+for (const side of [-1.42, 1.42]) {
+  const curt = new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.22,2.62,16), curtainMat);
+  curt.scale.set(0.45,1.0,1.35); curt.position.set(RW/2-0.16,1.33,side); curt.castShadow = true; curt.receiveShadow = true; bedroomGroup.add(curt);
+}
+const bbBack = new THREE.Mesh(new THREE.BoxGeometry(RW,0.12,0.04), trimMat); bbBack.position.set(0,0.06,-RD/2+0.09); bedroomGroup.add(bbBack);
+const rug = new THREE.Mesh(new THREE.BoxGeometry(3.4,0.018,2.7), rugMat); rug.position.set(0.1,0.009,-0.75); rug.receiveShadow = true; bedroomGroup.add(rug);
+
+// Volumetric sunbeams + bokeh dust motes
+const beamGroup = new THREE.Group();
+const bCan = document.createElement("canvas"); bCan.width=256; bCan.height=256;
+const bx = bCan.getContext("2d");
+const bgr = bx.createLinearGradient(0,0,256,0);
+bgr.addColorStop(0,"rgba(255,226,170,0)"); bgr.addColorStop(0.2,"rgba(255,226,170,0.13)"); bgr.addColorStop(0.75,"rgba(255,226,170,0.05)"); bgr.addColorStop(1,"rgba(255,226,170,0)");
+bx.fillStyle = bgr; bx.fillRect(0,0,256,256);
+const beamMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bCan), transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+for (let i=0;i<3;i++){
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(4.4,1.35), beamMat);
+  p.position.set(1.15-i*0.4, 1.48-i*0.2, -0.58-i*0.42); p.rotation.set(0.18,0.36,-0.22); beamGroup.add(p);
+}
+bedroomGroup.add(beamGroup);
+
+const dustCount = 85;
+const dustPos = new Float32Array(dustCount * 3);
+for (let i=0;i<dustCount;i++){ dustPos[i*3]=-1.6+Math.random()*4.2; dustPos[i*3+1]=0.55+Math.random()*1.9; dustPos[i*3+2]=-2.3+Math.random()*2.8; }
+const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+const dustMat = new THREE.PointsMaterial({ map: orbTex, color: 0xffe8b6, size: 0.036, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false });
+const dustMotes = new THREE.Points(dustGeo, dustMat);
+bedroomGroup.add(dustMotes);
+
+// Load Poly Haven 1K bedroom furniture & props
+const nsTopY = 0.64;
+await Promise.all([
+  placeModel("GothicBed_01",            { pos: [0.20,0,-1.55], rotY: 0, targetW: 1.95 }),
+  placeModel("ClassicNightstand_01",    { pos: [-1.32,0,-2.18], rotY: 0, targetH: 0.64 }),
+  placeModel("mid_century_lounge_chair",{ pos: [2.05,0,0.72], rotY: -2.25, targetH: 0.86 }),
+  placeModel("wooden_bookshelf_worn",   { pos: [-2.72,0,-1.25], rotY: Math.PI/2, targetH: 1.92 }),
+  placeModel("modern_wooden_cabinet",   { pos: [-2.66,0,1.15], rotY: Math.PI/2, targetH: 0.82 }),
+  placeModel("potted_plant_01",         { pos: [2.35,0,-2.05], rotY: 0.5, targetH: 1.18 }),
+  placeModel("potted_plant_04",         { pos: [-1.95,0,-2.25], rotY: -0.4, targetH: 0.72 }),
+  placeModel("modern_ceiling_lamp_01",  { pos: [0.0,0,-0.4], targetH: 0.42, floorY: RH-0.42, cast: false }),
+  placeModel("hanging_picture_frame_01",{ pos: [0.20,0,-2.70], targetH: 0.72, floorY: 1.56, cast: false }),
+  placeModel("hanging_picture_frame_02",{ pos: [-0.95,0,-2.70], targetH: 0.56, floorY: 1.66, cast: false }),
+  placeModel("wall_clock",              { pos: [1.35,0,-2.70], targetH: 0.40, floorY: 1.88, cast: false }),
+  placeModel("alarm_clock_01",          { pos: [-1.52,0,-2.24], rotY: 0.36, targetH: 0.155, floorY: nsTopY }),
+  placeModel("desk_lamp_arm_01",        { pos: [-1.36,0,-2.36], rotY: 0.45, targetH: 0.52, floorY: nsTopY-0.04 }),
+  placeModel("throw_pillows_01",        { pos: [0.22,0,-2.18], targetW: 1.05, floorY: 0.56 }),
+  placeModel("classic_laptop",          { pos: [-2.66,0,1.02], rotY: Math.PI/2+0.15, targetW: 0.38, floorY: 0.82 }),
+  placeModel("ceramic_vase_02",         { pos: [-2.62,0,1.48], rotY: 0.2, targetH: 0.28, floorY: 0.82 }),
+]);
+
+// Grounded matte brass/iron desk-lamp pedestal base
+const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.068,0.076,0.032,32), new THREE.MeshStandardMaterial({color:0x222730,roughness:0.42,metalness:0.72}));
+lampBase.position.set(-1.36, nsTopY+0.004, -2.36); lampBase.castShadow=true; lampBase.receiveShadow=true;
+const lampCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.022,0.045,16), new THREE.MeshStandardMaterial({color:0xb0894f,roughness:0.32,metalness:0.85}));
+lampCollar.position.set(-1.36, nsTopY+0.030, -2.36); lampCollar.castShadow=true;
+bedroomGroup.add(lampBase, lampCollar);
+
+// Artwork canvases inside picture frames
+function addArtPlane(x, y, z, w, h, pal) {
+  const c = document.createElement("canvas"); c.width=256; c.height=256;
+  const g = c.getContext("2d");
+  const gr = g.createLinearGradient(0,0,0,256); gr.addColorStop(0,pal[0]); gr.addColorStop(1,pal[1]);
+  g.fillStyle=gr; g.fillRect(0,0,256,256);
+  g.fillStyle=pal[2]; g.beginPath(); g.arc(170,72,28,0,Math.PI*2); g.fill();
+  g.fillStyle=pal[3]; g.beginPath(); g.moveTo(0,256); g.lineTo(85,130); g.lineTo(155,190); g.lineTo(215,142); g.lineTo(256,256); g.closePath(); g.fill();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({ map: Object.assign(new THREE.CanvasTexture(c), { colorSpace: THREE.SRGBColorSpace }) }));
+  m.position.set(x,y,z); bedroomGroup.add(m);
+}
+addArtPlane(0.20, 1.92, -2.69, 0.44, 0.56, ["#142a47","#38bdf8","#fde68a","#0f172a"]);
+addArtPlane(-0.95, 1.94, -2.69, 0.62, 0.41, ["#1e293b","#f59e0b","#fef3c7","#0f172a"]);
+
+// Glowing 07:00 dial overlay on alarm clock
+const acCan = document.createElement("canvas"); acCan.width=256; acCan.height=256;
+const actx = acCan.getContext("2d");
+actx.fillStyle="#0b1322"; actx.beginPath(); actx.arc(128,128,120,0,Math.PI*2); actx.fill();
+actx.fillStyle="#fde68a"; actx.font="700 66px Consolas, monospace"; actx.textAlign="center"; actx.textBaseline="middle"; actx.fillText("07:00",128,130);
+const acDial = new THREE.Mesh(new THREE.CircleGeometry(0.054,32), new THREE.MeshBasicMaterial({ map: Object.assign(new THREE.CanvasTexture(acCan),{colorSpace:THREE.SRGBColorSpace}) }));
+acDial.position.set(-1.502, nsTopY+0.070, -2.192); acDial.rotation.y = 0.36; bedroomGroup.add(acDial);
+
+// Contact AO decals
+const aoNightstand = makeContactShadow(0.85,0.68,0.62); aoNightstand.position.set(-1.32,0.022,-2.18); bedroomGroup.add(aoNightstand);
+const aoPlant = makeContactShadow(0.56,0.56,0.54); aoPlant.position.set(-1.95,0.022,-2.25); bedroomGroup.add(aoPlant);
+const aoPhone = makeContactShadow(0.14,0.23,0.74); aoPhone.position.set(-1.24,nsTopY+0.0014,-2.12); aoPhone.rotation.z=0.28; bedroomGroup.add(aoPhone);
+const aoClock = makeContactShadow(0.19,0.16,0.78); aoClock.position.set(-1.52,nsTopY+0.0014,-2.24); bedroomGroup.add(aoClock);
+const aoLamp = makeContactShadow(0.24,0.24,0.82); aoLamp.position.set(-1.36,nsTopY+0.0014,-2.36); bedroomGroup.add(aoLamp);
+const aoHeroSeat = makeContactShadow(0.56,0.48,0.60); aoHeroSeat.position.set(-0.62,0.565,-1.48); bedroomGroup.add(aoHeroSeat);
+
+// Realistic beveled titanium/glass smartphone resting flat on walnut nightstand
+function makeRoundedShape(w, h, r) {
+  const s = new THREE.Shape(), hw = w/2, hh = h/2;
+  s.moveTo(-hw+r,-hh); s.lineTo(hw-r,-hh); s.quadraticCurveTo(hw,-hh,hw,-hh+r);
+  s.lineTo(hw,hh-r); s.quadraticCurveTo(hw,hh,hw-r,hh);
+  s.lineTo(-hw+r,hh); s.quadraticCurveTo(-hw,hh,-hw,hh-r);
+  s.lineTo(-hw,-hh+r); s.quadraticCurveTo(-hw,-hh,-hw+r,-hh);
+  return s;
+}
+const phoneGroup = new THREE.Group();
+const pW=0.079, pH=0.163, pD=0.0085, pR=0.012;
+const phoneCan = document.createElement("canvas"); phoneCan.width=512; phoneCan.height=1056;
+const pctx = phoneCan.getContext("2d");
+const phoneTex = new THREE.CanvasTexture(phoneCan); phoneTex.colorSpace = THREE.SRGBColorSpace;
+const chassisGeo = new THREE.ExtrudeGeometry(makeRoundedShape(pW,pH,pR), { depth: pD, bevelEnabled: true, bevelThickness: 0.0018, bevelSize: 0.0016, bevelSegments: 4 });
+chassisGeo.center();
+const pBody = new THREE.Mesh(chassisGeo, new THREE.MeshStandardMaterial({ color: 0x262e3a, roughness: 0.24, metalness: 0.90 }));
+pBody.castShadow = true; pBody.receiveShadow = true;
+const screenGeo = new THREE.ShapeGeometry(makeRoundedShape(pW-0.006, pH-0.006, pR-0.002));
+const suv = screenGeo.attributes.uv, spos = screenGeo.attributes.position;
+for (let i=0;i<spos.count;i++) suv.setXY(i, (spos.getX(i)+(pW-0.006)/2)/(pW-0.006), (spos.getY(i)+(pH-0.006)/2)/(pH-0.006));
+const pScreenMat = new THREE.MeshPhysicalMaterial({ map: phoneTex, emissiveMap: phoneTex, emissive: new THREE.Color(0xffffff), emissiveIntensity: 0.72, roughness: 0.08, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.05 });
+const pScreen = new THREE.Mesh(screenGeo, pScreenMat); pScreen.position.z = pD/2+0.0019;
+phoneGroup.add(pBody, pScreen);
+phoneGroup.position.set(-1.24, nsTopY+pD/2+0.002, -2.12);
+phoneGroup.rotation.set(-Math.PI/2, 0, 0.28);
+bedroomGroup.add(phoneGroup);
+
+function updatePhoneScreen(t, awakeOverride = null) {
+  const w=512, h=1056;
+  const awake = awakeOverride !== null ? awakeOverride : clamp01((t - 1.55) / 0.55);
+  pctx.fillStyle = "#060c18"; pctx.fillRect(0,0,w,h);
+  if (awake < 0.02) { phoneTex.needsUpdate = true; return; }
+  pctx.save(); pctx.globalAlpha = awake;
+  pctx.strokeStyle = "rgba(56,189,248,0.45)"; pctx.lineWidth = 4;
+  pctx.beginPath(); pctx.roundRect(14,14,484,1028,52); pctx.stroke();
+  pctx.fillStyle = "#02050b"; pctx.beginPath(); pctx.roundRect(198,28,116,30,15); pctx.fill();
+  pctx.fillStyle = "#e2e8f0"; pctx.font = "700 24px 'Segoe UI', sans-serif"; pctx.textAlign = "left"; pctx.fillText("7:00",50,50);
+  pctx.fillStyle = "#f43f5e"; pctx.beginPath(); pctx.arc(62,110,8,0,Math.PI*2); pctx.fill();
+  pctx.fillStyle = "#94a3b8"; pctx.font = "700 22px 'Segoe UI', sans-serif"; pctx.fillText("SLEEP SYNC",80,118);
+  pctx.fillStyle = "#38bdf8"; pctx.textAlign = "right"; pctx.fillText("14:02",456,118);
+  pctx.save(); pctx.beginPath(); pctx.roundRect(38,154,436,338,28); pctx.clip();
+  const pg = pctx.createLinearGradient(0,154,0,492); pg.addColorStop(0,"#050b16"); pg.addColorStop(1,"#122b4f");
+  pctx.fillStyle = pg; pctx.fillRect(38,154,436,338);
+  const ag = pctx.createRadialGradient(256,308,10,256,308,145);
+  ag.addColorStop(0,"#fde68a"); ag.addColorStop(0.45,"rgba(245,158,11,0.45)"); ag.addColorStop(1,"rgba(245,158,11,0)");
+  pctx.fillStyle = ag; pctx.fillRect(38,154,436,338);
+  for (let i=0;i<6;i++){
+    const z=((t*0.52+i/6)%1.0), aw=26+z*z*215;
+    pctx.strokeStyle=`rgba(56,189,248,${Math.sin(z*Math.PI)*0.92})`; pctx.lineWidth=2.5+z*3.5;
+    pctx.beginPath(); pctx.arc(256,318+z*28,aw,Math.PI,0,false); pctx.stroke();
+  }
+  pctx.restore();
+  pctx.textAlign="center";
+  pctx.fillStyle="#64748b"; pctx.font="700 21px 'Segoe UI', sans-serif"; pctx.fillText("LAST NIGHT'S DREAM",256,558);
+  pctx.fillStyle="#f8fafc"; pctx.font="800 62px 'Segoe UI', sans-serif"; pctx.fillText("Last Night",256,628);
+  pctx.fillStyle="#38bdf8"; pctx.font="600 25px 'Segoe UI', sans-serif"; pctx.fillText("REM Replay · 14m 02s",256,676);
+  for (let i=0;i<30;i++){
+    const env=Math.sin((i/29)*Math.PI);
+    const wave=0.45*Math.abs(Math.sin(t*5.2+i*0.5))+0.38*Math.abs(Math.cos(t*3.1-i*0.3))+0.17;
+    const bh=12+env*wave*84;
+    pctx.fillStyle=i>11&&i<19?"#7dd3fc":"#38bdf8";
+    pctx.beginPath(); pctx.roundRect(62+i*13.1,774-bh/2,7.5,bh,4); pctx.fill();
+  }
+  const rc=(t*0.72)%1;
+  pctx.strokeStyle=`rgba(56,189,248,${(1-rc)*0.85})`; pctx.lineWidth=3.5;
+  pctx.beginPath(); pctx.arc(256,908,52+rc*42,0,Math.PI*2); pctx.stroke();
+  pctx.fillStyle="#0f2642"; pctx.strokeStyle="#38bdf8"; pctx.lineWidth=5;
+  pctx.beginPath(); pctx.arc(256,908,52,0,Math.PI*2); pctx.fill(); pctx.stroke();
+  pctx.fillStyle="#f0f9ff"; pctx.beginPath(); pctx.moveTo(244,886); pctx.lineTo(244,930); pctx.lineTo(282,908); pctx.closePath(); pctx.fill();
+  pctx.restore();
+  phoneTex.needsUpdate = true;
+}
+
+// --- REALISTIC NORMAL-PROPORTIONED HUMAN IN CASUAL WEAR (ethan_casual.glb · MIT Microsoft Rocketbox) ---
+const ethanGltf = await gltfLoader.loadAsync(`${BASE}/characters/ethan_casual.glb`);
+const hero = ethanGltf.scene;
+const KEEP_MESHES = ["Body", "Hair", "Outfit_original", "Skin_original"];
+hero.traverse(n => {
+  if (n.isMesh) {
+    n.visible = KEEP_MESHES.includes(n.name);
+    n.castShadow = true; n.receiveShadow = true;
+    if (n.material && n.material.isMeshStandardMaterial) {
+      n.material.envMapIntensity = 0.45;
+      n.material.needsUpdate = true;
+    }
+  }
+});
+hero.updateMatrixWorld(true);
+const hbox = new THREE.Box3().setFromObject(hero);
+// Scale 1.84m realistic adult so feet reach cleanly down toward the bedroom rug when seated!
+hero.scale.setScalar(1.84 / Math.max(0.01, hbox.getSize(new THREE.Vector3()).y));
+hero.updateMatrixWorld(true);
+bedroomGroup.add(hero);
+
+const bones = {}; hero.traverse(o => { if (o.isBone) bones[o.name] = o; });
+const restPose = {}; Object.entries(bones).forEach(([n, o]) => { restPose[n] = { p: o.position.clone(), q: o.quaternion.clone() }; });
+
+function resetHeroBones() {
+  Object.entries(bones).forEach(([n, o]) => {
+    o.position.copy(restPose[n].p); o.quaternion.copy(restPose[n].q);
+  });
+}
+function aimBone(boneName, childName, targetWorldDir) {
+  const bone = bones[boneName], child = bones[childName];
+  if (!bone || !child) return;
+  hero.updateMatrixWorld(true);
+  const pB = new THREE.Vector3(), pC = new THREE.Vector3();
+  bone.getWorldPosition(pB); child.getWorldPosition(pC);
+  const curDir = pC.sub(pB).normalize();
+  const dqW = new THREE.Quaternion().setFromUnitVectors(curDir, targetWorldDir.clone().normalize());
+  const qPW = new THREE.Quaternion(); bone.parent.getWorldQuaternion(qPW);
+  const qBW = new THREE.Quaternion(); bone.getWorldQuaternion(qBW);
+  qBW.premultiply(dqW);
+  bone.quaternion.copy(qPW.invert().multiply(qBW));
+  hero.updateMatrixWorld(true);
+}
+
+// Bulletproof natural seated posture facing left nightstand (ZERO twisted/clipped/floating legs!)
+function poseEthanSeated({ headYaw = 0, headPitch = 0, spineLean = 0.04, breath = 0, leftReach = 0, blink = 0 } = {}) {
+  resetHeroBones();
+  hero.position.set(0, 0, 0);
+  // Facing left nightstand (-X / slight -Z toward phone at [-1.24, -2.12])
+  const yaw = -1.42;
+  hero.rotation.set(0, yaw, 0);
+  hero.updateMatrixWorld(true);
+
+  const fwd  = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
+  const up   = new THREE.Vector3(0, 1, 0);
+  const left = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
+
+  // Thighs straight forward sloping gently down onto mattress edge
+  aimBone("mixamorigLeftUpLeg",  "mixamorigLeftLeg",  fwd.clone().addScaledVector(left,  0.09).addScaledVector(up, -0.22));
+  aimBone("mixamorigRightUpLeg", "mixamorigRightLeg", fwd.clone().addScaledVector(left, -0.09).addScaledVector(up, -0.22));
+  // Shins hanging cleanly straight down beside the bed
+  aimBone("mixamorigLeftLeg",    "mixamorigLeftFoot",  new THREE.Vector3(0, -1, 0).addScaledVector(fwd, -0.04).addScaledVector(left,  0.03));
+  aimBone("mixamorigRightLeg",   "mixamorigRightFoot", new THREE.Vector3(0, -1, 0).addScaledVector(fwd, -0.04).addScaledVector(left, -0.03));
+  // Sneakers flat on the rug
+  aimBone("mixamorigLeftFoot",   "mixamorigLeftToeBase",  fwd.clone().addScaledVector(left,  0.06).addScaledVector(up, -0.05));
+  aimBone("mixamorigRightFoot",  "mixamorigRightToeBase", fwd.clone().addScaledVector(left, -0.06).addScaledVector(up, -0.05));
+
+  // Relaxed torso posture + subtle breathing expansion
+  const spDir = up.clone().addScaledVector(fwd, spineLean + breath * 0.012);
+  aimBone("mixamorigSpine1", "mixamorigNeck", spDir);
+
+  // Arms hanging comfortably along torso with hands relaxed right over thighs/knees
+  const armLFwd = 0.20 + leftReach * 0.28;
+  aimBone("mixamorigLeftArm",      "mixamorigLeftForeArm",  new THREE.Vector3(0,-0.96,0).addScaledVector(fwd, armLFwd).addScaledVector(left,  0.14));
+  aimBone("mixamorigRightArm",     "mixamorigRightForeArm", new THREE.Vector3(0,-0.96,0).addScaledVector(fwd, 0.18).addScaledVector(left, -0.14));
+  aimBone("mixamorigLeftForeArm",  "mixamorigLeftHand",     fwd.clone().multiplyScalar(0.76 + leftReach*0.18).addScaledVector(up, -0.52 + leftReach*0.16).addScaledVector(left, -0.22));
+  aimBone("mixamorigRightForeArm", "mixamorigRightHand",    fwd.clone().multiplyScalar(0.76).addScaledVector(up, -0.54).addScaledVector(left,  0.22));
+
+  // Natural head gaze aimed toward target yaw/pitch
+  const gazeDir = fwd.clone().applyAxisAngle(up, headYaw).addScaledVector(up, -headPitch + breath * 0.01);
+  aimBone("mixamorigNeck", "mixamorigHead", up.clone().addScaledVector(gazeDir, 0.16));
+  aimBone("mixamorigHead", "Bip01_MNose", gazeDir);
+
+  // Subtle realistic eyelid blink
+  if (blink > 0.01 && bones["Bip01_LEyeBlinkTop"]) {
+    bones["Bip01_LEyeBlinkTop"].position.y = restPose["Bip01_LEyeBlinkTop"].p.y - blink * 0.012;
+  }
+  if (blink > 0.01 && bones["Bip01_REyeBlinkTop"]) {
+    bones["Bip01_REyeBlinkTop"].position.y = restPose["Bip01_REyeBlinkTop"].p.y - blink * 0.012;
+  }
+
+  // Seat hips squarely on left mattress edge (x ≈ -0.60, hip y ≈ 0.625 -> knees cleanly over -0.78 edge, sneakers near floor!)
+  hero.updateMatrixWorld(true);
+  const hipW = new THREE.Vector3(); bones["mixamorigHips"].getWorldPosition(hipW);
+  hero.position.set(-0.56, 0.635 - hipW.y + breath * 0.004, -1.48);
+  hero.updateMatrixWorld(true);
+  // Subtle dynamic shadow anchor under seated thighs
+  aoHeroSeat.position.set(-0.62, 0.565, -1.48);
+}
+
+// SC-01 Holographic Dream Rings & Luminous Orbs
+const dreamFX = new THREE.Group();
+const dreamRings = [];
+for (let i=0;i<4;i++){
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.14+i*0.09,0.0055,12,64), new THREE.MeshBasicMaterial({color:i%2===0?0x38bdf8:0xfde68a,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+  ring.rotation.x = Math.PI/2; dreamFX.add(ring); dreamRings.push(ring);
+}
+const orbN = 46, orbPos = new Float32Array(orbN*3), orbData = [];
+for (let i=0;i<orbN;i++) orbData.push({ang:Math.random()*Math.PI*2, rad:0.06+Math.random()*0.34, spd:0.55+Math.random()*0.9});
+const orbGeo = new THREE.BufferGeometry(); orbGeo.setAttribute("position", new THREE.BufferAttribute(orbPos, 3));
+const orbMat = new THREE.PointsMaterial({ map: orbTex, size: 0.095, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+dreamFX.add(new THREE.Points(orbGeo, orbMat));
+const holoCone = new THREE.Mesh(new THREE.CylinderGeometry(0.48,0.075,1.42,32,1,true), new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+holoCone.position.set(-1.24, nsTopY+0.72, -2.12); dreamFX.add(holoCone);
+dreamFX.visible = false; bedroomGroup.add(dreamFX);
+
+function updateDreamFX(t, prog) {
+  const u = clamp01(prog);
+  dreamFX.visible = u > 0.01;
+  if (!dreamFX.visible) return;
+  dreamRings.forEach((r, i) => {
+    const cyc = (u*1.15 + i*0.25) % 1.0;
+    r.position.set(-1.24, nsTopY+0.05+cyc*1.22, -2.12);
+    r.scale.setScalar(0.55+cyc*1.45);
+    r.material.opacity = Math.sin(cyc*Math.PI)*0.68*Math.min(1,u*1.5);
+  });
+  const arr = orbGeo.attributes.position.array;
+  for (let i=0;i<orbN;i++){
+    const d=orbData[i], ang=d.ang+t*d.spd, lift=(u*0.9+(i/orbN))%1.0, rad=d.rad*(0.35+lift*1.15);
+    arr[i*3]=-1.24+Math.cos(ang)*rad; arr[i*3+1]=nsTopY+0.05+lift*1.32; arr[i*3+2]=-2.12+Math.sin(ang)*rad;
+  }
+  orbGeo.attributes.position.needsUpdate = true;
+  orbMat.opacity = 0.85 * Math.min(1,u*1.6);
+  holoCone.material.opacity = 0.075 * Math.min(1,u*1.4);
+}
+
+// SC-04 3D Memory Decay Bar + RAW MEMORY / AI REPLAY Slot Exchange
+const memFX = new THREE.Group();
+function makeLabelCard(title, sub, borderHex, bgHex, accentHex, w=0.56, h=0.36) {
+  const c = document.createElement("canvas"); c.width=512; c.height=Math.round(512*h/w);
+  const g = c.getContext("2d");
+  g.fillStyle = bgHex; g.beginPath(); g.roundRect(10,10,c.width-20,c.height-20,28); g.fill();
+  g.strokeStyle = borderHex; g.lineWidth = 8; g.beginPath(); g.roundRect(10,10,c.width-20,c.height-20,28); g.stroke();
+  g.fillStyle = accentHex; g.font = "800 28px 'Segoe UI', sans-serif"; g.textAlign = "center"; g.fillText(sub, c.width/2, 92);
+  g.fillStyle = "#f8fafc"; g.font = "800 56px 'Segoe UI', sans-serif"; g.fillText(title, c.width/2, 186);
+  const barW = c.width - 120;
+  g.fillStyle = "rgba(255,255,255,0.12)"; g.fillRect(60, c.height-82, barW, 14);
+  g.fillStyle = borderHex; g.fillRect(60, c.height-82, barW * (title.includes("AI") ? 0.92 : 0.34), 14);
+  const mat = new THREE.MeshBasicMaterial({ map: Object.assign(new THREE.CanvasTexture(c),{colorSpace:THREE.SRGBColorSpace}), transparent: true, opacity: 1.0, side: THREE.DoubleSide });
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+}
+const rawCard = makeLabelCard("RAW MEMORY", "FRAGILE · FADING", "#f59e0b", "rgba(38,24,10,0.88)", "#fde68a", 0.58, 0.34);
+const aiCard  = makeLabelCard("AI REPLAY", "SYNTHETIC · LOCKED", "#38bdf8", "rgba(8,28,48,0.92)", "#7dd3fc", 0.58, 0.34);
+const slotFrame = new THREE.LineSegments(
+  new THREE.EdgesGeometry(new THREE.BoxGeometry(0.64,0.40,0.03)),
+  new THREE.LineBasicMaterial({color:0x7dd3fc,transparent:true,opacity:0.65})
+);
+const lockRing = new THREE.Mesh(new THREE.TorusGeometry(0.36,0.008,12,64), new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0,blending:THREE.AdditiveBlending}));
+memFX.add(rawCard, aiCard, slotFrame, lockRing);
+memFX.position.set(-1.16, 1.18, -1.96);
+memFX.rotation.y = 0.25;
+memFX.visible = false;
+bedroomGroup.add(memFX);
+
+// Dissolving timeline bars for SC-04 Shot 1 ("Dreams evaporate within minutes")
+const decayGroup = new THREE.Group();
+const decayTiles = [];
+for (let i=0;i<6;i++){
+  const tile = new THREE.Mesh(new THREE.PlaneGeometry(0.16,0.22), new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:0.75,side:THREE.DoubleSide}));
+  tile.position.set(-1.62+i*0.21, 1.24, -2.02);
+  decayGroup.add(tile); decayTiles.push(tile);
+}
+const barLine = new THREE.Mesh(new THREE.PlaneGeometry(1.26,0.014), new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0.75}));
+barLine.position.set(-1.10, 1.07, -2.02);
+decayGroup.add(barLine);
+decayGroup.visible = false;
+bedroomGroup.add(decayGroup);
+
+// =====================================================================
+// ENV-02: SLEEK 3D NEUROIMAGING fMRI LAB (SC-02)
+// =====================================================================
+const labGroup = new THREE.Group();
+labGroup.visible = false;
+scene.add(labGroup);
+
+const labFloor = new THREE.Mesh(new THREE.PlaneGeometry(18,18), new THREE.MeshStandardMaterial({color:0x0b1322,roughness:0.32,metalness:0.65}));
+labFloor.rotation.x = -Math.PI/2; labGroup.add(labFloor);
+const labGrid = new THREE.GridHelper(16, 24, 0x1e4e79, 0x132238); labGrid.position.y = 0.005; labGroup.add(labGrid);
+
+// Sleek rotating fMRI gantry rings
+const gantryGroup = new THREE.Group(); gantryGroup.position.set(0, 1.55, 0); labGroup.add(gantryGroup);
+const ringOuter = new THREE.Mesh(new THREE.TorusGeometry(1.38,0.14,24,72), new THREE.MeshStandardMaterial({color:0x94a3b8,roughness:0.28,metalness:0.82}));
+const ringGlow  = new THREE.Mesh(new THREE.TorusGeometry(1.22,0.022,16,72), new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0.85}));
+const ringInner = new THREE.Mesh(new THREE.TorusGeometry(1.06,0.045,16,64), new THREE.MeshStandardMaterial({color:0x1e293b,roughness:0.4,metalness:0.7}));
+gantryGroup.add(ringOuter, ringGlow, ringInner);
+const scanPlane = new THREE.Mesh(new THREE.RingGeometry(0.12,1.18,48), new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0.14,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+scanPlane.rotation.x = Math.PI/2; gantryGroup.add(scanPlane);
+
+// Sculpted translucent 3D brain hemispheres + neural pulse clusters
+const brainGroup = new THREE.Group(); brainGroup.position.set(0, 1.55, 0); labGroup.add(brainGroup);
+const cortexMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, wireframe: true, transparent: true, opacity: 0.55 });
+const lobeL = new THREE.Mesh(new THREE.IcosahedronGeometry(0.52, 2), cortexMat); lobeL.scale.set(0.68,0.82,1.18); lobeL.position.x = -0.22;
+const lobeR = lobeL.clone(); lobeR.position.x = 0.22;
+const brainCore = new THREE.Mesh(new THREE.SphereGeometry(0.46,24,24), new THREE.MeshBasicMaterial({color:0x0ea5e9,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false}));
+brainCore.scale.set(1.05,0.82,1.22);
+brainGroup.add(lobeL, lobeR, brainCore);
+const nodeMeshes = [];
+for (let i=0;i<28;i++){
+  const n = new THREE.Mesh(new THREE.SphereGeometry(0.028,12,12), new THREE.MeshBasicMaterial({color:i%3===0?0xfde68a:0x7dd3fc}));
+  const a=Math.random()*Math.PI*2, p=(Math.random()-0.5)*1.4, r=0.35+Math.random()*0.22;
+  n.position.set(Math.cos(a)*r*0.85, Math.sin(p)*r*0.7, Math.sin(a)*r*1.05);
+  brainGroup.add(n); nodeMeshes.push(n);
+}
+
+// Orbiting decoded-category cards (HOUSE, FACE, CORRIDOR)
+function makeIconCard(label, drawFn, accent="#38bdf8") {
+  const c = document.createElement("canvas"); c.width=320; c.height=380;
+  const g = c.getContext("2d");
+  g.fillStyle="rgba(8,18,36,0.92)"; g.beginPath(); g.roundRect(8,8,304,364,24); g.fill();
+  g.strokeStyle=accent; g.lineWidth=6; g.beginPath(); g.roundRect(8,8,304,364,24); g.stroke();
+  drawFn(g);
+  g.fillStyle="#f8fafc"; g.font="800 32px 'Segoe UI', sans-serif"; g.textAlign="center"; g.fillText(label,160,322);
+  g.fillStyle=accent; g.font="700 18px 'Segoe UI', sans-serif"; g.fillText("DECODED CATEGORY",160,350);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.85), new THREE.MeshBasicMaterial({map:Object.assign(new THREE.CanvasTexture(c),{colorSpace:THREE.SRGBColorSpace}),transparent:true,side:THREE.DoubleSide}));
+  return m;
+}
+const cardHouse = makeIconCard("HOUSE", g=>{g.strokeStyle="#7dd3fc";g.lineWidth=10;g.beginPath();g.moveTo(80,165);g.lineTo(160,95);g.lineTo(240,165);g.stroke();g.strokeRect(102,165,116,95);g.strokeRect(142,205,36,55);});
+const cardFace  = makeIconCard("FACE", g=>{g.strokeStyle="#fde68a";g.lineWidth=9;g.beginPath();g.arc(160,165,72,0,Math.PI*2);g.stroke();g.fillStyle="#fde68a";g.beginPath();g.arc(135,148,10,0,Math.PI*2);g.arc(185,148,10,0,Math.PI*2);g.fill();g.beginPath();g.arc(160,175,32,0.2,Math.PI-0.2);g.stroke();}, "#fde68a");
+const cardCorr  = makeIconCard("CORRIDOR", g=>{g.strokeStyle="#7dd3fc";g.lineWidth=8;for(let k=0;k<4;k++){const s=k*18;g.strokeRect(72+s,88+s*0.9,176-s*2,176-s*1.8);}});
+const catCards = [cardHouse, cardFace, cardCorr];
+catCards.forEach((c,i)=>{ c.position.set(-2.1+i*2.1, 1.55, -0.45); labGroup.add(c); });
+
+// 3-Panel fMRI Reconstruction Showcase (SC-02 Shot 2)
+const reconGroup = new THREE.Group(); reconGroup.position.set(0, 1.55, -3.2); labGroup.add(reconGroup);
+function makeReconPanel(title, mode) {
+  const c = document.createElement("canvas"); c.width=420; c.height=500;
+  const g = c.getContext("2d");
+  g.fillStyle="rgba(8,16,32,0.95)"; g.beginPath(); g.roundRect(6,6,408,488,24); g.fill();
+  g.strokeStyle=mode==="ai"?"#38bdf8":mode==="vox"?"#f59e0b":"#94a3b8"; g.lineWidth=6; g.beginPath(); g.roundRect(6,6,408,488,24); g.stroke();
+  g.save(); g.beginPath(); g.roundRect(32,38,356,340,16); g.clip();
+  if (mode === "ref") {
+    const gr=g.createLinearGradient(0,38,0,378); gr.addColorStop(0,"#0f2440"); gr.addColorStop(1,"#38bdf8");
+    g.fillStyle=gr; g.fillRect(32,38,356,340);
+    g.fillStyle="#fde68a"; g.fillRect(184,142,52,110);
+    g.strokeStyle="#e0f2fe"; g.lineWidth=7; for(let k=0;k<4;k++){g.beginPath();g.arc(210,205,40+k*38,Math.PI,0);g.stroke();}
+  } else if (mode === "vox") {
+    g.fillStyle="#050b16"; g.fillRect(32,38,356,340);
+    for(let y=0;y<14;y++) for(let x=0;x<14;x++){
+      const v=Math.abs(Math.sin(x*0.7+y*0.4)*Math.cos(y*0.6-x*0.3));
+      g.fillStyle=`rgba(${v>0.55?245:56},${v>0.55?158:189},${v>0.55?11:248},${0.18+v*0.75})`;
+      g.fillRect(46+x*24,52+y*22,20,18);
+    }
+  } else {
+    const gr=g.createLinearGradient(0,38,0,378); gr.addColorStop(0,"#0a1a32"); gr.addColorStop(1,"#1e4b7a");
+    g.fillStyle=gr; g.fillRect(32,38,356,340);
+    const rg=g.createRadialGradient(210,198,8,210,198,130); rg.addColorStop(0,"rgba(253,230,138,0.88)"); rg.addColorStop(0.5,"rgba(56,189,248,0.45)"); rg.addColorStop(1,"rgba(56,189,248,0)");
+    g.fillStyle=rg; g.fillRect(32,38,356,340);
+    g.strokeStyle="rgba(186,230,253,0.55)"; g.lineWidth=14; for(let k=0;k<4;k++){g.beginPath();g.arc(210,210,46+k*36,Math.PI,0);g.stroke();}
+  }
+  g.restore();
+  g.fillStyle="#f8fafc"; g.font="800 30px 'Segoe UI', sans-serif"; g.textAlign="center"; g.fillText(title,210,432);
+  g.fillStyle="#94a3b8"; g.font="600 18px 'Segoe UI', sans-serif"; g.fillText(mode==="ref"?"SOURCE SCENE":mode==="vox"?"NOISY fMRI VOXELS":"BLURRY AI DECODE",210,464);
+  return new THREE.Mesh(new THREE.PlaneGeometry(1.15,1.38), new THREE.MeshBasicMaterial({map:Object.assign(new THREE.CanvasTexture(c),{colorSpace:THREE.SRGBColorSpace}),side:THREE.DoubleSide}));
+}
+const pRef = makeReconPanel("1. REFERENCE","ref"); pRef.position.x = -1.48;
+const pVox = makeReconPanel("2. BRAIN SCAN","vox"); pVox.position.x = 0.0;
+const pAI  = makeReconPanel("3. AI GUESS","ai"); pAI.position.x = 1.48;
+reconGroup.add(pRef, pVox, pAI);
+
+const labLight1 = new THREE.PointLight(0x38bdf8, 6.0, 12, 1.5); labLight1.position.set(0,3.2,2.5); labGroup.add(labLight1);
+const labLight2 = new THREE.PointLight(0xfde68a, 3.0, 10, 1.8); labLight2.position.set(2.5,2.2,-2.2); labGroup.add(labLight2);
+
+// =====================================================================
+// ENV-03: SURREAL 3D BENDING DREAM CORRIDOR + WIREFRAME FACE (SC-03)
+// =====================================================================
+const dreamGroup = new THREE.Group();
+dreamGroup.visible = false;
+scene.add(dreamGroup);
+
+const dFloor = new THREE.Mesh(new THREE.PlaneGeometry(14,48), new THREE.MeshStandardMaterial({color:0x060d1c,roughness:0.22,metalness:0.82}));
+dFloor.rotation.x = -Math.PI/2; dFloor.position.z = -14; dreamGroup.add(dFloor);
+const arches = [];
+for (let i=0;i<16;i++){
+  const aMat = new THREE.MeshBasicMaterial({color:i%3===0?0xfde68a:0x38bdf8,transparent:true,opacity:0.78});
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(2.35,0.036,12,64,Math.PI), aMat);
+  arch.position.set(0, 0.0, -i*2.2);
+  dreamGroup.add(arch); arches.push(arch);
+}
+// Floating static voxel planes lining corridor
+const voxBlocks = [];
+for (let i=0;i<36;i++){
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.32,0.32,0.06), new THREE.MeshBasicMaterial({color:i%4===0?0xfde68a:0x38bdf8,transparent:true,opacity:0.42,wireframe:i%2===0}));
+  m.position.set((i%2===0?-2.35:2.35), 0.7+((i*37)%18)*0.12, -2.0-i*0.85);
+  dreamGroup.add(m); voxBlocks.push(m);
+}
+// Translucent wireframe human head/bust at corridor focal point (AI "fill-in" geometry!)
+const bustGroup = new THREE.Group(); bustGroup.position.set(0, 1.48, -14.5); dreamGroup.add(bustGroup);
+const bustHead = new THREE.Mesh(new THREE.SphereGeometry(0.62,18,16), new THREE.MeshBasicMaterial({color:0x7dd3fc,wireframe:true,transparent:true,opacity:0.78}));
+bustHead.scale.set(0.84,1.12,0.94);
+const bustNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.30,0.48,14,4,true), new THREE.MeshBasicMaterial({color:0x38bdf8,wireframe:true,transparent:true,opacity:0.65}));
+bustNeck.position.y = -0.78;
+const bustShoulders = new THREE.Mesh(new THREE.SphereGeometry(0.88,16,10,0,Math.PI*2,0,Math.PI*0.5), new THREE.MeshBasicMaterial({color:0x38bdf8,wireframe:true,transparent:true,opacity:0.55}));
+bustShoulders.scale.set(1.18,0.45,0.58); bustShoulders.position.y = -1.25;
+const bustScan = new THREE.Mesh(new THREE.TorusGeometry(0.88,0.015,10,64), new THREE.MeshBasicMaterial({color:0xfde68a,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending}));
+bustScan.rotation.x = Math.PI/2;
+const bustGlow = new THREE.PointLight(0xf59e0b, 8.0, 14, 1.4); bustGlow.position.set(0, 0.2, -1.6);
+bustGroup.add(bustHead, bustNeck, bustShoulders, bustScan, bustGlow);
+
+// =====================================================================
+// HIGH-RETENTION WORD-HIGHLIGHTED SUBTITLES
+// =====================================================================
+const subLine = document.getElementById("sub-line");
+const hudTag = document.getElementById("hud-tag");
+const fadeDiv = document.getElementById("fade");
+const endCard = document.getElementById("end-card");
+
+function updateSubtitles(t) {
+  const ph = PHRASES.find(p => t >= p.start - 0.05 && t <= p.end + 0.06);
+  if (!ph) { subLine.style.opacity = "0"; return; }
+  subLine.style.opacity = "1";
+  subLine.style.transform = "translateY(0px)";
+  subLine.innerHTML = ph.words.map(w => {
+    const isActive = t >= w.start - 0.03 && t <= w.end + 0.06;
+    const isPast = t > w.end + 0.06;
+    const warm = w.hi && ["dream","dreams","last","night","raw","guess","yours","7:00"].includes(w.word.toLowerCase().replace(/[^a-z0-9:]/g,""));
+    const cls = ["w", isActive ? "active" : "", isPast ? "past" : "", w.hi ? "hi" : "", warm ? "warm" : ""].filter(Boolean).join(" ");
+    return `<span class="${cls}">${w.word}</span>`;
+  }).join(" ");
+}
+
+// =====================================================================
+// MASTER DIRECTOR TIMELINE: window.renderTime(t) -> FULL 76.085s FILM
+// =====================================================================
+let lastEnv = "";
+let frameIdx = 0;
+
+window.renderTime = function(t) {
+  frameIdx++;
+  updateSubtitles(t);
+  endCard.style.opacity = "0";
+
+  // Smooth crossfade-to-midnight dips right at environment switches
+  let fade = 0;
+  for (const cut of [SCENES["SC-02"].start_sec, SCENES["SC-03"].start_sec, SCENES["SC-04"].start_sec]) {
+    const d = Math.abs(t - cut);
+    if (d < 0.24) fade = Math.max(fade, 1 - d / 0.24);
+  }
+  // Smooth outro fade-out into deep midnight slate (final 3.2s hold!)
+  if (t > TOTAL_SEC - 3.35) {
+    const uEnd = clamp01((t - (TOTAL_SEC - 3.35)) / 2.2);
+    fade = Math.max(fade, easeIO(uEnd));
+    endCard.style.opacity = String(clamp01((t - (TOTAL_SEC - 2.95)) / 0.85) * (1 - clamp01((t - (TOTAL_SEC - 0.55)) / 0.5)));
+  }
+  fadeDiv.style.opacity = String(fade);
+
+  const breath = Math.sin(t * 2.05);
+  const blinkWave = (t % 4.3);
+  const blink = blinkWave > 4.08 ? Math.sin(((blinkWave - 4.08) / 0.22) * Math.PI) : 0;
+
+  let curEnv = "";
+  let forceShadow = false;
+
+  if (t < SCENES["SC-02"].start_sec) {
+    // ---------------------------------------------------------------
+    // SC-01: GOLDEN-HOUR 3D BEDROOM HOOK (0.0 -> 11.656s)
+    // ---------------------------------------------------------------
+    curEnv = "SC01";
+    bedroomGroup.visible = true; labGroup.visible = false; dreamGroup.visible = false;
+    memFX.visible = false; decayGroup.visible = false;
+    beamGroup.visible = true; dustMotes.visible = true;
+    scene.background = new THREE.Color(0x0d1626);
+    scene.fog = new THREE.FogExp2(0x0c1422, 0.042);
+    scene.environmentIntensity = 0.24;
+    hemi.intensity = 0.28; hemi.color.setHex(0x9bc4f2);
+    sun.intensity = 3.9; sun.color.setHex(0xffdfb0);
+    skyBounce.intensity = 0.42;
+    skyMat.color.setHex(0xffffff);
+    lampLight.intensity = 1.75;
+    updatePhoneScreen(t);
+    const wakeGlow = clamp01((t - 1.55) / 0.65);
+    phoneLight.intensity = 0.08 + 2.95 * wakeGlow * (0.94 + 0.06 * Math.sin(t * 4.5));
+    hudTag.style.display = t > 0.4 && t < 3.0 ? "block" : "none";
+    hudTag.textContent = "07:00 AM  ·  LAST NIGHT";
+
+    if (t < 3.85) {
+      const u = easeIO(t / 3.85);
+      const turn = easeIO((t - 1.50) / 1.15);
+      poseEthanSeated({ headYaw: lerpN(0.28, -0.18, turn), headPitch: lerpN(0.18, 0.22, turn), spineLean: lerpN(0.08, 0.05, u), breath, blink });
+      updateDreamFX(t, 0);
+      camera.fov = 40; camera.updateProjectionMatrix();
+      camera.position.set(lerpN(-2.28, -1.86, u), lerpN(1.36, 1.24, u), lerpN(0.32, -0.26, u));
+      camera.lookAt(lerpN(-0.80, -0.94, u), lerpN(0.95, 0.90, u), lerpN(-1.60, -1.78, u));
+      forceShadow = (frameIdx % 3 === 0);
+    } else if (t < 6.65) {
+      const u = easeIO((t - 3.85) / 2.80);
+      poseEthanSeated({ headYaw: -0.22, headPitch: lerpN(0.20, 0.26, u), spineLean: lerpN(0.06, 0.12, u), breath, leftReach: lerpN(0.0, 0.20, u), blink });
+      updateDreamFX(t, 0);
+      camera.fov = 40; camera.updateProjectionMatrix();
+      camera.position.set(lerpN(-2.12, -1.86, u), lerpN(1.28, 1.20, u), lerpN(-0.34, -0.68, u));
+      camera.lookAt(lerpN(-0.84, -0.94, u), lerpN(1.08, 1.00, u), lerpN(-1.66, -1.78, u));
+      forceShadow = (frameIdx % 3 === 0);
+    } else if (t < 9.20) {
+      const u = easeIO((t - 6.65) / 2.55);
+      poseEthanSeated({ headYaw: -0.22, headPitch: 0.28, spineLean: 0.12, breath, leftReach: 0.20, blink });
+      updateDreamFX(t, 0);
+      camera.fov = 33; camera.updateProjectionMatrix();
+      camera.position.set(lerpN(-1.02, -1.20, u), lerpN(0.86, 0.79, u), lerpN(-1.72, -1.88, u));
+      camera.lookAt(-1.29, nsTopY + 0.015, -2.14);
+      forceShadow = false;
+    } else {
+      const u = easeIO((t - 9.20) / (SCENES["SC-02"].start_sec - 9.20));
+      poseEthanSeated({ headYaw: -0.16, headPitch: lerpN(0.22, -0.06, u), spineLean: lerpN(0.12, 0.02, u), breath, leftReach: lerpN(0.18, 0.05, u), blink });
+      updateDreamFX(t, u);
+      phoneLight.intensity = 2.9 + 0.9 * u;
+      scene.fog = new THREE.FogExp2(0x07101f, lerpN(0.045, 0.072, u));
+      camera.fov = 42; camera.updateProjectionMatrix();
+      camera.position.set(lerpN(-1.72, -2.18, u), lerpN(1.12, 1.50, u), lerpN(-0.82, 0.20, u));
+      camera.lookAt(lerpN(-1.08, -0.94, u), lerpN(0.86, 1.00, u), -1.88);
+      forceShadow = (frameIdx % 4 === 0);
+    }
+
+  } else if (t < SCENES["SC-03"].start_sec) {
+    // ---------------------------------------------------------------
+    // SC-02: 3D NEUROIMAGING fMRI LAB (11.656 -> 29.495s)
+    // ---------------------------------------------------------------
+    curEnv = "SC02";
+    bedroomGroup.visible = false; labGroup.visible = true; dreamGroup.visible = false;
+    scene.background = new THREE.Color(0x070f1e);
+    scene.fog = new THREE.FogExp2(0x070f1e, 0.055);
+    scene.environmentIntensity = 0.35;
+    hemi.intensity = 0.45; sun.intensity = 0.8; skyBounce.intensity = 0.6;
+    const lt = t - SCENES["SC-02"].start_sec;
+    hudTag.style.display = "block";
+    hudTag.textContent = lt < 8.7 ? "REAL SCIENCE  ·  fMRI SLEEP DECODING" : "SIGNAL  →  RECONSTRUCTION";
+
+    gantryGroup.rotation.z = lt * 0.28;
+    scanPlane.position.z = Math.sin(lt * 1.4) * 0.65;
+    brainGroup.rotation.y = lt * 0.42;
+    nodeMeshes.forEach((n, i) => {
+      const s = 0.75 + 0.55 * Math.abs(Math.sin(lt * 3.2 + i * 0.7));
+      n.scale.setScalar(s);
+    });
+    catCards.forEach((c, i) => {
+      const appear = clamp01((lt - (2.8 + i * 0.95)) / 0.55);
+      c.scale.setScalar(easeOut(appear));
+      c.position.y = 1.55 + Math.sin(lt * 1.6 + i * 1.2) * 0.08;
+      c.lookAt(camera.position);
+    });
+
+    if (lt < 8.75) {
+      gantryGroup.visible = true; brainGroup.visible = true; reconGroup.visible = false;
+      catCards.forEach(c => c.visible = true);
+      const u = easeIO(lt / 8.75);
+      camera.fov = 42; camera.updateProjectionMatrix();
+      camera.position.set(lerpN(-3.1, 2.5, u), lerpN(2.05, 1.72, u), lerpN(4.35, 3.85, u));
+      camera.lookAt(0, 1.52, -0.2);
+    } else {
+      gantryGroup.visible = false; brainGroup.visible = false; reconGroup.visible = true;
+      catCards.forEach(c => c.visible = false);
+      const u = easeIO((lt - 8.75) / (SCENES["SC-02"].duration_sec - 8.75));
+      camera.fov = 38; camera.updateProjectionMatrix();
+      camera.position.set(lerpN(-1.45, 1.45, u), 1.60, lerpN(1.65, 1.35, u));
+      camera.lookAt(lerpN(-0.55, 0.55, u), 1.55, -3.2);
+    }
+
+  } else if (t < SCENES["SC-04"].start_sec) {
+    // ---------------------------------------------------------------
+    // SC-03: SURREAL 3D BENDING DREAM CORRIDOR (29.495 -> 45.267s)
+    // ---------------------------------------------------------------
+    curEnv = "SC03";
+    bedroomGroup.visible = false; labGroup.visible = false; dreamGroup.visible = true;
+    scene.background = new THREE.Color(0x060b18);
+    scene.fog = new THREE.FogExp2(0x060b18, 0.058);
+    scene.environmentIntensity = 0.2;
+    hemi.intensity = 0.25; sun.intensity = 0.4; skyBounce.intensity = 0.4;
+    const lt = t - SCENES["SC-03"].start_sec;
+    const bendAmt = easeIO(clamp01((lt - 6.0) / 5.5));
+    hudTag.style.display = "block";
+    hudTag.textContent = lt < 7.0 ? "RECONSTRUCTED PLAYBACK" : "AI-FILLED GEOMETRY";
+
+    arches.forEach((a, i) => {
+      a.rotation.z = bendAmt * Math.sin(i * 0.42 + lt * 0.85) * 0.28;
+      a.position.x = bendAmt * Math.sin(i * 0.35 + lt * 0.6) * 0.42;
+    });
+    voxBlocks.forEach((v, i) => {
+      v.rotation.y = lt * 0.8 + i;
+      v.material.opacity = 0.16 + 0.38 * Math.abs(Math.sin(lt * 2.1 + i * 0.7));
+    });
+    bustGroup.visible = lt > 4.2;
+    bustGroup.rotation.y = Math.sin(lt * 0.65) * 0.38;
+    bustScan.position.y = Math.sin(lt * 1.9) * 0.75;
+    camera.fov = 46; camera.updateProjectionMatrix();
+    const u = easeIO(lt / SCENES["SC-03"].duration_sec);
+    camera.position.set(Math.sin(lt * 0.45) * 0.28, lerpN(1.38, 1.54, u), lerpN(1.8, -10.2, u));
+    camera.lookAt(Math.sin(lt * 0.35) * 0.18 * bendAmt, 1.44, lerpN(-10.0, -14.5, u));
+
+  } else if (t < SCENES["SC-05"].start_sec) {
+    // ---------------------------------------------------------------
+    // SC-04: TWILIGHT BEDROOM MEMORY REWRITE (45.267 -> 61.345s)
+    // ---------------------------------------------------------------
+    curEnv = "SC04";
+    bedroomGroup.visible = true; labGroup.visible = false; dreamGroup.visible = false;
+    beamGroup.visible = false; dustMotes.visible = false; dreamFX.visible = false;
+    scene.background = new THREE.Color(0x070d1a);
+    scene.fog = new THREE.FogExp2(0x070d1a, 0.052);
+    scene.environmentIntensity = 0.14;
+    hemi.intensity = 0.22; hemi.color.setHex(0x60a5fa);
+    sun.intensity = 0.55; sun.color.setHex(0x93c5fd);
+    skyMat.color.setHex(0x1f365c);
+    lampLight.intensity = 0.95;
+    updatePhoneScreen(t, 1.0);
+    phoneLight.intensity = 2.6 + 0.35 * Math.sin(t * 2.5);
+    const lt = t - SCENES["SC-04"].start_sec;
+    hudTag.style.display = "block";
+    hudTag.textContent = lt < 6.2 ? "FRAGILE RECALL  ·  0 → 10 MIN" : "MEMORY RECONSOLIDATION";
+
+    poseEthanSeated({ headYaw: -0.18, headPitch: 0.16, spineLean: 0.06, breath, blink });
+    forceShadow = (frameIdx % 6 === 0);
+
+    if (lt < 6.25) {
+      decayGroup.visible = true; memFX.visible = false;
+      decayTiles.forEach((tile, i) => {
+        const fadeOut = clamp01((lt - (1.2 + i * 0.72)) / 0.85);
+        tile.material.opacity = 0.85 * (1 - fadeOut * 0.88);
+        tile.position.y = 1.24 + fadeOut * 0.12;
+      });
+      const u = easeIO(lt / 6.25);
+      camera.fov = 40; camera.updateProjectionMatrix();
+      camera.position.set(lerpN(-2.22, -1.92, u), lerpN(1.32, 1.26, u), lerpN(0.18, -0.35, u));
+      camera.lookAt(-0.98, 1.04, -1.82);
+    } else {
+      decayGroup.visible = false; memFX.visible = true;
+      const u = easeIO((lt - 6.25) / (SCENES["SC-04"].duration_sec - 6.25));
+      const swap = easeIO(clamp01((lt - 10.6) / 1.45));
+      rawCard.position.set(lerpN(-0.34, -0.92, swap), 0.0, lerpN(0.02, -0.18, swap));
+      rawCard.material.opacity = 1.0 - swap * 0.9;
+      aiCard.position.set(lerpN(0.54, 0.0, swap), 0.0, lerpN(0.18, 0.02, swap));
+      aiCard.material.opacity = clamp01(0.45 + swap * 0.55);
+      const lockPulse = clamp01((lt - 12.1) / 0.85);
+      lockRing.scale.setScalar(1.0 + lockPulse * 0.85);
+      lockRing.material.opacity = Math.sin(lockPulse * Math.PI) * 0.85;
+      camera.fov = 38; camera.updateProjectionMatrix();
+      camera.position.set(lerpN(-1.95, -1.78, u), lerpN(1.28, 1.22, u), lerpN(-0.38, -0.62, u));
+      camera.lookAt(-1.14, 1.16, -1.94);
+    }
+
+  } else {
+    // ---------------------------------------------------------------
+    // SC-05: MIDNIGHT BEDROOM TWIST & OUTRO (61.345 -> 76.085s)
+    // ---------------------------------------------------------------
+    curEnv = "SC05";
+    bedroomGroup.visible = true; labGroup.visible = false; dreamGroup.visible = false;
+    beamGroup.visible = false; dustMotes.visible = false; dreamFX.visible = false;
+    memFX.visible = false; decayGroup.visible = false;
+    scene.background = new THREE.Color(0x050a14);
+    scene.fog = new THREE.FogExp2(0x050a14, 0.068);
+    scene.environmentIntensity = 0.09;
+    hemi.intensity = 0.14; hemi.color.setHex(0x3b82f6);
+    sun.intensity = 0.25; sun.color.setHex(0x60a5fa);
+    skyMat.color.setHex(0x0d1930);
+    lampLight.intensity = 0.35;
+    updatePhoneScreen(t, 1.0);
+    phoneLight.intensity = 3.1 + 0.35 * Math.sin(t * 2.2);
+    const lt = t - SCENES["SC-05"].start_sec;
+    hudTag.style.display = "none";
+
+    poseEthanSeated({ headYaw: lerpN(-0.14, -0.24, clamp01(lt/5.0)), headPitch: lerpN(0.18, 0.12, clamp01(lt/6.0)), spineLean: 0.05, breath, blink });
+    forceShadow = (frameIdx % 6 === 0);
+
+    if (lt < 6.8) {
+      const u = easeIO(lt / 6.8);
+      camera.fov = 38; camera.updateProjectionMatrix();
+      // Intimate tight portrait 3/4 of Ethan's realistic face in cool cyan phone light with clean headroom!
+      camera.position.set(lerpN(-1.54, -1.36, u), lerpN(1.30, 1.28, u), lerpN(-0.76, -0.92, u));
+      camera.lookAt(-0.62, 1.24, -1.48);
+    } else {
+      const u = easeIO((lt - 6.8) / (SCENES["SC-05"].duration_sec - 6.8));
+      camera.fov = 42; camera.updateProjectionMatrix();
+      // Slow majestic crane pull-back silhouette beside glowing phone
+      camera.position.set(lerpN(-1.82, -2.55, u), lerpN(1.24, 1.66, u), lerpN(-0.35, 0.92, u));
+      camera.lookAt(-0.88, 0.92, -1.68);
+    }
+  }
+
+  if (curEnv !== lastEnv || forceShadow) {
+    renderer.shadowMap.needsUpdate = true;
+    lastEnv = curEnv;
+  }
+  renderer.render(scene, camera);
+};
+
+// Expose quick storyboard preview capture points spanning ALL 5 scenes
+window.BOARD_TIMES = [
+  ["01_SC01_morning_realistic_ethan.png", 2.2],
+  ["02_SC01_reaction_phone.png", 5.4],
+  ["03_SC01_phone_macro.png", 8.0],
+  ["04_SC01_holo_reveal.png", 10.6],
+  ["05_SC02_fmri_lab.png", 16.5],
+  ["06_SC02_recon_panels.png", 25.0],
+  ["07_SC03_dream_corridor.png", 33.5],
+  ["08_SC03_wireframe_face.png", 41.2],
+  ["09_SC04_memory_decay.png", 48.2],
+  ["10_SC04_memory_swap.png", 57.6],
+  ["11_SC05_midnight_closeup.png", 64.8],
+  ["12_SC05_outro_silhouette.png", 71.2],
+];
+
+window.renderTime(2.2);
+window.__MOVIE_READY = true;
+</script>
+</body>
+</html>

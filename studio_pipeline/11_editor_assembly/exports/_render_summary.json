@@ -1,0 +1,201 @@
+{
+  "total_sec": 68.966,
+  "scenes": [
+    {
+      "scene_id": "SC-01",
+      "file": "c:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\11_editor_assembly\\exports\\SC-01_hook.mp4",
+      "duration_sec": 10.592
+    },
+    {
+      "scene_id": "SC-02",
+      "file": "c:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\11_editor_assembly\\exports\\SC-02_real_science.mp4",
+      "duration_sec": 15.695
+    },
+    {
+      "scene_id": "SC-03",
+      "file": "c:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\11_editor_assembly\\exports\\SC-03_dream_replay.mp4",
+      "duration_sec": 15.165
+    },
+    {
+      "scene_id": "SC-04",
+      "file": "c:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\11_editor_assembly\\exports\\SC-04_memory_rewrite.mp4",
+      "duration_sec": 16.519
+    },
+    {
+      "scene_id": "SC-05",
+      "file": "c:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\11_editor_assembly\\exports\\SC-05_outro_twist.mp4",
+      "duration_sec": 10.995
+    }
+  ],
+  "master": "c:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\11_editor_assembly\\exports\\PRJ-001_master.mp4",
+  "shots": [
+    {
+      "shot_id": "SH-01-01",
+      "scene_id": "SC-01",
+      "start_sec": 0.0,
+      "end_sec": 5.65,
+      "duration_sec": 5.65,
+      "move": "push_in",
+      "overlay_top": "07:00  \u00b7  LAST NIGHT",
+      "overlay_center": null
+    },
+    {
+      "shot_id": "SH-01-02",
+      "scene_id": "SC-01",
+      "start_sec": 5.65,
+      "end_sec": 10.592,
+      "duration_sec": 4.942,
+      "move": "push_in_soft",
+      "overlay_top": null,
+      "overlay_center": "14:02 DREAM REPLAY"
+    },
+    {
+      "shot_id": "SH-02-01",
+      "scene_id": "SC-02",
+      "start_sec": 10.592,
+      "end_sec": 18.892,
+      "duration_sec": 8.3,
+      "move": "push_in",
+      "overlay_top": "fMRI SLEEP DECODING",
+      "overlay_center": null
+    },
+    {
+      "shot_id": "SH-02-02",
+      "scene_id": "SC-02",
+      "start_sec": 18.892,
+      "end_sec": 26.287,
+      "duration_sec": 7.395,
+      "move": "pan_down",
+      "overlay_top": "SIGNAL  \u2192  RECONSTRUCTION",
+      "overlay_center": null
+    },
+    {
+      "shot_id": "SH-03-01",
+      "scene_id": "SC-03",
+      "start_sec": 26.287,
+      "end_sec": 33.537,
+      "duration_sec": 7.25,
+      "move": "push_in",
+      "overlay_top": "NOISY ESTIMATES",
+      "overlay_center": null
+    },
+    {
+      "shot_id": "SH-03-02",
+      "scene_id": "SC-03",
+      "start_sec": 33.537,
+      "end_sec": 41.452,
+      "duration_sec": 7.915,
+      "move": "push_in_soft",
+      "overlay_top": "AI-FILLED GEOMETRY",
+      "overlay_center": null
+    },
+    {
+      "shot_id": "SH-04-01",
+      "scene_id": "SC-04",
+      "start_sec": 41.452,
+      "end_sec": 49.202,
+      "duration_sec": 7.75,
+      "move": "pan_up",
+      "overlay_top": "FRAGILE RECALL",
+      "overlay_center": null
+    },
+    {
+      "shot_id": "SH-04-02",
+      "scene_id": "SC-04",
+      "start_sec": 49.202,
+      "end_sec": 57.971,
+      "duration_sec": 8.769,
+      "move": "push_in_soft",
+      "overlay_top": "MEMORY RECONSOLIDATION",
+      "overlay_center": null
+    },
+    {
+      "shot_id": "SH-05-01",
+      "scene_id": "SC-05",
+      "start_sec": 57.971,
+      "end_sec": 62.321,
+      "duration_sec": 4.35,
+      "move": "push_in",
+      "overlay_top": null,
+      "overlay_center": null
+    },
+    {
+      "shot_id": "SH-05-02",
+      "scene_id": "SC-05",
+      "start_sec": 62.321,
+      "end_sec": 68.966,
+      "duration_sec": 6.645,
+      "move": "pull_out",
+      "overlay_top": null,
+      "overlay_center": "Which version came from you?"
+    }
+  ],
+  "sfx_events": [
+    {
+      "asset_id": "HUD-WAKE-TICK-001",
+      "start_sec": 0.35,
+      "gain_db": -14.0,
+      "note": "SC-01 phone wake tick"
+    },
+    {
+      "asset_id": "HUD-WAKE-TICK-001",
+      "start_sec": 5.75,
+      "gain_db": -16.0,
+      "note": "SC-01 play hover tick"
+    },
+    {
+      "asset_id": "TRANS-SWEEP-001",
+      "start_sec": 10.242,
+      "gain_db": -16.0,
+      "note": "SC-01->SC-02 scale shift"
+    },
+    {
+      "asset_id": "HUD-SCAN-TICK-001",
+      "start_sec": 13.792,
+      "gain_db": -17.0,
+      "note": "SC-02 fMRI icon 1"
+    },
+    {
+      "asset_id": "HUD-SCAN-TICK-001",
+      "start_sec": 14.692,
+      "gain_db": -18.0,
+      "note": "SC-02 fMRI icon 2"
+    },
+    {
+      "asset_id": "HUD-SCAN-TICK-001",
+      "start_sec": 15.642,
+      "gain_db": -18.0,
+      "note": "SC-02 fMRI icon 3"
+    },
+    {
+      "asset_id": "TRANS-SWEEP-001",
+      "start_sec": 25.987,
+      "gain_db": -16.5,
+      "note": "SC-02->SC-03 dream shift"
+    },
+    {
+      "asset_id": "SFX-DREAM-SHIMMER-001",
+      "start_sec": 33.187,
+      "gain_db": -14.0,
+      "note": "SC-03 AI face resolve"
+    },
+    {
+      "asset_id": "TRANS-SWEEP-001",
+      "start_sec": 41.152,
+      "gain_db": -18.0,
+      "note": "SC-03->SC-04 bedroom return"
+    },
+    {
+      "asset_id": "FOLEY-LOCK-001",
+      "start_sec": 53.552,
+      "gain_db": -13.0,
+      "note": "SC-04 AI card overwrite lock"
+    },
+    {
+      "asset_id": "HUD-WAKE-TICK-001",
+      "start_sec": 59.021,
+      "gain_db": -19.0,
+      "note": "SC-05 quiet tap cue"
+    }
+  ]
+}

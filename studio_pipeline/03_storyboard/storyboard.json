@@ -1,0 +1,415 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-001",
+  "config_ref": "00_orchestrator/master_config.json",
+  "style_guide_ref": "00_orchestrator/global_style_guide.md",
+  "script_ref": "01_script/script.md",
+  "character_sheet_ref": "02_character_design/character_sheet.json",
+  "fps": 30,
+  "aspect_ratio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "target_duration_sec": 68.966,
+  "shots": [
+    {
+      "shot_id": "SH-01-01",
+      "scene_id": "SC-01",
+      "order": 1,
+      "start_sec": 0.0,
+      "end_sec": 5.65,
+      "duration_sec": 5.65,
+      "shot_type": "medium_wide",
+      "camera_move": "slow_push_in",
+      "lens_mm": 35,
+      "screen_direction": "static_center",
+      "environment_tag": "dawn_bedroom",
+      "emotion_beat": "sleepy_surprise",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (5.65s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Nolan wakes at 7am as cyan smartphone light bounces off his sleep shirt beside amber bedside lamp.",
+      "on_screen_text": "07:00  \u00b7  LAST NIGHT",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "vo_ids": [
+        "VO-01-01"
+      ],
+      "sfx_ids": [
+        "AMB-BEDROOM-001",
+        "HUD-WAKE-TICK-001"
+      ],
+      "transition_in": "fade_in",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Nolan, late-20s man in 2D editorial vector style, warm matte skin (#E8B89A), short dark charcoal neatly tousled hair with side part (#1E293B), subtle jawline stubble, calm dark eyes, wearing a matte slate crew-neck cotton sleep shirt (#334155) with pale cream collar trim (#F1F5F9), holding an unbranded sleek dark smartphone glowing soft cyan (#38BDF8). Minimalist modern apartment bedroom at 7am dawn, flat matte slate-blue walls (#0F172A/#1E293B), low dark wood platform bed with navy quilt, small bedside lamp casting soft warm amber cone (#F59E0B), tall window with horizontal blinds letting in cool dawn strips, uncluttered center. Nolan wakes at 7am as cyan smartphone light bounces off his sleep shirt beside amber bedside lamp.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-01-01.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-01-02",
+      "scene_id": "SC-01",
+      "order": 2,
+      "start_sec": 5.65,
+      "end_sec": 10.592,
+      "duration_sec": 4.942,
+      "shot_type": "over_shoulder_closeup",
+      "camera_move": "slow_push_in",
+      "lens_mm": 50,
+      "screen_direction": "center",
+      "environment_tag": "dawn_bedroom",
+      "emotion_beat": "curious_unease",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (4.94s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Close-up of Nolan holding unbranded phone displaying dream archway thumbnail, waveform, and play button.",
+      "on_screen_text": "14:02 DREAM REPLAY",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "vo_ids": [
+        "VO-01-02"
+      ],
+      "sfx_ids": [
+        "AMB-BEDROOM-001",
+        "HUD-WAKE-TICK-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Nolan, late-20s man in 2D editorial vector style, warm matte skin (#E8B89A), short dark charcoal neatly tousled hair with side part (#1E293B), subtle jawline stubble, calm dark eyes, wearing a matte slate crew-neck cotton sleep shirt (#334155) with pale cream collar trim (#F1F5F9), holding an unbranded sleek dark smartphone glowing soft cyan (#38BDF8). Minimalist modern apartment bedroom at 7am dawn, flat matte slate-blue walls (#0F172A/#1E293B), low dark wood platform bed with navy quilt, small bedside lamp casting soft warm amber cone (#F59E0B), tall window with horizontal blinds letting in cool dawn strips, uncluttered center. Close-up of Nolan holding unbranded phone displaying dream archway thumbnail, waveform, and play button.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-01-02.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-02-01",
+      "scene_id": "SC-02",
+      "order": 3,
+      "start_sec": 10.592,
+      "end_sec": 18.892,
+      "duration_sec": 8.3,
+      "shot_type": "centered_diagram",
+      "camera_move": "slow_push_in",
+      "lens_mm": 35,
+      "screen_direction": "center",
+      "environment_tag": "neuroimaging_lab",
+      "emotion_beat": "clinical_curiosity",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (8.30s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Editorial cutaway of sleeping human brain inside fMRI gantry mapping signals to house, face, and doorway icons.",
+      "on_screen_text": "fMRI SLEEP DECODING",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-02"
+      ],
+      "vo_ids": [
+        "VO-02-01"
+      ],
+      "sfx_ids": [
+        "AMB-LAB-001",
+        "TRANS-SWEEP-001",
+        "HUD-SCAN-TICK-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Minimalist editorial neuroimaging laboratory, sleek circular white-slate fMRI scanner gantry centered in dark slate room (#0F172A/#1E293B), subtle glowing cyan scanning ring (#38BDF8), floating clean graphic brain-wave lines with zero text, flat vector-like matte aesthetic. Editorial cutaway of sleeping human brain inside fMRI gantry mapping signals to house, face, and doorway icons.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-02-01.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-02-02",
+      "scene_id": "SC-02",
+      "order": 4,
+      "start_sec": 18.892,
+      "end_sec": 26.287,
+      "duration_sec": 7.395,
+      "shot_type": "diagram_stack",
+      "camera_move": "vertical_pan_down",
+      "lens_mm": 35,
+      "screen_direction": "center",
+      "environment_tag": "neuroimaging_lab",
+      "emotion_beat": "analytical_clarity",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (7.39s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "3-stage vertical editorial progression: doorway reference -> noisy neural grid -> hazy reconstructed archway.",
+      "on_screen_text": "SIGNAL  \u2192  RECONSTRUCTION",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-02"
+      ],
+      "vo_ids": [
+        "VO-02-02"
+      ],
+      "sfx_ids": [
+        "AMB-LAB-001",
+        "HUD-SCAN-TICK-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Minimalist editorial neuroimaging laboratory, sleek circular white-slate fMRI scanner gantry centered in dark slate room (#0F172A/#1E293B), subtle glowing cyan scanning ring (#38BDF8), floating clean graphic brain-wave lines with zero text, flat vector-like matte aesthetic. 3-stage vertical editorial progression: doorway reference -> noisy neural grid -> hazy reconstructed archway.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-02-02.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-03-01",
+      "scene_id": "SC-03",
+      "order": 5,
+      "start_sec": 26.287,
+      "end_sec": 33.537,
+      "duration_sec": 7.25,
+      "shot_type": "conceptual_wide",
+      "camera_move": "slow_push_in",
+      "lens_mm": 35,
+      "screen_direction": "center",
+      "environment_tag": "dream_corridor",
+      "emotion_beat": "uncanny_wonder",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (7.25s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Floating phone frame reveals impossible curving dream corridor breaking into drifting mosaic pixels.",
+      "on_screen_text": "NOISY ESTIMATES",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-03"
+      ],
+      "vo_ids": [
+        "VO-03-01"
+      ],
+      "sfx_ids": [
+        "AMB-DREAM-001",
+        "TRANS-SWEEP-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Surreal minimalist geometric dream corridor curving upward into midnight slate void (#0F172A), repeated slate archways lit softly by cool cyan (#38BDF8) and distant warm amber (#F59E0B) doorway glow, floating translucent square pixel fragments representing reconstructed memory, clean 2D editorial vector art. Floating phone frame reveals impossible curving dream corridor breaking into drifting mosaic pixels.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-03-01.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-03-02",
+      "scene_id": "SC-03",
+      "order": 6,
+      "start_sec": 33.537,
+      "end_sec": 41.452,
+      "duration_sec": 7.915,
+      "shot_type": "conceptual_closeup",
+      "camera_move": "slow_push_in",
+      "lens_mm": 50,
+      "screen_direction": "center",
+      "environment_tag": "dream_corridor",
+      "emotion_beat": "eerie_restraint",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (7.92s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Translucent cyan biometric wireframe head mesh emerging inside curving archways with amber memory fragments.",
+      "on_screen_text": "AI-FILLED GEOMETRY",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-03"
+      ],
+      "vo_ids": [
+        "VO-03-02"
+      ],
+      "sfx_ids": [
+        "AMB-DREAM-001",
+        "SFX-DREAM-SHIMMER-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Surreal minimalist geometric dream corridor curving upward into midnight slate void (#0F172A), repeated slate archways lit softly by cool cyan (#38BDF8) and distant warm amber (#F59E0B) doorway glow, floating translucent square pixel fragments representing reconstructed memory, clean 2D editorial vector art. Translucent cyan biometric wireframe head mesh emerging inside curving archways with amber memory fragments.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-03-02.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-04-01",
+      "scene_id": "SC-04",
+      "order": 7,
+      "start_sec": 41.452,
+      "end_sec": 49.202,
+      "duration_sec": 7.75,
+      "shot_type": "medium",
+      "camera_move": "vertical_pan_up",
+      "lens_mm": 35,
+      "screen_direction": "center",
+      "environment_tag": "dawn_bedroom",
+      "emotion_beat": "fragile_reflection",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (7.75s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Nolan sits on bed as translucent amber/cyan dream tiles float upward and dissolve into dotted cloud outlines.",
+      "on_screen_text": "FRAGILE RECALL",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "vo_ids": [
+        "VO-04-01"
+      ],
+      "sfx_ids": [
+        "AMB-BEDROOM-001",
+        "TRANS-SWEEP-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Nolan, late-20s man in 2D editorial vector style, warm matte skin (#E8B89A), short dark charcoal neatly tousled hair with side part (#1E293B), subtle jawline stubble, calm dark eyes, wearing a matte slate crew-neck cotton sleep shirt (#334155) with pale cream collar trim (#F1F5F9), holding an unbranded sleek dark smartphone glowing soft cyan (#38BDF8). Minimalist modern apartment bedroom at 7am dawn, flat matte slate-blue walls (#0F172A/#1E293B), low dark wood platform bed with navy quilt, small bedside lamp casting soft warm amber cone (#F59E0B), tall window with horizontal blinds letting in cool dawn strips, uncluttered center. Nolan sits on bed as translucent amber/cyan dream tiles float upward and dissolve into dotted cloud outlines.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-04-01.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-04-02",
+      "scene_id": "SC-04",
+      "order": 8,
+      "start_sec": 49.202,
+      "end_sec": 57.971,
+      "duration_sec": 8.769,
+      "shot_type": "diagram_closeup",
+      "camera_move": "slow_push_in",
+      "lens_mm": 35,
+      "screen_direction": "left_to_right",
+      "environment_tag": "dawn_bedroom",
+      "emotion_beat": "clinical_reveal",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (8.77s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Amber dream card dissolves left as coral-bordered cyan AI hallway card slides into central memory slot.",
+      "on_screen_text": "MEMORY RECONSOLIDATION",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "vo_ids": [
+        "VO-04-02"
+      ],
+      "sfx_ids": [
+        "AMB-BEDROOM-001",
+        "FOLEY-LOCK-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Minimalist modern apartment bedroom at 7am dawn, flat matte slate-blue walls (#0F172A/#1E293B), low dark wood platform bed with navy quilt, small bedside lamp casting soft warm amber cone (#F59E0B), tall window with horizontal blinds letting in cool dawn strips, uncluttered center. Amber dream card dissolves left as coral-bordered cyan AI hallway card slides into central memory slot.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-04-02.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-05-01",
+      "scene_id": "SC-05",
+      "order": 9,
+      "start_sec": 57.971,
+      "end_sec": 62.321,
+      "duration_sec": 4.35,
+      "shot_type": "tight_closeup",
+      "camera_move": "slow_push_in",
+      "lens_mm": 65,
+      "screen_direction": "center",
+      "environment_tag": "dawn_bedroom",
+      "emotion_beat": "quiet_unease",
+      "pacing_reason": "Matched cleanly to measured deep male VO cadence (4.35s) for calm editorial breathing room",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Canonical Nolan close-up bathed in cool cyan smartphone bounce glow against hushed midnight slate.",
+      "on_screen_text": "",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "vo_ids": [
+        "VO-05-01"
+      ],
+      "sfx_ids": [
+        "AMB-BEDROOM-001",
+        "HUD-WAKE-TICK-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "cut",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Nolan, late-20s man in 2D editorial vector style, warm matte skin (#E8B89A), short dark charcoal neatly tousled hair with side part (#1E293B), subtle jawline stubble, calm dark eyes, wearing a matte slate crew-neck cotton sleep shirt (#334155) with pale cream collar trim (#F1F5F9), holding an unbranded sleek dark smartphone glowing soft cyan (#38BDF8). Minimalist modern apartment bedroom at 7am dawn, flat matte slate-blue walls (#0F172A/#1E293B), low dark wood platform bed with navy quilt, small bedside lamp casting soft warm amber cone (#F59E0B), tall window with horizontal blinds letting in cool dawn strips, uncluttered center. Canonical Nolan close-up bathed in cool cyan smartphone bounce glow against hushed midnight slate.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-05-01.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-05-02",
+      "scene_id": "SC-05",
+      "order": 10,
+      "start_sec": 62.321,
+      "end_sec": 68.966,
+      "duration_sec": 6.645,
+      "shot_type": "wide_pullout",
+      "camera_move": "slow_pull_out",
+      "lens_mm": 28,
+      "screen_direction": "center",
+      "environment_tag": "dawn_bedroom",
+      "emotion_beat": "lingering_question",
+      "pacing_reason": "Deliberate closing hold including 3.2s smooth music-tapering outro fade",
+      "framing_notes": "Vertical 9:16 editorial composition with clean upper/lower UI margin clearance",
+      "lighting_notes": "Cool cyan #38BDF8 screen/telemetry bounce balanced with warm amber #F59E0B lamp rim",
+      "safe_frame_notes": "Top 12% (230px), bottom 20% (384px), right 15% (162px) kept clear of faces and text",
+      "visual_description": "Dimmed hushed bedroom pull-out as closing question fades over dark midnight slate negative space.",
+      "on_screen_text": "Which version came from you?",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "vo_ids": [
+        "VO-05-02"
+      ],
+      "sfx_ids": [
+        "AMB-BEDROOM-001"
+      ],
+      "transition_in": "cut",
+      "transition_out": "fade_out",
+      "generation_prompt": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette. Nolan, late-20s man in 2D editorial vector style, warm matte skin (#E8B89A), short dark charcoal neatly tousled hair with side part (#1E293B), subtle jawline stubble, calm dark eyes, wearing a matte slate crew-neck cotton sleep shirt (#334155) with pale cream collar trim (#F1F5F9), holding an unbranded sleek dark smartphone glowing soft cyan (#38BDF8). Minimalist modern apartment bedroom at 7am dawn, flat matte slate-blue walls (#0F172A/#1E293B), low dark wood platform bed with navy quilt, small bedside lamp casting soft warm amber cone (#F59E0B), tall window with horizontal blinds letting in cool dawn strips, uncluttered center. Dimmed hushed bedroom pull-out as closing question fades over dark midnight slate negative space.",
+      "negative_prompt": "photorealistic skin pores, anime eyes, gibberish text, trademarked phone logo, watermark",
+      "asset_ref": "09_video_generation/frames/SH-05-02.png",
+      "target_layer": "video_primary",
+      "status": "approved"
+    }
+  ],
+  "gate_3_status": {
+    "contiguous_timeline_and_runtime": "pass",
+    "shot_list_synced_1_to_1": "pass",
+    "retention_pacing_2_to_4s": "pass",
+    "character_anchors_verbatim": "pass",
+    "env_emotion_safe_zones_filled": "pass",
+    "downstream_links_and_prompts_clean": "pass"
+  }
+}

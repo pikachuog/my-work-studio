@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-001",
+  "title": "What If Your Phone Could Replay Your Dreams?",
+  "assembly_target": "ffmpeg_and_capcut_ready",
+  "ready_for_import": true,
+  "duration_sec": 68.966,
+  "resolution": "1080x1920",
+  "fps": 30,
+  "approved_assets": [
+    "assets_final/scenes/SC-01_hook.mp4",
+    "assets_final/scenes/SC-02_real_science.mp4",
+    "assets_final/scenes/SC-03_dream_replay.mp4",
+    "assets_final/scenes/SC-04_memory_rewrite.mp4",
+    "assets_final/scenes/SC-05_outro_twist.mp4",
+    "assets_final/PRJ-001_master.mp4",
+    "assets_final/CHR-01_turnaround.png",
+    "assets_final/CHR-01_expressions.png"
+  ],
+  "notes": "All 12 stages and consistency checkpoints CHK-01/02/03 passed QA Director sign-off."
+}

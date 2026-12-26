@@ -1,0 +1,1307 @@
+{
+  "total_sec": 76.085,
+  "scenes": [
+    {
+      "scene_id": "SC-01",
+      "start_sec": 0.0,
+      "end_sec": 11.656,
+      "duration_sec": 11.656
+    },
+    {
+      "scene_id": "SC-02",
+      "start_sec": 11.656,
+      "end_sec": 29.495,
+      "duration_sec": 17.839
+    },
+    {
+      "scene_id": "SC-03",
+      "start_sec": 29.495,
+      "end_sec": 45.267,
+      "duration_sec": 15.772
+    },
+    {
+      "scene_id": "SC-04",
+      "start_sec": 45.267,
+      "end_sec": 61.345,
+      "duration_sec": 16.078
+    },
+    {
+      "scene_id": "SC-05",
+      "start_sec": 61.345,
+      "end_sec": 76.085,
+      "duration_sec": 14.74
+    }
+  ],
+  "phrases": [
+    {
+      "vo_id": "VO-01-01",
+      "scene_id": "SC-01",
+      "start": 0.33,
+      "end": 1.35,
+      "words": [
+        {
+          "word": "Seven",
+          "start": 0.33,
+          "end": 0.806,
+          "hi": false
+        },
+        {
+          "word": "A.M.",
+          "start": 0.739,
+          "end": 1.31,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-01-01",
+      "scene_id": "SC-01",
+      "start": 1.801,
+      "end": 3.262,
+      "words": [
+        {
+          "word": "You",
+          "start": 1.801,
+          "end": 1.979,
+          "hi": false
+        },
+        {
+          "word": "haven't",
+          "start": 1.908,
+          "end": 2.252,
+          "hi": false
+        },
+        {
+          "word": "touched",
+          "start": 2.265,
+          "end": 2.597,
+          "hi": false
+        },
+        {
+          "word": "your",
+          "start": 2.609,
+          "end": 2.724,
+          "hi": false
+        },
+        {
+          "word": "phone",
+          "start": 2.737,
+          "end": 3.222,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-01-01",
+      "scene_id": "SC-01",
+      "start": 3.554,
+      "end": 4.992,
+      "words": [
+        {
+          "word": "yet",
+          "start": 3.554,
+          "end": 3.78,
+          "hi": false
+        },
+        {
+          "word": "it",
+          "start": 3.689,
+          "end": 3.795,
+          "hi": false
+        },
+        {
+          "word": "just",
+          "start": 3.809,
+          "end": 4.114,
+          "hi": false
+        },
+        {
+          "word": "finished",
+          "start": 4.128,
+          "end": 4.54,
+          "hi": false
+        },
+        {
+          "word": "saving",
+          "start": 4.553,
+          "end": 4.952,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-01-01",
+      "scene_id": "SC-01",
+      "start": 4.966,
+      "end": 6.462,
+      "words": [
+        {
+          "word": "a",
+          "start": 4.966,
+          "end": 5.046,
+          "hi": false
+        },
+        {
+          "word": "14-minute",
+          "start": 5.032,
+          "end": 5.763,
+          "hi": true
+        },
+        {
+          "word": "video",
+          "start": 5.777,
+          "end": 6.322,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-01-02",
+      "scene_id": "SC-01",
+      "start": 7.003,
+      "end": 7.883,
+      "words": [
+        {
+          "word": "File",
+          "start": 7.003,
+          "end": 7.477,
+          "hi": true
+        },
+        {
+          "word": "name",
+          "start": 7.396,
+          "end": 7.843,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-01-02",
+      "scene_id": "SC-01",
+      "start": 8.183,
+      "end": 8.989,
+      "words": [
+        {
+          "word": "Last",
+          "start": 8.183,
+          "end": 8.572,
+          "hi": true
+        },
+        {
+          "word": "Night",
+          "start": 8.505,
+          "end": 8.949,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-01-02",
+      "scene_id": "SC-01",
+      "start": 9.584,
+      "end": 11.253,
+      "words": [
+        {
+          "word": "It's",
+          "start": 9.584,
+          "end": 9.776,
+          "hi": false
+        },
+        {
+          "word": "a",
+          "start": 9.698,
+          "end": 9.778,
+          "hi": false
+        },
+        {
+          "word": "replay",
+          "start": 9.78,
+          "end": 10.343,
+          "hi": true
+        },
+        {
+          "word": "of",
+          "start": 10.357,
+          "end": 10.44,
+          "hi": false
+        },
+        {
+          "word": "your",
+          "start": 10.453,
+          "end": 10.591,
+          "hi": false
+        },
+        {
+          "word": "dream",
+          "start": 10.604,
+          "end": 11.113,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-01",
+      "scene_id": "SC-02",
+      "start": 11.986,
+      "end": 13.273,
+      "words": [
+        {
+          "word": "Sounds",
+          "start": 11.986,
+          "end": 12.475,
+          "hi": false
+        },
+        {
+          "word": "impossible",
+          "start": 12.391,
+          "end": 13.233,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-01",
+      "scene_id": "SC-02",
+      "start": 13.677,
+      "end": 15.963,
+      "words": [
+        {
+          "word": "Except",
+          "start": 13.677,
+          "end": 14.149,
+          "hi": false
+        },
+        {
+          "word": "neuroscientists",
+          "start": 14.087,
+          "end": 15.056,
+          "hi": true
+        },
+        {
+          "word": "have",
+          "start": 15.069,
+          "end": 15.209,
+          "hi": false
+        },
+        {
+          "word": "already",
+          "start": 15.222,
+          "end": 15.592,
+          "hi": false
+        },
+        {
+          "word": "pulled",
+          "start": 15.604,
+          "end": 15.923,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-01",
+      "scene_id": "SC-02",
+      "start": 15.936,
+      "end": 17.775,
+      "words": [
+        {
+          "word": "rough",
+          "start": 15.936,
+          "end": 16.191,
+          "hi": false
+        },
+        {
+          "word": "visual",
+          "start": 16.204,
+          "end": 16.625,
+          "hi": false
+        },
+        {
+          "word": "categories",
+          "start": 16.638,
+          "end": 17.237,
+          "hi": false
+        },
+        {
+          "word": "straight",
+          "start": 17.25,
+          "end": 17.582,
+          "hi": false
+        },
+        {
+          "word": "out",
+          "start": 17.594,
+          "end": 17.735,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-01",
+      "scene_id": "SC-02",
+      "start": 17.747,
+      "end": 20.081,
+      "words": [
+        {
+          "word": "of",
+          "start": 17.747,
+          "end": 17.827,
+          "hi": false
+        },
+        {
+          "word": "sleeping",
+          "start": 17.837,
+          "end": 18.27,
+          "hi": true
+        },
+        {
+          "word": "brains",
+          "start": 18.283,
+          "end": 18.704,
+          "hi": true
+        },
+        {
+          "word": "using",
+          "start": 18.717,
+          "end": 19.061,
+          "hi": false
+        },
+        {
+          "word": "fMRI",
+          "start": 19.074,
+          "end": 19.941,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-02",
+      "scene_id": "SC-02",
+      "start": 20.601,
+      "end": 22.479,
+      "words": [
+        {
+          "word": "And",
+          "start": 20.601,
+          "end": 20.807,
+          "hi": false
+        },
+        {
+          "word": "later",
+          "start": 20.738,
+          "end": 21.177,
+          "hi": false
+        },
+        {
+          "word": "AI",
+          "start": 21.189,
+          "end": 21.499,
+          "hi": true
+        },
+        {
+          "word": "models",
+          "start": 21.512,
+          "end": 21.976,
+          "hi": false
+        },
+        {
+          "word": "decoded",
+          "start": 21.988,
+          "end": 22.439,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-02",
+      "scene_id": "SC-02",
+      "start": 22.452,
+      "end": 24.296,
+      "words": [
+        {
+          "word": "awake",
+          "start": 22.452,
+          "end": 22.826,
+          "hi": false
+        },
+        {
+          "word": "brain",
+          "start": 22.839,
+          "end": 23.161,
+          "hi": false
+        },
+        {
+          "word": "scans",
+          "start": 23.174,
+          "end": 23.638,
+          "hi": false
+        },
+        {
+          "word": "into",
+          "start": 23.651,
+          "end": 23.844,
+          "hi": false
+        },
+        {
+          "word": "blurry",
+          "start": 23.857,
+          "end": 24.256,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-02",
+      "scene_id": "SC-02",
+      "start": 24.514,
+      "end": 25.972,
+      "words": [
+        {
+          "word": "recognizable",
+          "start": 24.514,
+          "end": 25.262,
+          "hi": false
+        },
+        {
+          "word": "scenes",
+          "start": 25.275,
+          "end": 25.932,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-02",
+      "scene_id": "SC-02",
+      "start": 26.287,
+      "end": 28.054,
+      "words": [
+        {
+          "word": "proof",
+          "start": 26.287,
+          "end": 26.65,
+          "hi": false
+        },
+        {
+          "word": "that",
+          "start": 26.563,
+          "end": 26.751,
+          "hi": false
+        },
+        {
+          "word": "images",
+          "start": 26.764,
+          "end": 27.275,
+          "hi": false
+        },
+        {
+          "word": "live",
+          "start": 27.289,
+          "end": 27.477,
+          "hi": false
+        },
+        {
+          "word": "inside",
+          "start": 27.49,
+          "end": 28.014,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-02-02",
+      "scene_id": "SC-02",
+      "start": 28.028,
+      "end": 29.082,
+      "words": [
+        {
+          "word": "those",
+          "start": 28.028,
+          "end": 28.243,
+          "hi": false
+        },
+        {
+          "word": "signals",
+          "start": 28.256,
+          "end": 28.942,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-03-01",
+      "scene_id": "SC-03",
+      "start": 29.825,
+      "end": 30.963,
+      "words": [
+        {
+          "word": "So",
+          "start": 29.825,
+          "end": 30.151,
+          "hi": false
+        },
+        {
+          "word": "tap",
+          "start": 30.077,
+          "end": 30.441,
+          "hi": false
+        },
+        {
+          "word": "play",
+          "start": 30.454,
+          "end": 30.923,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-03-01",
+      "scene_id": "SC-03",
+      "start": 31.214,
+      "end": 32.108,
+      "words": [
+        {
+          "word": "and",
+          "start": 31.214,
+          "end": 31.387,
+          "hi": false
+        },
+        {
+          "word": "you",
+          "start": 31.31,
+          "end": 31.429,
+          "hi": false
+        },
+        {
+          "word": "wouldn't",
+          "start": 31.443,
+          "end": 31.695,
+          "hi": false
+        },
+        {
+          "word": "watch",
+          "start": 31.709,
+          "end": 31.975,
+          "hi": false
+        },
+        {
+          "word": "a",
+          "start": 31.988,
+          "end": 32.068,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-03-01",
+      "scene_id": "SC-03",
+      "start": 32.054,
+      "end": 33.919,
+      "words": [
+        {
+          "word": "movie",
+          "start": 32.054,
+          "end": 32.547,
+          "hi": false
+        },
+        {
+          "word": "You'd",
+          "start": 32.933,
+          "end": 33.164,
+          "hi": false
+        },
+        {
+          "word": "watch",
+          "start": 33.091,
+          "end": 33.458,
+          "hi": false
+        },
+        {
+          "word": "your",
+          "start": 33.471,
+          "end": 33.661,
+          "hi": false
+        },
+        {
+          "word": "own",
+          "start": 33.675,
+          "end": 33.879,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-03-01",
+      "scene_id": "SC-03",
+      "start": 33.892,
+      "end": 36.138,
+      "words": [
+        {
+          "word": "mind",
+          "start": 33.892,
+          "end": 34.259,
+          "hi": false
+        },
+        {
+          "word": "stitched",
+          "start": 34.273,
+          "end": 34.667,
+          "hi": false
+        },
+        {
+          "word": "together",
+          "start": 34.68,
+          "end": 35.156,
+          "hi": false
+        },
+        {
+          "word": "from",
+          "start": 35.17,
+          "end": 35.346,
+          "hi": false
+        },
+        {
+          "word": "static",
+          "start": 35.36,
+          "end": 35.998,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-03-02",
+      "scene_id": "SC-03",
+      "start": 36.664,
+      "end": 38.381,
+      "words": [
+        {
+          "word": "Hallways",
+          "start": 36.664,
+          "end": 37.222,
+          "hi": true
+        },
+        {
+          "word": "that",
+          "start": 37.158,
+          "end": 37.357,
+          "hi": false
+        },
+        {
+          "word": "bend",
+          "start": 37.37,
+          "end": 37.663,
+          "hi": true
+        },
+        {
+          "word": "mid-step",
+          "start": 37.676,
+          "end": 38.341,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-03-02",
+      "scene_id": "SC-03",
+      "start": 38.767,
+      "end": 40.82,
+      "words": [
+        {
+          "word": "Strangers",
+          "start": 38.767,
+          "end": 39.445,
+          "hi": true
+        },
+        {
+          "word": "wearing",
+          "start": 39.37,
+          "end": 39.689,
+          "hi": false
+        },
+        {
+          "word": "your",
+          "start": 39.703,
+          "end": 39.822,
+          "hi": false
+        },
+        {
+          "word": "friend's",
+          "start": 39.836,
+          "end": 40.208,
+          "hi": false
+        },
+        {
+          "word": "face",
+          "start": 40.221,
+          "end": 40.78,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-03-02",
+      "scene_id": "SC-03",
+      "start": 41.205,
+      "end": 43.394,
+      "words": [
+        {
+          "word": "Missing",
+          "start": 41.205,
+          "end": 41.659,
+          "hi": false
+        },
+        {
+          "word": "frames",
+          "start": 41.582,
+          "end": 42.049,
+          "hi": false
+        },
+        {
+          "word": "quietly",
+          "start": 42.063,
+          "end": 42.598,
+          "hi": false
+        },
+        {
+          "word": "invented",
+          "start": 42.612,
+          "end": 43.148,
+          "hi": true
+        },
+        {
+          "word": "by",
+          "start": 43.161,
+          "end": 43.354,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-03-02",
+      "scene_id": "SC-03",
+      "start": 43.367,
+      "end": 44.895,
+      "words": [
+        {
+          "word": "an",
+          "start": 43.367,
+          "end": 43.628,
+          "hi": false
+        },
+        {
+          "word": "AI",
+          "start": 43.642,
+          "end": 44.013,
+          "hi": true
+        },
+        {
+          "word": "decoder",
+          "start": 44.027,
+          "end": 44.755,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-01",
+      "scene_id": "SC-04",
+      "start": 45.647,
+      "end": 47.299,
+      "words": [
+        {
+          "word": "Here's",
+          "start": 45.647,
+          "end": 45.966,
+          "hi": false
+        },
+        {
+          "word": "the",
+          "start": 45.898,
+          "end": 46.023,
+          "hi": false
+        },
+        {
+          "word": "unsettling",
+          "start": 46.036,
+          "end": 46.786,
+          "hi": true
+        },
+        {
+          "word": "part",
+          "start": 46.8,
+          "end": 47.259,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-01",
+      "scene_id": "SC-04",
+      "start": 47.893,
+      "end": 49.96,
+      "words": [
+        {
+          "word": "Real",
+          "start": 47.893,
+          "end": 48.274,
+          "hi": false
+        },
+        {
+          "word": "dreams",
+          "start": 48.196,
+          "end": 48.591,
+          "hi": true
+        },
+        {
+          "word": "evaporate",
+          "start": 48.604,
+          "end": 49.222,
+          "hi": true
+        },
+        {
+          "word": "within",
+          "start": 49.236,
+          "end": 49.538,
+          "hi": false
+        },
+        {
+          "word": "minutes",
+          "start": 49.551,
+          "end": 49.92,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-01",
+      "scene_id": "SC-04",
+      "start": 49.933,
+      "end": 51.112,
+      "words": [
+        {
+          "word": "after",
+          "start": 49.933,
+          "end": 50.249,
+          "hi": false
+        },
+        {
+          "word": "you",
+          "start": 50.262,
+          "end": 50.407,
+          "hi": false
+        },
+        {
+          "word": "wake",
+          "start": 50.42,
+          "end": 50.67,
+          "hi": false
+        },
+        {
+          "word": "up",
+          "start": 50.683,
+          "end": 50.972,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-02",
+      "scene_id": "SC-04",
+      "start": 51.7,
+      "end": 53.01,
+      "words": [
+        {
+          "word": "And",
+          "start": 51.7,
+          "end": 51.921,
+          "hi": false
+        },
+        {
+          "word": "every",
+          "start": 51.85,
+          "end": 52.124,
+          "hi": false
+        },
+        {
+          "word": "time",
+          "start": 52.137,
+          "end": 52.449,
+          "hi": false
+        },
+        {
+          "word": "you",
+          "start": 52.462,
+          "end": 52.58,
+          "hi": false
+        },
+        {
+          "word": "remember",
+          "start": 52.593,
+          "end": 52.97,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-02",
+      "scene_id": "SC-04",
+      "start": 52.983,
+      "end": 54.937,
+      "words": [
+        {
+          "word": "something",
+          "start": 52.983,
+          "end": 53.465,
+          "hi": false
+        },
+        {
+          "word": "your",
+          "start": 53.739,
+          "end": 53.895,
+          "hi": false
+        },
+        {
+          "word": "brain",
+          "start": 53.908,
+          "end": 54.298,
+          "hi": false
+        },
+        {
+          "word": "rewrites",
+          "start": 54.311,
+          "end": 54.793,
+          "hi": true
+        },
+        {
+          "word": "the",
+          "start": 54.806,
+          "end": 54.897,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-02",
+      "scene_id": "SC-04",
+      "start": 54.91,
+      "end": 57.052,
+      "words": [
+        {
+          "word": "file",
+          "start": 54.91,
+          "end": 55.444,
+          "hi": true
+        },
+        {
+          "word": "Watch",
+          "start": 55.886,
+          "end": 56.195,
+          "hi": false
+        },
+        {
+          "word": "a",
+          "start": 56.122,
+          "end": 56.202,
+          "hi": false
+        },
+        {
+          "word": "smooth",
+          "start": 56.213,
+          "end": 56.689,
+          "hi": false
+        },
+        {
+          "word": "AI",
+          "start": 56.702,
+          "end": 57.012,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-02",
+      "scene_id": "SC-04",
+      "start": 57.025,
+      "end": 58.07,
+      "words": [
+        {
+          "word": "replay",
+          "start": 57.025,
+          "end": 57.463,
+          "hi": true
+        },
+        {
+          "word": "once",
+          "start": 57.476,
+          "end": 58.03,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-02",
+      "scene_id": "SC-04",
+      "start": 58.351,
+      "end": 59.901,
+      "words": [
+        {
+          "word": "and",
+          "start": 58.351,
+          "end": 58.515,
+          "hi": false
+        },
+        {
+          "word": "the",
+          "start": 58.446,
+          "end": 58.543,
+          "hi": false
+        },
+        {
+          "word": "guess",
+          "start": 58.556,
+          "end": 58.845,
+          "hi": true
+        },
+        {
+          "word": "starts",
+          "start": 58.859,
+          "end": 59.257,
+          "hi": false
+        },
+        {
+          "word": "replacing",
+          "start": 59.271,
+          "end": 59.861,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-04-02",
+      "scene_id": "SC-04",
+      "start": 59.875,
+      "end": 60.963,
+      "words": [
+        {
+          "word": "the",
+          "start": 59.875,
+          "end": 59.971,
+          "hi": false
+        },
+        {
+          "word": "real",
+          "start": 59.985,
+          "end": 60.273,
+          "hi": false
+        },
+        {
+          "word": "memory",
+          "start": 60.287,
+          "end": 60.823,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-05-01",
+      "scene_id": "SC-05",
+      "start": 61.775,
+      "end": 63.546,
+      "words": [
+        {
+          "word": "Now",
+          "start": 61.775,
+          "end": 62.169,
+          "hi": false
+        },
+        {
+          "word": "imagine",
+          "start": 62.094,
+          "end": 62.61,
+          "hi": false
+        },
+        {
+          "word": "scrolling",
+          "start": 62.624,
+          "end": 63.154,
+          "hi": false
+        },
+        {
+          "word": "back",
+          "start": 63.168,
+          "end": 63.412,
+          "hi": false
+        },
+        {
+          "word": "a",
+          "start": 63.426,
+          "end": 63.506,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-05-01",
+      "scene_id": "SC-05",
+      "start": 63.494,
+      "end": 65.472,
+      "words": [
+        {
+          "word": "month",
+          "start": 63.494,
+          "end": 63.983,
+          "hi": true
+        },
+        {
+          "word": "and",
+          "start": 64.501,
+          "end": 64.695,
+          "hi": false
+        },
+        {
+          "word": "hitting",
+          "start": 64.612,
+          "end": 64.945,
+          "hi": false
+        },
+        {
+          "word": "play",
+          "start": 64.959,
+          "end": 65.293,
+          "hi": true
+        },
+        {
+          "word": "on",
+          "start": 65.307,
+          "end": 65.432,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-05-01",
+      "scene_id": "SC-05",
+      "start": 65.445,
+      "end": 67.516,
+      "words": [
+        {
+          "word": "a",
+          "start": 65.445,
+          "end": 65.525,
+          "hi": false
+        },
+        {
+          "word": "moment",
+          "start": 65.501,
+          "end": 65.89,
+          "hi": false
+        },
+        {
+          "word": "you",
+          "start": 65.904,
+          "end": 66.043,
+          "hi": false
+        },
+        {
+          "word": "swear",
+          "start": 66.057,
+          "end": 66.473,
+          "hi": false
+        },
+        {
+          "word": "never",
+          "start": 66.487,
+          "end": 66.793,
+          "hi": true
+        },
+        {
+          "word": "happened",
+          "start": 66.807,
+          "end": 67.376,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-05-02",
+      "scene_id": "SC-05",
+      "start": 68.315,
+      "end": 69.718,
+      "words": [
+        {
+          "word": "How",
+          "start": 68.315,
+          "end": 68.535,
+          "hi": false
+        },
+        {
+          "word": "long",
+          "start": 68.47,
+          "end": 68.799,
+          "hi": false
+        },
+        {
+          "word": "before",
+          "start": 68.813,
+          "end": 69.184,
+          "hi": false
+        },
+        {
+          "word": "you",
+          "start": 69.198,
+          "end": 69.294,
+          "hi": false
+        },
+        {
+          "word": "stop",
+          "start": 69.308,
+          "end": 69.678,
+          "hi": false
+        }
+      ]
+    },
+    {
+      "vo_id": "VO-05-02",
+      "scene_id": "SC-05",
+      "start": 69.692,
+      "end": 72.774,
+      "words": [
+        {
+          "word": "trusting",
+          "start": 69.692,
+          "end": 70.365,
+          "hi": true
+        },
+        {
+          "word": "which",
+          "start": 70.646,
+          "end": 70.944,
+          "hi": false
+        },
+        {
+          "word": "memories",
+          "start": 70.859,
+          "end": 71.398,
+          "hi": true
+        },
+        {
+          "word": "were",
+          "start": 71.413,
+          "end": 71.583,
+          "hi": false
+        },
+        {
+          "word": "actually",
+          "start": 71.597,
+          "end": 72.023,
+          "hi": false
+        },
+        {
+          "word": "yours",
+          "start": 72.038,
+          "end": 72.634,
+          "hi": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-001",
+  "storyboard_ref": "03_storyboard/storyboard.json",
+  "vo_manifest_ref": "04_voiceover/vo_manifest.json",
+  "output_specs": {
+    "sample_rate_hz": 48000,
+    "bit_depth": 24,
+    "channels": "stereo",
+    "target_stem_lufs": -20.0,
+    "vo_presence_carve_hz": [
+      2000,
+      5000
+    ]
+  },
+  "cues": [
+    {
+      "music_id": "MUS-001",
+      "asset_id": "MUS-DREAM-001",
+      "shot_id": "SH-01-01",
+      "covered_shot_ids": [
+        "SH-01-01",
+        "SH-01-02",
+        "SH-02-01",
+        "SH-02-02",
+        "SH-03-01",
+        "SH-03-02",
+        "SH-04-01",
+        "SH-04-02",
+        "SH-05-01",
+        "SH-05-02"
+      ],
+      "scene_id": "SC-01",
+      "bpm": 74,
+      "musical_key": "D minor",
+      "instrumentation": "Warm analog-style sine/triangle pad (Dm9 -> Bbmaj7 -> Gm11 -> Asus4) + sparse muted felt-glass pulse",
+      "mood_arc": "Nocturnal curiosity -> clinical tension -> gentle dips before catch/twist -> 3.4s exponential outro taper",
+      "timestamp_start": "00:00.000",
+      "start_sec": 0.0,
+      "duration_ms": 68966,
+      "intensity": "subtle",
+      "stereo_placement": "wide_stereo",
+      "ducking_profile": {
+        "attenuation_db": -7.0,
+        "attack_ms": 120,
+        "release_ms": 420,
+        "presence_carve_hz": 3000,
+        "presence_carve_db": -4.5
+      },
+      "silence_dropouts": [
+        {
+          "start_sec": 41.752,
+          "note": "Gentle thin dip before 'Here is the catch'"
+        },
+        {
+          "start_sec": 58.371,
+          "note": "Quiet dip before final twist"
+        }
+      ],
+      "outro_taper": {
+        "enabled": true,
+        "start_sec": 65.566,
+        "fade_duration_ms": 3400,
+        "curve": "exponential_smooth",
+        "reverb_tail_notes": "Warm final pad decays naturally into quiet dawn room tone."
+      },
+      "generation_prompt": "Synthesized original nocturnal ambient underscore in D minor at 74 BPM, soft detuned sine pads and delicate muted glass pulse, carved around 3 kHz for deep male voiceover, zero drums, zero harsh highs, smooth 3.4s exponential outro fade.",
+      "file_path": "08_music/audio_music/MUS-DREAM-001.wav",
+      "rights_verified": true,
+      "license_notes": "100% original procedurally synthesized studio score \u2014 rights owned",
+      "status": "approved"
+    }
+  ],
+  "qa_status": "pass"
+}

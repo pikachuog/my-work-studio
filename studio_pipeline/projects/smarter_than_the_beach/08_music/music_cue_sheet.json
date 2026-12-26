@@ -1,0 +1,17 @@
+{
+  "project_id": "STB-002",
+  "bpm": 144,
+  "key": "C major",
+  "instrumentation": "Warm marimba + soft bass pluck (<2.1 kHz LP carved clear of VO)",
+  "ducking_db": -9.0,
+  "dropouts": [
+    [
+      1.985,
+      2.545
+    ],
+    [
+      63.705,
+      64.185
+    ]
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "project_id": "STB-002",
+  "verified_at": "2026-12-24",
+  "claims": [
+    {
+      "id": "FC-01",
+      "claim": "Your phone's brain (processor silicon) is made from sand (silica/quartz).",
+      "status": "VERIFIED",
+      "source_note": "Chips use ultra-pure crystalline silicon refined from quartz/silica sand (SiO2). Earlier '95% sand' line was rejected because elemental chip silicon is <2% of total phone weight (metals 40-60%, plastics 15-30%, glass 10-20%)."
+    },
+    {
+      "id": "FC-02",
+      "claim": "Ordinary beach sand contains impurities (iron, minerals, organic/shell debris) that ruin semiconductors.",
+      "status": "VERIFIED",
+      "source_note": "Typical beach sand is ~95-98% SiO2 with iron, aluminum, calcium, titanium, and organic impurities. Fabs use crushed high-purity quartz (HPQ) rock instead."
+    },
+    {
+      "id": "FC-03",
+      "claim": "Quartz is baked with carbon past 2,000 C to strip oxygen and make ~98% pure silicon.",
+      "status": "VERIFIED",
+      "source_note": "Carbothermic reduction in electric arc furnace (>2,000 C): SiO2 + 2C -> Si + 2CO yields ~98-99% metallurgical-grade silicon."
+    },
+    {
+      "id": "FC-04",
+      "claim": "Nine-nines (99.9999999%) purity via gas conversion and fractional distillation = ~1 impurity per billion atoms.",
+      "status": "VERIFIED",
+      "source_note": "Siemens process converts MG-Si to trichlorosilane (HSiCl3) gas, repeatedly distills, then deposits 9N electronic-grade polysilicon. 1 in 10^9 atoms."
+    },
+    {
+      "id": "FC-05",
+      "claim": "Analogy: 1 speck in 1 billion ≈ 1 wrong speck in a whole bathtub of medium sand.",
+      "status": "VERIFIED_ESTIMATE",
+      "source_note": "At 0.5-0.7mm sand diameter (~0.64 random packing fraction), 10^9 grains occupy ~102-281 L bulk volume (roughly one standard 100-280 L bathtub!)."
+    },
+    {
+      "id": "FC-06",
+      "claim": "Czochralski process melts polysilicon (~1,414-1,425 C), dips a seed crystal, and spin-pulls a single-crystal ingot.",
+      "status": "VERIFIED",
+      "source_note": "Standard industrial single-crystal silicon boule/ingot growth in inert argon."
+    },
+    {
+      "id": "FC-07",
+      "claim": "Diamond wire saws slice ingots into polished mirror-flat wafers.",
+      "status": "VERIFIED",
+      "source_note": "Modern 300mm wafers sliced to ~0.775mm thickness and CMP-polished to <0.2nm roughness."
+    },
+    {
+      "id": "FC-08",
+      "claim": "EUV lithography bounces 13.5 nm invisible extreme ultraviolet light through mirrors to print billions of transistors.",
+      "status": "VERIFIED",
+      "source_note": "ASML EUV scanners use 13.5 nm light reflected via multilayer Bragg mirrors (cannot use normal glass lenses). Modern smartphone SoCs hold tens of billions of transistors."
+    },
+    {
+      "id": "FC-09",
+      "claim": "Honest trade-off: an advanced fab draws city/small-town scale power and millions of gallons of water daily; dust ruins wafers.",
+      "status": "VERIFIED",
+      "source_note": "Leading-edge fabs draw ~200-300 MW continuous electricity and consume millions of gallons of water/day (~3,000-5,000 L per wafer start for Ultra-Pure Water rinsing)."
+    }
+  ]
+}

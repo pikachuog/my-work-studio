@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; padding: 0; background: #070B14; overflow: hidden; width: 100%; height: 100%; }
+  canvas { display: block; }
+  #hud {
+    position: fixed; left: 0; right: 0; bottom: 56px;
+    text-align: center; pointer-events: none;
+    font-family: 'Segoe UI', 'Arial Black', sans-serif;
+    font-weight: 900; font-size: 46px; line-height: 1.15;
+    color: #FFFFFF;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.95), 0 0 2px #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
+    padding: 0 60px;
+  }
+  #hud .hi-y { color: #FFD166; }
+  #hud .hi-r { color: #FF4D5A; }
+  #hud .hi-c { color: #5EEAD4; }
+  #label-bar {
+    position: fixed; top: 28px; left: 0; right: 0; text-align: center;
+    font-family: 'Segoe UI', sans-serif; font-weight: 800; font-size: 28px;
+    letter-spacing: 2px; color: #5EEAD4;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+  }
+  #moral {
+    display: none; position: fixed; inset: 0;
+    align-items: center; justify-content: center; flex-direction: column;
+    background: linear-gradient(180deg, rgba(10,16,30,0.72), rgba(20,28,44,0.88));
+    font-family: 'Segoe UI', sans-serif; text-align: center;
+  }
+  #moral h1 { font-size: 54px; color: #FFFFFF; margin: 12px 48px; text-shadow: 0 4px 20px rgba(0,0,0,0.9); }
+  #moral h1 span { color: #FFD166; }
+  #moral p { color: #5EEAD4; letter-spacing: 5px; font-weight: 800; font-size: 24px; margin: 0; }
+</style>
+</head>
+<body>
+<div id="label-bar"></div>
+<div id="hud"></div>
+<div id="moral"><p>MORAL</p><h1>A festival should bring <span>children joy,</span><br/>not take children away.</h1></div>
+
+<script type="module">
+import * as THREE from './node_modules/three/build/three.module.js';
+import { createRobloxCharacter, CHAR_SPECS } from './character_builder.js';
+import { buildScene1, buildScene2, buildScene3, buildScene4, buildScene5, buildScene6, buildScene7 } from './scenes_builder.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1280', 10);
+const H = parseInt(params.get('h') || '720', 10);
+if (W < 1100) {
+  document.getElementById('hud').style.fontSize = '36px';
+  document.getElementById('hud').style.bottom = '38px';
+  document.getElementById('moral').querySelector('h1').style.fontSize = '40px';
+}
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.2, 160);
+let currentScene = null;
+let currentIdx = -1;
+let sceneCtrl = null;
+
+function buildShowcase(row = 0) {
+  const sc = new THREE.Scene();
+  sc.background = new THREE.Color(0x0E1626);
+  sc.fog = new THREE.FogExp2(0x0E1626, 0.018);
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(60, 60),
+    new THREE.MeshStandardMaterial({ color: 0x1A2438, roughness: 0.55, metalness: 0.12 })
+  );
+  floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; sc.add(floor);
+
+  const key = new THREE.DirectionalLight(0xFFF3D6, 2.2); key.position.set(8, 12, 10); key.castShadow = true; sc.add(key);
+  const rim = new THREE.DirectionalLight(0x38BDF8, 1.4); rim.position.set(-10, 7, -6); sc.add(rim);
+  sc.add(new THREE.HemisphereLight(0xCBD5E1, 0x1E293B, 1.05));
+
+  const groups = [
+    ['enoch', 'carter', 'liam', 'ben', 'mother'],
+    ['sofia', 'thompson', 'elder', 'brother', 'police'],
+  ];
+  const keys = groups[row] || groups[0];
+  keys.forEach((k, i) => {
+    const ch = createRobloxCharacter(k);
+    const x = (i - 2) * 3.1;
+    ch.position.set(x, 0, 0);
+    ch.rotation.y = (i - 2) * -0.08;
+    sc.add(ch);
+  });
+
+  camera.position.set(0, 3.6, 13.0);
+  camera.lookAt(0, 2.6, 0);
+  renderer.render(sc, camera);
+
+  // Clean character labels across bottom!
+  const names = keys.map(k => CHAR_SPECS[k].name).join('   •   ');
+  document.getElementById('label-bar').textContent = row === 0
+    ? '3D ROBLOX-STYLE CAST  (1/2) — ENOCH • CARTER • LIAM • BEN • MOTHER'
+    : '3D ROBLOX-STYLE CAST  (2/2) — SOFIA • THOMPSON • ELDER • BROTHER • POLICE';
+  document.getElementById('hud').innerHTML = '';
+}
+
+const BUILDERS = [buildScene1, buildScene2, buildScene3, buildScene4, buildScene5, buildScene6, buildScene7];
+
+window.renderShowcase = (row) => {
+  buildShowcase(row);
+  return true;
+};
+
+window.renderMovieFrame = (sceneIdx, tLocal, captionHtml, topLabel, showMoral) => {
+  if (sceneIdx !== currentIdx) {
+    currentScene = new THREE.Scene();
+    sceneCtrl = BUILDERS[sceneIdx](currentScene);
+    currentIdx = sceneIdx;
+  }
+  sceneCtrl.update(tLocal);
+  const c = sceneCtrl.cam(tLocal);
+  camera.position.set(c.pos[0], c.pos[1], c.pos[2]);
+  camera.lookAt(c.look[0], c.look[1], c.look[2]);
+  renderer.render(currentScene, camera);
+
+  document.getElementById('hud').innerHTML = captionHtml || '';
+  document.getElementById('label-bar').textContent = topLabel || '';
+  document.getElementById('moral').style.display = showMoral ? 'flex' : 'none';
+  return true;
+};
+
+window.__READY__ = true;
+</script>
+</body>
+</html>

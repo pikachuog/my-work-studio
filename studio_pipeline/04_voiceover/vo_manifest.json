@@ -1,0 +1,379 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-001",
+  "script_ref": "01_script/script.md",
+  "character_sheet_ref": "02_character_design/character_sheet.json",
+  "storyboard_ref": "03_storyboard/storyboard.json",
+  "output_specs": {
+    "sample_rate_hz": 48000,
+    "bit_depth": 24,
+    "channels": "mono",
+    "format": "wav",
+    "dry_master_no_reverb_or_bed": true,
+    "pad_head_ms": 100,
+    "pad_tail_ms": 120,
+    "target_stem_lufs": -15.0,
+    "true_peak_db": -1.0
+  },
+  "default_tts_engine": "elevenlabs",
+  "fallback_tts_engine": "edge-tts",
+  "default_elevenlabs_voice_id": "nPczCjzI2devNBz1zQrb",
+  "default_elevenlabs_voice_name": "Brian",
+  "default_elevenlabs_model_id": "eleven_multilingual_v2",
+  "supported_engines": [
+    "elevenlabs",
+    "edge-tts",
+    "google_ai_studio",
+    "human_booth"
+  ],
+  "lines": [
+    {
+      "vo_id": "VO-01-01",
+      "scene_id": "SC-01",
+      "shot_id": "SH-01-01",
+      "character_id": "CHR-01",
+      "shot_start_sec": 0.25,
+      "shot_duration_sec": 5.65,
+      "target_duration_sec": 5.21,
+      "actual_duration_sec": 5.21,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 5.46,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] You wake up at seven. Your phone already has a fourteen-minute video waiting.",
+      "tts_clean_text": "You wake up at seven. Your phone already has a fourteen-minute video waiting.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-01-01.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-01-02",
+      "scene_id": "SC-01",
+      "shot_id": "SH-01-02",
+      "character_id": "CHR-01",
+      "shot_start_sec": 5.91,
+      "shot_duration_sec": 4.942,
+      "target_duration_sec": 4.332,
+      "actual_duration_sec": 4.332,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 10.242,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] File name: Last Night. It's a replay of your dream.",
+      "tts_clean_text": "File name: Last Night. It's a replay of your dream.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-01-02.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-02-01",
+      "scene_id": "SC-02",
+      "shot_id": "SH-02-01",
+      "character_id": "CHR-01",
+      "shot_start_sec": 10.842,
+      "shot_duration_sec": 8.3,
+      "target_duration_sec": 7.886,
+      "actual_duration_sec": 7.886,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 18.728,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] This sounds pure sci-fi, yet neuroscientists already decoded rough visual categories from sleeping brains using f M R I.",
+      "tts_clean_text": "This sounds pure sci-fi, yet neuroscientists already decoded rough visual categories from sleeping brains using f M R I.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-02-01.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-02-02",
+      "scene_id": "SC-02",
+      "shot_id": "SH-02-02",
+      "character_id": "CHR-01",
+      "shot_start_sec": 19.128,
+      "shot_duration_sec": 7.395,
+      "target_duration_sec": 6.809,
+      "actual_duration_sec": 6.809,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 25.937,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] Later experiments paired brain scans with image models to reconstruct blurry, recognizable scenes people saw.",
+      "tts_clean_text": "Later experiments paired brain scans with image models to reconstruct blurry, recognizable scenes people saw.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-02-02.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-03-01",
+      "scene_id": "SC-03",
+      "shot_id": "SH-03-01",
+      "character_id": "CHR-01",
+      "shot_start_sec": 26.537,
+      "shot_duration_sec": 7.25,
+      "target_duration_sec": 6.858,
+      "actual_duration_sec": 6.858,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 33.395,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] So your phone wouldn't show crisp cinema. It would stitch noisy brain signals into flickering estimates.",
+      "tts_clean_text": "So your phone wouldn't show crisp cinema. It would stitch noisy brain signals into flickering estimates.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-03-01.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-03-02",
+      "scene_id": "SC-03",
+      "shot_id": "SH-03-02",
+      "character_id": "CHR-01",
+      "shot_start_sec": 33.775,
+      "shot_duration_sec": 7.915,
+      "target_duration_sec": 7.327,
+      "actual_duration_sec": 7.327,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 41.102,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] Hallways that bend mid-step. Familiar faces assembled from guesswork, filled in by an A I decoder.",
+      "tts_clean_text": "Hallways that bend mid-step. Familiar faces assembled from guesswork, filled in by an A I decoder.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-03-02.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-04-01",
+      "scene_id": "SC-04",
+      "shot_id": "SH-04-01",
+      "character_id": "CHR-01",
+      "shot_start_sec": 41.752,
+      "shot_duration_sec": 7.75,
+      "target_duration_sec": 7.261,
+      "actual_duration_sec": 7.261,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 49.013,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] Here is the catch. Dreams fade fast. Most of what you saw vanishes minutes after waking.",
+      "tts_clean_text": "Here is the catch. Dreams fade fast. Most of what you saw vanishes minutes after waking.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-04-01.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-04-02",
+      "scene_id": "SC-04",
+      "shot_id": "SH-04-02",
+      "character_id": "CHR-01",
+      "shot_start_sec": 49.433,
+      "shot_duration_sec": 8.769,
+      "target_duration_sec": 8.188,
+      "actual_duration_sec": 8.188,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 57.621,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] And human memory rewrites itself during recall. Watching a smoothed replay could overwrite the real dream with the machine's guess.",
+      "tts_clean_text": "And human memory rewrites itself during recall. Watching a smoothed replay could overwrite the real dream with the machine's guess.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-04-02.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-05-01",
+      "scene_id": "SC-05",
+      "shot_id": "SH-05-01",
+      "character_id": "CHR-01",
+      "shot_start_sec": 58.321,
+      "shot_duration_sec": 4.35,
+      "target_duration_sec": 3.616,
+      "actual_duration_sec": 3.616,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 61.937,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] Now imagine tapping play on a memory you swear never happened.",
+      "tts_clean_text": "Now imagine tapping play on a memory you swear never happened.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-05-01.wav",
+      "status": "approved"
+    },
+    {
+      "vo_id": "VO-05-02",
+      "scene_id": "SC-05",
+      "shot_id": "SH-05-02",
+      "character_id": "CHR-01",
+      "shot_start_sec": 62.587,
+      "shot_duration_sec": 6.645,
+      "target_duration_sec": 3.179,
+      "actual_duration_sec": 3.179,
+      "estimated_wpm": 138,
+      "tone": "calm_clinical_deep",
+      "pace": "measured",
+      "pause_windows_sec": [
+        {
+          "start_sec": 65.766,
+          "duration_sec": 0.4
+        }
+      ],
+      "tagged_text": "[tone: calm_clinical] [pace: measured] Eventually, you couldn't tell which version came from you.",
+      "tts_clean_text": "Eventually, you couldn't tell which version came from you.",
+      "pronunciation_map": {
+        "fMRI": "f M R I",
+        "AI": "A I"
+      },
+      "tts_engine": "edge-tts",
+      "engine_params": {
+        "voice": "en-US-ChristopherNeural",
+        "rate": "-4%",
+        "pitch": "-6Hz",
+        "volume": "+0%"
+      },
+      "file_path": "04_voiceover/audio_vo/VO-05-02.wav",
+      "status": "approved"
+    }
+  ],
+  "gate_4_status": {
+    "zero_orphaned_vo_ids": "pass",
+    "voice_consistency_locked": "pass",
+    "durations_fit_shot_windows": "pass",
+    "tts_normalization_clean": "pass",
+    "dry_audio_hygiene_verified": "pass",
+    "pause_and_ducking_cues_exported": "pass"
+  }
+}

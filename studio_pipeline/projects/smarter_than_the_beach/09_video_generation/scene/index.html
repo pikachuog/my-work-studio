@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>STB-003 v3 — How Beach Sand Becomes Your Phone's Brain (Detailed Diorama)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #8AC7E8;
+    font-family: "Arial Rounded MT Bold", "Segoe UI Black", "Trebuchet MS", system-ui, sans-serif;
+  }
+  canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  canvas#hud { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; pointer-events: none; z-index: 10; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="hud" width="1080" height="1920"></canvas>
+
+<script type="module">
+import * as THREE from "/11_editor_assembly/sc01_3d/node_modules/three/build/three.module.js";
+import {
+  W, H, INK_HEX, INK_CSS, PAL,
+  clamp, lerp, easeOutCubic, easeInCubic, easeInOutCubic, easeOutBack, seededRand,
+  addOutline, addCreaseLines, getOutlineMaterial, addSmoothNormals,
+  RAMP_2, RAMP_3, toonMat, makeRoundedBoxGeo,
+  makeSoftGlowTexture, makeSandTexture, makeSeaTexture, makeTowelTexture,
+  makeStudioGridTexture, makePcbTexture, makeChipDieTexture, makeTempGaugeTexture,
+  makeIngotLabelTexture, makeBatteryLabelTexture, makeSkyTexture, makeWaferTexture,
+  makeReticleTexture,
+  drawStar5, drawCrossX, drawCallout, drawCaption, drawSpiralMotionLines, drawLightningBolt,
+} from "./helpers.js";
+
+const TL = await (await fetch("../../timeline.json")).json();
+const S = Object.fromEntries(TL.shots.map((sh) => [sh.id, sh]));
+const C = TL.cues;
+
+const glCanvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const hctx = document.getElementById("hud").getContext("2d");
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(PAL.sky);
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 160);
+
+// Balanced Daylight Lighting (hits ~150-168/255 mean luminance!)
+const hemi = new THREE.HemisphereLight(0xD8EEF8, 0xC9AF89, 0.86);
+scene.add(hemi);
+const keyLight = new THREE.DirectionalLight(0xFFF6E0, 1.28);
+keyLight.position.set(-9, 14, 8.5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.camera.near = 1; keyLight.shadow.camera.far = 42;
+keyLight.shadow.camera.left = -12; keyLight.shadow.camera.right = 12;
+keyLight.shadow.camera.top = 12; keyLight.shadow.camera.bottom = -12;
+keyLight.shadow.bias = -0.0006;
+scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0xC5EAFA, 0.44);
+rimLight.position.set(7, 5, -9);
+scene.add(rimLight);
+
+const GLOW_YELLOW = makeSoftGlowTexture(247, 211, 62);
+const GLOW_ORANGE = makeSoftGlowTexture(245, 124, 32);
+const GLOW_VIOLET = makeSoftGlowTexture(168, 85, 247);
+const sandTex = makeSandTexture();
+const seaTex = makeSeaTexture();
+const studioGridTex = makeStudioGridTexture("#D9C29F", "rgba(21,23,28,0.12)");
+const cleanGridTex = makeStudioGridTexture("#B8CAD6", "rgba(21,23,28,0.11)");
+const waferTex = makeWaferTexture();
+const chipDieTex = makeChipDieTexture();
+const tempDialTex = makeTempGaugeTexture();
+const bar98Tex = makeIngotLabelTexture("98% Si", "RAW");
+const bar9NTex = makeIngotLabelTexture("99.9999%", "9N PURE");
+const battTex = makeBatteryLabelTexture();
+const reticleTex = makeReticleTexture();
+
+// Clear glass helper — ZERO dark BackSide shell! Crisp frame rails + rim rings!
+function addGlassRails(parent, r, h, yCenter, railColor = INK_HEX, capColor = PAL.metalDark) {
+  for (const side of [-r - 0.01, r + 0.01]) {
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, h, 6), new THREE.MeshBasicMaterial({ color: railColor }));
+    rail.position.set(side, yCenter, 0); parent.add(rail);
+  }
+  for (const ry of [yCenter - h / 2, yCenter + h / 2]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r + 0.01, 0.038, 8, 22), toonMat(capColor));
+    ring.rotation.x = Math.PI / 2; ring.position.y = ry; addOutline(ring, 0.012); parent.add(ring);
+  }
+}
+
+// Upgraded Recognizable Silicon Processor Chip (SoC) — bus grid, pin-1 dot, heat spreader rim, gold gull-wing pins!
+function buildSiliconChip(scale = 1) {
+  const chip = new THREE.Group();
+  // Dark ceramic substrate frame
+  const sub = new THREE.Mesh(makeRoundedBoxGeo(0.66, 0.66, 0.045, 0.05, 0.010), toonMat(PAL.pcbGreen));
+  sub.position.z = -0.012; addOutline(sub, 0.015); chip.add(sub);
+  // Textured blue silicon die with etched cores & pin-1 dot
+  const dieMat = toonMat(0xFFFFFF, { map: chipDieTex, emissive: PAL.glowYellow, emissiveIntensity: 0.0, ramp: RAMP_3 });
+  const die = new THREE.Mesh(makeRoundedBoxGeo(0.52, 0.52, 0.058, 0.04, 0.010), dieMat);
+  die.position.z = 0.012; die.castShadow = true; addOutline(die, 0.015); addCreaseLines(die, 40, 0.55); chip.add(die);
+  // Raised shiny yellow silicon core center
+  const core = new THREE.Mesh(makeRoundedBoxGeo(0.24, 0.24, 0.024, 0.025, 0.005), new THREE.MeshBasicMaterial({ color: PAL.glowYellow }));
+  core.position.z = 0.048; addOutline(core, 0.008); chip.add(core);
+  // Gull-wing gold pins on all 4 edges
+  const pinMat = toonMat(PAL.chipPin); const pinGeo = new THREE.BoxGeometry(0.046, 0.115, 0.028);
+  for (let i = -2; i <= 2; i++) {
+    const o = i * 0.102;
+    for (const [px, py, rot] of [[o, 0.365, 0], [o, -0.365, 0], [0.365, o, Math.PI / 2], [-0.365, o, Math.PI / 2]]) {
+      const p = new THREE.Mesh(pinGeo, pinMat); p.position.set(px, py, -0.008); p.rotation.z = rot;
+      addOutline(p, 0.007); chip.add(p);
+    }
+  }
+  // Tiny SMD capacitor corners around substrate
+  for (const [sx, sy] of [[-0.25, 0.25], [0.25, 0.25], [0.25, -0.25]]) {
+    const smd = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.03, 0.025), toonMat(0xF5B661));
+    smd.position.set(sx, sy, 0.018); chip.add(smd);
+  }
+  chip.scale.setScalar(scale); chip.userData = { die, dieMat }; return chip;
+}
+
+// Helper: cute 5-arm beach starfish prop!
+function buildStarfish(color = 0xF26C21, s = 0.35) {
+  const g = new THREE.Group();
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const arm = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.65, 6), toonMat(color));
+    arm.rotation.z = -Math.PI / 2; arm.rotation.y = a;
+    arm.position.set(Math.cos(a) * 0.24, 0.04, -Math.sin(a) * 0.24);
+    arm.scale.set(0.55, 1, 1); addOutline(arm, 0.018); g.add(arm);
+  }
+  g.scale.setScalar(s); return g;
+}
+
+// ============================================================================
+// ENVIRONMENT 1: RICH CARTOON BEACH DIORAMA (SC-01, SC-02, SC-09)
+// ============================================================================
+const envBeach = new THREE.Group();
+envBeach.add(new THREE.Mesh(new THREE.SphereGeometry(85, 20, 14), new THREE.MeshBasicMaterial({ map: makeSkyTexture(), side: THREE.BackSide })));
+
+const clouds = [];
+const cloudMat = toonMat(0xF8FAFC);
+for (const [s, x, y, z] of [[0.92, -6.5, 9.8, -29], [0.85, 6.2, 10.6, -32], [0.72, 0.5, 8.2, -34]]) {
+  const g = new THREE.Group();
+  for (const [px, py, pz, r] of [[-1.1, 0, 0, 0.7], [-0.45, 0.42, 0.05, 0.9], [0.35, 0.3, -0.05, 0.82], [1.05, -0.02, 0, 0.65], [0, -0.15, 0, 0.78]]) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), cloudMat);
+    m.scale.set(1.15, 0.76, 0.55); m.position.set(px, py, pz); addOutline(m, 0.046); g.add(m);
+  }
+  g.position.set(x, y, z); g.scale.setScalar(s); envBeach.add(g); clouds.push({ g, x0: x });
+}
+
+const sandGeo = new THREE.PlaneGeometry(68, 28, 28, 12);
+const sPos = sandGeo.attributes.position;
+for (let i = 0; i < sPos.count; i++) {
+  const x = sPos.getX(i), y = sPos.getY(i);
+  const bump = Math.hypot(x, y) < 5.0 ? 0 : Math.sin(x * 0.35) * 0.07 + Math.cos(y * 0.4) * 0.05;
+  sPos.setZ(i, bump + (y > 4.2 ? -(y - 4.2) * 0.11 : 0));
+}
+sandGeo.computeVertexNormals();
+const sandMesh = new THREE.Mesh(sandGeo, toonMat(PAL.sand, { map: sandTex, ramp: RAMP_3 }));
+sandMesh.rotation.x = -Math.PI / 2; sandMesh.position.set(0, 0, 5.2); sandMesh.receiveShadow = true; envBeach.add(sandMesh);
+
+const wetBand = new THREE.Mesh(new THREE.PlaneGeometry(68, 3.2), toonMat(PAL.sandDark, { map: sandTex }));
+wetBand.rotation.x = -Math.PI / 2; wetBand.position.set(0, 0.015, -3.55); wetBand.receiveShadow = true; envBeach.add(wetBand);
+const seaMesh = new THREE.Mesh(new THREE.PlaneGeometry(78, 46), toonMat(PAL.sea, { map: seaTex }));
+seaMesh.rotation.x = -Math.PI / 2; seaMesh.position.set(0, -0.02, -24.5); envBeach.add(seaMesh);
+
+// Tiny distant island + palm silhouette for rich depth!
+const island = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 8), toonMat(0x88BE6B));
+island.scale.set(1.6, 0.42, 0.8); island.position.set(-8.5, -0.05, -22); addOutline(island, 0.06); envBeach.add(island);
+const palmTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.24, 2.2, 8), toonMat(PAL.wood));
+palmTrunk.position.set(-8.2, 1.4, -22); palmTrunk.rotation.z = -0.2; addOutline(palmTrunk, 0.04); envBeach.add(palmTrunk);
+for (let i = 0; i < 4; i++) {
+  const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.7, 5), toonMat(0x5DA648));
+  leaf.position.set(-7.9 + Math.cos(i * 1.55) * 0.7, 2.4, -22 + Math.sin(i * 1.55) * 0.4);
+  leaf.rotation.z = -1.2 + i * 0.8; addOutline(leaf, 0.04); envBeach.add(leaf);
+}
+
+const foamStrip = new THREE.Group();
+for (let i = -16; i <= 16; i++) {
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.45, 9, 7), toonMat(PAL.foam));
+  f.scale.set(1.6, 0.13, 0.65); f.position.set(i * 0.95, 0.03, -4.5 + Math.sin(i * 0.8) * 0.2);
+  addOutline(f, 0.02); foamStrip.add(f);
+}
+envBeach.add(foamStrip);
+
+// Scattered starfish, shells, and pebbles around the diorama!
+const sf1 = buildStarfish(0xF26C21, 0.42); sf1.position.set(-3.4, 0.04, 2.2); sf1.rotation.y = 0.4; envBeach.add(sf1);
+const sf2 = buildStarfish(0xE86A7F, 0.34); sf2.position.set(3.5, 0.04, -0.6); sf2.rotation.y = -0.8; envBeach.add(sf2);
+const pebRng = seededRand(303);
+for (let i = 0; i < 14; i++) {
+  const px = (pebRng() - 0.5) * 12, pz = 0.4 + pebRng() * 4.5;
+  if (Math.abs(px) < 2.4 && pz < 2.0) continue;
+  const s = 0.07 + pebRng() * 0.09;
+  const pm = new THREE.Mesh(new THREE.SphereGeometry(s, 9, 7), toonMat([0xD9C8AE, 0xC6B298, 0xF2E5CF][i % 3]));
+  pm.scale.set(1.3, 0.45, 1.0); pm.position.set(px, s * 0.2, pz); addOutline(pm, 0.013); envBeach.add(pm);
+}
+scene.add(envBeach);
+
+// ============================================================================
+// ENVIRONMENT 2: RICH STUDIO TEST BAY (Wall pipes, shelf silhouettes, dials!)
+// ============================================================================
+const envStudio = new THREE.Group();
+const stFloor = new THREE.Mesh(new THREE.PlaneGeometry(58, 48), toonMat(0xFFFFFF, { map: studioGridTex }));
+stFloor.rotation.x = -Math.PI / 2; stFloor.receiveShadow = true; envStudio.add(stFloor);
+const stWall = new THREE.Mesh(new THREE.PlaneGeometry(58, 30), new THREE.MeshBasicMaterial({ color: PAL.studioWall }));
+stWall.position.set(0, 12, -10.5); envStudio.add(stWall);
+const stBase = new THREE.Mesh(new THREE.BoxGeometry(58, 0.48, 0.36), toonMat(0x6D9AA3));
+stBase.position.set(0, 0.24, -10.35); envStudio.add(stBase);
+// Subtle muted studio background pipes & shelving silhouettes for instant lab scale!
+for (const py of [5.8, 6.45]) {
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 24, 8), toonMat(0x88B2BA));
+  pipe.rotation.z = Math.PI / 2; pipe.position.set(0, py, -10.1); envStudio.add(pipe);
+}
+for (const px of [-4.6, 4.6]) {
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.1, 3.8, 0.55), toonMat(0x85AEB6));
+  cab.position.set(px, 2.0, -9.95); envStudio.add(cab);
+}
+scene.add(envStudio);
+
+// ============================================================================
+// ENVIRONMENT 3: CLEANROOM EUV BAY (Crisp ceiling light bars + subtle panels!)
+// ============================================================================
+const envClean = new THREE.Group();
+const clFloor = new THREE.Mesh(new THREE.PlaneGeometry(58, 48), toonMat(0xFFFFFF, { map: cleanGridTex }));
+clFloor.rotation.x = -Math.PI / 2; clFloor.receiveShadow = true; envClean.add(clFloor);
+const clWall = new THREE.Mesh(new THREE.PlaneGeometry(58, 30), new THREE.MeshBasicMaterial({ color: PAL.cleanWall }));
+clWall.position.set(0, 12, -10.5); envClean.add(clWall);
+const clStripe = new THREE.Mesh(new THREE.BoxGeometry(58, 0.30, 0.25), toonMat(PAL.screenCyan));
+clStripe.position.set(0, 5.2, -10.35); envClean.add(clStripe);
+for (const px of [-4.0, 0, 4.0]) {
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(2.6, 4.2, 0.22), toonMat(0xA4C2D2));
+  panel.position.set(px, 2.2, -10.2); envClean.add(panel);
+}
+scene.add(envClean);
+
+// ============================================================================
+// STAGE 1: DETAILED SMARTPHONE + SANDCASTLE "SANDY" + BEACH PROPS
+// ============================================================================
+const phoneGroup = new THREE.Group();
+const PHONE_W = 1.62, PHONE_L = 3.04, PHONE_T = 0.26;
+const TRUE_SCREEN_Z = 0.255, PCB_Z = 0.140;
+const bodyMesh = new THREE.Mesh(makeRoundedBoxGeo(PHONE_W, PHONE_L, PHONE_T, 0.25, 0.042), toonMat(PAL.phone, { ramp: RAMP_3 }));
+bodyMesh.castShadow = true; bodyMesh.receiveShadow = true; addOutline(bodyMesh, 0.024); phoneGroup.add(bodyMesh);
+// Side buttons (power + volume)
+for (const [bx, by, bl] of [[0.86, 0.50, 0.36], [-0.86, 0.68, 0.24], [-0.86, 0.28, 0.24]]) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, bl, 0.08), toonMat(PAL.phoneTrim));
+  b.position.set(bx, by, 0); addOutline(b, 0.012); phoneGroup.add(b);
+}
+const rRect = (p, w, h, r) => {
+  p.moveTo(-w/2+r, -h/2); p.lineTo(w/2-r, -h/2); p.quadraticCurveTo(w/2, -h/2, w/2, -h/2+r);
+  p.lineTo(w/2, h/2-r); p.quadraticCurveTo(w/2, h/2, w/2-r, h/2);
+  p.lineTo(-w/2+r, h/2); p.quadraticCurveTo(-w/2, h/2, -w/2, h/2-r);
+  p.lineTo(-w/2, -h/2+r); p.quadraticCurveTo(-w/2, -h/2, -w/2+r, -h/2);
+};
+const bw = PHONE_W - 0.12, bh = PHONE_L - 0.12, br = 0.22, iw = bw - 0.19, ih = bh - 0.19, ir = 0.14;
+const bezelShape = new THREE.Shape(); rRect(bezelShape, bw, bh, br);
+const bHole = new THREE.Path(); rRect(bHole, iw, ih, ir); bezelShape.holes.push(bHole);
+const bezelMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(bezelShape, { depth: 0.06, bevelEnabled: false }), toonMat(0x21262B));
+bezelMesh.position.z = 0.185; addCreaseLines(bezelMesh, 40, 0.7); phoneGroup.add(bezelMesh);
+
+const pcbGroup = new THREE.Group();
+const pcbMesh = new THREE.Mesh(new THREE.PlaneGeometry(iw - 0.02, ih - 0.02), new THREE.MeshBasicMaterial({ map: makePcbTexture() }));
+pcbMesh.position.z = PCB_Z + 0.042; pcbGroup.add(pcbMesh);
+const batt = new THREE.Mesh(makeRoundedBoxGeo(1.0, 0.64, 0.02, 0.05, 0.004), toonMat(0xFFFFFF, { map: battTex }));
+batt.position.set(0, -0.78, PCB_Z + 0.055); addOutline(batt, 0.01); pcbGroup.add(batt);
+const blkR = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.32, 0.022), toonMat(PAL.pcbRed));
+blkR.position.set(-0.42, 0.84, PCB_Z + 0.056); addOutline(blkR, 0.01); pcbGroup.add(blkR);
+const blkB = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.22, 0.022), toonMat(PAL.pcbBlue));
+blkB.position.set(0.40, 0.88, PCB_Z + 0.056); addOutline(blkB, 0.01); pcbGroup.add(blkB);
+// Mini copper coil inductor + capacitors
+const coil = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.022, 6, 12), toonMat(PAL.copper));
+coil.position.set(0.42, -0.18, PCB_Z + 0.056); addOutline(coil, 0.006); pcbGroup.add(coil);
+for (const [cx, cy] of [[-0.46, 0.25], [-0.46, -0.05], [0.46, 0.25]]) {
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.028, 10), toonMat(0x2B3038));
+  cap.rotation.x = Math.PI / 2; cap.position.set(cx, cy, PCB_Z + 0.058); addOutline(cap, 0.007); pcbGroup.add(cap);
+}
+const phoneChip = buildSiliconChip(0.80);
+phoneChip.position.set(0, 0.13, 0.178); phoneChip.scale.set(0.80, 0.80, 0.65); pcbGroup.add(phoneChip);
+const chipHaloMat = new THREE.MeshBasicMaterial({ map: GLOW_YELLOW, transparent: true, opacity: 0, depthWrite: false });
+const chipHalo = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), chipHaloMat);
+chipHalo.position.set(0, 0.13, PCB_Z + 0.050); pcbGroup.add(chipHalo);
+const pulseDots = [];
+for (const pp of [
+  { s: [-0.26, 0.13], m: [-0.44, 0.13], e: [-0.44, 0.82], c: PAL.glowYellow },
+  { s: [0.26, 0.13],  m: [0.42, 0.13],  e: [0.42, 0.85],  c: PAL.screenCyan },
+  { s: [0, -0.24],    m: [0, -0.54],    e: [0, -0.72],    c: PAL.glowYellow },
+]) {
+  const d = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 6), new THREE.MeshBasicMaterial({ color: pp.c }));
+  d.position.z = PCB_Z + 0.064; d.userData = pp; pcbGroup.add(d); pulseDots.push(d);
+}
+phoneGroup.add(pcbGroup);
+const screenShape = new THREE.Shape(); rRect(screenShape, iw, ih, ir);
+const screenMat = new THREE.MeshBasicMaterial({ color: PAL.screenOff, transparent: true, opacity: 1, side: THREE.DoubleSide });
+const screenMesh = new THREE.Mesh(new THREE.ShapeGeometry(screenShape, 10), screenMat);
+screenMesh.position.z = TRUE_SCREEN_Z; phoneGroup.add(screenMesh);
+const sheenMat = new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.16, depthWrite: false });
+const sheenBar = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 2.2), sheenMat);
+sheenBar.rotation.z = -0.45; sheenBar.position.set(-0.2, 0.25, TRUE_SCREEN_Z + 0.004); phoneGroup.add(sheenBar);
+const notch = new THREE.Mesh(makeRoundedBoxGeo(0.34, 0.085, 0.015, 0.04, 0.003), new THREE.MeshBasicMaterial({ color: 0x111317 }));
+notch.position.set(0, ih / 2 - 0.13, TRUE_SCREEN_Z + 0.008); phoneGroup.add(notch);
+const screenSand = new THREE.Group(); const ssRng = seededRand(88);
+for (let i = 0; i < 12; i++) {
+  let gx = (ssRng() - 0.5) * 1.05, gy = (ssRng() - 0.5) * 2.05;
+  if (Math.hypot(gx, gy - 0.13) < 0.62) gy += gy >= 0.13 ? 0.68 : -0.68;
+  const g = new THREE.Mesh(new THREE.SphereGeometry(0.024 + ssRng() * 0.014, 7, 5), toonMat(PAL.sandWarm));
+  g.scale.set(1.2, 0.9, 0.6); g.position.set(gx, clamp(gy, -1.06, 1.02), TRUE_SCREEN_Z + 0.012); addOutline(g, 0.006); screenSand.add(g);
+}
+phoneGroup.add(screenSand);
+scene.add(phoneGroup);
+
+// Towel & Upgraded Unmistakable Sandcastle "Sandy" (doorway, mini side-turret, brows, cheeks, swallowtail flag!)
+const towelGroup = new THREE.Group();
+const towelMesh = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.06, 3.45), toonMat(0xFFFFFF, { map: makeTowelTexture() }));
+towelMesh.receiveShadow = true; towelMesh.castShadow = true; addOutline(towelMesh, 0.022); towelGroup.add(towelMesh);
+scene.add(towelGroup);
+
+const castleRoot = new THREE.Group();
+const castleBody = new THREE.Group();
+const cSkirt = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 1.16, 0.36, 18), toonMat(PAL.sandWarm, { map: sandTex, ramp: RAMP_3 }));
+cSkirt.position.y = 0.18; cSkirt.castShadow = true; addOutline(cSkirt, 0.024); castleBody.add(cSkirt);
+const cTurret = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.82, 1.46, 20), toonMat(PAL.sand, { map: sandTex, ramp: RAMP_3 }));
+cTurret.position.y = 1.06; cTurret.castShadow = true; addOutline(cTurret, 0.024); castleBody.add(cTurret);
+// Horizontal molded bucket ridge rings
+for (const ry of [0.68, 1.68]) {
+  const ridge = new THREE.Mesh(new THREE.TorusGeometry(ry < 1 ? 0.78 : 0.70, 0.032, 6, 20), toonMat(PAL.sandWarm));
+  ridge.rotation.x = Math.PI / 2; ridge.position.y = ry; castleBody.add(ridge);
+}
+// Arched castle doorway recess at front base!
+const doorShape = new THREE.Shape();
+doorShape.moveTo(-0.20, 0); doorShape.lineTo(0.20, 0); doorShape.lineTo(0.20, 0.28);
+doorShape.absarc(0, 0.28, 0.20, 0, Math.PI, false); doorShape.closePath();
+const doorMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(doorShape, { depth: 0.08, bevelEnabled: false }), new THREE.MeshBasicMaterial({ color: 0x3D2E24 }));
+doorMesh.position.set(0, 0.22, 0.78); addOutline(doorMesh, 0.014); castleBody.add(doorMesh);
+// Cute tiny side mini-turret!
+const miniTurret = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.32, 0.92, 14), toonMat(PAL.sand, { map: sandTex }));
+miniTurret.position.set(0.76, 0.56, -0.15); miniTurret.castShadow = true; addOutline(miniTurret, 0.020); castleBody.add(miniTurret);
+const miniRoof = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.38, 12), toonMat(PAL.flagRed));
+miniRoof.position.set(0.76, 1.18, -0.15); addOutline(miniRoof, 0.018); castleBody.add(miniRoof);
+// Battlement crenellations
+for (let i = 0; i < 6; i++) {
+  const a = (i / 6) * Math.PI * 2 + 0.22;
+  const cb = new THREE.Mesh(makeRoundedBoxGeo(0.26, 0.24, 0.20, 0.035, 0.01), toonMat(PAL.sand, { map: sandTex }));
+  cb.position.set(Math.cos(a) * 0.55, 1.88, Math.sin(a) * 0.55); cb.rotation.y = -a + Math.PI / 2;
+  cb.castShadow = true; addOutline(cb, 0.018); castleBody.add(cb);
+}
+// Eyes + expressive eyebrows!
+function makeEye(side) {
+  const eg = new THREE.Group();
+  const w = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), new THREE.MeshBasicMaterial({ color: 0xF8FAFC }));
+  w.scale.set(1, 1.06, 0.55); addOutline(w, 0.020); eg.add(w);
+  const p = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), new THREE.MeshBasicMaterial({ color: PAL.pebble }));
+  p.position.set(side * -0.02, -0.01, 0.082); p.scale.set(1, 1, 0.45); eg.add(p);
+  const lid = new THREE.Mesh(makeRoundedBoxGeo(0.38, 0.21, 0.11, 0.035, 0.008), toonMat(PAL.sand));
+  lid.position.set(0, 0.19, 0.075); addOutline(lid, 0.014); lid.visible = false; eg.add(lid);
+  const brow = new THREE.Mesh(makeRoundedBoxGeo(0.34, 0.07, 0.06, 0.02, 0.004), toonMat(PAL.sandDark));
+  brow.position.set(0, 0.26, 0.09); addOutline(brow, 0.010); eg.add(brow);
+  eg.position.set(side * 0.25, 1.28, 0.70); eg.rotation.y = side * 0.20; eg.userData = { lid, brow }; return eg;
+}
+const eyeL = makeEye(-1), eyeR = makeEye(1); castleBody.add(eyeL, eyeR);
+const mouth = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), new THREE.MeshBasicMaterial({ color: 0x26201D }));
+mouth.scale.set(1.2, 0.85, 0.35); mouth.position.set(0, 0.90, 0.76); addOutline(mouth, 0.018); castleBody.add(mouth);
+// Cool rounded sunglasses with side ear arms (SC-09!)
+const shades = new THREE.Group(); shades.visible = false;
+const shMat = new THREE.MeshBasicMaterial({ color: 0x181C24 });
+for (const side of [-1, 1]) {
+  const lens = new THREE.Mesh(makeRoundedBoxGeo(0.42, 0.23, 0.06, 0.06, 0.008), shMat);
+  lens.position.set(side * 0.25, 0, 0); addOutline(lens, 0.014, 0x0A0C10); shades.add(lens);
+  const glint = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.17), new THREE.MeshBasicMaterial({ color: 0xE0F2FE }));
+  glint.rotation.z = -0.5; glint.position.set(side * 0.25 - 0.07, 0.01, 0.04); shades.add(glint);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.45), shMat);
+  arm.position.set(side * 0.44, 0.04, -0.22); shades.add(arm);
+}
+shades.add(new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 0.06), shMat));
+shades.position.set(0, 1.30, 0.90); castleBody.add(shades);
+
+// Swallowtail pennant flag
+const flagPivot = new THREE.Group(); flagPivot.position.set(0, 1.84, 0);
+const fPole = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.82, 8), toonMat(PAL.wood));
+fPole.position.y = 0.41; addOutline(fPole, 0.011); flagPivot.add(fPole);
+const fShape = new THREE.Shape(); fShape.moveTo(0, 0); fShape.lineTo(0.56, 0.04); fShape.lineTo(0.42, 0.16); fShape.lineTo(0.56, 0.28); fShape.lineTo(0, 0.30); fShape.closePath();
+const fMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(fShape, { depth: 0.024, bevelEnabled: false }), toonMat(PAL.flagRed));
+fMesh.position.set(0.02, 0.46, -0.012); addOutline(fMesh, 0.013); flagPivot.add(fMesh);
+castleBody.add(flagPivot);
+const castleHeadAnchor = new THREE.Object3D(); castleHeadAnchor.position.set(0, 2.02, 0.2); castleBody.add(castleHeadAnchor);
+castleRoot.add(castleBody); scene.add(castleRoot);
+
+// Umbrella + cute tropical drink cup with bendy straw (SC-09!)
+const umbrellaGroup = new THREE.Group();
+const umbPole = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 2.65, 8), toonMat(0xFAF5EA));
+umbPole.position.y = 1.32; addOutline(umbPole, 0.013); umbrellaGroup.add(umbPole);
+const umbTop = new THREE.Mesh(new THREE.ConeGeometry(1.52, 0.58, 8), toonMat(PAL.towelOrange, { map: makeTowelTexture() }));
+umbTop.position.y = 2.66; umbTop.castShadow = true; addOutline(umbTop, 0.022); umbrellaGroup.add(umbTop);
+const drink = new THREE.Group();
+const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.13, 0.38, 12), toonMat(PAL.wood));
+cup.position.y = 0.19; addOutline(cup, 0.014); drink.add(cup);
+const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.42, 6), toonMat(PAL.flagRed));
+straw.position.set(0.05, 0.45, 0); straw.rotation.z = -0.35; addOutline(straw, 0.008); drink.add(straw);
+drink.position.set(0.2, 0, 1.35); umbrellaGroup.add(drink);
+umbrellaGroup.position.set(1.65, 0, -0.35); umbrellaGroup.rotation.z = -0.16; scene.add(umbrellaGroup);
+
+// Wave + Puddle + Splash
+const waveGroup = new THREE.Group();
+const waveBody = new THREE.Mesh(makeRoundedBoxGeo(1.70, 0.82, 1.50, 0.38, 0.05), toonMat(PAL.sea));
+waveBody.position.y = 0.27; addOutline(waveBody, 0.026); waveGroup.add(waveBody);
+for (let i = 0; i < 10; i++) {
+  const fb = new THREE.Mesh(new THREE.SphereGeometry(0.21 + (i % 3) * 0.07, 10, 8), toonMat(0xF0F9FF));
+  fb.position.set(-0.72 + (i / 9) * 1.44, 0.62 + Math.sin(i * 1.5) * 0.14, 0.64 + (i % 2) * 0.12);
+  addOutline(fb, 0.018); waveGroup.add(fb);
+}
+scene.add(waveGroup);
+const puddle = new THREE.Mesh(new THREE.CylinderGeometry(1.36, 1.44, 0.04, 24), toonMat(PAL.sea, { transparent: true, opacity: 0.88 }));
+puddle.position.set(1.30, 0.025, 0.55); addOutline(puddle, 0.018); scene.add(puddle);
+const splashDrops = [];
+for (let i = 0; i < 14; i++) {
+  const sd = new THREE.Mesh(new THREE.SphereGeometry(0.072, 8, 6), toonMat(PAL.sea));
+  addOutline(sd, 0.014); sd.userData = { a: (i / 14) * Math.PI * 2, spd: 1.35 + (i % 3) * 0.38, h: 1.05 + (i % 3) * 0.38 };
+  scene.add(sd); splashDrops.push(sd);
+}
+
+// Shot 2: Sand Spiral -> Detailed Chip
+const spiralGroup = new THREE.Group();
+const floatingChip = buildSiliconChip(0.88); floatingChip.position.set(0, 1.98, 0); spiralGroup.add(floatingChip);
+const floatHaloMat = new THREE.MeshBasicMaterial({ map: GLOW_YELLOW, transparent: true, opacity: 0.45, depthWrite: false });
+const floatHalo = new THREE.Mesh(new THREE.PlaneGeometry(1.95, 1.95), floatHaloMat);
+floatHalo.position.set(0, 1.98, -0.2); spiralGroup.add(floatHalo);
+const spiralGrains = []; const gRng = seededRand(515);
+const gGeo = new THREE.SphereGeometry(0.032, 7, 5); addSmoothNormals(gGeo);
+const gOut = getOutlineMaterial(0.008);
+for (let i = 0; i < 120; i++) {
+  const col = [0xE6D1AC, 0xD2A96B, PAL.glowYellow, 0xFFF7E0, 0xBE8F52][i % 5];
+  const gr = new THREE.Mesh(gGeo, col === PAL.glowYellow ? new THREE.MeshBasicMaterial({ color: col }) : toonMat(col));
+  const om = new THREE.Mesh(gGeo, gOut); om.renderOrder = -1; gr.add(om);
+  gr.userData = { ph: i / 120, ang: (i / 120) * Math.PI * 8 + gRng() * 0.6, rj: 0.8 + gRng() * 0.32, s: 0.65 + gRng() * 0.65, ty: 1.98 + (gRng() - 0.5) * 0.34 };
+  spiralGroup.add(gr); spiralGrains.push(gr);
+}
+const spiralAnchor = new THREE.Object3D(); spiralAnchor.position.set(-0.18, 0.90, 0.3); spiralGroup.add(spiralAnchor);
+scene.add(spiralGroup);
+
+// ============================================================================
+// STAGE 2: TOY PAIL BUCKET DUMP + REAL SEASHELLS/ORE/DUST + CRACKED CHIP
+// ============================================================================
+const sc02Group = new THREE.Group();
+const tray = new THREE.Mesh(makeRoundedBoxGeo(2.8, 2.1, 0.14, 0.16, 0.03), toonMat(0x9BA6B2));
+tray.rotation.x = -Math.PI / 2; tray.position.y = 0.08; tray.receiveShadow = true; addOutline(tray, 0.020); sc02Group.add(tray);
+const pile = new THREE.Mesh(new THREE.SphereGeometry(0.95, 14, 10), toonMat(PAL.sand, { map: sandTex }));
+pile.scale.set(1.22, 0.42, 0.92); pile.position.y = 0.22; addOutline(pile, 0.018); sc02Group.add(pile);
+// Pouring sand stream spheres!
+const pourStream = [];
+for (let i = 0; i < 10; i++) {
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.08, 7, 5), toonMat(PAL.sandWarm));
+  addOutline(sp, 0.012); sp.userData = { ph: i / 10 }; sc02Group.add(sp); pourStream.push(sp);
+}
+// Detailed beach pail bucket with curved wire handle + yellow stripe + extended proxy arm!
+const bucket = new THREE.Group();
+const bBody = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.42, 0.86, 16), toonMat(PAL.flagRed));
+bBody.castShadow = true; addOutline(bBody, 0.020); bucket.add(bBody);
+const bStripe = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.46, 0.18, 16), toonMat(PAL.glowYellow));
+bStripe.position.y = 0.05; bucket.add(bStripe);
+const bRim = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.05, 8, 18), toonMat(PAL.glowYellow));
+bRim.rotation.x = Math.PI / 2; bRim.position.y = 0.43; addOutline(bRim, 0.011); bucket.add(bRim);
+const bHandle = new THREE.Mesh(new THREE.TorusGeometry(0.54, 0.028, 6, 16, Math.PI), toonMat(PAL.metal));
+bHandle.position.y = 0.43; addOutline(bHandle, 0.008); bucket.add(bHandle);
+const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 3.6, 10), toonMat(PAL.pcbBlue));
+sleeve.rotation.z = Math.PI / 2; sleeve.position.set(-2.2, 0.22, 0); addOutline(sleeve, 0.016); bucket.add(sleeve);
+const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.16, 10), toonMat(PAL.glowYellow));
+cuff.rotation.z = Math.PI / 2; cuff.position.set(-0.46, 0.22, 0); addOutline(cuff, 0.014); bucket.add(cuff);
+sc02Group.add(bucket);
+
+const junkGroup = new THREE.Group(); const jRng = seededRand(707);
+for (let i = 0; i < 16; i++) {
+  const k = i % 3;
+  const m = k === 0
+    ? new THREE.Mesh(new THREE.DodecahedronGeometry(0.15, 0), toonMat(0xB33A2D)) // rusty iron ore
+    : k === 1
+      ? new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), toonMat(0x6D655E)) // dust puff
+      : new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.28, 8), toonMat(0xF8FAFC)); // spiral shell!
+  m.position.set((jRng() - 0.5) * 1.9, 0.38 + jRng() * 0.22, (jRng() - 0.5) * 1.2);
+  m.rotation.set(jRng() * 3, jRng() * 3, jRng() * 3); addOutline(m, 0.014); junkGroup.add(m);
+}
+sc02Group.add(junkGroup);
+const sc02Chip = buildSiliconChip(1.12); sc02Chip.position.set(0, 1.35, 0.3); sc02Group.add(sc02Chip);
+const strayAtom = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), toonMat(PAL.flagRed, { emissive: PAL.flagRed, emissiveIntensity: 0.45 }));
+addOutline(strayAtom, 0.016); sc02Group.add(strayAtom);
+const sc02Anchor = new THREE.Object3D(); sc02Anchor.position.set(0, 0.60, 0.2); sc02Group.add(sc02Anchor);
+scene.add(sc02Group);
+
+// ============================================================================
+// STAGE 3: INDUSTRIAL ELECTRIC ARC FURNACE CUTAWAY (Exhaust hood, dial, hopper, chute!)
+// ============================================================================
+const sc03Group = new THREE.Group();
+const furnBase = new THREE.Mesh(makeRoundedBoxGeo(2.6, 2.35, 1.85, 0.14, 0.035), toonMat(PAL.metalDark));
+furnBase.position.y = 1.22; furnBase.castShadow = true; addOutline(furnBase, 0.022); sc03Group.add(furnBase);
+// Top beveled exhaust hood + smokestack pipe!
+const furnHood = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.35, 0.72, 4), toonMat(0x5B6672));
+furnHood.rotation.y = Math.PI / 4; furnHood.position.set(0, 2.72, 0); addOutline(furnHood, 0.020); sc03Group.add(furnHood);
+const stackPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.5, 12), toonMat(PAL.metalDark));
+stackPipe.position.set(-0.25, 3.6, -0.35); addOutline(stackPipe, 0.018); sc03Group.add(stackPipe);
+// Side temperature gauge dial pegged past 2,000°C — moved cleanly out in front-left!
+const dialDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.12, 20), new THREE.MeshBasicMaterial({ map: tempDialTex }));
+dialDisc.rotation.x = Math.PI / 2; dialDisc.position.set(-1.58, 1.98, 0.85); addOutline(dialDisc, 0.018); sc03Group.add(dialDisc);
+const dialStem = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.14), toonMat(PAL.metalDark));
+dialStem.position.set(-1.38, 1.98, 0.78); sc03Group.add(dialStem);
+// Side pouring spout chute!
+const chute = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.16, 0.55), toonMat(0x5B6672));
+chute.position.set(1.42, 0.62, 0.4); chute.rotation.z = -0.32; addOutline(chute, 0.016); sc03Group.add(chute);
+const moltenMat = new THREE.MeshBasicMaterial({ color: PAL.molten });
+const moltenPool = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.98, 0.12), moltenMat);
+moltenPool.position.set(0, 0.90, 0.92); sc03Group.add(moltenPool);
+const furnWindow = new THREE.Mesh(new THREE.BoxGeometry(2.05, 1.72, 0.06), toonMat(0xCBEBF8, { transparent: true, opacity: 0.24, depthWrite: false }));
+furnWindow.position.set(0, 1.28, 0.97); addCreaseLines(furnWindow, 30, 0.9); sc03Group.add(furnWindow);
+const elecL = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.65, 10), toonMat(0x232830));
+const elecR = elecL.clone(); elecL.position.set(-0.48, 2.5, 0.48); elecR.position.set(0.48, 2.5, 0.48);
+addOutline(elecL, 0.015); addOutline(elecR, 0.015); sc03Group.add(elecL, elecR);
+const arcGlowMat = new THREE.MeshBasicMaterial({ map: GLOW_ORANGE, transparent: true, opacity: 0.0, depthWrite: false });
+const arcGlow = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.0), arcGlowMat);
+arcGlow.position.set(0, 1.32, 1.02); sc03Group.add(arcGlow);
+const quartzRocks = [];
+for (let i = 0; i < 6; i++) {
+  const q = new THREE.Mesh(new THREE.DodecahedronGeometry(0.20, 0), toonMat(0xF5F8FB));
+  addOutline(q, 0.016); q.userData = { x: (i - 2.5) * 0.30, delay: i * 0.14 }; sc03Group.add(q); quartzRocks.push(q);
+}
+const o2Bubbles = [];
+for (let i = 0; i < 7; i++) {
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.13, 9, 7), toonMat(0x9FD8F6, { transparent: true, opacity: 0.88 }));
+  addOutline(b, 0.012); b.userData = { x: -0.25 + (i % 3 - 1) * 0.18, ph: i / 7 }; sc03Group.add(b); o2Bubbles.push(b);
+}
+// Flat crisp UV plaques for 98% Si & 9N PURE bars (zero ExtrudeGeometry UV stretch!)
+function buildLabeledBar(tex, bodyColor = 0xBAC6D2) {
+  const g = new THREE.Group();
+  const b = new THREE.Mesh(makeRoundedBoxGeo(1.22, 0.44, 0.62, 0.07, 0.02), toonMat(bodyColor, { ramp: RAMP_3 }));
+  b.castShadow = true; addOutline(b, 0.018); g.add(b);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 0.36), new THREE.MeshBasicMaterial({ map: tex }));
+  face.position.z = 0.335; g.add(face);
+  return g;
+}
+const bar98 = buildLabeledBar(bar98Tex, 0xBAC6D2);
+sc03Group.add(bar98);
+const furnAnchor = new THREE.Object3D(); furnAnchor.position.set(0, 2.1, 0.6); sc03Group.add(furnAnchor);
+scene.add(sc03Group);
+
+// ============================================================================
+// STAGE 4: 98% MUD (bubbling + flies!) + BATHTUB (faucet + rubber ducky!) + DISTILLATION (U-pipes!)
+// ============================================================================
+const sc04Mud = new THREE.Group();
+const mudBar = buildLabeledBar(bar98Tex, 0xBAC6D2);
+mudBar.position.set(-1.15, 0.26, 0); sc04Mud.add(mudBar);
+const mudPuddle = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.12, 16), toonMat(0x6E4C36));
+mudPuddle.position.set(1.0, 0.07, 0); addOutline(mudPuddle, 0.020); sc04Mud.add(mudPuddle);
+const mudBlob = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 10), toonMat(0x7A553C));
+mudBlob.scale.set(1.18, 0.70, 1.0); mudBlob.position.set(1.0, 0.30, 0); addOutline(mudBlob, 0.018); sc04Mud.add(mudBlob);
+// Animated bubbling mud blisters + 2 buzzing cartoon flies (ZERO freeze!)
+const mudBub = new THREE.Mesh(new THREE.SphereGeometry(0.14, 9, 7), toonMat(0x8D6449));
+addOutline(mudBub, 0.012); sc04Mud.add(mudBub);
+const flies = [];
+for (let i = 0; i < 2; i++) {
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.055, 7, 5), new THREE.MeshBasicMaterial({ color: INK_HEX }));
+  const wg = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.06), new THREE.MeshBasicMaterial({ color: 0xF8FAFC, side: THREE.DoubleSide }));
+  wg.position.y = 0.05; f.add(wg); sc04Mud.add(f); flies.push(f);
+}
+const mudAnchor = new THREE.Object3D(); mudAnchor.position.set(1.0, 0.70, 0); sc04Mud.add(mudAnchor);
+scene.add(sc04Mud);
+
+// Upgraded Clawfoot Bathtub w/ rolled rim, chrome faucet, hot/cold knobs, AND rubber ducky!
+const sc04Tub = new THREE.Group();
+const tubOuter = new THREE.Mesh(makeRoundedBoxGeo(2.9, 1.15, 1.52, 0.44, 0.05), toonMat(0xF8FAFC));
+tubOuter.position.y = 0.88; tubOuter.castShadow = true; addOutline(tubOuter, 0.022); sc04Tub.add(tubOuter);
+const tubRim = new THREE.Mesh(makeRoundedBoxGeo(3.08, 0.14, 1.68, 0.48, 0.03), toonMat(0xFFFFFF));
+tubRim.position.y = 1.46; addOutline(tubRim, 0.018); sc04Tub.add(tubRim);
+const tubSand = new THREE.Mesh(makeRoundedBoxGeo(2.65, 0.24, 1.26, 0.36, 0.03), toonMat(PAL.sand, { map: sandTex }));
+tubSand.position.y = 1.54; addOutline(tubSand, 0.016); sc04Tub.add(tubSand);
+for (const [fx, fz] of [[-1.02, 0.54], [1.02, 0.54], [-1.02, -0.54], [1.02, -0.54]]) {
+  const ft = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), toonMat(PAL.chipPin));
+  ft.position.set(fx, 0.18, fz); addOutline(ft, 0.014); sc04Tub.add(ft);
+}
+// Curved chrome faucet spout + hot/cold knobs on left end!
+const faucetStem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.52, 10), toonMat(PAL.metal));
+faucetStem.position.set(-1.38, 1.72, 0); addOutline(faucetStem, 0.012); sc04Tub.add(faucetStem);
+const faucetSpout = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.09, 0.10), toonMat(PAL.metal));
+faucetSpout.position.set(-1.22, 1.94, 0); addOutline(faucetSpout, 0.011); sc04Tub.add(faucetSpout);
+for (const kz of [-0.28, 0.28]) {
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), toonMat(kz < 0 ? PAL.flagRed : PAL.screenCyan));
+  knob.position.set(-1.38, 1.58, kz); addOutline(knob, 0.010); sc04Tub.add(knob);
+}
+// Tiny rubber ducky perched on the corner rim!
+const duck = new THREE.Group();
+const dBody = new THREE.Mesh(new THREE.SphereGeometry(0.19, 10, 8), toonMat(PAL.glowYellow));
+dBody.scale.set(1.2, 0.85, 0.9); addOutline(dBody, 0.014); duck.add(dBody);
+const dHead = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), toonMat(PAL.glowYellow));
+dHead.position.set(-0.14, 0.20, 0); addOutline(dHead, 0.012); duck.add(dHead);
+const dBeak = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.12, 6), toonMat(PAL.towelOrange));
+dBeak.rotation.z = Math.PI / 2; dBeak.position.set(-0.27, 0.19, 0); addOutline(dBeak, 0.008); duck.add(dBeak);
+duck.position.set(1.18, 1.66, 0.42); sc04Tub.add(duck);
+const badSpeck = new THREE.Mesh(new THREE.SphereGeometry(0.10, 12, 10), toonMat(PAL.flagRed, { emissive: PAL.flagRed, emissiveIntensity: 0.45 }));
+badSpeck.position.set(0.25, 1.72, 0.10); addOutline(badSpeck, 0.014); sc04Tub.add(badSpeck);
+const speckRing = new THREE.Mesh(new THREE.RingGeometry(0.15, 0.24, 22), new THREE.MeshBasicMaterial({ color: PAL.flagRed, side: THREE.DoubleSide }));
+speckRing.rotation.x = -Math.PI / 2; speckRing.position.set(0.25, 1.68, 0.10); sc04Tub.add(speckRing);
+scene.add(sc04Tub);
+
+// Upgraded Distillation Towers (linked U-bend condenser pipes + sieve trays + red side valve!)
+const sc04Dist = new THREE.Group();
+const distBubbles = [];
+for (let c = -1; c <= 1; c++) {
+  const cx = c * 1.10;
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 2.75, 16), toonMat(0xCBEBF8, { transparent: true, opacity: 0.30, depthWrite: false }));
+  col.position.set(cx, 1.55, 0); sc04Dist.add(col);
+  addGlassRails(sc04Dist, 0.38, 2.75, 1.55);
+  // Internal horizontal perforated sieve plates
+  for (const sy of [0.95, 1.65, 2.35]) {
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.04, 14), toonMat(0x88B4BA));
+    plate.position.set(cx, sy, 0); sc04Dist.add(plate);
+  }
+  const capT = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.20, 16), toonMat(PAL.metalDark));
+  const capB = capT.clone(); capT.position.set(cx, 2.98, 0); capB.position.set(cx, 0.15, 0);
+  addOutline(capT, 0.016); addOutline(capB, 0.016); sc04Dist.add(capT, capB);
+  for (let b = 0; b < 5; b++) {
+    const bub = new THREE.Mesh(new THREE.SphereGeometry(0.11 + (b % 2) * 0.035, 8, 6), toonMat(PAL.screenCyan));
+    addOutline(bub, 0.011); bub.userData = { x: cx + (b % 2 ? 0.11 : -0.11), ph: b / 5 + (c + 1) * 0.15 };
+    sc04Dist.add(bub); distBubbles.push(bub);
+  }
+}
+// U-bend connecting pipes between glass towers!
+for (const mx of [-0.55, 0.55]) {
+  const arch = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.075, 8, 16, Math.PI), toonMat(PAL.metal));
+  arch.position.set(mx, 3.04, 0); addOutline(arch, 0.012); sc04Dist.add(arch);
+}
+// Red input valve wheel connected by steel stem pipe to left tower!
+const valveStem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.34, 8), toonMat(PAL.metalDark));
+valveStem.rotation.z = Math.PI / 2; valveStem.position.set(-1.54, 0.85, 0); addOutline(valveStem, 0.010); sc04Dist.add(valveStem);
+const valveWheel = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.045, 6, 14), toonMat(PAL.flagRed));
+valveWheel.rotation.y = Math.PI / 2; valveWheel.position.set(-1.72, 0.85, 0); addOutline(valveWheel, 0.012); sc04Dist.add(valveWheel);
+const pureBar9N = buildLabeledBar(bar9NTex, 0xE6F4FD);
+pureBar9N.position.set(0, 3.95, 0); sc04Dist.add(pureBar9N);
+scene.add(sc04Dist);
+
+// ============================================================================
+// STAGE 5: CZOCHRALSKI PULLER (Gantry frame, top gearbox, red heater coils, meniscus!)
+// ============================================================================
+const sc05Group = new THREE.Group();
+const atomsGroup = new THREE.Group(); const atoms = [];
+const aRng = seededRand(909);
+for (let i = 0; i < 24; i++) {
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), toonMat(i % 2 ? PAL.screenCyan : 0xB8C7D4));
+  addOutline(sp, 0.014); sp.userData = { bx: (aRng() - 0.5) * 2.8, by: 0.85 + aRng() * 2.3, bz: (aRng() - 0.5) * 1.2, ph: aRng() * 6.28 };
+  atomsGroup.add(sp); atoms.push(sp);
+}
+sc05Group.add(atomsGroup);
+
+const czGroup = new THREE.Group();
+const crucible = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.86, 1.12, 20), toonMat(PAL.metalDark));
+crucible.position.y = 0.58; crucible.castShadow = true; addOutline(crucible, 0.020); czGroup.add(crucible);
+// Red-hot induction heater coils wrapped around crucible!
+for (const cy of [0.35, 0.62, 0.89]) {
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(1.08, 0.048, 8, 22), new THREE.MeshBasicMaterial({ color: PAL.molten }));
+  coil.rotation.x = Math.PI / 2; coil.position.y = cy; addOutline(coil, 0.010); czGroup.add(coil);
+}
+const meltDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.96, 0.10, 20), new THREE.MeshBasicMaterial({ color: PAL.molten }));
+meltDisc.position.y = 1.12; czGroup.add(meltDisc);
+const czGlass = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.18, 3.2, 20), toonMat(0xDCEFFA, { transparent: true, opacity: 0.18, depthWrite: false }));
+czGlass.position.y = 2.25; czGroup.add(czGlass);
+addGlassRails(czGroup, 1.18, 3.2, 2.25);
+// Top motor gearbox housing + spinning yellow gear (no rod clipping out top!)
+const gearbox = new THREE.Mesh(makeRoundedBoxGeo(1.15, 0.56, 0.72, 0.08, 0.02), toonMat(PAL.metalDark));
+gearbox.position.y = 4.18; addOutline(gearbox, 0.020); czGroup.add(gearbox);
+const topGear = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.16, 10), toonMat(PAL.glowYellow));
+topGear.rotation.x = Math.PI / 2; topGear.position.set(0, 4.18, 0.42); addOutline(topGear, 0.014); czGroup.add(topGear);
+const czRod = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.8, 8), toonMat(0x8E9BA8));
+addOutline(czRod, 0.011); czGroup.add(czRod);
+const ingot = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 1.95, 20), toonMat(0xCAD6E2, { ramp: RAMP_3 }));
+addOutline(ingot, 0.018); czGroup.add(ingot);
+const seedCrystal = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.38, 6), new THREE.MeshBasicMaterial({ color: PAL.screenCyan }));
+addOutline(seedCrystal, 0.013); czGroup.add(seedCrystal);
+sc05Group.add(czGroup);
+const czAnchor = new THREE.Object3D(); czAnchor.position.set(0, 2.75, 0.2); sc05Group.add(czAnchor);
+scene.add(sc05Group);
+
+// ============================================================================
+// STAGE 6: DIAMOND WIRE WAFER SLICER (Cradle bed + guide rollers + saw frame!)
+// ============================================================================
+const sc06Group = new THREE.Group();
+// Solid dark-steel cradle bed so wafers NEVER look floating!
+const cradleBed = new THREE.Mesh(makeRoundedBoxGeo(3.2, 0.36, 1.55, 0.08, 0.02), toonMat(PAL.metalDark));
+cradleBed.position.y = 0.28; cradleBed.receiveShadow = true; addOutline(cradleBed, 0.020); sc06Group.add(cradleBed);
+for (const rx of [-1.45, 1.45]) {
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.0, 0.24), toonMat(0x5B6672));
+  post.position.set(rx, 1.65, 0); addOutline(post, 0.018); sc06Group.add(post);
+  const pulley = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.22, 12), toonMat(PAL.glowYellow));
+  pulley.rotation.x = Math.PI / 2; pulley.position.set(rx, 3.05, 0); addOutline(pulley, 0.014); sc06Group.add(pulley);
+}
+const sliceWafers = [];
+for (let i = 0; i < 6; i++) {
+  const wf = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.068, 28), toonMat(0xFFFFFF, { map: waferTex }));
+  wf.rotation.z = Math.PI / 2; wf.position.set((i - 2.5) * 0.24, 1.42, 0);
+  wf.castShadow = true; addOutline(wf, 0.014); sc06Group.add(wf); sliceWafers.push(wf);
+}
+const wireFrame = new THREE.Group();
+for (let i = -2; i <= 2; i++) {
+  const w = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 2.8, 6), new THREE.MeshBasicMaterial({ color: PAL.glowYellow }));
+  w.rotation.x = Math.PI / 2; w.position.x = i * 0.24 + 0.12; wireFrame.add(w);
+}
+sc06Group.add(wireFrame);
+const wfAnchor = new THREE.Object3D(); wfAnchor.position.set(0, 2.25, 0); sc06Group.add(wfAnchor);
+scene.add(sc06Group);
+
+// ============================================================================
+// STAGE 7: EUV 13.5 NM LITHOGRAPHY (Open machine frame, photomask, stage!) + FINFET TRANSISTORS
+// ============================================================================
+const sc07Group = new THREE.Group();
+const euvChamber = new THREE.Group();
+// Open cutaway cleanroom machine housing backdrop
+const euvBack = new THREE.Mesh(makeRoundedBoxGeo(3.6, 4.4, 0.35, 0.14, 0.03), toonMat(0xDCE6EE));
+euvBack.position.set(0, 2.35, -1.05); addOutline(euvBack, 0.020); euvChamber.add(euvBack);
+// Laser tin-plasma emitter source box at top-left
+const euvSrc = new THREE.Mesh(makeRoundedBoxGeo(0.85, 0.52, 0.72, 0.06, 0.02), toonMat(PAL.metalDark));
+euvSrc.position.set(-1.0, 4.25, 0); addOutline(euvSrc, 0.018); euvChamber.add(euvSrc);
+// Patterned Photomask Reticle plate between mirrors!
+const reticle = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.72), toonMat(0xFFFFFF, { map: reticleTex }));
+reticle.position.set(-0.05, 2.75, 0); reticle.rotation.z = -0.35; addOutline(reticle, 0.014); euvChamber.add(reticle);
+const mir1 = new THREE.Mesh(makeRoundedBoxGeo(0.98, 0.20, 0.90, 0.06, 0.02), toonMat(PAL.screenCyan));
+mir1.position.set(-1.0, 3.15, 0); mir1.rotation.z = -0.68; addOutline(mir1, 0.018); euvChamber.add(mir1);
+const mir2 = new THREE.Mesh(makeRoundedBoxGeo(0.98, 0.20, 0.90, 0.06, 0.02), toonMat(PAL.screenCyan));
+mir2.position.set(0.92, 2.38, 0); mir2.rotation.z = 0.65; addOutline(mir2, 0.018); euvChamber.add(mir2);
+// Precision wafer chuck stage pedestal!
+const euvStage = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.42, 1.8), toonMat(PAL.metalDark));
+euvStage.position.set(0, 0.22, 0); addOutline(euvStage, 0.020); euvChamber.add(euvStage);
+const euvWafer = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.10, 32), toonMat(0xFFFFFF, { map: waferTex }));
+euvWafer.position.set(0, 0.48, 0); addOutline(euvWafer, 0.018); euvChamber.add(euvWafer);
+const euvMat = new THREE.MeshBasicMaterial({ color: PAL.euvViolet, transparent: true, opacity: 0.90 });
+const mkBeam = (a, b, r = 0.075) => {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, va.distanceTo(vb), 8), euvMat);
+  m.position.copy(va.clone().add(vb).multiplyScalar(0.5));
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), vb.clone().sub(va).normalize()); return m;
+};
+euvChamber.add(mkBeam([-1.0, 4.0, 0], [-1.0, 3.15, 0]), mkBeam([-1.0, 3.15, 0], [0.92, 2.38, 0]), mkBeam([0.92, 2.38, 0], [0, 0.54, 0]));
+const euvGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5), new THREE.MeshBasicMaterial({ map: GLOW_VIOLET, transparent: true, opacity: 0.72, depthWrite: false }));
+euvGlow.rotation.x = -Math.PI / 2; euvGlow.position.set(0, 0.55, 0); euvChamber.add(euvGlow);
+sc07Group.add(euvChamber);
+
+// Upgraded 3D FinFET Transistor City (vertical fins + copper overhead busbar bridges!)
+const transGroup = new THREE.Group();
+const tPlate = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.16, 3.4), toonMat(PAL.pcbGreen));
+tPlate.position.y = 0.08; addOutline(tPlate, 0.018); transGroup.add(tPlate);
+const tTowers = [];
+for (let x = -2; x <= 2; x++) {
+  for (let z = -2; z <= 2; z++) {
+    const h = 0.24 + ((Math.abs(x * 7 + z * 13) % 4) * 0.12);
+    const tw = new THREE.Mesh(new THREE.BoxGeometry(0.40, h, 0.40), toonMat((x + z) % 2 === 0 ? PAL.glowYellow : PAL.screenCyan));
+    tw.position.set(x * 0.62, 0.16 + h / 2, z * 0.62); addOutline(tw, 0.013);
+    tw.userData = { h0: h, idx: (x + 2) * 5 + (z + 2) };
+    transGroup.add(tw); tTowers.push(tw);
+  }
+}
+// Overhead copper interconnect bus bridges!
+for (const bz of [-0.62, 0.62]) {
+  const bus = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.07, 0.14), toonMat(PAL.copper));
+  bus.position.set(0, 0.82, bz); addOutline(bus, 0.010); transGroup.add(bus);
+}
+sc07Group.add(transGroup);
+scene.add(sc07Group);
+
+// ============================================================================
+// STAGE 8: FAB COST HONEST TRADE-OFF (Power town + draining water + grumpy dust!)
+// ============================================================================
+const sc08Group = new THREE.Group();
+// Beat A: Houses with glowing windows, doors, chimneys, poles, power line pulses!
+const townGroup = new THREE.Group();
+const houseWins = [];
+for (let i = -1; i <= 1; i++) {
+  const h = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.66, 0.72), toonMat(PAL.sand));
+  base.position.y = 0.33; addOutline(base, 0.016); h.add(base);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(0.62, 0.46, 4), toonMat(PAL.flagRed));
+  roof.rotation.y = Math.PI / 4; roof.position.y = 0.88; addOutline(roof, 0.016); h.add(roof);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.28, 0.04), toonMat(PAL.wood));
+  door.position.set(0, 0.15, 0.37); h.add(door);
+  const winMat = new THREE.MeshBasicMaterial({ color: PAL.glowYellow });
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.18), winMat);
+  win.position.set(0.22, 0.42, 0.37); h.add(win); houseWins.push(winMat);
+  h.position.set(i * 1.25, 0, 0); townGroup.add(h);
+}
+const powerLine = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 3.2, 6), new THREE.MeshBasicMaterial({ color: INK_HEX }));
+powerLine.rotation.z = Math.PI / 2; powerLine.position.set(0, 1.48, 0); townGroup.add(powerLine);
+sc08Group.add(townGroup);
+
+// Beat B: Clear Industrial Water Tank w/ metal stand legs & drain pipe!
+const waterTank = new THREE.Group();
+for (const [lx, lz] of [[-0.65, 0.65], [0.65, 0.65], [-0.65, -0.65], [0.65, -0.65]]) {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.55, 0.12), toonMat(PAL.metalDark));
+  leg.position.set(lx, 0.27, lz); addOutline(leg, 0.012); waterTank.add(leg);
+}
+const tankShell = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 2.25, 20), toonMat(0xE0F2FE, { transparent: true, opacity: 0.22, depthWrite: false }));
+tankShell.position.y = 1.68; waterTank.add(tankShell);
+addGlassRails(waterTank, 0.95, 2.25, 1.68);
+const waterFill = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 1.98, 18), toonMat(PAL.screenCyan));
+waterFill.position.y = 1.56; waterTank.add(waterFill);
+const drainPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.65, 8), toonMat(PAL.metalDark));
+drainPipe.rotation.z = Math.PI / 2; drainPipe.position.set(1.25, 0.72, 0); addOutline(drainPipe, 0.012); waterTank.add(drainPipe);
+sc08Group.add(waterTank);
+
+// Beat C: Grumpy Cartoon Dust Speck dropping onto Wafer Pedestal!
+const dustGroup = new THREE.Group();
+const dPed = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.75, 0.55, 16), toonMat(PAL.metalDark));
+dPed.position.y = 0.28; addOutline(dPed, 0.018); dustGroup.add(dPed);
+const cleanWafer = new THREE.Mesh(new THREE.CylinderGeometry(1.18, 1.18, 0.10, 28), toonMat(0xFFFFFF, { map: waferTex }));
+cleanWafer.position.set(0, 0.60, 0); addOutline(cleanWafer, 0.018); dustGroup.add(cleanWafer);
+const dustSpeck = new THREE.Group();
+const dustBody = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), toonMat(0x6E5956));
+addOutline(dustBody, 0.018); dustSpeck.add(dustBody);
+for (const side of [-1, 1]) {
+  const e = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), new THREE.MeshBasicMaterial({ color: 0xF8FAFC }));
+  e.position.set(side * 0.09, 0.04, 0.24); dustSpeck.add(e);
+  const p = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 5), new THREE.MeshBasicMaterial({ color: INK_HEX }));
+  p.position.set(side * 0.09, 0.03, 0.285); dustSpeck.add(p);
+}
+dustSpeck.position.set(0, 2.0, 0); dustGroup.add(dustSpeck);
+sc08Group.add(dustGroup);
+scene.add(sc08Group);
+
+// --- Helper: Hide all stages cleanly ---
+const ALL_STAGES = [envBeach, envStudio, envClean, phoneGroup, towelGroup, castleRoot, umbrellaGroup, waveGroup, puddle, spiralGroup, sc02Group, sc03Group, sc04Mud, sc04Tub, sc04Dist, sc05Group, sc06Group, sc07Group, sc08Group];
+function hideAll() {
+  for (const g of ALL_STAGES) g.visible = false;
+  for (const s of splashDrops) s.visible = false;
+  shades.visible = false;
+  screenSand.visible = false;
+}
+function projectToScreen(obj, offset = new THREE.Vector3()) {
+  scene.updateMatrixWorld(true); camera.updateMatrixWorld(true);
+  const v = offset.clone(); obj.localToWorld(v); v.project(camera);
+  return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, ok: v.z < 1 && v.z > -1 };
+}
+
+// --- MAIN DETERMINISTIC FRAME RENDERER (All 14 Shots, Smaller Diorama Scale!) ---
+window.renderFrame = function (t) {
+  hideAll(); hctx.clearRect(0, 0, W, H);
+  for (const cl of clouds) cl.g.position.x = cl.x0 + t * 0.16;
+  seaTex.offset.y = -t * 0.06;
+  foamStrip.position.z = Math.sin(t * 2.2) * 0.15;
+
+  let callout = null;
+  let postFX = null;
+
+  // SH-01: Hook X-Ray Phone (pulled further back — ~42% width!)
+  if (t < S["SH-01"].end) {
+    const p = t / S["SH-01"].end;
+    envBeach.visible = phoneGroup.visible = screenSand.visible = true; scene.background.setHex(PAL.sky);
+    phoneGroup.position.set(0, PHONE_T / 2 + 0.04, 0.5); phoneGroup.rotation.set(-Math.PI / 2, 0, 0.08);
+    camera.fov = 39; camera.position.set(lerp(-0.4, 0.05, p), lerp(4.0, 3.6, p), 0.5 + lerp(9.9, 9.2, easeInOutCubic(p)));
+    camera.lookAt(0, 0.25, 0.2); camera.updateProjectionMatrix();
+    const xray = easeInOutCubic((t - 0.22) / 0.34);
+    screenMat.color.setHex(PAL.screenOff); screenMat.opacity = lerp(1.0, 0.14, xray);
+    sheenMat.opacity = lerp(0.16, 0.24, xray);
+    const pulse = t > 0.48 ? Math.sin(clamp((t - 0.48) / 0.50) * Math.PI) : 0;
+    phoneChip.position.set(0, 0.13, 0.178); phoneChip.userData.dieMat.emissiveIntensity = 0.12 + pulse * 0.85;
+    chipHaloMat.opacity = pulse * 0.78; chipHalo.scale.setScalar(1 + pulse * 0.35);
+    for (let i = 0; i < pulseDots.length; i++) {
+      const d = pulseDots[i], pp = d.userData, u = (t * 1.6 + i * 0.3) % 1;
+      d.position.x = u < 0.5 ? lerp(pp.s[0], pp.m[0], u * 2) : lerp(pp.m[0], pp.e[0], (u - 0.5) * 2);
+      d.position.y = u < 0.5 ? lerp(pp.s[1], pp.m[1], u * 2) : lerp(pp.m[1], pp.e[1], (u - 0.5) * 2);
+    }
+    callout = { text: "BRAIN", color: "#F7D33E", bx: W * 0.5, by: H * 0.25, obj: phoneChip, lt: t - 0.42, dur: 0.60 };
+  }
+
+  // SH-02: Sand Spiral -> Smaller Detailed Silicon Chip!
+  else if (t < S["SH-02"].end) {
+    const lt = t - S["SH-02"].start, dur = S["SH-02"].end - S["SH-02"].start, p = lt / dur;
+    envBeach.visible = spiralGroup.visible = true; scene.background.setHex(PAL.sky);
+    spiralGroup.position.set(0, 0, 0.5);
+    camera.fov = 40; camera.position.set(0, lerp(2.2, 2.5, p), lerp(11.4, 10.6, p));
+    camera.lookAt(0, lerp(1.3, 1.9, p), 0.5); camera.updateProjectionMatrix();
+    const snapT = dur * 0.68;
+    for (const gr of spiralGrains) {
+      const u = gr.userData, k = clamp((lt - u.ph * dur * 0.32) / (dur * 0.52));
+      if (k <= 0) { gr.position.set(Math.cos(u.ang) * 0.96 * u.rj, 0.06, Math.sin(u.ang) * 0.72 * u.rj); gr.scale.setScalar(u.s * 0.8); gr.visible = true; }
+      else if (k < 1) { const th = u.ang + k * Math.PI * 3.5, rad = lerp(0.96, 0.08, easeInCubic(k)) * u.rj; gr.position.set(Math.cos(th) * rad, lerp(0.06, u.ty, easeOutCubic(k)), Math.sin(th) * rad * 0.58); gr.scale.setScalar(u.s * (k > 0.86 ? (1 - k) / 0.14 : 1)); gr.visible = true; }
+      else gr.visible = false;
+    }
+    const grow = clamp(lt / (dur * 0.6));
+    let sc = 0.88 * lerp(0.24, 1.0, easeOutBack(grow, 2.0));
+    if (lt >= snapT) sc = 0.88 * lerp(1.16, 1.0, easeOutBack((lt - snapT) / 0.22, 1.4));
+    floatingChip.scale.setScalar(sc); floatingChip.rotation.set(lerp(0.35, 0.08, p), -0.15, 0);
+    floatHaloMat.opacity = 0.26 + grow * 0.45;
+    callout = { text: "SAND", color: "#F7D33E", bx: W * 0.28, by: H * 0.24, obj: spiralAnchor, lt: lt - 0.10, dur: dur * 0.72 };
+    postFX = { type: "spiral", p: clamp(lt / (dur * 0.8)), snapT: lt - snapT };
+  }
+
+  // SH-03: Twist Pause Click -> Full Phone Visible Inside Frame!
+  else if (t < S["SH-03"].end) {
+    const lt = t - S["SH-03"].start;
+    envBeach.visible = phoneGroup.visible = true; scene.background.setHex(PAL.sky);
+    phoneGroup.position.set(0, PHONE_T / 2 + 0.04, 0.5); phoneGroup.rotation.set(-Math.PI / 2, 0, 0);
+    camera.fov = 39; camera.position.set(0, 7.2, 5.85); camera.lookAt(0, 0.12, 0.45); camera.updateProjectionMatrix();
+    const dk = easeOutBack(clamp(lt / 0.18), 1.4);
+    phoneChip.position.set(0, 0.13, lerp(0.55, 0.178, dk));
+    const ck = easeInOutCubic((lt - 0.20) / 0.20);
+    screenMat.color.lerpColors(new THREE.Color(PAL.screenOff), new THREE.Color(PAL.screenCyan), ck);
+    screenMat.opacity = lerp(0.16, 1.0, ck); chipHaloMat.opacity = 0;
+    if (lt >= 0.20 && lt < 0.44) postFX = { type: "click_star", dt: lt - 0.20 };
+  }
+
+  // SH-04: Hook Wave Punchline (Smaller sandcastle + phone with rich beach diorama!)
+  else if (t < S["SH-04"].end) {
+    const lt = t - S["SH-04"].start, dur = S["SH-04"].end - S["SH-04"].start, p = lt / dur;
+    envBeach.visible = phoneGroup.visible = towelGroup.visible = castleRoot.visible = true;
+    scene.background.setHex(PAL.sky);
+    towelGroup.position.set(-1.42, 0.05, 0.8); towelGroup.rotation.y = 0.08;
+    phoneGroup.position.set(-1.42, PHONE_T / 2 + 0.09, 0.8); phoneGroup.rotation.set(-Math.PI / 2, 0, 0.08);
+    castleRoot.position.set(1.30, 0, 0.5); castleRoot.rotation.y = -0.22;
+    const hitT = clamp(C.beach_hit - S["SH-04"].start - 0.05, 0.9, dur - 0.5);
+    const blinkAmt = (t > S["SH-04"].end - 0.45) ? Math.sin(clamp((t - (S["SH-04"].end - 0.45)) / 0.35) * Math.PI) : 0;
+    screenMat.color.lerpColors(new THREE.Color(PAL.screenCyan), new THREE.Color(0xFFF6C2), blinkAmt * 0.85);
+    screenMat.opacity = 1.0;
+
+    camera.fov = 42; camera.position.set(0, lerp(4.4, 4.8, p), lerp(16.2, 17.5, p)); // pulled further back!
+    camera.lookAt(0, 1.0, 0.4); camera.updateProjectionMatrix();
+
+    if (lt < hitT) {
+      const sq = easeInOutCubic(lt / 0.55);
+      castleBody.scale.set(1, 1 - sq * 0.03, 1); castleBody.rotation.set(0, Math.sin(lt * 30) * 0.02 * sq, 0);
+      flagPivot.rotation.z = Math.sin(lt * 4.5) * 0.08;
+      eyeL.userData.lid.visible = eyeR.userData.lid.visible = sq > 0.2;
+      eyeL.userData.lid.position.y = eyeR.userData.lid.position.y = lerp(0.20, 0.09, sq);
+      eyeL.userData.brow.rotation.z = -0.22 * sq; eyeR.userData.brow.rotation.z = 0.22 * sq;
+      mouth.scale.set(lerp(1.2, 0.82, sq), lerp(0.85, 0.45, sq), 0.35);
+    } else {
+      const ht = lt - hitT, sl = easeOutBack(clamp(ht / 0.25), 1.2);
+      castleBody.scale.set(lerp(1, 1.15, sl), lerp(1, 0.65, sl), lerp(1, 1.12, sl));
+      castleBody.rotation.set(sl * 0.08, 0, -sl * 0.12); flagPivot.rotation.z = -sl * 0.52;
+      eyeL.userData.lid.visible = eyeR.userData.lid.visible = true; eyeL.userData.lid.position.y = eyeR.userData.lid.position.y = 0.07;
+      puddle.visible = true; puddle.scale.setScalar(clamp(ht / 0.3));
+    }
+    if (lt > hitT - 0.35 && lt < hitT + 0.36) {
+      waveGroup.visible = true;
+      const wk = clamp((lt - (hitT - 0.35)) / 0.35);
+      const sw = lt > hitT ? easeOutCubic((lt - hitT) / 0.36) : 0;
+      waveGroup.position.set(1.42, lerp(0.05, -0.5, sw), lerp(-3.8, 0.72, easeInCubic(wk)) + sw * 0.4);
+      waveGroup.scale.set(lerp(0.95, 1.12, sw), lerp(1, 0.22, sw), 1);
+      if (lt >= hitT) {
+        const dt = lt - hitT;
+        for (const sd of splashDrops) {
+          sd.visible = dt < 0.4;
+          sd.position.set(1.30 + Math.cos(sd.userData.a) * (0.4 + dt * sd.userData.spd), Math.max(0.06, 1.1 + dt * sd.userData.h * 2 - 5 * dt * dt), 0.5 + Math.sin(sd.userData.a) * (0.4 + dt * sd.userData.spd));
+        }
+      }
+    }
+    callout = { text: "SMARTER?", color: "#D64F39", bx: W * 0.62, by: H * 0.25, obj: castleHeadAnchor, lt: lt - 0.45, dur: dur - 0.55 };
+    if (blinkAmt > 0.1) postFX = { type: "phone_blink", k: blinkAmt };
+  }
+
+  // SH-05: Detailed Bucket Dump + Pour Stream + Seashells + Smaller Cracked Chip!
+  else if (t < S["SH-05"].end) {
+    const lt = t - S["SH-05"].start, dur = S["SH-05"].end - S["SH-05"].start;
+    envBeach.visible = sc02Group.visible = true; scene.background.setHex(PAL.sky);
+    if (lt < dur * 0.62) {
+      const isMacro = lt > dur * 0.28;
+      sc02Chip.visible = strayAtom.visible = false; tray.visible = pile.visible = junkGroup.visible = true;
+      bucket.visible = lt < dur * 0.44;
+      bucket.rotation.z = lerp(-0.2, -1.95, easeInOutCubic(lt / (dur * 0.26)));
+      bucket.position.set(-1.15, lerp(2.1, 1.5, clamp(lt / (dur * 0.25))), 0);
+      for (const sp of pourStream) {
+        sp.visible = lt > 0.2 && lt < dur * 0.34;
+        const pk = (lt * 2.2 + sp.userData.ph) % 1;
+        sp.position.set(lerp(-0.62, 0.0, pk), lerp(1.38, 0.35, pk * pk), (sp.userData.ph - 0.5) * 0.25);
+      }
+      junkGroup.scale.setScalar(easeOutBack(clamp((lt - 0.45) / 0.38)));
+      if (!isMacro) {
+        camera.fov = 40; camera.position.set(0.3, 4.4, 13.0); camera.lookAt(0, 0.9, 0);
+      } else {
+        camera.fov = 38; camera.position.set(lerp(0.3, -0.3, (lt - dur * 0.28) / (dur * 0.34)), 5.4, 6.8); camera.lookAt(0, 0.25, 0);
+        callout = { text: "JUNK!", color: "#D64F39", bx: W * 0.5, by: H * 0.24, obj: sc02Anchor, lt: lt - dur * 0.30, dur: dur * 0.30 };
+      }
+      camera.updateProjectionMatrix();
+    } else {
+      tray.visible = pile.visible = bucket.visible = junkGroup.visible = false;
+      for (const sp of pourStream) sp.visible = false;
+      sc02Chip.visible = strayAtom.visible = true;
+      const clt = (lt - dur * 0.62) / (dur * 0.38);
+      camera.fov = 39; camera.position.set(lerp(-0.2, 0.2, clt), 2.1, 11.4); camera.lookAt(0, 1.3, 0); camera.updateProjectionMatrix();
+      strayAtom.position.set(lerp(-2.6, 0.12, easeInCubic(clamp(clt / 0.55))), lerp(2.8, 1.35, easeInCubic(clamp(clt / 0.55))), 0.48);
+      const hit = clt >= 0.52;
+      sc02Chip.userData.dieMat.emissive.setHex(hit ? PAL.flagRed : PAL.glowYellow);
+      sc02Chip.userData.dieMat.emissiveIntensity = hit ? 0.60 * Math.abs(Math.sin(clt * 25)) : 0.08;
+      callout = { text: "RUINED", color: "#D64F39", bx: W * 0.5, by: H * 0.24, obj: sc02Chip, lt: clt * 3 - 1.4, dur: 2.0 };
+      if (hit) postFX = { type: "x_mark", obj: sc02Chip, sc: easeOutBack(clamp((clt - 0.52) / 0.16)) };
+    }
+  }
+
+  // SH-06: Industrial Arc Furnace Cutaway (pulled back showing hood, dial, chute!)
+  else if (t < S["SH-06"].end) {
+    const lt = t - S["SH-06"].start, dur = S["SH-06"].end - S["SH-06"].start, p = lt / dur;
+    envStudio.visible = sc03Group.visible = true; scene.background.setHex(PAL.studioWall);
+    camera.fov = 40; camera.position.set(lerp(-0.7, 0.85, p), 3.6, lerp(14.2, 13.5, p)); camera.lookAt(lerp(0.0, 0.35, p), 1.75, 0); camera.updateProjectionMatrix();
+    for (const q of quartzRocks) {
+      const k = clamp((p - q.userData.delay * 0.28) / 0.22);
+      q.visible = k < 1; q.position.set(q.userData.x, lerp(5.0, 1.80, easeInCubic(k)), 0.32);
+    }
+    const elecDip = easeInOutCubic((p - 0.20) / 0.15);
+    elecL.position.y = elecR.position.y = lerp(3.15, 2.25, elecDip);
+    const burning = p > 0.30 && p < 0.78;
+    arcGlowMat.opacity = burning ? 0.55 + Math.sin(t * 42) * 0.28 : 0.0;
+    moltenMat.color.setHex(burning ? (Math.sin(t * 25) > 0 ? PAL.glowYellow : PAL.molten) : 0x523120);
+    for (const b of o2Bubbles) {
+      b.visible = p > 0.40; const bp = ((p - 0.40) * 2.2 + b.userData.ph) % 1;
+      b.position.set(b.userData.x, lerp(4.2, 6.2, bp), -0.35);
+    }
+    bar98.visible = p > 0.64;
+    bar98.position.set(lerp(1.0, 1.95, easeOutBack(clamp((p - 0.64) / 0.22))), 0.26, 0.95);
+    if (p < 0.62) callout = { text: "2,000°C", color: "#F7D33E", bx: W * 0.26, by: H * 0.22, obj: dialDisc, lt: lt - 1.8, dur: 3.4 };
+    else callout = { text: "98% PURE", color: "#F7D33E", bx: W * 0.68, by: H * 0.23, obj: bar98, lt: lt - dur * 0.66, dur: 3.0 };
+    if (burning) postFX = { type: "arc_bolts", k: (t * 9) % 1 };
+  }
+
+  // SH-07: 98% = MUD Verdict (bubbling + flying flies + gentle dolly = ZERO freeze!)
+  else if (t < S["SH-07"].end) {
+    const lt = t - S["SH-07"].start, dur = S["SH-07"].end - S["SH-07"].start, p = lt / dur;
+    envStudio.visible = sc04Mud.visible = true; scene.background.setHex(PAL.studioWall);
+    camera.fov = 39; camera.position.set(lerp(-0.45, 0.45, p), 3.4, lerp(12.2, 11.4, p)); camera.lookAt(0, 0.72, 0); camera.updateProjectionMatrix();
+    mudBlob.scale.set(1.18 + Math.sin(t * 10) * 0.05, 0.70 - Math.sin(t * 10) * 0.04, 1.0);
+    mudBub.position.set(0.85, 0.22 + ((t * 1.4) % 1) * 0.35, 0.25);
+    mudBub.scale.setScalar(0.5 + Math.sin(((t * 1.4) % 1) * Math.PI) * 0.8);
+    flies.forEach((f, i) => {
+      const a = t * 5.2 + i * Math.PI;
+      f.position.set(1.0 + Math.cos(a) * 0.75, 0.92 + Math.sin(a * 2) * 0.16, Math.sin(a) * 0.55);
+    });
+    callout = { text: "MUD!", color: "#D64F39", bx: W * 0.55, by: H * 0.24, obj: mudAnchor, lt: lt - 0.4, dur: dur - 0.55 };
+    if (lt > dur * 0.35) postFX = { type: "x_mark", obj: mudBar, sc: easeOutBack(clamp((lt - dur * 0.35) / 0.16)) };
+  }
+
+  // SH-08: Clawfoot Bathtub w/ Faucet & Rubber Ducky (higher angle looking INTO sand + ducky!)
+  else if (t < S["SH-08"].end) {
+    const lt = t - S["SH-08"].start, dur = S["SH-08"].end - S["SH-08"].start, p = lt / dur;
+    envStudio.visible = sc04Tub.visible = true; scene.background.setHex(PAL.studioWall);
+    camera.fov = 40; camera.position.set(lerp(-0.4, 0.35, p), lerp(6.8, 5.9, p), lerp(15.2, 12.2, easeInOutCubic(p)));
+    camera.lookAt(lerp(0, 0.15, p), 1.25, 0); camera.updateProjectionMatrix();
+    speckRing.scale.setScalar(1.0 + Math.sin(t * 12) * 0.28);
+    duck.rotation.y = Math.sin(t * 2.5) * 0.18;
+    callout = { text: "1 IN 1 BILLION", color: "#D64F39", bx: W * 0.5, by: H * 0.22, obj: badSpeck, lt: lt - 0.3, dur: dur - 0.45 };
+  }
+
+  // SH-09: Linked Crystal-Clear Distillation Towers + U-bends + Valve Wheel!
+  else if (t < S["SH-09"].end) {
+    const lt = t - S["SH-09"].start, dur = S["SH-09"].end - S["SH-09"].start, p = lt / dur;
+    envStudio.visible = sc04Dist.visible = true; scene.background.setHex(PAL.studioWall);
+    camera.fov = 40; camera.position.set(lerp(-0.4, 0.4, p), 3.1, 14.4); camera.lookAt(0, 2.0, 0); camera.updateProjectionMatrix();
+    for (const bub of distBubbles) {
+      const k = (lt * 0.85 + bub.userData.ph) % 1;
+      bub.position.set(bub.userData.x, lerp(0.42, 2.75, k), 0);
+    }
+    valveWheel.rotation.x = t * 2.2;
+    pureBar9N.position.y = lerp(3.2, 4.05, easeOutBack(clamp((p - 0.32) / 0.3)));
+    callout = { text: "99.9999999%", color: "#6AB647", bx: W * 0.5, by: H * 0.20, obj: pureBar9N, off: new THREE.Vector3(0, 0.24, 0), lt: lt - dur * 0.32, dur: dur * 0.68 };
+  }
+
+  // SH-10: Scrambled Atoms -> Full Czochralski Puller w/ Gearbox & Red Heater Coils!
+  else if (t < S["SH-10"].end) {
+    const lt = t - S["SH-10"].start, dur = S["SH-10"].end - S["SH-10"].start, p = lt / dur;
+    envStudio.visible = sc05Group.visible = true; scene.background.setHex(PAL.studioWall);
+    if (p < 0.24) {
+      atomsGroup.visible = true; czGroup.visible = false;
+      camera.fov = 40; camera.position.set(lerp(-0.4, 0.4, p / 0.24), 2.4, 11.4); camera.lookAt(0, 1.9, 0); camera.updateProjectionMatrix();
+      for (const sp of atoms) sp.position.set(sp.userData.bx + Math.sin(t * 7 + sp.userData.ph) * 0.24, sp.userData.by + Math.cos(t * 6 + sp.userData.ph) * 0.22, sp.userData.bz);
+      callout = { text: "SCRAMBLED", color: "#D64F39", bx: W * 0.5, by: H * 0.22, obj: czAnchor, lt: lt - 0.15, dur: dur * 0.22 };
+    } else {
+      atomsGroup.visible = false; czGroup.visible = true;
+      const kp = (p - 0.24) / 0.76;
+      camera.fov = 40; camera.position.set(lerp(-0.6, 0.55, kp), 3.4, 15.2); camera.lookAt(0, 2.15, 0); camera.updateProjectionMatrix();
+      topGear.rotation.y = t * 4.5;
+      const dip = kp < 0.22 ? lerp(2.35, 1.18, easeInOutCubic(kp / 0.22)) : lerp(1.18, 2.85, easeOutCubic((kp - 0.22) / 0.78));
+      seedCrystal.position.set(0, dip, 0); seedCrystal.rotation.y = t * 3.5;
+      czRod.position.set(0, Math.min(3.9, dip + 1.4), 0);
+      const growH = kp < 0.22 ? 0.05 : lerp(0.05, 0.96, easeOutCubic((kp - 0.22) / 0.72));
+      ingot.visible = growH > 0.06; ingot.scale.set(1, growH, 1); ingot.position.set(0, 1.14 + growH * 0.96, 0); ingot.rotation.y = t * 3.5;
+      callout = { text: "CZOCHRALSKI", color: "#F7D33E", bx: W * 0.5, by: H * 0.20, obj: gearbox, lt: lt - dur * 0.55, dur: dur * 0.44 };
+    }
+  }
+
+  // SH-11: Diamond Wire Wafer Slicer Mounted on Steel Cradle & Pulleys!
+  else if (t < S["SH-11"].end) {
+    const lt = t - S["SH-11"].start, dur = S["SH-11"].end - S["SH-11"].start, p = lt / dur;
+    envStudio.visible = sc06Group.visible = true; scene.background.setHex(PAL.studioWall);
+    camera.fov = 40; camera.position.set(lerp(-2.0, 2.0, p), 3.6, 13.0); camera.lookAt(0, 1.5, 0); camera.updateProjectionMatrix();
+    wireFrame.position.y = lerp(2.95, 0.46, clamp(p / 0.58));
+    for (let i = 0; i < sliceWafers.length; i++) {
+      const fan = easeOutCubic((p - 0.55) / 0.38);
+      sliceWafers[i].position.set((i - 2.5) * lerp(0.24, 0.42, fan), 1.42 + Math.abs(i - 2.5) * 0.06 * fan, 0);
+      sliceWafers[i].rotation.x = t * 1.1;
+    }
+    callout = { text: "WAFERS", color: "#F7D33E", bx: W * 0.5, by: H * 0.22, obj: wfAnchor, lt: lt - 0.35, dur: dur - 0.45 };
+  }
+
+  // SH-12: EUV Lithography Inside Cutaway Frame + 3D FinFET Transistor City!
+  else if (t < S["SH-12"].end) {
+    const lt = t - S["SH-12"].start, dur = S["SH-12"].end - S["SH-12"].start, p = lt / dur;
+    envClean.visible = sc07Group.visible = true; scene.background.setHex(PAL.cleanWall);
+    if (p < 0.62) {
+      euvChamber.visible = true; transGroup.visible = false;
+      camera.fov = 40; camera.position.set(lerp(-0.55, 0.55, p / 0.62), 3.5, 14.5); camera.lookAt(0, 2.1, 0); camera.updateProjectionMatrix();
+      euvMat.opacity = 0.68 + Math.sin(t * 28) * 0.22; euvWafer.rotation.y = t * 0.8;
+      callout = { text: "13.5 NM EUV", color: "#A855F7", bx: W * 0.5, by: H * 0.20, obj: mir2, lt: lt - 0.8, dur: dur * 0.48 };
+    } else {
+      euvChamber.visible = false; transGroup.visible = true;
+      const kp = (p - 0.62) / 0.38;
+      camera.fov = 40; camera.position.set(lerp(-2.8, 2.8, kp), 4.9, 11.2); camera.lookAt(0, 0.5, 0); camera.updateProjectionMatrix();
+      for (const tw of tTowers) {
+        const g = easeOutBack(clamp((kp - tw.userData.idx * 0.025) / 0.32));
+        tw.scale.set(1, Math.max(0.05, g), 1); tw.position.y = 0.16 + tw.userData.h0 * Math.max(0.05, g) / 2;
+      }
+      callout = { text: "TRANSISTORS", color: "#F7D33E", bx: W * 0.5, by: H * 0.21, obj: tPlate, lt: lt - dur * 0.66, dur: dur * 0.34 };
+    }
+  }
+
+  // SH-13: Honest Trade-Off (Dimming Town Windows + Draining Tank + Grumpy Dust Speck!)
+  else if (t < S["SH-13"].end) {
+    const lt = t - S["SH-13"].start, dur = S["SH-13"].end - S["SH-13"].start, p = lt / dur;
+    envStudio.visible = sc08Group.visible = true; scene.background.setHex(PAL.studioWall);
+    townGroup.visible = p < 0.38; waterTank.visible = p >= 0.38 && p < 0.70; dustGroup.visible = p >= 0.70;
+    if (townGroup.visible) {
+      const pk = p / 0.38;
+      camera.fov = 40; camera.position.set(lerp(-0.5, 0.5, pk), 2.9, lerp(13.2, 12.2, pk)); camera.lookAt(0, 0.85, 0); camera.updateProjectionMatrix();
+      // Windows visibly dim as the fab drains power!
+      houseWins.forEach((wm, idx) => wm.color.setHex(pk > 0.25 + idx * 0.2 ? 0x3D4652 : PAL.glowYellow));
+      callout = { text: "CITY POWER", color: "#F7D33E", bx: W * 0.5, by: H * 0.22, obj: powerLine, lt: lt - 0.3, dur: dur * 0.34 };
+      postFX = { type: "power_bolts", k: (t * 2.8) % 1 };
+    } else if (waterTank.visible) {
+      const wk = (p - 0.38) / 0.32;
+      camera.fov = 40; camera.position.set(lerp(-0.3, 0.3, wk), 3.1, 13.0); camera.lookAt(0, 1.5, 0); camera.updateProjectionMatrix();
+      const fill = lerp(1.0, 0.16, easeInOutCubic(wk));
+      waterFill.scale.set(1, fill, 1); waterFill.position.y = 0.62 + fill * 0.99;
+      callout = { text: "MILLIONS GAL", color: "#52BBF3", bx: W * 0.5, by: H * 0.22, obj: waterTank, lt: lt - dur * 0.40, dur: dur * 0.28 };
+    } else {
+      const dk = (p - 0.70) / 0.30;
+      camera.fov = 40; camera.position.set(lerp(-0.3, 0.3, dk), 3.3, 11.4); camera.lookAt(0, 0.9, 0); camera.updateProjectionMatrix();
+      dustSpeck.position.y = lerp(2.5, 0.82, easeInCubic(clamp(dk / 0.55)));
+      dustSpeck.rotation.y = Math.sin(t * 5) * 0.25;
+      if (dk > 0.52) postFX = { type: "x_mark", obj: cleanWafer, sc: easeOutBack(clamp((dk - 0.52) / 0.18)) };
+      callout = { text: "1 DUST SPECK", color: "#D64F39", bx: W * 0.5, by: H * 0.22, obj: dustSpeck, lt: lt - dur * 0.72, dur: dur * 0.28 };
+    }
+  }
+
+  // SH-14: Retired Bookend — Detailed Sandcastle + Sunglasses + Drink + Umbrella!
+  else {
+    const lt = t - S["SH-14"].start, dur = S["SH-14"].end - S["SH-14"].start, p = lt / dur;
+    envBeach.visible = towelGroup.visible = phoneGroup.visible = castleRoot.visible = umbrellaGroup.visible = true;
+    scene.background.setHex(PAL.sky);
+    towelGroup.position.set(-1.42, 0.05, 0.8); towelGroup.rotation.y = 0.08;
+    phoneGroup.position.set(-1.42, PHONE_T / 2 + 0.09, 0.8); phoneGroup.rotation.set(-Math.PI / 2, 0, 0.08);
+    screenMat.color.setHex(PAL.screenCyan); screenMat.opacity = 1.0;
+    castleRoot.position.set(1.30, 0, 0.5); castleRoot.rotation.y = -0.22;
+    castleBody.scale.set(1, 1, 1); castleBody.rotation.set(0, 0, Math.sin(t * 2.2) * 0.02);
+    eyeL.userData.lid.visible = eyeR.userData.lid.visible = false;
+    eyeL.userData.brow.rotation.z = eyeR.userData.brow.rotation.z = 0;
+    mouth.scale.set(1.25, 0.65, 0.35); flagPivot.rotation.z = Math.sin(t * 3.0) * 0.08;
+    const shT = Math.max(0.6, C.retired - S["SH-14"].start - 0.35);
+    if (lt >= shT) { shades.visible = true; shades.position.y = lerp(3.2, 1.30, easeOutBack(clamp((lt - shT) / 0.34), 1.4)); }
+    camera.fov = 42; camera.position.set(0, 4.45, lerp(16.6, 17.8, easeOutCubic(p)));
+    camera.lookAt(0, 1.15, 0.3); camera.updateProjectionMatrix();
+    callout = { text: "RETIRED", color: "#6AB647", bx: W * 0.60, by: H * 0.23, obj: castleHeadAnchor, lt: lt - shT, dur: dur - shT };
+    if (lt > shT + 0.32 && lt < shT + 1.0) postFX = { type: "retire_stars", k: (lt - shT - 0.32) / 0.68 };
+  }
+
+  const hideInt = screenMat.opacity > 0.85;
+  for (const d of pulseDots) d.visible = !hideInt;
+  renderer.render(scene, camera);
+
+  // 2D Comic VFX Layer
+  if (postFX) {
+    if (postFX.type === "spiral") {
+      drawSpiralMotionLines(hctx, postFX.p);
+      if (postFX.snapT >= 0 && postFX.snapT < 0.34) {
+        const k = postFX.snapT / 0.34, pt = projectToScreen(floatingChip);
+        for (let i = 0; i < 4; i++) { const a = (i / 4) * Math.PI * 2 + 0.55; drawStar5(hctx, pt.x + Math.cos(a) * (95 + k * 75), pt.y + Math.sin(a) * (95 + k * 75), 24 * (1 - k * 0.4), 10 * (1 - k * 0.4), a); }
+      }
+    } else if (postFX.type === "click_star") {
+      const k = postFX.dt / 0.24, pt = projectToScreen(phoneChip);
+      drawStar5(hctx, pt.x + 70, pt.y - 60, 22 * (1 - k * 0.35), 9 * (1 - k * 0.35), k, "#F7D33E");
+    } else if (postFX.type === "phone_blink") {
+      const pt = projectToScreen(phoneGroup, new THREE.Vector3(0, 0.2, 0.3));
+      drawStar5(hctx, pt.x - 56, pt.y - 88, 26 * postFX.k, 11 * postFX.k, 0.3, "#F7D33E");
+      drawStar5(hctx, pt.x + 58, pt.y - 62, 18 * postFX.k, 8 * postFX.k, -0.3, "#F8FAFC");
+    } else if (postFX.type === "x_mark") {
+      const pt = projectToScreen(postFX.obj); drawCrossX(hctx, pt.x, pt.y, 40, postFX.sc);
+    } else if (postFX.type === "arc_bolts") {
+      const pt = projectToScreen(furnAnchor);
+      drawLightningBolt(hctx, pt.x - 36, pt.y + 115, 0.65 + Math.sin(postFX.k * Math.PI * 2) * 0.12, "#F7D33E");
+      drawLightningBolt(hctx, pt.x + 42, pt.y + 125, 0.58 + Math.cos(postFX.k * Math.PI * 2) * 0.12, "#FFFFFF");
+    } else if (postFX.type === "power_bolts") {
+      for (const hx of [-225, 0, 225]) drawLightningBolt(hctx, W / 2 + hx, H * 0.43 - Math.sin(postFX.k * Math.PI) * 24, 0.78);
+    } else if (postFX.type === "retire_stars") {
+      const pt = projectToScreen(castleHeadAnchor);
+      drawStar5(hctx, pt.x + 70, pt.y - 22, 24 * Math.sin(postFX.k * Math.PI), 10 * Math.sin(postFX.k * Math.PI), 0.4, "#F7D33E");
+      drawStar5(hctx, pt.x - 74, pt.y + 4, 20 * Math.sin(postFX.k * Math.PI), 8 * Math.sin(postFX.k * Math.PI), -0.4, "#6AB647");
+    }
+  }
+
+  if (callout && callout.obj) {
+    const pt = projectToScreen(callout.obj, callout.off || new THREE.Vector3());
+    if (pt.ok) drawCallout(hctx, callout.text, callout.bx, callout.by, pt.x, pt.y, callout.color, callout.lt, callout.dur);
+  }
+  if (!(t >= S["SH-03"].start && t < S["SH-03"].end)) {
+    let cap = "", capLT = 0;
+    for (const cg of TL.caption_groups) {
+      if (t >= cg.start && t < cg.end) { cap = cg.text; capLT = t - cg.start; break; }
+    }
+    drawCaption(hctx, cap, capLT);
+  }
+};
+
+await document.fonts.ready;
+window.renderFrame(0.0);
+window.__SCENE_READY = true;
+</script>
+</body>
+</html>

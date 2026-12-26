@@ -1,0 +1,487 @@
+{
+  "schema_version": "3.0.0",
+  "project_id": "PRJ-001",
+  "approval_policy": "qa_director_approves_every_stage_before_next",
+  "consistency_checkpoints_required_after": [
+    "02_character_design",
+    "03_storyboard",
+    "09_video_generation"
+  ],
+  "overall_status": "pass",
+  "stages": [
+    {
+      "stage": "00_orchestrator",
+      "order": 0,
+      "gate_name": "Gate 0 \u00e2\u20ac\u201d Brief, Config & Style Lock",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-00-01",
+          "rule": "master_config.json defines resolution, fps, target duration, pipeline_order, and assembly_target",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-00-02",
+          "rule": "global_style_guide.md locks palette, typography, lighting, and audio LUFS",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-00-03",
+          "rule": "project_brief.md locks topic, target length, platform, tone, audience, hook, and deliverables",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "01_script",
+      "order": 1,
+      "gate_name": "Stage 1 \u00e2\u20ac\u201d Script, Retention & Fact-Check",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-01-01",
+          "rule": "Script timing matches target duration within +/-10% with 3s hook and 2-4s visual cues",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-01-02",
+          "rule": "All factual claims verified or revised in fact_check_log.json",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "02_character_design",
+      "order": 2,
+      "gate_name": "Stage 2 \u00e2\u20ac\u201d Character Design & Consistency CHK-01",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": "CHK-01",
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-02-01",
+          "rule": "Every named/speaking/recurring character in script.md has a unique character_id",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-02-02",
+          "rule": "Every character has a frozen prompt_anchor, style_lock, and negative_prompt",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-02-03",
+          "rule": "Distinct silhouettes and hex color_tokens match global_style_guide.md",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-02-04",
+          "rule": "ref_prompts.md includes turnaround, expression grid, hero lighting, and prop detail prompts",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-02-05",
+          "rule": "voice_profile and foley_wardrobe_notes filled for vo_agent and sfx_agent",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-02-06",
+          "rule": "Zero celebrity likenesses, trademarked logos, or conflicting render styles",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-02-CHK",
+          "rule": "consistency_agent Checkpoint CHK-01 is pass",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "07_environment",
+      "order": 3,
+      "gate_name": "Stage 3 \u00e2\u20ac\u201d Environment & Background Plates",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-ENV-01",
+          "rule": "Every script location maps to a unique env_id in environment_sheet.json",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-ENV-02",
+          "rule": "Every env_id defines style_lock, env_anchor, palette_tokens, lighting_key, depth_layers, and acoustic_profile",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-ENV-03",
+          "rule": "env_ref_prompts.md includes wide, reverse, and aspect-ratio plates with clean figure-ground contrast",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "03_storyboard",
+      "order": 4,
+      "gate_name": "Stage 4 \u00e2\u20ac\u201d Storyboard & Consistency CHK-02",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": "CHK-02",
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-03-01",
+          "rule": "Contiguous zero-gap timeline matching master_config.json runtime within +/-10%",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-03-02",
+          "rule": "Every shot_id in storyboard.json matches shot_list.md 1:1",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-03-03",
+          "rule": "2-4s pacing (longer holds include explicit pacing_reason)",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-03-04",
+          "rule": "All character_ids and env_ids exist and inject anchors verbatim",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-03-05",
+          "rule": "environment_tag, emotion_beat, screen_direction, and safe_frame_notes populated",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-03-06",
+          "rule": "Downstream vo_ids/sfx_ids and target_layer routing populated",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-03-CHK",
+          "rule": "consistency_agent Checkpoint CHK-02 is pass",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "04_voiceover",
+      "order": 5,
+      "gate_name": "Stage 5 \u00e2\u20ac\u201d Voiceover Delivery & Timing",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-04-01",
+          "rule": "Zero orphaned vo_id references to storyboard.json or character_sheet.json",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-04-02",
+          "rule": "One consistent voice profile/model per character_id",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-04-03",
+          "rule": "VO durations fit shot windows (rate within +/-12%)",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-04-04",
+          "rule": "tts_clean_text normalized with zero stray inline tags",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-04-05",
+          "rule": "Dry 48kHz/24-bit mono WAVs with 80-120ms padding and clean pronunciation",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-04-06",
+          "rule": "pause_windows_sec exported for music_agent and sfx_agent",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "08_music",
+      "order": 6,
+      "gate_name": "Stage 6 \u00e2\u20ac\u201d Original Music & Outro Taper",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-MUS-01",
+          "rule": "Every music cue references valid shot_ids (zero orphans)",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-MUS-02",
+          "rule": "Bespoke original score clear of 2-5 kHz speech presence band with ducking cues aligned to VO",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-MUS-03",
+          "rule": "Explicit smooth outro_taper configured on final cue (no hard cut)",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-MUS-04",
+          "rule": "rights_verified and license_notes completed for every cue",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "05_sound_effects",
+      "order": 7,
+      "gate_name": "Stage 7 \u00e2\u20ac\u201d Sound Effects & 3-Layer Audio Mix",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-05-01",
+          "rule": "Zero orphaned cues: every SFX cue references a valid shot_id",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-05-02",
+          "rule": "Ambient bed present underneath every active VO section",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-05-03",
+          "rule": "No over-design: ordinary beats restrained and silence used intentionally",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-05-04",
+          "rule": "Voice intelligibility: music/SFX clear of 2-5 kHz speech band with proper ducking",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-05-05",
+          "rule": "Explicit smooth outro music taper scripted on final beat",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-05-06",
+          "rule": "Clean prompts & metadata enums (mono_center/light_stereo/wide_stereo)",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-05-07",
+          "rule": "Rights safety verified with license_notes",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "09_video_generation",
+      "order": 8,
+      "gate_name": "Stage 8 \u00e2\u20ac\u201d Video Generation & Consistency CHK-03",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": "CHK-03",
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-VID-01",
+          "rule": "Every storyboard clip shot has a matching entry in video_gen_manifest.json",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-VID-02",
+          "rule": "Resolution, FPS, aspect ratio, and +0.5s handle pad match master_config.json",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-VID-03",
+          "rule": "needs_lipsync and vfx_cleanup_flags accurately marked for cleanup stage",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-VID-CHK",
+          "rule": "consistency_agent Checkpoint CHK-03 is pass",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "10_lipsync_vfx_cleanup",
+      "order": 9,
+      "gate_name": "Stage 9 \u00e2\u20ac\u201d Lip-Sync & VFX Cleanup",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-CLN-01",
+          "rule": "Every clip in video_gen_manifest.json has a matching entry in cleanup_manifest.json",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-CLN-02",
+          "rule": "All needs_lipsync shots verified within +/-1 frame audio-video sync",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-CLN-03",
+          "rule": "Zero unresolved flicker, warped hands/faces, or gibberish text artifacts",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "11_editor_assembly",
+      "order": 10,
+      "gate_name": "Stage 10 \u00e2\u20ac\u201d Editor / Final Assembly",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-EDT-01",
+          "rule": "Every shot_id placed on assembly_timeline.json with zero missing media or black frames",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-EDT-02",
+          "rule": "Final audio mix hits -14 LUFS (+/-1.0 LU) and <= -1.0 dBTP with smooth outro taper",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-EDT-03",
+          "rule": "Captions/titles respect safe margins and export matches master_config.json",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "06_qa_reports",
+      "order": 11,
+      "gate_name": "Stage 11 \u00e2\u20ac\u201d QA Director Final Sign-Off",
+      "approval_required_before_next": true,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-DIR-01",
+          "rule": "All prior stages (00-11) passed with zero CRITICAL/MAJOR blockers",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-DIR-02",
+          "rule": "validate_pipeline.ps1 passes with 0 failures and CHK-01/02/03 are pass",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "stage": "assets_final",
+      "order": 12,
+      "gate_name": "Final Gate \u00e2\u20ac\u201d QA Director Release to assets_final/",
+      "approval_required_before_next": false,
+      "consistency_checkpoint": null,
+      "status": "pass",
+      "checks": [
+        {
+          "id": "QA-FIN-01",
+          "rule": "All prior stages (00-11) and checkpoints (CHK-01/02/03) are pass or pass_with_notes",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        },
+        {
+          "id": "QA-FIN-02",
+          "rule": "All promoted outputs logged in assets_final/manifest.json with zero drafts remaining",
+          "result": "pass",
+          "notes": "Verified 2026-12-22T21:00:08Z \u2014 PRJ-001 ready"
+        }
+      ],
+      "blockers": [],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    }
+  ]
+}

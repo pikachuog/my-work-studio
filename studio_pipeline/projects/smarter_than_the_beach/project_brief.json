@@ -1,0 +1,51 @@
+{
+  "project_id": "STB-001",
+  "title": "Smarter Than the Beach",
+  "style_codename": "Crisp Toon-3D Explainer (Spare Earths)",
+  "reference_videos": [
+    "https://youtube.com/shorts/zs3km4CbM-A",
+    "https://youtube.com/shorts/iVI0OVmQGSQ",
+    "https://youtube.com/shorts/UveC8CrYQfc"
+  ],
+  "render_route": "Route A — Deterministic Three.js 2-step cel-shaded 3D + inverted-hull ink outlines + 2D HTML/SVG callout & caption overlay, rendered via Playwright Chromium SwiftShader -> FFmpeg H.264 bt709",
+  "specs": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "target_duration_sec": 5.0,
+    "codec": "h264",
+    "color_space": "bt709",
+    "sample_rate_hz": 48000,
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0
+  },
+  "palette": {
+    "sky": "#ABDBF1",
+    "sand": "#EEDDBF",
+    "sand_band": "#BC8F58",
+    "sea": "#52BBF3",
+    "ink": "#15171C",
+    "phone_body": "#3C4343",
+    "chip_body": "#1E3A5F",
+    "chip_glow": "#F7D33E",
+    "towel_stripe": "#F26C21",
+    "flag_alert": "#D64F39",
+    "caption_white": "#F8FAFC",
+    "key_light": "#FFF7E6"
+  },
+  "script": "Your phone's brain is made from sand... and it's still smarter than the beach.",
+  "fact_check": [
+    {
+      "claim": "Your phone's brain is made from sand",
+      "verdict": "VERIFIED (simplified accurately)",
+      "note": "Smartphone processor chips (SoCs) are fabricated from ultra-pure crystalline silicon refined from high-purity quartz/silica sand (SiO2). Screen glass is also aluminosilicate glass made from silica sand. Earlier '95% sand' figure was corrected because total phone mass is mostly metals (~40-60%), plastics (~15-30%), and glass (~10-20%), while elemental chip silicon is under 2% by weight."
+    }
+  ],
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam",
+    "model_id": "eleven_multilingual_v2"
+  }
+}

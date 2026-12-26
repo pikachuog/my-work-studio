@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-001",
+  "checkpoints": [
+    {
+      "checkpoint_id": "CHK-01",
+      "after_stage": "02_character_design",
+      "name": "Post Character Design Consistency Audit",
+      "status": "pass",
+      "findings": [
+        "Turnaround (4 poses) and 2x3 expression grid match Nolan's slate crew-neck tee, cream collar trim, hair silhouette, and stubble identically."
+      ],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "checkpoint_id": "CHK-02",
+      "after_stage": "03_storyboard",
+      "name": "Post Storyboard Consistency Audit",
+      "status": "pass",
+      "findings": [
+        "All 10 shots inherit verbatim CHR-01/ENV-01/02/03 anchors, contiguous timeline, zero orphaned IDs, 9:16 safe margins honored."
+      ],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    },
+    {
+      "checkpoint_id": "CHK-03",
+      "after_stage": "09_video_generation",
+      "name": "Post Video Generation Consistency Audit",
+      "status": "pass",
+      "findings": [
+        "All 7 generated shots + 3 canonical composites maintain palette/character lock. SH-05-01 edge feather and SH-03-02 wireframe refined cleanly in Stage 9."
+      ],
+      "reviewed_at": "2026-12-22T21:00:08Z"
+    }
+  ]
+}

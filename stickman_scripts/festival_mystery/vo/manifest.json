@@ -1,0 +1,181 @@
+{
+  "total_duration": 128.934,
+  "segments": [
+    {
+      "id": "s01_open",
+      "voice": "enoch",
+      "engine": "elevenlabs",
+      "text": "In this town, everyone celebrates the festival, smiling. Except me. Lock. Lock. Lock.",
+      "start": 0.55,
+      "end": 6.306,
+      "dur": 5.756,
+      "pause_after": 0.35,
+      "wav": "s01_open.wav"
+    },
+    {
+      "id": "s02_rule",
+      "voice": "enoch",
+      "engine": "elevenlabs",
+      "text": "Here, the festival is not a choice. Every house must come. Father, mother, children. Everybody must be there. And that is why I am watching. Because after every festival, one child disappears.",
+      "start": 6.656,
+      "end": 19.834,
+      "dur": 13.178,
+      "pause_after": 0.38,
+      "wav": "s02_rule.wav"
+    },
+    {
+      "id": "s03_fest",
+      "voice": "enoch",
+      "engine": "elevenlabs",
+      "text": "This year, the festival is bigger than ever. Music, dance, lights, food. James Carter, the rich man who sponsors it, gives out gifts to every child. Everyone is happy. Everyone is dancing.",
+      "start": 20.214,
+      "end": 33.528,
+      "dur": 13.314,
+      "pause_after": 0.42,
+      "wav": "s03_fest.wav"
+    },
+    {
+      "id": "s04_morn",
+      "voice": "enoch",
+      "engine": "elevenlabs",
+      "text": "The next morning, a boy named Ben is gone. His mother is crying. The elders tell her to be quiet.",
+      "start": 33.948,
+      "end": 39.155,
+      "dur": 5.207,
+      "pause_after": 0.18,
+      "wav": "s04_morn.wav"
+    },
+    {
+      "id": "s05_elder",
+      "voice": "elder",
+      "engine": "elevenlabs",
+      "text": "That is how it has always been.",
+      "start": 39.335,
+      "end": 41.847,
+      "dur": 2.512,
+      "pause_after": 0.28,
+      "wav": "s05_elder.wav"
+    },
+    {
+      "id": "s06_enoch_no",
+      "voice": "enoch",
+      "engine": "elevenlabs",
+      "text": "Enoch refuses to be quiet. No. Not this time.",
+      "start": 42.127,
+      "end": 44.771,
+      "dur": 2.644,
+      "pause_after": 0.42,
+      "wav": "s06_enoch_no.wav"
+    },
+    {
+      "id": "s07_clue1",
+      "voice": "enoch",
+      "engine": "elevenlabs",
+      "text": "Enoch checks Sofia's festival photos. She filmed the festival for school. In every photo from the last three festivals, Liam stands next to the child who disappeared the next day. Always close. Always smiling.",
+      "start": 45.191,
+      "end": 57.91,
+      "dur": 12.719,
+      "pause_after": 0.35,
+      "wav": "s07_clue1.wav"
+    },
+    {
+      "id": "s08_clue2",
+      "voice": "enoch",
+      "engine": "elevenlabs",
+      "text": "At the old school, inside an old book, Enoch finds a hidden list of missing children. All of them were the Best Dancer at the festival. Ben's name is on it.",
+      "start": 58.26,
+      "end": 67.22,
+      "dur": 8.96,
+      "pause_after": 0.38,
+      "wav": "s08_clue2.wav"
+    },
+    {
+      "id": "s09_clue3_in",
+      "voice": "enoch",
+      "engine": "elevenlabs",
+      "text": "Then he talks to Mr. Thompson, the old man who never attends.",
+      "start": 67.6,
+      "end": 70.556,
+      "dur": 2.957,
+      "pause_after": 0.2,
+      "wav": "s09_clue3_in.wav"
+    },
+    {
+      "id": "s10_thompson",
+      "voice": "thompson",
+      "engine": "elevenlabs",
+      "text": "Carter does not sponsor the festival. He buys the children. I stayed thirty years to find out why my own son disappeared.",
+      "start": 70.756,
+      "end": 79.899,
+      "dur": 9.143,
+      "pause_after": 0.4,
+      "wav": "s10_thompson.wav"
+    },
+    {
+      "id": "s11_clue4",
+      "voice": "enoch_fb",
+      "engine": "edge_tts",
+      "text": "That night, Enoch follows Liam behind the stage. Liam opens a hidden trapdoor into a secret tunnel leading straight to Carter's big house. Carter picks the Best Dancer. Liam marks the child. When everyone sleeps, they take them.",
+      "start": 80.299,
+      "end": 93.728,
+      "dur": 13.429,
+      "pause_after": 0.4,
+      "wav": "s11_clue4.wav"
+    },
+    {
+      "id": "s12_trap",
+      "voice": "enoch_fb",
+      "engine": "edge_tts",
+      "text": "On the next festival night, Enoch hides a camera in the tunnel. Liam grabs Enoch's little brother, the new Best Dancer. Enoch follows him down.",
+      "start": 94.128,
+      "end": 102.299,
+      "dur": 8.172,
+      "pause_after": 0.32,
+      "wav": "s12_trap.wav"
+    },
+    {
+      "id": "s13_found",
+      "voice": "enoch_fb",
+      "engine": "edge_tts",
+      "text": "He finds Ben alive, locked inside with the missing children from past years. They were never dead. They were hidden.",
+      "start": 102.619,
+      "end": 109.142,
+      "dur": 6.523,
+      "pause_after": 0.34,
+      "wav": "s13_found.wav"
+    },
+    {
+      "id": "s14_live",
+      "voice": "enoch_fb",
+      "engine": "edge_tts",
+      "text": "Enoch goes live. The whole village sees the truth. Police arrest Carter and Liam. Ben is free, and the children run back to their families.",
+      "start": 109.482,
+      "end": 117.68,
+      "dur": 8.198,
+      "pause_after": 0.45,
+      "wav": "s14_live.wav"
+    },
+    {
+      "id": "s15_outro",
+      "voice": "enoch_fb",
+      "engine": "edge_tts",
+      "text": "In this town, everyone locked it. Except me. Lock. Lock. Lock.",
+      "start": 118.13,
+      "end": 123.404,
+      "dur": 5.274,
+      "pause_after": 0.55,
+      "wav": "s15_outro.wav"
+    },
+    {
+      "id": "s16_moral",
+      "voice": "enoch_fb",
+      "engine": "edge_tts",
+      "text": "A festival should bring children joy, not take children away.",
+      "start": 123.954,
+      "end": 127.284,
+      "dur": 3.33,
+      "pause_after": 0.85,
+      "wav": "s16_moral.wav"
+    }
+  ]
+}

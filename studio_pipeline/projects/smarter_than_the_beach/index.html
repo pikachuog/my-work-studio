@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Smarter Than the Beach — Crisp Toon-3D Hook (9:16 60fps)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #ABDBF1;
+    font-family: "Arial Rounded MT Bold", "Segoe UI Black", "Trebuchet MS", system-ui, sans-serif;
+  }
+  canvas#gl {
+    position: absolute; inset: 0; width: 1080px; height: 1920px; display: block;
+  }
+  canvas#hud {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    display: block; pointer-events: none; z-index: 10;
+  }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="hud" width="1080" height="1920"></canvas>
+
+<script type="module">
+import * as THREE from "/11_editor_assembly/sc01_3d/node_modules/three/build/three.module.js";
+
+const W = 1080, H = 1920;
+const INK_HEX = 0x15171C;
+const INK_CSS = "#15171C";
+const PALETTE = {
+  sky: 0xABDBF1,
+  skyHorizon: 0xD8EFF8,
+  sand: 0xEEDDBF,
+  sandDark: 0xBC8F58,
+  sandWarm: 0xD8B47E,
+  sea: 0x52BBF3,
+  foam: 0xF8FAFC,
+  phone: 0x3C4343,
+  phoneTrim: 0x525B5B,
+  screenOff: 0x1D252E,
+  screenCyan: 0x52BBF3,
+  pcbRed: 0xD64F39,
+  pcbBlue: 0x3B7BC2,
+  chipBody: 0x1C3B63,
+  chipPin: 0xF4C323,
+  chipGlow: 0xF7D33E,
+  flagRed: 0xD64F39,
+  pebble: 0x1B1F26,
+};
+
+let TIMELINE = null;
+try {
+  const resp = await fetch("./timeline.json");
+  TIMELINE = await resp.json();
+} catch (err) {
+  TIMELINE = { caption_groups: [], callouts: [], shots: [] };
+}
+
+// --- WebGL Renderer (Standard Vibrant Color — matches Blender EEVEE Standard!) ---
+const glCanvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const hudCanvas = document.getElementById("hud");
+const hctx = hudCanvas.getContext("2d");
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(PALETTE.sky);
+scene.fog = new THREE.Fog(PALETTE.skyHorizon, 28, 74);
+
+const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 140);
+
+// --- Math & Easing ---
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * clamp(t);
+const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+const easeInOutCubic = (t) => {
+  t = clamp(t);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+};
+const easeOutBack = (t, s = 1.9) => {
+  t = clamp(t);
+  return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+};
+const easeInCubic = (t) => Math.pow(clamp(t), 3);
+function seededRand(seed) {
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => (s = (s * 16807) % 2147483647) / 2147483647;
+}
+
+// --- Averaged Smooth-Normal Attribute Helper (ZERO cracks/gaps on inverted-hull outlines!) ---
+function addSmoothNormals(geo) {
+  const pos = geo.attributes.position;
+  const norm = geo.attributes.normal;
+  const map = new Map();
+  for (let i = 0; i < pos.count; i++) {
+    const key = `${Math.round(pos.getX(i) * 1000)},${Math.round(pos.getY(i) * 1000)},${Math.round(pos.getZ(i) * 1000)}`;
+    let acc = map.get(key);
+    if (!acc) {
+      acc = [0, 0, 0];
+      map.set(key, acc);
+    }
+    acc[0] += norm.getX(i);
+    acc[1] += norm.getY(i);
+    acc[2] += norm.getZ(i);
+  }
+  const smooth = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const key = `${Math.round(pos.getX(i) * 1000)},${Math.round(pos.getY(i) * 1000)},${Math.round(pos.getZ(i) * 1000)}`;
+    const acc = map.get(key);
+    const len = Math.hypot(acc[0], acc[1], acc[2]) || 1;
+    smooth[i * 3 + 0] = acc[0] / len;
+    smooth[i * 3 + 1] = acc[1] / len;
+    smooth[i * 3 + 2] = acc[2] / len;
+  }
+  geo.setAttribute("aSmoothNormal", new THREE.BufferAttribute(smooth, 3));
+  return geo;
+}
+
+function createOutlineMaterial(thickness = 0.025, colorHex = INK_HEX) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uThickness: { value: thickness },
+      uColor: { value: new THREE.Color(colorHex) },
+    },
+    vertexShader: `
+      attribute vec3 aSmoothNormal;
+      uniform float uThickness;
+      void main() {
+        vec3 n = normalize(aSmoothNormal);
+        vec3 displaced = position + n * uThickness;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      void main() {
+        gl_FragColor = vec4(uColor, 1.0);
+      }
+    `,
+    side: THREE.BackSide,
+    depthWrite: true,
+  });
+}
+
+function addOutline(mesh, thickness = 0.025, colorHex = INK_HEX) {
+  if (!mesh.geometry.attributes.aSmoothNormal) {
+    addSmoothNormals(mesh.geometry);
+  }
+  const out = new THREE.Mesh(mesh.geometry, createOutlineMaterial(thickness, colorHex));
+  out.renderOrder = -1;
+  mesh.add(out);
+  return out;
+}
+
+function addCreaseLines(mesh, thresholdDeg = 32, opacity = 0.72, colorHex = INK_HEX) {
+  const edges = new THREE.EdgesGeometry(mesh.geometry, thresholdDeg);
+  const line = new THREE.LineSegments(
+    edges,
+    new THREE.LineBasicMaterial({ color: colorHex, transparent: opacity < 1, opacity })
+  );
+  mesh.add(line);
+  return line;
+}
+
+// --- True 2-Step & 3-Step Toon Gradient Maps (NearestFilter = crisp cel bands!) ---
+function makeToonRamp(stops) {
+  const data = new Uint8Array(stops.length * 4);
+  for (let i = 0; i < stops.length; i++) {
+    const v = Math.round(stops[i] * 255);
+    data[i * 4 + 0] = v;
+    data[i * 4 + 1] = v;
+    data[i * 4 + 2] = v;
+    data[i * 4 + 3] = 255;
+  }
+  const tex = new THREE.DataTexture(data, stops.length, 1, THREE.RGBAFormat);
+  tex.minFilter = THREE.NearestFilter;
+  tex.magFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
+  tex.needsUpdate = true;
+  return tex;
+}
+const RAMP_2STEP = makeToonRamp([0.66, 1.0]);
+const RAMP_3STEP = makeToonRamp([0.60, 0.82, 1.0]);
+
+function toonMat(color, opts = {}) {
+  return new THREE.MeshToonMaterial({
+    color,
+    gradientMap: opts.ramp || RAMP_2STEP,
+    map: opts.map || null,
+    emissive: opts.emissive !== undefined ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+    emissiveIntensity: opts.emissiveIntensity || 0,
+    transparent: !!opts.transparent,
+    opacity: opts.opacity !== undefined ? opts.opacity : 1.0,
+    side: opts.side || THREE.FrontSide,
+  });
+}
+
+// --- Subtle Procedural Micro-Grain & Glow Textures ---
+function makeSoftGlowTexture(hex = "#F7D33E") {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(128, 128, 18, 128, 128, 128);
+  g.addColorStop(0.0, "rgba(255,244,170,0.95)");
+  g.addColorStop(0.45, "rgba(247,211,62,0.52)");
+  g.addColorStop(0.75, "rgba(247,211,62,0.16)");
+  g.addColorStop(1.0, "rgba(247,211,62,0.0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const GLOW_TEX = makeSoftGlowTexture();
+
+function makeSandTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+  const rng = seededRand(42);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, 512, 512);
+  // Subtle matte ripples (low opacity so sand stays clean and bright!)
+  for (let y = 0; y < 512; y += 48) {
+    ctx.strokeStyle = "rgba(188,143,88,0.08)";
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    for (let x = 0; x <= 512; x += 16) {
+      const yy = y + Math.sin((x / 512) * Math.PI * 4 + y * 0.04) * 3.5;
+      if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+  for (let i = 0; i < 6000; i++) {
+    const x = rng() * 512, y = rng() * 512;
+    const r = 0.7 + rng() * 1.5;
+    const pick = rng();
+    ctx.fillStyle = pick < 0.45
+      ? `rgba(176,132,76,${0.09 + rng() * 0.11})`
+      : pick < 0.80
+        ? `rgba(255,248,230,${0.14 + rng() * 0.14})`
+        : `rgba(138,104,68,${0.09 + rng() * 0.08})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 4);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeSeaTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#52BBF3";
+  ctx.fillRect(0, 0, 512, 512);
+  const rng = seededRand(101);
+  for (let i = 0; i < 40; i++) {
+    const x = rng() * 440, y = rng() * 490, w = 44 + rng() * 82;
+    ctx.fillStyle = i % 3 === 0 ? "rgba(248,250,252,0.42)" : "rgba(171,219,241,0.34)";
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, 7 + rng() * 6, 6);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 3);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeTowelTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+  const stripeW = 64;
+  for (let i = 0; i < 8; i++) {
+    ctx.fillStyle = i % 2 === 0 ? "#F26C21" : "#FAF5EA";
+    ctx.fillRect(i * stripeW, 0, stripeW, 512);
+  }
+  const rng = seededRand(77);
+  for (let i = 0; i < 3600; i++) {
+    ctx.fillStyle = rng() > 0.5 ? "rgba(255,255,255,0.10)" : "rgba(21,23,28,0.05)";
+    ctx.fillRect(rng() * 512, rng() * 512, 2, 2);
+  }
+  ctx.fillStyle = "#D64F39";
+  ctx.fillRect(0, 0, 512, 22);
+  ctx.fillRect(0, 490, 512, 22);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makePcbTexture() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 1024;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#2E9978";
+  ctx.fillRect(0, 0, 512, 1024);
+  ctx.strokeStyle = "#F4C323";
+  ctx.lineWidth = 12;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  const cx = 256, cy = 445;
+  const routes = [
+    [[cx - 80, cy - 40], [95, cy - 40], [95, 165]],
+    [[cx - 80, cy + 10], [82, cy + 10], [82, 760], [150, 845]],
+    [[cx + 80, cy - 40], [415, cy - 40], [415, 175]],
+    [[cx + 80, cy + 10], [428, cy + 10], [428, 750], [350, 840]],
+    [[cx - 42, cy - 85], [cx - 42, 130]],
+    [[cx + 42, cy - 85], [cx + 42, 130]],
+    [[cx - 42, cy + 85], [cx - 42, 860]],
+    [[cx + 42, cy + 85], [cx + 42, 860]],
+  ];
+  for (const pts of routes) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.stroke();
+    ctx.fillStyle = "#F7D33E";
+    const end = pts[pts.length - 1];
+    ctx.beginPath(); ctx.arc(end[0], end[1], 16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#15171C";
+    ctx.beginPath(); ctx.arc(end[0], end[1], 7, 0, Math.PI * 2); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeSkyTexture() {
+  const c = document.createElement("canvas");
+  c.width = 128; c.height = 512;
+  const ctx = c.getContext("2d");
+  const g = ctx.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0.0, "#7EC4EC");
+  g.addColorStop(0.45, "#ABDBF1");
+  g.addColorStop(0.75, "#CFEBF6");
+  g.addColorStop(1.0, "#E3F4FA");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 512);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createRoundedBoxGeo(w, h, d, r = 0.18, bevel = 0.045) {
+  const s = new THREE.Shape();
+  const hw = w / 2 - r, hh = h / 2 - r;
+  s.moveTo(-hw, -h / 2);
+  s.lineTo(hw, -h / 2);
+  s.quadraticCurveTo(w / 2, -h / 2, w / 2, -hh);
+  s.lineTo(w / 2, hh);
+  s.quadraticCurveTo(w / 2, h / 2, hw, h / 2);
+  s.lineTo(-hw, h / 2);
+  s.quadraticCurveTo(-w / 2, h / 2, -w / 2, hh);
+  s.lineTo(-w / 2, -hh);
+  s.quadraticCurveTo(-w / 2, -h / 2, -hw, -h / 2);
+  const geo = new THREE.ExtrudeGeometry(s, {
+    depth: d,
+    bevelEnabled: bevel > 0,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 3,
+    curveSegments: 14,
+  });
+  geo.center();
+  geo.computeVertexNormals();
+  return geo;
+}
+
+// --- Lighting Rig ---
+const hemi = new THREE.HemisphereLight(0xE1F4FC, 0xE2C8A0, 1.02);
+scene.add(hemi);
+
+const keyLight = new THREE.DirectionalLight(0xFFF7E6, 1.38);
+keyLight.position.set(-7.5, 11.5, 7.2);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 36;
+keyLight.shadow.camera.left = -10;
+keyLight.shadow.camera.right = 10;
+keyLight.shadow.camera.top = 10;
+keyLight.shadow.camera.bottom = -10;
+keyLight.shadow.bias = -0.0005;
+keyLight.shadow.radius = 2.0;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0xCFEFFF, 0.50);
+rimLight.position.set(5.5, 5.0, -8.5);
+scene.add(rimLight);
+
+// --- Sky Dome & Puffy Toon Clouds ---
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(76, 24, 16),
+  new THREE.MeshBasicMaterial({ map: makeSkyTexture(), side: THREE.BackSide, fog: false })
+);
+scene.add(skyDome);
+
+const cloudsGroup = new THREE.Group();
+const cloudMat = toonMat(0xF8FAFC);
+function buildCloud(scale = 1, x = 0, y = 0, z = 0) {
+  const g = new THREE.Group();
+  const puffs = [
+    [-1.1, 0, 0, 0.72],
+    [-0.45, 0.42, 0.05, 0.92],
+    [0.35, 0.3, -0.05, 0.85],
+    [1.05, -0.02, 0, 0.68],
+    [0, -0.15, 0, 0.82],
+  ];
+  for (const [px, py, pz, r] of puffs) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 12), cloudMat);
+    m.scale.set(1.15, 0.78, 0.55);
+    m.position.set(px, py, pz);
+    addOutline(m, 0.052, INK_HEX);
+    g.add(m);
+  }
+  g.position.set(x, y, z);
+  g.scale.setScalar(scale);
+  cloudsGroup.add(g);
+  return g;
+}
+const cloud1 = buildCloud(1.35, -5.2, 8.8, -26);
+const cloud2 = buildCloud(1.18, 4.9, 10.2, -29);
+const cloud3 = buildCloud(0.95, 0.5, 7.6, -32);
+scene.add(cloudsGroup);
+
+// --- BEACH WORLD ---
+const worldGroup = new THREE.Group();
+const sandTex = makeSandTexture();
+const seaTex = makeSeaTexture();
+
+const sandGeo = new THREE.PlaneGeometry(58, 24, 36, 16);
+const sPos = sandGeo.attributes.position;
+for (let i = 0; i < sPos.count; i++) {
+  const x = sPos.getX(i), y = sPos.getY(i);
+  const distC = Math.hypot(x, y);
+  const bump = distC < 4.0 ? 0 : Math.sin(x * 0.35) * 0.08 + Math.cos(y * 0.4) * 0.06;
+  const slope = y > 4.2 ? -(y - 4.2) * 0.11 : 0;
+  sPos.setZ(i, bump + slope);
+}
+sandGeo.computeVertexNormals();
+const sandMesh = new THREE.Mesh(sandGeo, toonMat(PALETTE.sand, { map: sandTex, ramp: RAMP_3STEP }));
+sandMesh.rotation.x = -Math.PI / 2;
+sandMesh.position.set(0, 0, 4.8);
+sandMesh.receiveShadow = true;
+worldGroup.add(sandMesh);
+
+const wetBandGeo = new THREE.PlaneGeometry(58, 3.2, 32, 2);
+const wbPos = wetBandGeo.attributes.position;
+for (let i = 0; i < wbPos.count; i++) {
+  const x = wbPos.getX(i), y = wbPos.getY(i);
+  wbPos.setY(i, y + Math.sin(x * 0.45) * 0.25);
+}
+const wetBand = new THREE.Mesh(wetBandGeo, toonMat(PALETTE.sandDark, { map: sandTex }));
+wetBand.rotation.x = -Math.PI / 2;
+wetBand.position.set(0, 0.015, -3.55);
+wetBand.receiveShadow = true;
+worldGroup.add(wetBand);
+
+const seaMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(72, 42, 40, 20),
+  toonMat(PALETTE.sea, { map: seaTex, ramp: RAMP_2STEP })
+);
+seaMesh.rotation.x = -Math.PI / 2;
+seaMesh.position.set(0, -0.02, -23.5);
+worldGroup.add(seaMesh);
+
+const foamStripGroup = new THREE.Group();
+const foamMat = toonMat(PALETTE.foam);
+for (let i = -15; i <= 15; i++) {
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.45 + (Math.abs(i * 7) % 5) * 0.05, 10, 8), foamMat);
+  f.scale.set(1.6, 0.14, 0.65);
+  f.position.set(i * 0.92, 0.03, -4.5 + Math.sin(i * 0.8) * 0.22);
+  addOutline(f, 0.022, INK_HEX);
+  foamStripGroup.add(f);
+}
+worldGroup.add(foamStripGroup);
+
+// Grounded rounded beach pebbles (no sharp cracking polygons!)
+const pebbleRng = seededRand(303);
+const pebbleColors = [0xD9C8AE, 0xC6B298, 0xF2E5CF, 0xB4A99B];
+for (let i = 0; i < 14; i++) {
+  const ang = pebbleRng() * Math.PI * 2;
+  const rad = 3.2 + pebbleRng() * 3.8;
+  const px = Math.cos(ang) * rad;
+  const pz = Math.sin(ang) * rad * 0.72;
+  if (pz < -2.4) continue;
+  const s = 0.08 + pebbleRng() * 0.09;
+  const pm = new THREE.Mesh(new THREE.SphereGeometry(s, 10, 8), toonMat(pebbleColors[i % pebbleColors.length]));
+  pm.scale.set(1.3, 0.48, 1.0);
+  pm.position.set(px, s * 0.22, pz);
+  pm.rotation.y = pebbleRng() * Math.PI;
+  pm.castShadow = true;
+  addOutline(pm, 0.015, INK_HEX);
+  worldGroup.add(pm);
+}
+scene.add(worldGroup);
+
+// --- HERO PROP 1: CHUNKY SMARTPHONE WITH CLEAN RECESSED X-RAY CAVITY ---
+function buildSiliconChip(scale = 1) {
+  const chip = new THREE.Group();
+  const dieGeo = createRoundedBoxGeo(0.56, 0.56, 0.068, 0.06, 0.012);
+  const dieMat = toonMat(PALETTE.chipBody, {
+    emissive: PALETTE.chipGlow,
+    emissiveIntensity: 0.0,
+    ramp: RAMP_3STEP,
+  });
+  const die = new THREE.Mesh(dieGeo, dieMat);
+  die.castShadow = true;
+  addOutline(die, 0.020, INK_HEX);
+  addCreaseLines(die, 40, 0.65, INK_HEX);
+  chip.add(die);
+
+  const coreGeo = createRoundedBoxGeo(0.28, 0.28, 0.022, 0.03, 0.005);
+  const coreMat = new THREE.MeshBasicMaterial({ color: 0xF7D33E });
+  const core = new THREE.Mesh(coreGeo, coreMat);
+  core.position.z = 0.044;
+  addOutline(core, 0.010, INK_HEX);
+  chip.add(core);
+
+  const pinMat = toonMat(PALETTE.chipPin);
+  const pinGeo = new THREE.BoxGeometry(0.052, 0.105, 0.030);
+  for (let i = -2; i <= 2; i++) {
+    const off = i * 0.095;
+    for (const [px, py, rot] of [
+      [off, 0.318, 0], [off, -0.318, 0],
+      [0.318, off, Math.PI / 2], [-0.318, off, Math.PI / 2],
+    ]) {
+      const p = new THREE.Mesh(pinGeo, pinMat);
+      p.position.set(px, py, -0.004);
+      p.rotation.z = rot;
+      addOutline(p, 0.008, INK_HEX);
+      chip.add(p);
+    }
+  }
+  chip.scale.setScalar(scale);
+  chip.userData = { die, dieMat, core, coreMat };
+  return chip;
+}
+
+const phoneGroup = new THREE.Group();
+const PHONE_W = 1.68, PHONE_L = 3.16, PHONE_T = 0.28;
+// Front face of chassis sits around z = PHONE_T/2 + bevel(0.045) = 0.185!
+const TRUE_SCREEN_Z = 0.258; // cleanly ABOVE every PCB component, chip, and pulse dot!
+const PCB_Z = 0.140;         // recessed neatly underneath the glass screen!
+
+const bodyGeo = createRoundedBoxGeo(PHONE_W, PHONE_L, PHONE_T, 0.26, 0.045);
+const bodyMesh = new THREE.Mesh(bodyGeo, toonMat(PALETTE.phone, { ramp: RAMP_3STEP }));
+bodyMesh.castShadow = true;
+bodyMesh.receiveShadow = true;
+addOutline(bodyMesh, 0.028, INK_HEX);
+phoneGroup.add(bodyMesh);
+
+// Side buttons
+const btnMat = toonMat(PALETTE.phoneTrim);
+for (const [bx, by, bl] of [[0.90, 0.55, 0.36], [-0.90, 0.72, 0.26], [-0.90, 0.32, 0.26]]) {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, bl, 0.09), btnMat);
+  b.position.set(bx, by, 0);
+  addOutline(b, 0.014, INK_HEX);
+  phoneGroup.add(b);
+}
+
+// Raised dark rim frame
+const bezelMat = toonMat(0x21262B);
+const bw = PHONE_W - 0.12, bh = PHONE_L - 0.12, br = 0.22;
+const bezelShape = new THREE.Shape();
+bezelShape.moveTo(-bw/2+br, -bh/2); bezelShape.lineTo(bw/2-br, -bh/2);
+bezelShape.quadraticCurveTo(bw/2, -bh/2, bw/2, -bh/2+br);
+bezelShape.lineTo(bw/2, bh/2-br); bezelShape.quadraticCurveTo(bw/2, bh/2, bw/2-br, bh/2);
+bezelShape.lineTo(-bw/2+br, bh/2); bezelShape.quadraticCurveTo(-bw/2, bh/2, -bw/2, bh/2-br);
+bezelShape.lineTo(-bw/2, -bh/2+br); bezelShape.quadraticCurveTo(-bw/2, -bh/2, -bw/2+br, -bh/2);
+const iw = bw - 0.20, ih = bh - 0.20, ir = 0.14;
+const hole = new THREE.Path();
+hole.moveTo(-iw/2+ir, -ih/2); hole.lineTo(iw/2-ir, -ih/2);
+hole.quadraticCurveTo(iw/2, -ih/2, iw/2, -ih/2+ir);
+hole.lineTo(iw/2, ih/2-ir); hole.quadraticCurveTo(iw/2, ih/2, iw/2-ir, ih/2);
+hole.lineTo(-iw/2+ir, ih/2); hole.quadraticCurveTo(-iw/2, ih/2, -iw/2, ih/2-ir);
+hole.lineTo(-iw/2, -ih/2+ir); hole.quadraticCurveTo(-iw/2, -ih/2, -iw/2+ir, -ih/2);
+bezelShape.holes.push(hole);
+const bezelMesh = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(bezelShape, { depth: 0.06, bevelEnabled: false, curveSegments: 12 }),
+  bezelMat
+);
+bezelMesh.position.z = 0.185;
+addCreaseLines(bezelMesh, 40, 0.75, INK_HEX);
+phoneGroup.add(bezelMesh);
+
+// Internal Cavity PCB — safely recessed below SCREEN_Z!
+const pcbGroup = new THREE.Group();
+const pcbMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(iw - 0.02, ih - 0.02),
+  new THREE.MeshBasicMaterial({ map: makePcbTexture() })
+);
+pcbMesh.position.z = PCB_Z + 0.042;
+pcbGroup.add(pcbMesh);
+
+const battery = new THREE.Mesh(
+  createRoundedBoxGeo(1.06, 0.70, 0.022, 0.05, 0.004),
+  toonMat(0x454E59)
+);
+battery.position.set(0, -0.82, PCB_Z + 0.056);
+addOutline(battery, 0.010, INK_HEX);
+pcbGroup.add(battery);
+
+const redBlock = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.34, 0.024), toonMat(PALETTE.pcbRed));
+redBlock.position.set(-0.44, 0.88, PCB_Z + 0.057);
+addOutline(redBlock, 0.010, INK_HEX);
+pcbGroup.add(redBlock);
+
+const blueBlock = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.024), toonMat(PALETTE.pcbBlue));
+blueBlock.position.set(0.42, 0.92, PCB_Z + 0.057);
+addOutline(blueBlock, 0.010, INK_HEX);
+pcbGroup.add(blueBlock);
+
+for (const [cx, cy] of [[-0.48, 0.28], [-0.48, -0.02], [0.48, 0.28]]) {
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.032, 12), toonMat(0x2B3038));
+  cap.rotation.x = Math.PI / 2;
+  cap.position.set(cx, cy, PCB_Z + 0.060);
+  addOutline(cap, 0.008, INK_HEX);
+  pcbGroup.add(cap);
+}
+
+// Animated glowing pulse dots traveling out of the chip (inspired by UveC8CrYQfc!)
+const pulseDots = [];
+const pulsePaths = [
+  { start: [-0.28, 0.14], mid: [-0.46, 0.14], end: [-0.46, 0.86], color: 0xF7D33E },
+  { start: [0.28, 0.14],  mid: [0.44, 0.14],  end: [0.44, 0.90],  color: 0x52BBF3 },
+  { start: [0, -0.26],    mid: [0, -0.58],    end: [0, -0.76],    color: 0xF7D33E },
+  { start: [0.28, 0.0],   mid: [0.50, 0.0],   end: [0.50, -0.60], color: 0x52BBF3 },
+];
+for (const pp of pulsePaths) {
+  const dot = new THREE.Mesh(
+    new THREE.SphereGeometry(0.038, 10, 8),
+    new THREE.MeshBasicMaterial({ color: pp.color })
+  );
+  dot.position.z = PCB_Z + 0.068;
+  dot.userData = pp;
+  pcbGroup.add(dot);
+  pulseDots.push(dot);
+}
+
+// Hero Silicon Chip — sits cleanly UNDERNEATH SCREEN_Z when opaque!
+const CHIP_BASE_Z = PCB_Z + 0.062; // top of chip core sits below TRUE_SCREEN_Z!
+const phoneChip = buildSiliconChip(0.92);
+phoneChip.position.set(0, 0.14, 0.180);
+phoneChip.scale.set(0.92, 0.92, 0.72);
+pcbGroup.add(phoneChip);
+
+// Soft radial glow behind phone chip
+const chipHaloMat = new THREE.MeshBasicMaterial({
+  map: GLOW_TEX,
+  transparent: true,
+  opacity: 0.0,
+  depthWrite: false,
+});
+const chipHalo = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.45), chipHaloMat);
+chipHalo.position.set(0, 0.14, PCB_Z + 0.050);
+pcbGroup.add(chipHalo);
+phoneGroup.add(pcbGroup);
+
+// Front Screen Cover (opaque glossy black or vibrant cyan, fades translucent for X-ray!)
+const screenShape = new THREE.Shape();
+screenShape.moveTo(-iw/2+ir, -ih/2); screenShape.lineTo(iw/2-ir, -ih/2);
+screenShape.quadraticCurveTo(iw/2, -ih/2, iw/2, -ih/2+ir);
+screenShape.lineTo(iw/2, ih/2-ir); screenShape.quadraticCurveTo(iw/2, ih/2, iw/2-ir, ih/2);
+screenShape.lineTo(-iw/2+ir, ih/2); screenShape.quadraticCurveTo(-iw/2, ih/2, -iw/2, ih/2-ir);
+screenShape.lineTo(-iw/2, -ih/2+ir); screenShape.quadraticCurveTo(-iw/2, -ih/2, -iw/2+ir, -ih/2);
+const screenMat = new THREE.MeshBasicMaterial({
+  color: PALETTE.screenOff,
+  transparent: true,
+  opacity: 1.0,
+  side: THREE.DoubleSide,
+});
+const screenMesh = new THREE.Mesh(new THREE.ShapeGeometry(screenShape, 12), screenMat);
+screenMesh.position.z = TRUE_SCREEN_Z;
+phoneGroup.add(screenMesh);
+
+// Diagonal subtle glass sheen bar
+const sheenMat = new THREE.MeshBasicMaterial({
+  color: 0xFFFFFF,
+  transparent: true,
+  opacity: 0.16,
+  depthWrite: false,
+});
+const sheenBar = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 2.3), sheenMat);
+sheenBar.rotation.z = -0.45;
+sheenBar.position.set(-0.20, 0.25, TRUE_SCREEN_Z + 0.004);
+phoneGroup.add(sheenBar);
+
+// Tiny scattered sand grains strictly around the EDGES of the screen (never blocking the center chip!)
+const screenSandGroup = new THREE.Group();
+const ssRng = seededRand(88);
+const ssMat = toonMat(PALETTE.sandWarm);
+for (let i = 0; i < 18; i++) {
+  let gx = (ssRng() - 0.5) * 1.18;
+  let gy = (ssRng() - 0.5) * 2.25;
+  if (Math.hypot(gx, gy - 0.14) < 0.62) {
+    gy += gy >= 0.14 ? 0.68 : -0.68;
+  }
+  const g = new THREE.Mesh(new THREE.SphereGeometry(0.026 + ssRng() * 0.018, 8, 6), ssMat);
+  g.scale.set(1.2, 0.9, 0.65);
+  g.position.set(gx, clamp(gy, -1.18, 1.12), TRUE_SCREEN_Z + 0.014);
+  addOutline(g, 0.007, INK_HEX);
+  screenSandGroup.add(g);
+}
+phoneGroup.add(screenSandGroup);
+
+// Dynamic island / camera pill at top of screen
+const notch = new THREE.Mesh(
+  createRoundedBoxGeo(0.36, 0.09, 0.015, 0.04, 0.003),
+  new THREE.MeshBasicMaterial({ color: 0x111317 })
+);
+notch.position.set(0, ih / 2 - 0.13, TRUE_SCREEN_Z + 0.008);
+phoneGroup.add(notch);
+
+phoneGroup.rotation.x = -Math.PI / 2;
+phoneGroup.position.set(0, PHONE_T / 2 + 0.04, 0.6);
+scene.add(phoneGroup);
+
+// --- SHOT 2 HERO: COMPACT SPIRAL SAND RIBBON -> GLOWING SILICON CHIP ---
+const spiralGroup = new THREE.Group();
+spiralGroup.visible = false;
+
+const floatingChip = buildSiliconChip(1.18);
+floatingChip.position.set(0, 2.08, 0);
+spiralGroup.add(floatingChip);
+
+// Soft feathered radial glow (never a flat yellow pie chart!)
+const floatHaloMat = new THREE.MeshBasicMaterial({
+  map: GLOW_TEX,
+  transparent: true,
+  opacity: 0.55,
+  depthWrite: false,
+});
+const floatHalo = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 2.35), floatHaloMat);
+floatHalo.position.set(0, 2.08, -0.22);
+spiralGroup.add(floatHalo);
+
+// 145 crisp SMALL rounded cel-outlined sand grains spiraling tightly up into the chip!
+const sandGrains = [];
+const gRng = seededRand(515);
+const gGeo = new THREE.SphereGeometry(0.042, 8, 6);
+addSmoothNormals(gGeo);
+const gColors = [0xEEDDBF, 0xD9B173, 0xF7D33E, 0xFFF7E0, 0xC9A063];
+const gOutlineMat = createOutlineMaterial(0.011, INK_HEX);
+for (let i = 0; i < 145; i++) {
+  const col = gColors[i % gColors.length];
+  const mat = col === 0xF7D33E ? new THREE.MeshBasicMaterial({ color: col }) : toonMat(col);
+  const grain = new THREE.Mesh(gGeo, mat);
+  const om = new THREE.Mesh(gGeo, gOutlineMat);
+  om.renderOrder = -1;
+  grain.add(om);
+  grain.userData = {
+    phase: i / 145,
+    angleOffset: (i / 145) * Math.PI * 8 + gRng() * 0.65,
+    radiusJitter: 0.80 + gRng() * 0.35,
+    size: 0.68 + gRng() * 0.72,
+    targetX: (gRng() - 0.5) * 0.42,
+    targetY: 2.08 + (gRng() - 0.5) * 0.42,
+  };
+  grain.scale.setScalar(grain.userData.size);
+  spiralGroup.add(grain);
+  sandGrains.push(grain);
+}
+spiralGroup.position.set(0, 0, 0.5);
+scene.add(spiralGroup);
+
+// Invisible anchor helper mounted halfway up the sand spiral ribbon for Shot 2 leader arrow!
+const spiralRibbonAnchor = new THREE.Object3D();
+spiralRibbonAnchor.position.set(-0.22, 0.92, 0.35);
+spiralGroup.add(spiralRibbonAnchor);
+
+// --- SHOT 4 PROPS: STRIPED BEACH TOWEL + SANDCASTLE CHARACTER + CARTOON WAVE ---
+const towelGroup = new THREE.Group();
+towelGroup.visible = false;
+const towelMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(2.15, 0.065, 3.60),
+  toonMat(0xFFFFFF, { map: makeTowelTexture() })
+);
+towelMesh.receiveShadow = true;
+towelMesh.castShadow = true;
+addOutline(towelMesh, 0.024, INK_HEX);
+towelGroup.add(towelMesh);
+towelGroup.position.set(-1.26, 0.05, 0.85);
+towelGroup.rotation.y = 0.08;
+scene.add(towelGroup);
+
+// Chunky Sandcastle "Beach" Character
+const castleRoot = new THREE.Group();
+castleRoot.visible = false;
+const castleBody = new THREE.Group();
+
+const skirt = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.92, 1.20, 0.40, 20),
+  toonMat(PALETTE.sandWarm, { map: sandTex, ramp: RAMP_3STEP })
+);
+skirt.position.y = 0.20;
+skirt.castShadow = true;
+skirt.receiveShadow = true;
+addOutline(skirt, 0.028, INK_HEX);
+castleBody.add(skirt);
+
+const turret = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.74, 0.88, 1.56, 22),
+  toonMat(PALETTE.sand, { map: sandTex, ramp: RAMP_3STEP })
+);
+turret.position.y = 1.14;
+turret.castShadow = true;
+turret.receiveShadow = true;
+addOutline(turret, 0.030, INK_HEX);
+castleBody.add(turret);
+
+// Crenellations
+const crenelGroup = new THREE.Group();
+crenelGroup.position.y = 2.02;
+for (let i = 0; i < 6; i++) {
+  const a = (i / 6) * Math.PI * 2 + 0.22;
+  const cBlock = new THREE.Mesh(
+    createRoundedBoxGeo(0.30, 0.28, 0.24, 0.04, 0.01),
+    toonMat(PALETTE.sand, { map: sandTex })
+  );
+  cBlock.position.set(Math.cos(a) * 0.60, 0, Math.sin(a) * 0.60);
+  cBlock.rotation.y = -a + Math.PI / 2;
+  cBlock.castShadow = true;
+  addOutline(cBlock, 0.022, INK_HEX);
+  crenelGroup.add(cBlock);
+}
+castleBody.add(crenelGroup);
+
+// Cute Cartoon Eyes (Spare Earths mascot DNA!)
+const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xF8FAFC });
+const pupilMat = new THREE.MeshBasicMaterial({ color: PALETTE.pebble });
+function makeEye(side) {
+  const eg = new THREE.Group();
+  const white = new THREE.Mesh(new THREE.SphereGeometry(0.20, 14, 12), eyeWhiteMat);
+  white.scale.set(1.0, 1.08, 0.55);
+  addOutline(white, 0.024, INK_HEX);
+  eg.add(white);
+  const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), pupilMat);
+  pupil.position.set(side * -0.04, -0.01, 0.09);
+  pupil.scale.set(1, 1, 0.45);
+  eg.add(pupil);
+  const lid = new THREE.Mesh(createRoundedBoxGeo(0.42, 0.23, 0.12, 0.04, 0.008), toonMat(PALETTE.sand));
+  lid.position.set(0, 0.22, 0.08);
+  addOutline(lid, 0.016, INK_HEX);
+  lid.visible = false;
+  eg.add(lid);
+  eg.position.set(side * 0.28, 1.36, 0.76);
+  eg.rotation.y = side * 0.22;
+  eg.userData = { white, pupil, lid };
+  return eg;
+}
+const eyeL = makeEye(-1);
+const eyeR = makeEye(1);
+castleBody.add(eyeL);
+castleBody.add(eyeR);
+
+const mouth = new THREE.Mesh(
+  new THREE.SphereGeometry(0.16, 12, 10),
+  new THREE.MeshBasicMaterial({ color: 0x26201D })
+);
+mouth.scale.set(1.25, 0.92, 0.35);
+mouth.position.set(0, 0.94, 0.83);
+addOutline(mouth, 0.022, INK_HEX);
+castleBody.add(mouth);
+
+// Tiny Red Paper Flag (#D64F39)
+const flagPivot = new THREE.Group();
+flagPivot.position.set(0, 1.98, 0);
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.86, 10), toonMat(0x8B5A2B));
+pole.position.y = 0.43;
+addOutline(pole, 0.012, INK_HEX);
+flagPivot.add(pole);
+
+const flagShape = new THREE.Shape();
+flagShape.moveTo(0, 0);
+flagShape.lineTo(0.56, 0.15);
+flagShape.lineTo(0, 0.33);
+flagShape.closePath();
+const flagMesh = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(flagShape, { depth: 0.025, bevelEnabled: false }),
+  toonMat(PALETTE.flagRed)
+);
+flagMesh.position.set(0.02, 0.50, -0.012);
+addOutline(flagMesh, 0.016, INK_HEX);
+flagPivot.add(flagMesh);
+castleBody.add(flagPivot);
+
+// Anchor mounted RIGHT ON the castle's forehead inside castleBody so leader arrow tracks slumping!
+const castleHeadAnchor = new THREE.Object3D();
+castleHeadAnchor.position.set(0.0, 2.15, 0.2);
+castleBody.add(castleHeadAnchor);
+
+castleRoot.add(castleBody);
+castleRoot.position.set(1.18, 0.0, 0.55);
+castleRoot.rotation.y = -0.22;
+scene.add(castleRoot);
+
+// Tiny trickling sand drops when squinting
+const trickleDrops = [];
+const tdGeo = new THREE.SphereGeometry(0.045, 8, 6);
+const tdMat = toonMat(PALETTE.sandWarm);
+for (let i = 0; i < 14; i++) {
+  const d = new THREE.Mesh(tdGeo, tdMat);
+  addOutline(d, 0.011, INK_HEX);
+  d.visible = false;
+  d.userData = { side: i % 2 === 0 ? -1 : 1, offset: (i / 14), speed: 0.85 + (i % 4) * 0.18 };
+  scene.add(d);
+  trickleDrops.push(d);
+}
+
+// Compact Cartoon Wave aimed strictly at the sandcastle (RIGHT side — never covers the phone!)
+const waveGroup = new THREE.Group();
+waveGroup.visible = false;
+const waveBody = new THREE.Mesh(
+  createRoundedBoxGeo(1.85, 0.88, 1.65, 0.42, 0.06),
+  toonMat(PALETTE.sea, { ramp: RAMP_2STEP, transparent: false })
+);
+waveBody.position.set(0, 0.30, 0);
+addOutline(waveBody, 0.032, INK_HEX);
+waveGroup.add(waveBody);
+
+const waveCrest = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.38, 0.38, 1.85, 16),
+  toonMat(PALETTE.sea)
+);
+waveCrest.rotation.z = Math.PI / 2;
+waveCrest.position.set(0, 0.68, 0.48);
+addOutline(waveCrest, 0.028, INK_HEX);
+waveGroup.add(waveCrest);
+
+for (let i = 0; i < 11; i++) {
+  const fb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.24 + (i % 3) * 0.09, 12, 10),
+    toonMat(0xF0F9FF)
+  );
+  fb.position.set(-0.82 + (i / 10) * 1.64, 0.66 + Math.sin(i * 1.5) * 0.16, 0.74 + (i % 2) * 0.14);
+  addOutline(fb, 0.022, INK_HEX);
+  waveGroup.add(fb);
+}
+// Lower side splash puffs to soften left/right corners
+for (const side of [-0.88, 0.88]) {
+  const sp = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), toonMat(0xE6F6FE));
+  sp.position.set(side, 0.28, 0.68);
+  addOutline(sp, 0.022, INK_HEX);
+  waveGroup.add(sp);
+}
+waveGroup.position.set(1.38, 0.0, -4.5);
+scene.add(waveGroup);
+
+// Puddle ring around slumped castle
+const puddle = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.48, 1.56, 0.04, 28),
+  toonMat(0x52BBF3, { transparent: true, opacity: 0.88 })
+);
+puddle.position.set(1.22, 0.025, 0.55);
+puddle.visible = false;
+addOutline(puddle, 0.022, INK_HEX);
+scene.add(puddle);
+
+const splashDrops = [];
+const spGeo = new THREE.SphereGeometry(0.08, 10, 8);
+const spMat = toonMat(PALETTE.sea);
+for (let i = 0; i < 16; i++) {
+  const sd = new THREE.Mesh(spGeo, spMat);
+  addOutline(sd, 0.016, INK_HEX);
+  sd.visible = false;
+  sd.userData = {
+    ang: (i / 16) * Math.PI * 2 + 0.2,
+    spd: 1.45 + (i % 4) * 0.35,
+    h: 1.15 + (i % 3) * 0.48,
+  };
+  scene.add(sd);
+  splashDrops.push(sd);
+}
+
+// --- 3D→2D Anchor Projection (ALWAYS updates world matrices first = ZERO stale arrows!) ---
+function projectToScreen(obj, offset = new THREE.Vector3(0, 0, 0)) {
+  scene.updateMatrixWorld(true);
+  camera.updateMatrixWorld(true);
+  const v = offset.clone();
+  obj.localToWorld(v);
+  v.project(camera);
+  return {
+    x: (v.x * 0.5 + 0.5) * W,
+    y: (-v.y * 0.5 + 0.5) * H,
+    visible: v.z < 1.0 && v.z > -1.0,
+  };
+}
+
+// --- 2D Hybrid Overlay Graphics ---
+function drawStar5(ctx, cx, cy, outerR, innerR, rot = 0, fill = "#F7D33E") {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const a = (i * Math.PI) / 5 - Math.PI / 2;
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = INK_CSS;
+  ctx.lineJoin = "round";
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawCallout(ctx, text, bx, by, tx, ty, colorHex, localT, holdDur) {
+  if (localT < 0 || localT > holdDur) return;
+  let sc = 1.0;
+  let alpha = 1.0;
+  if (localT < 0.14) {
+    sc = easeOutBack(localT / 0.14, 2.2);
+    alpha = clamp(localT / 0.06);
+  } else if (localT > holdDur - 0.12) {
+    const k = clamp((holdDur - localT) / 0.12);
+    sc = lerp(0.72, 1.0, k);
+    alpha = k;
+  }
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  if (tx !== null && ty !== null) {
+    const dx = tx - bx, dy = ty - by;
+    const len = Math.hypot(dx, dy);
+    if (len > 70) {
+      const ux = dx / len, uy = dy / len;
+      const sx = bx + ux * 68, sy = by + uy * 48;
+      const ex = tx - ux * 16, ey = ty - uy * 16;
+      const lineP = clamp(localT / 0.12);
+      const curX = lerp(sx, ex, lineP), curY = lerp(sy, ey, lineP);
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(curX, curY);
+      ctx.strokeStyle = INK_CSS; ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(curX, curY);
+      ctx.strokeStyle = "#F8FAFC"; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.stroke();
+      if (lineP > 0.72) {
+        ctx.beginPath(); ctx.arc(tx, ty, 13, 0, Math.PI * 2);
+        ctx.fillStyle = colorHex; ctx.fill();
+        ctx.lineWidth = 5; ctx.strokeStyle = INK_CSS; ctx.stroke();
+      }
+    }
+  }
+
+  ctx.translate(bx, by);
+  ctx.scale(sc, sc);
+  ctx.font = '900 76px "Arial Rounded MT Bold", "Segoe UI Black", "Trebuchet MS", sans-serif';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  ctx.miterLimit = 2;
+  ctx.fillStyle = "rgba(21,23,28,0.28)";
+  ctx.fillText(text, 6, 8);
+  ctx.strokeStyle = INK_CSS;
+  ctx.lineWidth = 18;
+  ctx.strokeText(text, 0, 0);
+  ctx.fillStyle = colorHex;
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+function drawCaption(ctx, text, localT) {
+  if (!text) return;
+  const sc = localT < 0.08 ? lerp(0.90, 1.0, easeOutBack(localT / 0.08, 1.6)) : 1.0;
+  ctx.save();
+  ctx.translate(W / 2, H * 0.79); // crisp safe band 74-82%!
+  ctx.scale(sc, sc);
+  ctx.font = '900 74px "Arial Rounded MT Bold", "Segoe UI Black", "Trebuchet MS", sans-serif';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  ctx.fillStyle = "rgba(17,19,23,0.42)";
+  ctx.fillText(text, 0, 7);
+  ctx.strokeStyle = "#111317";
+  ctx.lineWidth = 18;
+  ctx.strokeText(text, 0, 0);
+  ctx.fillStyle = "#F8FAFC";
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+function drawSpiralMotionLines(ctx, progress) {
+  if (progress <= 0 || progress >= 1) return;
+  ctx.save();
+  ctx.strokeStyle = "#F8FAFC";
+  ctx.lineWidth = 6;
+  ctx.lineCap = "round";
+  ctx.setLineDash([20, 18]);
+  ctx.globalAlpha = 0.65 * Math.sin(progress * Math.PI);
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    for (let i = 0; i <= 24; i++) {
+      const k = i / 24;
+      const y = lerp(H * 0.74, H * 0.39, k);
+      const x = W * 0.5 + Math.sin(k * Math.PI * 3.0 + progress * 8.0) * (145 - k * 75) * side;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// --- MAIN DETERMINISTIC FRAME RENDERER ---
+window.renderFrame = function (t) {
+  cloud1.position.x = -5.2 + t * 0.30;
+  cloud2.position.x = 4.9 + t * 0.24;
+  cloud3.position.x = 0.5 + t * 0.16;
+  seaTex.offset.y = -t * 0.08;
+  foamStripGroup.position.z = Math.sin(t * 2.4) * 0.18;
+
+  for (let i = 0; i < pulseDots.length; i++) {
+    const dot = pulseDots[i];
+    const pp = dot.userData;
+    const u = (t * 1.45 + i * 0.27) % 1.0;
+    if (u < 0.5) {
+      const k = u / 0.5;
+      dot.position.x = lerp(pp.start[0], pp.mid[0], k);
+      dot.position.y = lerp(pp.start[1], pp.mid[1], k);
+    } else {
+      const k = (u - 0.5) / 0.5;
+      dot.position.x = lerp(pp.mid[0], pp.end[0], k);
+      dot.position.y = lerp(pp.mid[1], pp.end[1], k);
+    }
+  }
+
+  hctx.clearRect(0, 0, W, H);
+  let activeCallout = null;
+  let anchorObj = null;
+  let anchorOffset = new THREE.Vector3(0, 0, 0);
+  let comicFX = null;
+
+  // =========================================================================
+  // SHOT 1 (0.00 - 1.22s): Low-angle beach phone + Acrylic X-ray Reveal
+  // =========================================================================
+  if (t < 1.22) {
+    const p = t / 1.22;
+    phoneGroup.visible = true;
+    phoneGroup.position.set(0, PHONE_T / 2 + 0.04, 0.6);
+    phoneGroup.rotation.set(-Math.PI / 2, 0, 0.06);
+    screenSandGroup.visible = true;
+    spiralGroup.visible = false;
+    towelGroup.visible = false;
+    castleRoot.visible = false;
+    waveGroup.visible = false;
+    puddle.visible = false;
+    trickleDrops.forEach((d) => d.visible = false);
+    splashDrops.forEach((d) => d.visible = false);
+
+    // Pulled slightly back so ENTIRE rounded phone silhouette + shoreline + sky fit cleanly!
+    const dist = lerp(6.35, 5.95, easeInOutCubic(p));
+    camera.fov = 38;
+    camera.position.set(lerp(-0.26, 0.04, p), lerp(2.65, 2.38, p), 0.6 + dist);
+    camera.lookAt(0, 0.14, 0.35);
+    camera.updateProjectionMatrix();
+
+    // Smooth translucent acrylic X-ray reveal (0.28s -> 0.66s)
+    const xray = easeInOutCubic((t - 0.28) / 0.38);
+    screenMat.color.setHex(PALETTE.screenOff);
+    screenMat.opacity = lerp(1.0, 0.14, xray);
+    sheenMat.opacity = lerp(0.16, 0.24, xray);
+    screenSandGroup.children.forEach((g) => {
+      g.scale.setScalar(lerp(1.0, 0.88, xray));
+    });
+
+    // Phone chip sits cleanly inside cavity, pulsing warm yellow #F7D33E on "brain"!
+    phoneChip.position.set(0, 0.14, 0.180);
+    phoneChip.scale.set(0.92, 0.92, 0.72);
+    const pulse = t > 0.56 ? Math.sin(clamp((t - 0.56) / 0.52) * Math.PI) : 0;
+    phoneChip.userData.dieMat.emissiveIntensity = 0.12 + pulse * 0.85;
+    chipHaloMat.opacity = pulse * 0.82;
+    chipHalo.scale.setScalar(1.0 + pulse * 0.42);
+
+    anchorObj = phoneChip;
+    anchorOffset = new THREE.Vector3(0, 0, 0.06);
+    activeCallout = { text: "BRAIN", color: "#F7D33E", bx: W * 0.50, by: H * 0.21, localT: t - 0.50, dur: 0.68 };
+  }
+
+  // =========================================================================
+  // SHOT 2 (1.22 - 2.38s): Compact Spiral Sand Ribbon -> Silicon Chip
+  // =========================================================================
+  else if (t < 2.38) {
+    const lt = t - 1.22;
+    const p = lt / 1.16;
+    phoneGroup.visible = false;
+    spiralGroup.visible = true;
+    towelGroup.visible = false;
+    castleRoot.visible = false;
+    waveGroup.visible = false;
+    puddle.visible = false;
+    trickleDrops.forEach((d) => d.visible = false);
+    splashDrops.forEach((d) => d.visible = false);
+
+    camera.fov = 39;
+    camera.position.set(0.0, lerp(1.55, 1.98, easeInOutCubic(p)), lerp(7.2, 6.7, easeInOutCubic(p)));
+    camera.lookAt(0, lerp(1.18, 1.95, easeInOutCubic(p)), 0.5);
+    camera.updateProjectionMatrix();
+
+    const compactSnapT = 0.72; // 1.94s timeline
+    for (let i = 0; i < sandGrains.length; i++) {
+      const g = sandGrains[i];
+      const u = g.userData;
+      const rawK = (lt - u.phase * 0.34) / 0.52;
+      const k = clamp(rawK);
+      if (k <= 0) {
+        g.position.set(
+          Math.cos(u.angleOffset) * 1.18 * u.radiusJitter,
+          0.06,
+          Math.sin(u.angleOffset) * 0.85 * u.radiusJitter
+        );
+        g.scale.setScalar(u.size * 0.85);
+        g.visible = true;
+      } else if (k < 1.0) {
+        const theta = u.angleOffset + k * Math.PI * 3.6;
+        const rad = lerp(1.18, 0.08, easeInCubic(k)) * u.radiusJitter;
+        const yy = lerp(0.06, u.targetY, easeOutCubic(k));
+        g.position.set(Math.cos(theta) * rad, yy, Math.sin(theta) * rad * 0.65);
+        g.scale.setScalar(u.size * (k > 0.86 ? lerp(1, 0.0, (k - 0.86) / 0.14) : 1.0));
+        g.visible = true;
+      } else {
+        g.visible = false;
+      }
+    }
+
+    const chipGrow = clamp((lt - 0.10) / 0.58);
+    let chipScale = 1.18 * lerp(0.20, 1.0, easeOutBack(chipGrow, 2.1));
+    if (lt >= compactSnapT) {
+      const sk = (lt - compactSnapT) / 0.24;
+      chipScale = 1.18 * lerp(1.16, 1.0, easeOutBack(sk, 1.5));
+    }
+    floatingChip.scale.setScalar(Math.max(0.05, chipScale));
+    floatingChip.rotation.set(lerp(0.45, 0.08, p), Math.sin(p * Math.PI) * 0.30 - 0.15, lerp(-0.28, 0.0, easeOutBack(chipGrow)));
+    const glow = clamp((lt - 0.22) / 0.45);
+    floatingChip.userData.dieMat.emissiveIntensity = 0.22 + glow * 0.55;
+    floatHaloMat.opacity = 0.30 + glow * 0.50;
+    floatHalo.scale.setScalar(0.85 + glow * 0.30);
+
+    // Point SAND callout cleanly at the rising spiral ribbon — zero collision with chip!
+    anchorObj = spiralRibbonAnchor;
+    anchorOffset = new THREE.Vector3(0, 0, 0);
+    activeCallout = { text: "SAND", color: "#F7D33E", bx: W * 0.24, by: H * 0.21, localT: t - 1.32, dur: 0.74 };
+    comicFX = { type: "spiral", p: clamp(lt / 0.82), snapT: lt - compactSnapT };
+  }
+
+  // =========================================================================
+  // SHOT 3 (2.38 - 2.86s): Twist Pause! Chip clicks in -> X-ray closes -> Cyan!
+  // =========================================================================
+  else if (t < 2.86) {
+    const lt = t - 2.38;
+    phoneGroup.visible = true;
+    phoneGroup.position.set(0, PHONE_T / 2 + 0.04, 0.6);
+    phoneGroup.rotation.set(-Math.PI / 2, 0, 0);
+    screenSandGroup.visible = false;
+    spiralGroup.visible = false;
+    towelGroup.visible = false;
+    castleRoot.visible = false;
+    waveGroup.visible = false;
+    puddle.visible = false;
+    trickleDrops.forEach((d) => d.visible = false);
+    splashDrops.forEach((d) => d.visible = false);
+
+    camera.fov = 38;
+    camera.position.set(0.0, 3.85, 3.25);
+    camera.lookAt(0, 0.12, 0.55);
+    camera.updateProjectionMatrix();
+
+    const dropK = easeOutBack(clamp(lt / 0.18), 1.4);
+    phoneChip.position.set(0, 0.14, lerp(0.58, 0.180, dropK));
+    phoneChip.scale.set(0.92, 0.92, 0.72);
+    phoneChip.userData.dieMat.emissiveIntensity = lerp(0.85, 0.15, clamp(lt / 0.24));
+    chipHaloMat.opacity = lt < 0.22 ? 0.65 * (1 - lt / 0.22) : 0;
+
+    const closeK = easeInOutCubic((lt - 0.18) / 0.18);
+    screenMat.color.lerpColors(new THREE.Color(PALETTE.screenOff), new THREE.Color(PALETTE.screenCyan), closeK);
+    screenMat.opacity = lerp(0.18, 1.0, closeK);
+    sheenMat.opacity = 0.20;
+    comicFX = { type: "click_star", dt: lt - 0.18 };
+  }
+
+  // =========================================================================
+  // SHOT 4 (2.86 - 5.00s): Medium-wide pull-back -> Sandcastle vs Phone Wave!
+  // =========================================================================
+  else {
+    const lt = t - 2.86;
+    const p = lt / 2.14;
+    phoneGroup.visible = true;
+    towelGroup.visible = true;
+    castleRoot.visible = true;
+    spiralGroup.visible = false;
+    screenSandGroup.visible = false;
+
+    // Phone sits cleanly on striped orange towel (LEFT) — chip completely hidden under cyan screen!
+    phoneGroup.position.set(-1.26, PHONE_T / 2 + 0.09, 0.85);
+    phoneGroup.rotation.set(-Math.PI / 2, 0, 0.08);
+    phoneChip.position.set(0, 0.14, 0.180);
+    phoneChip.scale.set(0.92, 0.92, 0.72);
+    chipHaloMat.opacity = 0;
+
+    const blinkT = t - 4.50;
+    const blinkAmt = blinkT > 0 && blinkT < 0.36 ? Math.sin((blinkT / 0.36) * Math.PI) : 0;
+    screenMat.color.lerpColors(new THREE.Color(PALETTE.screenCyan), new THREE.Color(0xFFF6C2), blinkAmt * 0.85);
+    screenMat.opacity = 1.0;
+    sheenMat.opacity = 0.20 + blinkAmt * 0.32;
+
+    // Wide balanced mobile framing — BOTH phone/towel AND sandcastle flag fit with generous breathing room!
+    const zPull = lerp(10.35, 11.45, easeOutCubic(p));
+    camera.fov = 42;
+    camera.position.set(0.0, lerp(3.10, 3.45, easeOutCubic(p)), zPull);
+    camera.lookAt(0.0, 0.95, 0.55);
+    camera.updateProjectionMatrix();
+
+    const waveHitT = 1.34; // t = 4.20s ("beach.")
+    if (lt < waveHitT) {
+      const sq = easeInOutCubic(lt / 0.65);
+      const shiver = lt > 0.32 ? Math.sin(lt * 34) * 0.022 * sq : 0;
+      castleBody.scale.set(1.0 + Math.sin(lt * 6) * 0.02, 1.0 - sq * 0.04, 1.0);
+      castleBody.rotation.set(0, shiver, shiver * 1.4);
+      flagPivot.rotation.z = Math.sin(lt * 4.5) * 0.08;
+      eyeL.userData.lid.visible = sq > 0.22;
+      eyeR.userData.lid.visible = sq > 0.22;
+      eyeL.userData.lid.position.y = lerp(0.24, 0.11, sq);
+      eyeR.userData.lid.position.y = lerp(0.24, 0.11, sq);
+      mouth.scale.set(lerp(1.25, 0.82, sq), lerp(0.92, 0.45, sq), 0.35);
+
+      trickleDrops.forEach((d, idx) => {
+        if (lt < 0.35) { d.visible = false; return; }
+        const fall = ((lt - 0.35) * d.userData.speed + d.userData.offset) % 1.0;
+        d.visible = true;
+        d.position.set(
+          castleRoot.position.x + d.userData.side * (0.72 + fall * 0.22),
+          lerp(1.52, 0.08, fall * fall),
+          castleRoot.position.z + 0.25 + Math.sin(idx) * 0.2
+        );
+      });
+    } else {
+      // Cute comic slump — keeps dopey face & crooked red flag clearly readable!
+      const ht = lt - waveHitT;
+      const slump = easeOutBack(clamp(ht / 0.26), 1.2);
+      castleBody.scale.set(lerp(1.0, 1.18, slump), lerp(1.0, 0.62, slump), lerp(1.0, 1.14, slump));
+      castleBody.rotation.set(slump * 0.08, 0, -slump * 0.13);
+      flagPivot.rotation.z = -slump * 0.58;
+      eyeL.userData.lid.visible = true;
+      eyeR.userData.lid.visible = true;
+      eyeL.userData.lid.position.y = 0.08;
+      eyeR.userData.lid.position.y = 0.08;
+      mouth.scale.set(1.42, 0.52, 0.35);
+      trickleDrops.forEach((d) => d.visible = false);
+    }
+
+    if (lt < 0.88) {
+      waveGroup.visible = false;
+      puddle.visible = false;
+      splashDrops.forEach((d) => d.visible = false);
+    } else if (lt < waveHitT + 0.42) {
+      const wk = clamp((lt - 0.88) / (waveHitT - 0.88));
+      waveGroup.visible = true;
+      const zWave = lerp(-4.2, 0.72, easeInCubic(wk));
+      const slumpWave = lt > waveHitT ? easeOutCubic((lt - waveHitT) / 0.42) : 0;
+      waveGroup.position.set(1.38, lerp(0.05, -0.56, slumpWave), zWave + slumpWave * 0.45);
+      waveGroup.scale.set(lerp(0.95, 1.12, slumpWave), lerp(1.02, 0.22, slumpWave), lerp(1.0, 1.18, slumpWave));
+      puddle.visible = lt > waveHitT;
+      puddle.scale.setScalar(slumpWave * 1.08);
+
+      if (lt >= waveHitT) {
+        const dt = lt - waveHitT;
+        splashDrops.forEach((sd) => {
+          sd.visible = dt < 0.50;
+          const r = 0.50 + dt * sd.userData.spd * 1.35;
+          const y = Math.max(0.06, 1.25 + dt * sd.userData.h * 2.1 - 4.8 * dt * dt);
+          sd.position.set(
+            castleRoot.position.x + Math.cos(sd.userData.ang) * r,
+            y,
+            castleRoot.position.z + Math.sin(sd.userData.ang) * r
+          );
+          sd.scale.setScalar(lerp(1.15, 0.35, dt / 0.50));
+        });
+      } else {
+        splashDrops.forEach((d) => d.visible = false);
+      }
+    } else {
+      waveGroup.visible = false;
+      puddle.visible = true;
+      puddle.scale.setScalar(1.08);
+      splashDrops.forEach((d) => d.visible = false);
+    }
+
+    // Track castleBody forehead anchor cleanly!
+    anchorObj = castleHeadAnchor;
+    anchorOffset = new THREE.Vector3(0, 0, 0);
+    activeCallout = { text: "SMARTER?", color: "#D64F39", bx: W * 0.62, by: H * 0.22, localT: t - 3.38, dur: 1.56 };
+    comicFX = { type: "punchline", splooshT: lt - waveHitT, blinkT };
+  }
+
+  // Hide internal pulse dots whenever screen is nearly opaque so zero dots bleed through!
+  const hideInternals = screenMat.opacity > 0.85;
+  for (const d of pulseDots) d.visible = !hideInternals;
+
+  // Render crisp 3D frame FIRST so matrices are finalized!
+  renderer.render(scene, camera);
+
+  // Comic 2D VFX under callouts & captions
+  if (comicFX) {
+    if (comicFX.type === "spiral") {
+      drawSpiralMotionLines(hctx, comicFX.p);
+      if (comicFX.snapT >= 0 && comicFX.snapT < 0.38) {
+        const k = comicFX.snapT / 0.38;
+        const cPt = projectToScreen(floatingChip);
+        for (let i = 0; i < 4; i++) {
+          const ang = (i / 4) * Math.PI * 2 + 0.55 + k * 0.4;
+          const dist = 165 + k * 140;
+          drawStar5(hctx, cPt.x + Math.cos(ang) * dist, cPt.y + Math.sin(ang) * dist, 38 * (1 - k * 0.4), 16 * (1 - k * 0.4), ang, "#F7D33E");
+        }
+      }
+    } else if (comicFX.type === "click_star" && comicFX.dt >= 0 && comicFX.dt < 0.26) {
+      const k = comicFX.dt / 0.26;
+      const pt = projectToScreen(phoneChip);
+      drawStar5(hctx, pt.x + 115, pt.y - 95, 34 * (1 - k * 0.35), 14 * (1 - k * 0.35), k * 0.9, "#F7D33E");
+      drawStar5(hctx, pt.x - 125, pt.y + 52, 26 * (1 - k * 0.35), 11 * (1 - k * 0.35), -k * 0.9, "#52BBF3");
+    } else if (comicFX.type === "punchline") {
+      if (comicFX.splooshT >= 0 && comicFX.splooshT < 0.35) {
+        const k = comicFX.splooshT / 0.35;
+        const pt = projectToScreen(castleBody, new THREE.Vector3(0, 1.35, 0));
+        drawStar5(hctx, pt.x + 110, pt.y - 85, 34 * (1 - k * 0.3), 15 * (1 - k * 0.3), k * 1.1, "#F7D33E");
+        drawStar5(hctx, pt.x - 100, pt.y - 55, 24 * (1 - k * 0.3), 10 * (1 - k * 0.3), -k * 0.8, "#52BBF3");
+      }
+      if (comicFX.blinkT > 0 && comicFX.blinkT < 0.38) {
+        const k = comicFX.blinkT / 0.38;
+        const pPt = projectToScreen(phoneGroup, new THREE.Vector3(0, 0.2, 0.35));
+        drawStar5(hctx, pPt.x - 85, pPt.y - 135, 42 * Math.sin(k * Math.PI), 17 * Math.sin(k * Math.PI), k * 0.8, "#F7D33E");
+        drawStar5(hctx, pPt.x + 95, pPt.y - 95, 28 * Math.sin(k * Math.PI), 12 * Math.sin(k * Math.PI), -k * 0.6, "#F8FAFC");
+      }
+    }
+  }
+
+  // Freshly projected callout leader arrow
+  if (activeCallout && anchorObj) {
+    const pt = projectToScreen(anchorObj, anchorOffset);
+    if (pt.visible) {
+      drawCallout(
+        hctx,
+        activeCallout.text,
+        activeCallout.bx,
+        activeCallout.by,
+        pt.x,
+        pt.y,
+        activeCallout.color,
+        activeCallout.localT,
+        activeCallout.dur
+      );
+    }
+  }
+
+  // Word-synced 1-3 word captions
+  const caps = TIMELINE.caption_groups || [];
+  let capText = "";
+  let capLocalT = 0;
+  for (const cg of caps) {
+    if (t >= cg.start && t < cg.end) {
+      capText = cg.text;
+      capLocalT = t - cg.start;
+      break;
+    }
+  }
+  drawCaption(hctx, capText, capLocalT);
+};
+
+await document.fonts.ready;
+window.renderFrame(0.0);
+window.__SCENE_READY = true;
+</script>
+</body>
+</html>

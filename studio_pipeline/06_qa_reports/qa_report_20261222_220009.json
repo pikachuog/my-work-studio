@@ -1,0 +1,269 @@
+﻿{
+    "generated_at":  "2026-12-22T21:00:09.8807275Z",
+    "pipeline_root":  "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline",
+    "summary":  {
+                    "pass":  43,
+                    "warn":  0,
+                    "fail":  0
+                },
+    "checks":  [
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 00_orchestrator/master_config.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 01_script/fact_check_log.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 02_character_design/character_sheet.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 03_storyboard/storyboard.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 04_voiceover/vo_manifest.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 04_voiceover/audio_vo/_durations.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 05_sound_effects/asset_library_index.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 05_sound_effects/sfx_cue_sheet.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 06_qa_reports/qa_log.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 06_qa_reports/qa_report_20261222_215718.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 07_environment/environment_sheet.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 08_music/music_cue_sheet.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 08_music/_scene_schedule.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 09_video_generation/video_gen_manifest.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 10_lipsync_vfx_cleanup/cleanup_manifest.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 11_editor_assembly/assembly_timeline.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 11_editor_assembly/exports/_render_summary.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 12_consistency_librarian/asset_registry.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: 12_consistency_librarian/consistency_audit_log.json"
+                   },
+                   {
+                       "Gate":  "Schema",
+                       "CheckId":  "JSON",
+                       "Status":  "pass",
+                       "Message":  "Valid JSON: assets_final/manifest.json"
+                   },
+                   {
+                       "Gate":  "Gate 0",
+                       "CheckId":  "QA-00-PATHS",
+                       "Status":  "pass",
+                       "Message":  "All 45 master_config paths exist"
+                   },
+                   {
+                       "Gate":  "Gate 0",
+                       "CheckId":  "QA-00-ORDER",
+                       "Status":  "pass",
+                       "Message":  "Pipeline order matches exact 11-stage spec"
+                   },
+                   {
+                       "Gate":  "Gate 0",
+                       "CheckId":  "QA-00-GOV",
+                       "Status":  "pass",
+                       "Message":  "Per-stage QA approval lock enabled"
+                   },
+                   {
+                       "Gate":  "Stage 1",
+                       "CheckId":  "QA-01-FC",
+                       "Status":  "pass",
+                       "Message":  "All 4 claim(s) verified"
+                   },
+                   {
+                       "Gate":  "Stage 2",
+                       "CheckId":  "QA-02-UNIQ",
+                       "Status":  "pass",
+                       "Message":  "1 unique character_id(s)"
+                   },
+                   {
+                       "Gate":  "Stage 2",
+                       "CheckId":  "QA-02-ANCHOR",
+                       "Status":  "pass",
+                       "Message":  "All characters have populated prompt_anchor"
+                   },
+                   {
+                       "Gate":  "Stage 3",
+                       "CheckId":  "QA-ENV-UNIQ",
+                       "Status":  "pass",
+                       "Message":  "3 unique env_id(s)"
+                   },
+                   {
+                       "Gate":  "Stage 4",
+                       "CheckId":  "QA-03-UNIQ",
+                       "Status":  "pass",
+                       "Message":  "10 unique shot_id(s)"
+                   },
+                   {
+                       "Gate":  "Stage 4",
+                       "CheckId":  "QA-03-CONTIG",
+                       "Status":  "pass",
+                       "Message":  "Storyboard timeline is contiguous (zero gaps/overlaps)"
+                   },
+                   {
+                       "Gate":  "Stage 4",
+                       "CheckId":  "QA-03-REFS",
+                       "Status":  "pass",
+                       "Message":  "Zero orphaned character_ids or env_ids in storyboard.json"
+                   },
+                   {
+                       "Gate":  "Stage 5",
+                       "CheckId":  "QA-04-LINKS",
+                       "Status":  "pass",
+                       "Message":  "Zero orphaned vo_id references (10 line(s))"
+                   },
+                   {
+                       "Gate":  "Stage 5",
+                       "CheckId":  "QA-04-CLEAN",
+                       "Status":  "pass",
+                       "Message":  "tts_clean_text contains zero stray inline tags"
+                   },
+                   {
+                       "Gate":  "Stage 6",
+                       "CheckId":  "QA-MUS-ORPHAN",
+                       "Status":  "pass",
+                       "Message":  "Zero orphaned music cues (1 cue(s))"
+                   },
+                   {
+                       "Gate":  "Stage 6",
+                       "CheckId":  "QA-MUS-TAPER",
+                       "Status":  "pass",
+                       "Message":  "Music outro taper explicitly configured"
+                   },
+                   {
+                       "Gate":  "Stage 7",
+                       "CheckId":  "QA-05-ORPHAN",
+                       "Status":  "pass",
+                       "Message":  "Zero orphaned SFX cues (15 cue(s))"
+                   },
+                   {
+                       "Gate":  "Stage 7",
+                       "CheckId":  "QA-05-BED",
+                       "Status":  "pass",
+                       "Message":  "Layer 1 ambient bed present (3 bed(s))"
+                   },
+                   {
+                       "Gate":  "Stage 7",
+                       "CheckId":  "QA-05-ENUMS",
+                       "Status":  "pass",
+                       "Message":  "All SFX metadata enums strictly valid"
+                   },
+                   {
+                       "Gate":  "Stage 8",
+                       "CheckId":  "QA-VID-SYNC",
+                       "Status":  "pass",
+                       "Message":  "video_gen_manifest synced 1:1 with storyboard (10 clip(s))"
+                   },
+                   {
+                       "Gate":  "Stage 9",
+                       "CheckId":  "QA-CLN-SYNC",
+                       "Status":  "pass",
+                       "Message":  "cleanup_manifest covers all 10 generated clip(s)"
+                   },
+                   {
+                       "Gate":  "Stage 10",
+                       "CheckId":  "QA-EDT-SYNC",
+                       "Status":  "pass",
+                       "Message":  "assembly_timeline covers all 10 storyboard shot(s)"
+                   },
+                   {
+                       "Gate":  "Consistency",
+                       "CheckId":  "QA-CHK-MAP",
+                       "Status":  "pass",
+                       "Message":  "All 3 consistency checkpoints registered (post-Char, post-Storyboard, post-VideoGen)"
+                   },
+                   {
+                       "Gate":  "Consistency",
+                       "CheckId":  "QA-CHK-STAT",
+                       "Status":  "pass",
+                       "Message":  "All 3 consistency checkpoints passed"
+                   },
+                   {
+                       "Gate":  "Governance",
+                       "CheckId":  "QA-SEQ-LOCK",
+                       "Status":  "pass",
+                       "Message":  "Sequential per-stage QA approval lock respected"
+                   }
+               ]
+}

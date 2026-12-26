@@ -1,0 +1,65 @@
+{
+  "audit_target": "SC-01_bedroom_3d_animated.mp4",
+  "overall": "pass",
+  "checks": {
+    "zero_asset_404s": true,
+    "zero_page_errors": true,
+    "contrast_pass_all_shots": true,
+    "shadow_presence_pass": true,
+    "no_blowout_pass": true
+  },
+  "errors_404": [],
+  "page_errors": [],
+  "shot_luminance_metrics": {
+    "02_detailed_bedroom_wide": {
+      "mean_lum": 56.96,
+      "std_lum": 41.35,
+      "p5_dark": 7.8,
+      "p50_mid": 46.41,
+      "p95_bright": 136.55,
+      "dynamic_range": 128.75,
+      "shadow_share_pct": 57.67,
+      "highlight_clip_pct": 0.11
+    },
+    "03_opening_waking_up": {
+      "mean_lum": 75.6,
+      "std_lum": 48.81,
+      "p5_dark": 13.59,
+      "p50_mid": 63.69,
+      "p95_bright": 169.71,
+      "dynamic_range": 156.12,
+      "shadow_share_pct": 44.36,
+      "highlight_clip_pct": 0.07
+    },
+    "04_noticing_dream_phone": {
+      "mean_lum": 88.71,
+      "std_lum": 54.43,
+      "p5_dark": 10.86,
+      "p50_mid": 82.49,
+      "p95_bright": 194.61,
+      "dynamic_range": 183.75,
+      "shadow_share_pct": 32.98,
+      "highlight_clip_pct": 0.06
+    },
+    "05_phone_replay_closeup": {
+      "mean_lum": 92.99,
+      "std_lum": 48.54,
+      "p5_dark": 12.8,
+      "p50_mid": 94.24,
+      "p95_bright": 182.86,
+      "dynamic_range": 170.06,
+      "shadow_share_pct": 21.53,
+      "highlight_clip_pct": 0.37
+    },
+    "06_dream_replay_transition": {
+      "mean_lum": 88.43,
+      "std_lum": 54.83,
+      "p5_dark": 19.16,
+      "p50_mid": 76.44,
+      "p95_bright": 194.73,
+      "dynamic_range": 175.57,
+      "shadow_share_pct": 37.15,
+      "highlight_clip_pct": 0.23
+    }
+  }
+}

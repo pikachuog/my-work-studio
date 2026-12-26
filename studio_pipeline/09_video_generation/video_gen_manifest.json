@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-001",
+  "storyboard_ref": "03_storyboard/storyboard.json",
+  "asset_registry_ref": "12_consistency_librarian/asset_registry.json",
+  "render_specs": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "handle_pad_sec": 0.5
+  },
+  "clips": [
+    {
+      "shot_id": "SH-01-01",
+      "scene_id": "SC-01",
+      "engine": "nano_banana_image + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "reference_assets": [
+        "02_character_design/refs/CHR-01_turnaround.png",
+        "02_character_design/refs/CHR-01_expressions.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 5.65,
+      "generated_duration_sec": 6.15,
+      "motion_prompt": "Smooth editorial push_in motion over Nolan wakes at 7am as cyan smartphone light bounces off his sleep shirt beside amber bedside lamp.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-01-01"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-01-01.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-01-02",
+      "scene_id": "SC-01",
+      "engine": "nano_banana_image + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "reference_assets": [
+        "02_character_design/refs/CHR-01_turnaround.png",
+        "02_character_design/refs/CHR-01_expressions.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 4.942,
+      "generated_duration_sec": 5.442,
+      "motion_prompt": "Smooth editorial push_in_soft motion over Close-up of Nolan holding unbranded phone displaying dream archway thumbnail, waveform, and play button.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-01-02"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-01-02.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-02-01",
+      "scene_id": "SC-02",
+      "engine": "nano_banana_image + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-02"
+      ],
+      "reference_assets": [
+        "07_environment/refs/ENV-02_lab.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 8.3,
+      "generated_duration_sec": 8.8,
+      "motion_prompt": "Smooth editorial push_in motion over Editorial cutaway of sleeping human brain inside fMRI gantry mapping signals to house, face, and doorway icons.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-02-01"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-02-01.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-02-02",
+      "scene_id": "SC-02",
+      "engine": "nano_banana_image + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-02"
+      ],
+      "reference_assets": [
+        "07_environment/refs/ENV-02_lab.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 7.395,
+      "generated_duration_sec": 7.895,
+      "motion_prompt": "Smooth editorial pan_down motion over 3-stage vertical editorial progression: doorway reference -> noisy neural grid -> hazy reconstructed archway.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-02-02"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-02-02.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-03-01",
+      "scene_id": "SC-03",
+      "engine": "nano_banana_image + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-03"
+      ],
+      "reference_assets": [
+        "07_environment/refs/ENV-03_dream.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 7.25,
+      "generated_duration_sec": 7.75,
+      "motion_prompt": "Smooth editorial push_in motion over Floating phone frame reveals impossible curving dream corridor breaking into drifting mosaic pixels.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-03-01"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-03-01.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-03-02",
+      "scene_id": "SC-03",
+      "engine": "pillow_canonical_composite + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-03"
+      ],
+      "reference_assets": [
+        "07_environment/refs/ENV-03_dream.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 7.915,
+      "generated_duration_sec": 8.415,
+      "motion_prompt": "Smooth editorial push_in_soft motion over Translucent cyan biometric wireframe head mesh emerging inside curving archways with amber memory fragments.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-03-02"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-03-02.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-04-01",
+      "scene_id": "SC-04",
+      "engine": "nano_banana_image + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "reference_assets": [
+        "02_character_design/refs/CHR-01_turnaround.png",
+        "02_character_design/refs/CHR-01_expressions.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 7.75,
+      "generated_duration_sec": 8.25,
+      "motion_prompt": "Smooth editorial pan_up motion over Nolan sits on bed as translucent amber/cyan dream tiles float upward and dissolve into dotted cloud outlines.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-04-01"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-04-01.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-04-02",
+      "scene_id": "SC-04",
+      "engine": "nano_banana_image + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "reference_assets": [
+        "07_environment/refs/ENV-01_bedroom.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 8.769,
+      "generated_duration_sec": 9.269,
+      "motion_prompt": "Smooth editorial push_in_soft motion over Amber dream card dissolves left as coral-bordered cyan AI hallway card slides into central memory slot.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-04-02"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-04-02.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-05-01",
+      "scene_id": "SC-05",
+      "engine": "pillow_canonical_composite + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "reference_assets": [
+        "02_character_design/refs/CHR-01_turnaround.png",
+        "02_character_design/refs/CHR-01_expressions.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 4.35,
+      "generated_duration_sec": 4.85,
+      "motion_prompt": "Smooth editorial push_in motion over Canonical Nolan close-up bathed in cool cyan smartphone bounce glow against hushed midnight slate.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-05-01"
+      ],
+      "vfx_cleanup_flags": [
+        "soft_vignette_blend_verified"
+      ],
+      "file_path": "09_video_generation/video_clips/SH-05-01.mp4",
+      "attempt": 1,
+      "status": "approved"
+    },
+    {
+      "shot_id": "SH-05-02",
+      "scene_id": "SC-05",
+      "engine": "pillow_canonical_composite + ffmpeg_zoompan",
+      "mode": "canonical_plate_motion",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-01"
+      ],
+      "reference_assets": [
+        "02_character_design/refs/CHR-01_turnaround.png",
+        "02_character_design/refs/CHR-01_expressions.png"
+      ],
+      "seed": 20261222,
+      "storyboard_duration_sec": 6.645,
+      "generated_duration_sec": 7.145,
+      "motion_prompt": "Smooth editorial pull_out motion over Dimmed hushed bedroom pull-out as closing question fades over dark midnight slate negative space.",
+      "negative_prompt": "flicker, warping, jitter, neon clipping, text gibberish",
+      "needs_lipsync": false,
+      "vo_ids": [
+        "VO-05-02"
+      ],
+      "vfx_cleanup_flags": [],
+      "file_path": "09_video_generation/video_clips/SH-05-02.mp4",
+      "attempt": 1,
+      "status": "approved"
+    }
+  ],
+  "consistency_checkpoint": "pass",
+  "qa_status": "pass"
+}

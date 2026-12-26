@@ -1,0 +1,43 @@
+{
+  "project_id": "PRJ-001",
+  "title": "What If Your Phone Could Replay Your Dreams?",
+  "output_file": "assets_final/PRJ-001_FINAL_3D_ANIMATED.mp4",
+  "qa_status": "pass_with_minor_note",
+  "technical_specs": {
+    "duration_sec": 76.083,
+    "file_size_mb": 30.94,
+    "video_codec": "h264",
+    "resolution": "1280x720",
+    "fps": 24,
+    "audio_codec": "aac",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "bitrate_bps": 3253118
+  },
+  "audio_qa": {
+    "integrated_lufs": -14.0,
+    "lra_lu": 2.0,
+    "vo_expressive_clauses": true,
+    "vo_word_count": 177,
+    "layer_1_ambient_beds": true,
+    "layer_2_timestamped_sfx": true,
+    "layer_3_ducked_music_and_outro_taper": true
+  },
+  "visual_qa": {
+    "console_errors": 0,
+    "asset_404s": 0,
+    "realistic_casual_character": "ethan_casual.glb (MIT Microsoft Rocketbox, Outfit_original: striped polo, khaki shorts, sneakers)",
+    "seated_leg_anatomy": "verified_via_world_space_aimBone_and_final_frame_08_end_card",
+    "live_shadows": "1536x1536 PCFShadowMap + contact AO decals",
+    "camera_blocking_all_5_scenes": "verified_8_extracted_frames_from_final_mp4",
+    "subtitles": "38 word-highlighted high-retention phrases (captions.json); fixed fMRI, AI, 14-minute tokens"
+  },
+  "fact_check_qa": {
+    "verified_claims": "4/4 peer-reviewed (Horikawa 2013, Takagi & Nishimoto 2023, Nir & Tononi 2010, Nader 2000 / Loftus 2005)",
+    "log_path": "01_script/fact_check_log.json"
+  },
+  "minor_notes": [
+    "In 08_end_card.png (t=74.2s), #fade layer sits above #end-card in DOM order, softening the closing title text opacity subtly during the fade-out.",
+    "At t=16.5s (03_sc02_fmri.png), the orbiting FACE card briefly passes across the front of the wireframe brain during gantry rotation."
+  ]
+}

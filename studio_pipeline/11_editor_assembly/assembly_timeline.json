@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-001",
+  "assembly_target": "ffmpeg_and_capcut_ready",
+  "output_specs": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0
+  },
+  "tracks": {
+    "video_primary": [
+      {
+        "shot_id": "SH-01-01",
+        "start_sec": 0.0,
+        "end_sec": 5.65,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-01-01_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 5.65,
+        "transition_in": "fade_in",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-01-02",
+        "start_sec": 5.65,
+        "end_sec": 10.592,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-01-02_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 4.942,
+        "transition_in": "cut",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-02-01",
+        "start_sec": 10.592,
+        "end_sec": 18.892,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-02-01_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 8.3,
+        "transition_in": "cut",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-02-02",
+        "start_sec": 18.892,
+        "end_sec": 26.287,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-02-02_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 7.395,
+        "transition_in": "cut",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-03-01",
+        "start_sec": 26.287,
+        "end_sec": 33.537,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-03-01_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 7.25,
+        "transition_in": "cut",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-03-02",
+        "start_sec": 33.537,
+        "end_sec": 41.452,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-03-02_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 7.915,
+        "transition_in": "cut",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-04-01",
+        "start_sec": 41.452,
+        "end_sec": 49.202,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-04-01_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 7.75,
+        "transition_in": "cut",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-04-02",
+        "start_sec": 49.202,
+        "end_sec": 57.971,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-04-02_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 8.769,
+        "transition_in": "cut",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-05-01",
+        "start_sec": 57.971,
+        "end_sec": 62.321,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-05-01_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 4.35,
+        "transition_in": "cut",
+        "transition_out": "cut",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      },
+      {
+        "shot_id": "SH-05-02",
+        "start_sec": 62.321,
+        "end_sec": 68.966,
+        "source_clip": "10_lipsync_vfx_cleanup/cleaned_clips/SH-05-02_clean.mp4",
+        "trim_in_sec": 0.0,
+        "trim_out_sec": 6.645,
+        "transition_in": "cut",
+        "transition_out": "fade_out",
+        "color_match_notes": "Consistent midnight slate #0F172A + cyan #38BDF8 + amber #F59E0B"
+      }
+    ],
+    "overlays_and_captions": [
+      {
+        "shot_id": "SH-01-01",
+        "top_tag": "07:00  \u00b7  LAST NIGHT",
+        "center_title": null
+      },
+      {
+        "shot_id": "SH-01-02",
+        "top_tag": null,
+        "center_title": "14:02 DREAM REPLAY"
+      },
+      {
+        "shot_id": "SH-02-01",
+        "top_tag": "fMRI SLEEP DECODING",
+        "center_title": null
+      },
+      {
+        "shot_id": "SH-02-02",
+        "top_tag": "SIGNAL  \u2192  RECONSTRUCTION",
+        "center_title": null
+      },
+      {
+        "shot_id": "SH-03-01",
+        "top_tag": "NOISY ESTIMATES",
+        "center_title": null
+      },
+      {
+        "shot_id": "SH-03-02",
+        "top_tag": "AI-FILLED GEOMETRY",
+        "center_title": null
+      },
+      {
+        "shot_id": "SH-04-01",
+        "top_tag": "FRAGILE RECALL",
+        "center_title": null
+      },
+      {
+        "shot_id": "SH-04-02",
+        "top_tag": "MEMORY RECONSOLIDATION",
+        "center_title": null
+      },
+      {
+        "shot_id": "SH-05-02",
+        "top_tag": null,
+        "center_title": "Which version came from you?"
+      }
+    ],
+    "audio_vo": [
+      {
+        "vo_id": "VO-01-01",
+        "shot_id": "SH-01-01",
+        "start_sec": 0.25,
+        "source_file": "04_voiceover/audio_vo/VO-01-01.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-01-02",
+        "shot_id": "SH-01-02",
+        "start_sec": 5.91,
+        "source_file": "04_voiceover/audio_vo/VO-01-02.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-02-01",
+        "shot_id": "SH-02-01",
+        "start_sec": 10.842,
+        "source_file": "04_voiceover/audio_vo/VO-02-01.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-02-02",
+        "shot_id": "SH-02-02",
+        "start_sec": 19.128,
+        "source_file": "04_voiceover/audio_vo/VO-02-02.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-03-01",
+        "shot_id": "SH-03-01",
+        "start_sec": 26.537,
+        "source_file": "04_voiceover/audio_vo/VO-03-01.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-03-02",
+        "shot_id": "SH-03-02",
+        "start_sec": 33.775,
+        "source_file": "04_voiceover/audio_vo/VO-03-02.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-04-01",
+        "shot_id": "SH-04-01",
+        "start_sec": 41.752,
+        "source_file": "04_voiceover/audio_vo/VO-04-01.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-04-02",
+        "shot_id": "SH-04-02",
+        "start_sec": 49.433,
+        "source_file": "04_voiceover/audio_vo/VO-04-02.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-05-01",
+        "shot_id": "SH-05-01",
+        "start_sec": 58.321,
+        "source_file": "04_voiceover/audio_vo/VO-05-01.wav",
+        "gain_db": 0.0
+      },
+      {
+        "vo_id": "VO-05-02",
+        "shot_id": "SH-05-02",
+        "start_sec": 62.587,
+        "source_file": "04_voiceover/audio_vo/VO-05-02.wav",
+        "gain_db": 0.0
+      }
+    ],
+    "audio_ambient_bed": [
+      {
+        "asset_id": "AMB-BEDROOM-001",
+        "start_sec": 0.0,
+        "source_file": "05_sound_effects/audio_sfx/AMB-BEDROOM-001.wav",
+        "gain_db": -12.0
+      },
+      {
+        "asset_id": "AMB-LAB-001",
+        "start_sec": 10.592,
+        "source_file": "05_sound_effects/audio_sfx/AMB-LAB-001.wav",
+        "gain_db": -14.0
+      },
+      {
+        "asset_id": "AMB-DREAM-001",
+        "start_sec": 26.287,
+        "source_file": "05_sound_effects/audio_sfx/AMB-DREAM-001.wav",
+        "gain_db": -13.0
+      }
+    ],
+    "audio_sfx": [
+      {
+        "asset_id": "HUD-WAKE-TICK-001",
+        "start_sec": 0.35,
+        "source_file": "05_sound_effects/audio_sfx/HUD-WAKE-TICK-001.wav",
+        "gain_db": -14.0
+      },
+      {
+        "asset_id": "HUD-WAKE-TICK-001",
+        "start_sec": 5.75,
+        "source_file": "05_sound_effects/audio_sfx/HUD-WAKE-TICK-001.wav",
+        "gain_db": -16.0
+      },
+      {
+        "asset_id": "TRANS-SWEEP-001",
+        "start_sec": 10.242,
+        "source_file": "05_sound_effects/audio_sfx/TRANS-SWEEP-001.wav",
+        "gain_db": -16.0
+      },
+      {
+        "asset_id": "HUD-SCAN-TICK-001",
+        "start_sec": 13.792,
+        "source_file": "05_sound_effects/audio_sfx/HUD-SCAN-TICK-001.wav",
+        "gain_db": -17.0
+      },
+      {
+        "asset_id": "HUD-SCAN-TICK-001",
+        "start_sec": 14.692,
+        "source_file": "05_sound_effects/audio_sfx/HUD-SCAN-TICK-001.wav",
+        "gain_db": -18.0
+      },
+      {
+        "asset_id": "HUD-SCAN-TICK-001",
+        "start_sec": 15.642,
+        "source_file": "05_sound_effects/audio_sfx/HUD-SCAN-TICK-001.wav",
+        "gain_db": -18.0
+      },
+      {
+        "asset_id": "TRANS-SWEEP-001",
+        "start_sec": 25.987,
+        "source_file": "05_sound_effects/audio_sfx/TRANS-SWEEP-001.wav",
+        "gain_db": -16.5
+      },
+      {
+        "asset_id": "SFX-DREAM-SHIMMER-001",
+        "start_sec": 33.187,
+        "source_file": "05_sound_effects/audio_sfx/SFX-DREAM-SHIMMER-001.wav",
+        "gain_db": -14.0
+      },
+      {
+        "asset_id": "TRANS-SWEEP-001",
+        "start_sec": 41.152,
+        "source_file": "05_sound_effects/audio_sfx/TRANS-SWEEP-001.wav",
+        "gain_db": -18.0
+      },
+      {
+        "asset_id": "FOLEY-LOCK-001",
+        "start_sec": 53.552,
+        "source_file": "05_sound_effects/audio_sfx/FOLEY-LOCK-001.wav",
+        "gain_db": -13.0
+      },
+      {
+        "asset_id": "HUD-WAKE-TICK-001",
+        "start_sec": 59.021,
+        "source_file": "05_sound_effects/audio_sfx/HUD-WAKE-TICK-001.wav",
+        "gain_db": -19.0
+      }
+    ],
+    "audio_music": [
+      {
+        "music_id": "MUS-001",
+        "start_sec": 0.0,
+        "source_file": "08_music/audio_music/MUS-DREAM-001.wav",
+        "duck_under_vo": true,
+        "outro_taper_ms": 3400
+      }
+    ]
+  },
+  "exports": {
+    "scene_renders": [
+      "11_editor_assembly/exports/SC-01_hook.mp4",
+      "11_editor_assembly/exports/SC-02_real_science.mp4",
+      "11_editor_assembly/exports/SC-03_dream_replay.mp4",
+      "11_editor_assembly/exports/SC-04_memory_rewrite.mp4",
+      "11_editor_assembly/exports/SC-05_outro_twist.mp4"
+    ],
+    "master_render": "11_editor_assembly/exports/PRJ-001_master.mp4",
+    "master_audio_wav": "11_editor_assembly/exports/PRJ-001_master_audio.wav"
+  },
+  "qa_status": "pass"
+}

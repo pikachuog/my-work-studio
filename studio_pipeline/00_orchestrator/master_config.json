@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-001",
+  "title": "What If Your Phone Could Replay Your Dreams?",
+  "status": "approved",
+  "target_platform": "youtube_shorts_tiktok_reels",
+  "assembly_target": "remotion_or_ffmpeg",
+  "supported_assembly_targets": [
+    "capcut",
+    "remotion",
+    "threejs",
+    "blender",
+    "ffmpeg"
+  ],
+  "render_routing": {
+    "default_route": "hybrid",
+    "routes": {
+      "blender": "Mechanical/engineering explainers, cross-section cutaways, interlocking parts, readable rotating 3D text, physics/balance demos, recurring 3D series kits",
+      "threejs": "Lightweight abstract diagrams, fast procedural geometric explainers, browser-rendered scenes",
+      "ai_video": "Organic expressive narrative shots, crowds, atmospheric environments (always I2V + ref-locked; zero baked text)",
+      "hybrid": "Blender/Three.js for mechanical cutaways & hero diagrams + AI I2V for organic shots + Remotion/CapCut for deterministic typography/captions"
+    },
+    "blender_workstation": "google_colab_pro",
+    "blender_version": "4.5.18 LTS (EEVEE Next + Cycles OPTIX)",
+    "blender_gpu": "Tesla T4 (15 GB VRAM)",
+    "blender_colab_notebook_url": "https://colab.research.google.com/drive/1PpqDBx8AxOlQSxZ6KlrMcYDhjG5QOew2",
+    "blender_drive_root": "My Drive/Blender Renders",
+    "blender_drive_folder_id": "1PsPtN2qbNt64Q2U_A_mL5EcHcy92Aj_V",
+    "blender_drive_job_file": "My Drive/Blender Renders/jobs/current_job.json",
+    "blender_hardware_profile": "final_gpu",
+    "blender_local_note": "Local laptop (i5-4210M / Intel HD 4600 / 7.9 GB RAM) authors bpy scripts & syncs via gdrive; all rendering runs on Colab Pro."
+  },
+  "video_specs": {
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "color_space": "rec709",
+    "target_duration_sec": 69
+  },
+  "audio_specs": {
+    "sample_rate_hz": 48000,
+    "bit_depth": 24,
+    "channels": "stereo",
+    "target_lufs": -14.0,
+    "true_peak_db": -1.0,
+    "music_ducking_db": -9.0,
+    "primary_tts_provider": "elevenlabs",
+    "fallback_tts_providers": [
+      "edge-tts",
+      "google_ai_studio"
+    ],
+    "default_elevenlabs_voice_id": "nPczCjzI2devNBz1zQrb",
+    "default_elevenlabs_voice_name": "Brian",
+    "default_elevenlabs_model_id": "eleven_multilingual_v2"
+  },
+  "paths": {
+    "orchestrator": "00_orchestrator",
+    "orchestrator_agent_prompt": "00_orchestrator/orchestrator_agent_prompt.md",
+    "orchestrator_status_script": "00_orchestrator/next_stage.ps1",
+    "style_blueprints_dir": "00_orchestrator/level_1_to_6_blueprint",
+    "style_blueprints_index": "00_orchestrator/style_blueprints_index.json",
+    "script_agent_prompt": "01_script/script_agent_prompt.md",
+    "script": "01_script/script.md",
+    "fact_check_log": "01_script/fact_check_log.json",
+    "char_design_agent_prompt": "02_character_design/char_design_agent_prompt.md",
+    "character_sheet": "02_character_design/character_sheet.json",
+    "ref_prompts": "02_character_design/ref_prompts.md",
+    "storyboard_agent_prompt": "03_storyboard/storyboard_agent_prompt.md",
+    "storyboard": "03_storyboard/storyboard.json",
+    "shot_list": "03_storyboard/shot_list.md",
+    "vo_agent_prompt": "04_voiceover/vo_agent_prompt.md",
+    "vo_script": "04_voiceover/vo_script_tagged.md",
+    "vo_manifest": "04_voiceover/vo_manifest.json",
+    "vo_audio_dir": "04_voiceover/audio_vo",
+    "sfx_agent_prompt": "05_sound_effects/sfx_agent_prompt.md",
+    "sfx_agent_sop": "05_sound_effects/sfx_agent_sop.md",
+    "sfx_cue_sheet": "05_sound_effects/sfx_cue_sheet.json",
+    "sfx_cue_sheet_md": "05_sound_effects/sfx_cue_sheet.md",
+    "sfx_asset_library": "05_sound_effects/asset_library_index.json",
+    "sfx_training_drills": "05_sound_effects/training_drills.md",
+    "sfx_audio_dir": "05_sound_effects/audio_sfx",
+    "env_agent_prompt": "07_environment/env_agent_prompt.md",
+    "environment_sheet": "07_environment/environment_sheet.json",
+    "env_ref_prompts": "07_environment/env_ref_prompts.md",
+    "music_agent_prompt": "08_music/music_agent_prompt.md",
+    "music_cue_sheet": "08_music/music_cue_sheet.json",
+    "music_audio_dir": "08_music/audio_music",
+    "video_gen_agent_prompt": "09_video_generation/video_gen_agent_prompt.md",
+    "blender_agent_prompt": "09_video_generation/blender_agent_prompt.md",
+    "blender_kit_dir": "09_video_generation/blender_kit",
+    "blender_scenes_dir": "09_video_generation/blender_scenes",
+    "video_gen_manifest": "09_video_generation/video_gen_manifest.json",
+    "video_clips_dir": "09_video_generation/video_clips",
+    "lipsync_vfx_agent_prompt": "10_lipsync_vfx_cleanup/lipsync_vfx_agent_prompt.md",
+    "cleanup_manifest": "10_lipsync_vfx_cleanup/cleanup_manifest.json",
+    "cleaned_clips_dir": "10_lipsync_vfx_cleanup/cleaned_clips",
+    "editor_agent_prompt": "11_editor_assembly/editor_agent_prompt.md",
+    "assembly_timeline": "11_editor_assembly/assembly_timeline.json",
+    "exports_dir": "11_editor_assembly/exports",
+    "consistency_agent_prompt": "12_consistency_librarian/consistency_agent_prompt.md",
+    "asset_registry": "12_consistency_librarian/asset_registry.json",
+    "consistency_audit_log": "12_consistency_librarian/consistency_audit_log.json",
+    "qa_director_agent_prompt": "06_qa_reports/qa_director_agent_prompt.md",
+    "qa_validator_script": "06_qa_reports/validate_pipeline.ps1",
+    "qa_log": "06_qa_reports/qa_log.json",
+    "assets_final": "assets_final"
+  },
+  "governance": {
+    "qa_approves_every_stage_before_next": true,
+    "consistency_checkpoints_after": [
+      "02_character_design",
+      "03_storyboard",
+      "09_video_generation"
+    ]
+  },
+  "pipeline_order": [
+    "01_script",
+    "02_character_design",
+    "07_environment",
+    "03_storyboard",
+    "04_voiceover",
+    "08_music",
+    "05_sound_effects",
+    "09_video_generation",
+    "10_lipsync_vfx_cleanup",
+    "11_editor_assembly",
+    "06_qa_reports"
+  ],
+  "agents": {
+    "orchestrator_agent": {
+      "stage": "00_orchestrator",
+      "gate": "Gate 0",
+      "prompt": "00_orchestrator/orchestrator_agent_prompt.md"
+    },
+    "script_agent": {
+      "stage": "01_script",
+      "gate": "Stage 1",
+      "prompt": "01_script/script_agent_prompt.md"
+    },
+    "char_design_agent": {
+      "stage": "02_character_design",
+      "gate": "Stage 2",
+      "prompt": "02_character_design/char_design_agent_prompt.md",
+      "consistency_checkpoint": "CHK-01"
+    },
+    "env_agent": {
+      "stage": "07_environment",
+      "gate": "Stage 3",
+      "prompt": "07_environment/env_agent_prompt.md"
+    },
+    "storyboard_agent": {
+      "stage": "03_storyboard",
+      "gate": "Stage 4",
+      "prompt": "03_storyboard/storyboard_agent_prompt.md",
+      "consistency_checkpoint": "CHK-02"
+    },
+    "vo_agent": {
+      "stage": "04_voiceover",
+      "gate": "Stage 5",
+      "prompt": "04_voiceover/vo_agent_prompt.md"
+    },
+    "music_agent": {
+      "stage": "08_music",
+      "gate": "Stage 6",
+      "prompt": "08_music/music_agent_prompt.md"
+    },
+    "sfx_agent": {
+      "stage": "05_sound_effects",
+      "gate": "Stage 7",
+      "prompt": "05_sound_effects/sfx_agent_prompt.md"
+    },
+    "video_gen_agent": {
+      "stage": "09_video_generation",
+      "gate": "Stage 8",
+      "prompt": "09_video_generation/video_gen_agent_prompt.md",
+      "consistency_checkpoint": "CHK-03"
+    },
+    "blender_agent": {
+      "stage": "09_video_generation",
+      "gate": "Stage 8 (conditional: blender/hybrid)",
+      "prompt": "09_video_generation/blender_agent_prompt.md",
+      "consistency_checkpoint": "CHK-03"
+    },
+    "lipsync_vfx_agent": {
+      "stage": "10_lipsync_vfx_cleanup",
+      "gate": "Stage 9",
+      "prompt": "10_lipsync_vfx_cleanup/lipsync_vfx_agent_prompt.md"
+    },
+    "editor_agent": {
+      "stage": "11_editor_assembly",
+      "gate": "Stage 10",
+      "prompt": "11_editor_assembly/editor_agent_prompt.md"
+    },
+    "consistency_agent": {
+      "stage": "12_consistency_librarian",
+      "gate": "CHK-01/02/03",
+      "prompt": "12_consistency_librarian/consistency_agent_prompt.md"
+    },
+    "qa_director_agent": {
+      "stage": "06_qa_reports",
+      "gate": "Every Stage + Final",
+      "prompt": "06_qa_reports/qa_director_agent_prompt.md"
+    }
+  },
+  "stage_status": {
+    "00_orchestrator": "pass",
+    "01_script": "pass",
+    "02_character_design": "pass",
+    "07_environment": "pass",
+    "03_storyboard": "pass",
+    "04_voiceover": "pass",
+    "08_music": "pass",
+    "05_sound_effects": "pass",
+    "09_video_generation": "pass",
+    "10_lipsync_vfx_cleanup": "pass",
+    "11_editor_assembly": "pass",
+    "12_consistency_librarian": "pass",
+    "06_qa_reports": "pass",
+    "assets_final": "pass"
+  },
+  "updated_at": "2026-12-22T21:00:08Z"
+}

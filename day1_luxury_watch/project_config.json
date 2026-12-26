@@ -1,0 +1,112 @@
+{
+  "project_name": "Day 1 - The Luxury Mechanical Watch",
+  "project_root": "c:/Users/hp/Desktop/My stuff/Work/My Work Studio/day1_luxury_watch",
+  "paths": {
+    "references": "references",
+    "assets": "assets",
+    "scripts": "scripts",
+    "scenes": "scenes",
+    "previews": "previews",
+    "renders": "renders",
+    "logs": "logs",
+    "checkpoints": "checkpoints",
+    "final": "final"
+  },
+  "references": {
+    "watch_turnaround": "references/ref_watch_turnaround.png",
+    "movement_parts": "references/ref_movement_parts.png",
+    "gift_box_turnaround": "references/ref_gift_box_turnaround.png",
+    "environment_props": "references/ref_environment_props.png",
+    "master_scene": "references/ref_master_scene.png"
+  },
+  "timeline": {
+    "duration_seconds": 40,
+    "fps": 24,
+    "frame_start": 0,
+    "frame_end": 959,
+    "total_frames": 960,
+    "audio_enabled": false,
+    "audio_codec": "NONE"
+  },
+  "render": {
+    "final": {
+      "resolution_x": 1080,
+      "resolution_y": 1920,
+      "aspect_ratio": "9:16",
+      "engine": "BLENDER_EEVEE_NEXT",
+      "samples": 32,
+      "codec": "H264",
+      "format": "MPEG4",
+      "color_management": {
+        "view_transform": "Standard",
+        "look": "None",
+        "exposure": 0.0
+      }
+    },
+    "preview_still": {
+      "resolution_x": 540,
+      "resolution_y": 960,
+      "samples": 16
+    },
+    "preview_ortho": {
+      "resolution_x": 540,
+      "resolution_y": 540,
+      "samples": 12
+    },
+    "preview_playblast": {
+      "resolution_x": 360,
+      "resolution_y": 640,
+      "samples": 8
+    }
+  },
+  "palette_hex": {
+    "ink_outline": "#15171C",
+    "midnight_blue_bezel": "#3B4F6B",
+    "midnight_blue_bezel_shadow": "#253347",
+    "midnight_blue_bracelet": "#425874",
+    "midnight_blue_bridge": "#344865",
+    "champagne_gold_bright": "#E7CB9B",
+    "champagne_gold_mid": "#D3B078",
+    "champagne_gold_shadow": "#9C7B49",
+    "steel_silver": "#C2C7CC",
+    "steel_silver_shadow": "#8A9199",
+    "ruby_jewel": "#B83B78",
+    "ruby_jewel_shadow": "#7A1F4B",
+    "sapphire_tint": "#D8EAF4",
+    "box_navy_outer": "#2C394E",
+    "box_navy_shadow": "#1B2433",
+    "box_velvet_interior": "#273860",
+    "box_velvet_shadow": "#172342",
+    "wood_honey_base": "#C99563",
+    "wood_honey_shadow": "#96683F",
+    "wood_plank_seam": "#593B22",
+    "pine_evergreen": "#2F4E30",
+    "pine_evergreen_shadow": "#1D341F",
+    "gold_berry": "#E4C488",
+    "bauble_navy": "#2B4469",
+    "bauble_gold": "#E3C387",
+    "fairy_light_glow": "#FFE9A3",
+    "wall_warm_cream": "#D1B585",
+    "window_winter_cool": "#D4E0E8"
+  },
+  "markers": [
+    {"frame": 0, "name": "F000_BOX_REVEAL", "shot": 1},
+    {"frame": 110, "name": "F110_LID_OPEN_COMPLETE", "shot": 1},
+    {"frame": 144, "name": "F144_HOOK_START", "shot": 2},
+    {"frame": 228, "name": "F228_LONG_PAUSE", "shot": 2},
+    {"frame": 252, "name": "F252_NO_BATTERY", "shot": 2},
+    {"frame": 312, "name": "F312_EXPLODE_START", "shot": 3},
+    {"frame": 360, "name": "F360_ROTOR", "shot": 3},
+    {"frame": 456, "name": "F456_MAINSPRING", "shot": 3},
+    {"frame": 540, "name": "F540_GEARS", "shot": 3},
+    {"frame": 624, "name": "F624_ESCAPEMENT", "shot": 3},
+    {"frame": 672, "name": "F672_BALANCE_WHEEL", "shot": 3},
+    {"frame": 816, "name": "F816_REASSEMBLY", "shot": 4},
+    {"frame": 888, "name": "F888_OUTRO_ORBIT", "shot": 4}
+  ],
+  "colab": {
+    "target_blender_version": "4.5.18 LTS",
+    "drive_folder_id": "1PsPtN2qbNt64Q2U_A_mL5EcHcy92Aj_V",
+    "drive_folder_name": "My Drive/Blender Renders"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "stage": "Stage 2 - 3D Assets & Geometry Audit",
+  "total_objects": 109,
+  "missing_required_objects": [],
+  "bracelet_link_count": 18,
+  "bracelet_stud_pairs_count": 16,
+  "watch_case_dims_m": [
+    0.428,
+    0.512,
+    0.3246
+  ],
+  "cushion_dims_m": [
+    0.244,
+    0.6327,
+    0.5467
+  ],
+  "lid_pivot_location": [
+    0.0,
+    0.475,
+    0.32
+  ],
+  "lid_open_deg": 95.0,
+  "registry_exists": true,
+  "passed": true
+}

@@ -1,0 +1,64 @@
+{
+  "project_id": "STB-002",
+  "verdict": "PASS",
+  "format": {
+    "duration_sec": 69.44,
+    "size_mb": 28.45,
+    "video_codec": "h264",
+    "codec_tag": "avc1",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "nb_frames": 2083,
+    "color_space": "bt709",
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_range": "tv",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "loudness": {
+    "integrated": "I:         -14.1 LUFS",
+    "lra": "LRA:         2.1 LU",
+    "true_peak": "Peak:       -1.0 dBFS",
+    "lr_corr": 0.992
+  },
+  "flags": {
+    "silences_gt_035s": [
+      "[Parsed_silencedetect_0 @ 00000167752e7240] silence_start: 63.690479",
+      "[Parsed_silencedetect_0 @ 00000167752e7240] silence_end: 64.177729 | silence_duration: 0.48725",
+      "[Parsed_silencedetect_0 @ 00000167752e7240] silence_start: 68.909417",
+      "[Parsed_silencedetect_0 @ 00000167752e7240] silence_end: 69.44 | silence_duration: 0.530583"
+    ],
+    "black_frames": [],
+    "freezes_gt_060s": []
+  },
+  "luminance": {
+    "per_shot": [
+      138.2,
+      165.3,
+      145.5,
+      159.2,
+      137.5,
+      167.1,
+      159.2,
+      165.6,
+      168.7,
+      167.9,
+      170.5,
+      166.9,
+      161.5,
+      173.0,
+      162.0,
+      161.3
+    ],
+    "mean": 160.6
+  },
+  "audio_transients": {
+    "count": 373,
+    "per_sec": 5.37
+  },
+  "contact_sheet": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\smarter_than_the_beach\\06_qa_reports\\final_full_contact_sheet.jpg"
+}

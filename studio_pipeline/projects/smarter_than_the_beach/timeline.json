@@ -1,0 +1,1846 @@
+{
+  "project_id": "STB-002",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 69.44,
+  "total_words": 218,
+  "avg_speech_wpm": 195.5,
+  "vo_parts": [
+    {
+      "vo_id": "VO-01",
+      "scene_id": "SC-01",
+      "file": "04_voiceover/audio_vo/VO-01_paced.wav",
+      "place_at": 0.08,
+      "end_at": 1.965,
+      "duration_sec": 1.885,
+      "tempo": 1.0,
+      "word_count": 7
+    },
+    {
+      "vo_id": "VO-02",
+      "scene_id": "SC-01",
+      "file": "04_voiceover/audio_vo/VO-02_paced.wav",
+      "place_at": 2.585,
+      "end_at": 4.44,
+      "duration_sec": 1.855,
+      "tempo": 1.0,
+      "word_count": 7
+    },
+    {
+      "vo_id": "VO-03",
+      "scene_id": "SC-02",
+      "file": "04_voiceover/audio_vo/VO-03_paced.wav",
+      "place_at": 4.6,
+      "end_at": 13.498,
+      "duration_sec": 8.898,
+      "tempo": 1.2,
+      "word_count": 29
+    },
+    {
+      "vo_id": "VO-04",
+      "scene_id": "SC-03",
+      "file": "04_voiceover/audio_vo/VO-04_paced.wav",
+      "place_at": 13.598,
+      "end_at": 22.68,
+      "duration_sec": 9.082,
+      "tempo": 1.2,
+      "word_count": 27
+    },
+    {
+      "vo_id": "VO-05",
+      "scene_id": "SC-04",
+      "file": "04_voiceover/audio_vo/VO-05_paced.wav",
+      "place_at": 22.78,
+      "end_at": 32.806,
+      "duration_sec": 10.026,
+      "tempo": 1.2,
+      "word_count": 34
+    },
+    {
+      "vo_id": "VO-06",
+      "scene_id": "SC-05",
+      "file": "04_voiceover/audio_vo/VO-06_paced.wav",
+      "place_at": 32.906,
+      "end_at": 42.364,
+      "duration_sec": 9.458,
+      "tempo": 1.2,
+      "word_count": 31
+    },
+    {
+      "vo_id": "VO-07",
+      "scene_id": "SC-06",
+      "file": "04_voiceover/audio_vo/VO-07_paced.wav",
+      "place_at": 42.464,
+      "end_at": 55.828,
+      "duration_sec": 13.364,
+      "tempo": 1.2,
+      "word_count": 34
+    },
+    {
+      "vo_id": "VO-08",
+      "scene_id": "SC-08",
+      "file": "04_voiceover/audio_vo/VO-08_paced.wav",
+      "place_at": 55.928,
+      "end_at": 63.725,
+      "duration_sec": 7.797,
+      "tempo": 1.2,
+      "word_count": 32
+    },
+    {
+      "vo_id": "VO-09",
+      "scene_id": "SC-09",
+      "file": "04_voiceover/audio_vo/VO-09_paced.wav",
+      "place_at": 64.165,
+      "end_at": 68.72,
+      "duration_sec": 4.555,
+      "tempo": 1.12,
+      "word_count": 17
+    }
+  ],
+  "words": [
+    {
+      "word": "Your",
+      "start": 0.08,
+      "end": 0.234
+    },
+    {
+      "word": "phone's",
+      "start": 0.28,
+      "end": 0.593
+    },
+    {
+      "word": "brain",
+      "start": 0.64,
+      "end": 0.907
+    },
+    {
+      "word": "is",
+      "start": 0.953,
+      "end": 1.023
+    },
+    {
+      "word": "made",
+      "start": 1.093,
+      "end": 1.29
+    },
+    {
+      "word": "from",
+      "start": 1.313,
+      "end": 1.453
+    },
+    {
+      "word": "sand.",
+      "start": 1.534,
+      "end": 1.995
+    },
+    {
+      "word": "And",
+      "start": 2.585,
+      "end": 2.741
+    },
+    {
+      "word": "it's",
+      "start": 2.799,
+      "end": 2.939
+    },
+    {
+      "word": "still",
+      "start": 2.962,
+      "end": 3.217
+    },
+    {
+      "word": "smarter",
+      "start": 3.287,
+      "end": 3.658
+    },
+    {
+      "word": "than",
+      "start": 3.705,
+      "end": 3.832
+    },
+    {
+      "word": "the",
+      "start": 3.879,
+      "end": 3.949
+    },
+    {
+      "word": "beach.",
+      "start": 3.995,
+      "end": 4.47
+    },
+    {
+      "word": "So",
+      "start": 4.6,
+      "end": 4.772
+    },
+    {
+      "word": "scoop",
+      "start": 4.84,
+      "end": 5.062
+    },
+    {
+      "word": "up",
+      "start": 5.101,
+      "end": 5.169
+    },
+    {
+      "word": "a",
+      "start": 5.217,
+      "end": 5.257
+    },
+    {
+      "word": "bucket",
+      "start": 5.285,
+      "end": 5.527
+    },
+    {
+      "word": "and",
+      "start": 5.556,
+      "end": 5.623
+    },
+    {
+      "word": "melt",
+      "start": 5.672,
+      "end": 5.856
+    },
+    {
+      "word": "it,",
+      "start": 5.894,
+      "end": 5.972
+    },
+    {
+      "word": "right?",
+      "start": 6.011,
+      "end": 6.339
+    },
+    {
+      "word": "But",
+      "start": 6.92,
+      "end": 7.056
+    },
+    {
+      "word": "regular",
+      "start": 7.113,
+      "end": 7.394
+    },
+    {
+      "word": "beach",
+      "start": 7.442,
+      "end": 7.627
+    },
+    {
+      "word": "sand",
+      "start": 7.655,
+      "end": 7.849
+    },
+    {
+      "word": "is",
+      "start": 7.898,
+      "end": 7.965
+    },
+    {
+      "word": "packed",
+      "start": 8.023,
+      "end": 8.274
+    },
+    {
+      "word": "with",
+      "start": 8.294,
+      "end": 8.4
+    },
+    {
+      "word": "junk:",
+      "start": 8.458,
+      "end": 8.817
+    },
+    {
+      "word": "iron,",
+      "start": 9.087,
+      "end": 9.493
+    },
+    {
+      "word": "dust,",
+      "start": 9.59,
+      "end": 9.978
+    },
+    {
+      "word": "and",
+      "start": 9.997,
+      "end": 10.132
+    },
+    {
+      "word": "crushed",
+      "start": 10.19,
+      "end": 10.452
+    },
+    {
+      "word": "shells.",
+      "start": 10.471,
+      "end": 10.916
+    },
+    {
+      "word": "One",
+      "start": 11.593,
+      "end": 11.835
+    },
+    {
+      "word": "stray",
+      "start": 11.883,
+      "end": 12.241
+    },
+    {
+      "word": "metal",
+      "start": 12.367,
+      "end": 12.58
+    },
+    {
+      "word": "atom",
+      "start": 12.638,
+      "end": 12.832
+    },
+    {
+      "word": "ruins",
+      "start": 12.899,
+      "end": 13.18
+    },
+    {
+      "word": "the",
+      "start": 13.218,
+      "end": 13.277
+    },
+    {
+      "word": "chip.",
+      "start": 13.315,
+      "end": 13.528
+    },
+    {
+      "word": "So",
+      "start": 13.598,
+      "end": 13.741
+    },
+    {
+      "word": "factories",
+      "start": 13.81,
+      "end": 14.177
+    },
+    {
+      "word": "grab",
+      "start": 14.216,
+      "end": 14.39
+    },
+    {
+      "word": "high-purity",
+      "start": 14.467,
+      "end": 14.961
+    },
+    {
+      "word": "quartz",
+      "start": 15.009,
+      "end": 15.26
+    },
+    {
+      "word": "rock",
+      "start": 15.309,
+      "end": 15.502
+    },
+    {
+      "word": "and",
+      "start": 15.628,
+      "end": 15.822
+    },
+    {
+      "word": "bake",
+      "start": 15.89,
+      "end": 16.064
+    },
+    {
+      "word": "it",
+      "start": 16.083,
+      "end": 16.122999999999998
+    },
+    {
+      "word": "with",
+      "start": 16.151,
+      "end": 16.238
+    },
+    {
+      "word": "carbon",
+      "start": 16.286,
+      "end": 16.547
+    },
+    {
+      "word": "past",
+      "start": 16.596,
+      "end": 16.79
+    },
+    {
+      "word": "two",
+      "start": 16.818,
+      "end": 16.954
+    },
+    {
+      "word": "thousand",
+      "start": 17.012,
+      "end": 17.311
+    },
+    {
+      "word": "degrees.",
+      "start": 17.35,
+      "end": 17.882
+    },
+    {
+      "word": "That",
+      "start": 18.463,
+      "end": 18.637
+    },
+    {
+      "word": "strips",
+      "start": 18.686,
+      "end": 18.947
+    },
+    {
+      "word": "out",
+      "start": 18.976,
+      "end": 19.092
+    },
+    {
+      "word": "oxygen",
+      "start": 19.141,
+      "end": 19.556
+    },
+    {
+      "word": "and",
+      "start": 19.586,
+      "end": 19.643
+    },
+    {
+      "word": "leaves",
+      "start": 19.682,
+      "end": 19.886
+    },
+    {
+      "word": "shiny",
+      "start": 19.982,
+      "end": 20.33
+    },
+    {
+      "word": "silicon,",
+      "start": 20.388,
+      "end": 20.94
+    },
+    {
+      "word": "about",
+      "start": 21.21,
+      "end": 21.453
+    },
+    {
+      "word": "ninety-eight",
+      "start": 21.55,
+      "end": 22.033
+    },
+    {
+      "word": "percent",
+      "start": 22.062,
+      "end": 22.323
+    },
+    {
+      "word": "pure.",
+      "start": 22.371,
+      "end": 22.71
+    },
+    {
+      "word": "But",
+      "start": 22.78,
+      "end": 22.931
+    },
+    {
+      "word": "for",
+      "start": 22.979,
+      "end": 23.086
+    },
+    {
+      "word": "a",
+      "start": 23.125,
+      "end": 23.165
+    },
+    {
+      "word": "processor,",
+      "start": 23.202,
+      "end": 23.802
+    },
+    {
+      "word": "ninety-eight",
+      "start": 23.976,
+      "end": 24.343
+    },
+    {
+      "word": "percent",
+      "start": 24.373,
+      "end": 24.653
+    },
+    {
+      "word": "is",
+      "start": 24.702,
+      "end": 24.769
+    },
+    {
+      "word": "basically",
+      "start": 24.828,
+      "end": 25.214
+    },
+    {
+      "word": "mud.",
+      "start": 25.272,
+      "end": 25.592
+    },
+    {
+      "word": "Like",
+      "start": 25.911,
+      "end": 26.066
+    },
+    {
+      "word": "spotting",
+      "start": 26.095,
+      "end": 26.414
+    },
+    {
+      "word": "one",
+      "start": 26.492,
+      "end": 26.675
+    },
+    {
+      "word": "wrong",
+      "start": 26.714,
+      "end": 26.898
+    },
+    {
+      "word": "speck",
+      "start": 26.956,
+      "end": 27.159
+    },
+    {
+      "word": "in",
+      "start": 27.198,
+      "end": 27.238
+    },
+    {
+      "word": "a",
+      "start": 27.266,
+      "end": 27.305999999999997
+    },
+    {
+      "word": "whole",
+      "start": 27.333,
+      "end": 27.488
+    },
+    {
+      "word": "bathtub",
+      "start": 27.517,
+      "end": 27.827
+    },
+    {
+      "word": "of",
+      "start": 27.865,
+      "end": 27.904999999999998
+    },
+    {
+      "word": "sand.",
+      "start": 27.963,
+      "end": 28.378
+    },
+    {
+      "word": "So",
+      "start": 29.055,
+      "end": 29.268
+    },
+    {
+      "word": "they",
+      "start": 29.327,
+      "end": 29.443
+    },
+    {
+      "word": "turn",
+      "start": 29.501,
+      "end": 29.694
+    },
+    {
+      "word": "it",
+      "start": 29.723,
+      "end": 29.781
+    },
+    {
+      "word": "into",
+      "start": 29.81,
+      "end": 29.965
+    },
+    {
+      "word": "gas",
+      "start": 30.032,
+      "end": 30.313
+    },
+    {
+      "word": "and",
+      "start": 30.371,
+      "end": 30.448
+    },
+    {
+      "word": "distill",
+      "start": 30.507,
+      "end": 30.788
+    },
+    {
+      "word": "it",
+      "start": 30.836,
+      "end": 30.893
+    },
+    {
+      "word": "repeatedly",
+      "start": 30.932,
+      "end": 31.416
+    },
+    {
+      "word": "until",
+      "start": 31.59,
+      "end": 31.812
+    },
+    {
+      "word": "it's",
+      "start": 31.852,
+      "end": 31.948
+    },
+    {
+      "word": "nine-nines",
+      "start": 32.007,
+      "end": 32.461
+    },
+    {
+      "word": "pure.",
+      "start": 32.509,
+      "end": 32.836
+    },
+    {
+      "word": "But",
+      "start": 32.906,
+      "end": 32.984
+    },
+    {
+      "word": "the",
+      "start": 33.003,
+      "end": 33.061
+    },
+    {
+      "word": "atoms",
+      "start": 33.109,
+      "end": 33.322
+    },
+    {
+      "word": "are",
+      "start": 33.351,
+      "end": 33.438
+    },
+    {
+      "word": "still",
+      "start": 33.458,
+      "end": 33.622
+    },
+    {
+      "word": "scrambled.",
+      "start": 33.68,
+      "end": 34.174
+    },
+    {
+      "word": "So",
+      "start": 34.599,
+      "end": 34.706
+    },
+    {
+      "word": "they",
+      "start": 34.754,
+      "end": 34.851
+    },
+    {
+      "word": "melt",
+      "start": 34.918,
+      "end": 35.112
+    },
+    {
+      "word": "it",
+      "start": 35.151,
+      "end": 35.208
+    },
+    {
+      "word": "again,",
+      "start": 35.238,
+      "end": 35.654
+    },
+    {
+      "word": "dip",
+      "start": 35.828,
+      "end": 35.983
+    },
+    {
+      "word": "in",
+      "start": 36.031,
+      "end": 36.089
+    },
+    {
+      "word": "one",
+      "start": 36.167,
+      "end": 36.379
+    },
+    {
+      "word": "tiny",
+      "start": 36.408,
+      "end": 36.67
+    },
+    {
+      "word": "seed",
+      "start": 36.718,
+      "end": 36.893
+    },
+    {
+      "word": "crystal,",
+      "start": 36.931,
+      "end": 37.366
+    },
+    {
+      "word": "and",
+      "start": 37.463,
+      "end": 37.588
+    },
+    {
+      "word": "slowly",
+      "start": 37.647,
+      "end": 37.966
+    },
+    {
+      "word": "spin-pull",
+      "start": 38.014,
+      "end": 38.392
+    },
+    {
+      "word": "it",
+      "start": 38.44,
+      "end": 38.488
+    },
+    {
+      "word": "upward",
+      "start": 38.537,
+      "end": 38.779
+    },
+    {
+      "word": "into",
+      "start": 38.808,
+      "end": 38.944
+    },
+    {
+      "word": "a",
+      "start": 39.011,
+      "end": 39.051
+    },
+    {
+      "word": "single",
+      "start": 39.118,
+      "end": 39.427
+    },
+    {
+      "word": "flawless",
+      "start": 39.475,
+      "end": 39.844
+    },
+    {
+      "word": "pillar.",
+      "start": 39.882,
+      "end": 40.278
+    },
+    {
+      "word": "That's",
+      "start": 41.072,
+      "end": 41.294
+    },
+    {
+      "word": "the",
+      "start": 41.334,
+      "end": 41.401
+    },
+    {
+      "word": "Czochralski",
+      "start": 41.439,
+      "end": 41.904
+    },
+    {
+      "word": "process.",
+      "start": 41.953,
+      "end": 42.394
+    },
+    {
+      "word": "Diamond",
+      "start": 42.464,
+      "end": 42.787
+    },
+    {
+      "word": "wires",
+      "start": 42.845,
+      "end": 43.136
+    },
+    {
+      "word": "slice",
+      "start": 43.174,
+      "end": 43.455
+    },
+    {
+      "word": "that",
+      "start": 43.484,
+      "end": 43.59
+    },
+    {
+      "word": "pillar",
+      "start": 43.648,
+      "end": 43.861
+    },
+    {
+      "word": "into",
+      "start": 43.9,
+      "end": 44.035
+    },
+    {
+      "word": "mirror-flat",
+      "start": 44.132,
+      "end": 44.596
+    },
+    {
+      "word": "wafers.",
+      "start": 44.654,
+      "end": 45.176
+    },
+    {
+      "word": "But",
+      "start": 45.757,
+      "end": 45.893
+    },
+    {
+      "word": "how",
+      "start": 45.932,
+      "end": 46.038
+    },
+    {
+      "word": "do",
+      "start": 46.067,
+      "end": 46.116
+    },
+    {
+      "word": "you",
+      "start": 46.154,
+      "end": 46.212
+    },
+    {
+      "word": "pack",
+      "start": 46.27,
+      "end": 46.454
+    },
+    {
+      "word": "billions",
+      "start": 46.551,
+      "end": 46.928
+    },
+    {
+      "word": "of",
+      "start": 46.957,
+      "end": 47.006
+    },
+    {
+      "word": "switches",
+      "start": 47.063,
+      "end": 47.402
+    },
+    {
+      "word": "onto",
+      "start": 47.451,
+      "end": 47.596
+    },
+    {
+      "word": "a",
+      "start": 47.663,
+      "end": 47.702999999999996
+    },
+    {
+      "word": "fingernail?",
+      "start": 47.741,
+      "end": 48.263
+    },
+    {
+      "word": "So",
+      "start": 48.496,
+      "end": 48.631
+    },
+    {
+      "word": "machines",
+      "start": 48.679,
+      "end": 49.066
+    },
+    {
+      "word": "bounce",
+      "start": 49.143,
+      "end": 49.424
+    },
+    {
+      "word": "invisible",
+      "start": 49.472,
+      "end": 50.014
+    },
+    {
+      "word": "extreme",
+      "start": 50.16,
+      "end": 50.721
+    },
+    {
+      "word": "ultraviolet",
+      "start": 50.798,
+      "end": 51.35
+    },
+    {
+      "word": "light",
+      "start": 51.398,
+      "end": 51.611
+    },
+    {
+      "word": "at",
+      "start": 51.843,
+      "end": 51.978
+    },
+    {
+      "word": "thirteen-point-five",
+      "start": 52.036,
+      "end": 52.888
+    },
+    {
+      "word": "nanometers",
+      "start": 52.936,
+      "end": 53.41
+    },
+    {
+      "word": "through",
+      "start": 53.449,
+      "end": 53.633
+    },
+    {
+      "word": "mirrors,",
+      "start": 53.662,
+      "end": 54.097
+    },
+    {
+      "word": "printing",
+      "start": 54.242,
+      "end": 54.523
+    },
+    {
+      "word": "microscopic",
+      "start": 54.581,
+      "end": 55.132
+    },
+    {
+      "word": "transistors.",
+      "start": 55.172,
+      "end": 55.858
+    },
+    {
+      "word": "So",
+      "start": 55.928,
+      "end": 56.074
+    },
+    {
+      "word": "what's",
+      "start": 56.113,
+      "end": 56.287
+    },
+    {
+      "word": "the",
+      "start": 56.326,
+      "end": 56.384
+    },
+    {
+      "word": "catch?",
+      "start": 56.413,
+      "end": 56.81
+    },
+    {
+      "word": "One",
+      "start": 57.39,
+      "end": 57.574
+    },
+    {
+      "word": "advanced",
+      "start": 57.593,
+      "end": 57.903
+    },
+    {
+      "word": "fab",
+      "start": 57.951,
+      "end": 58.174
+    },
+    {
+      "word": "uses",
+      "start": 58.241,
+      "end": 58.435
+    },
+    {
+      "word": "enough",
+      "start": 58.483,
+      "end": 58.657
+    },
+    {
+      "word": "power",
+      "start": 58.696,
+      "end": 58.909
+    },
+    {
+      "word": "for",
+      "start": 58.957,
+      "end": 59.054
+    },
+    {
+      "word": "a",
+      "start": 59.083,
+      "end": 59.123
+    },
+    {
+      "word": "small",
+      "start": 59.15,
+      "end": 59.393
+    },
+    {
+      "word": "town,",
+      "start": 59.441,
+      "end": 59.809
+    },
+    {
+      "word": "drinks",
+      "start": 59.954,
+      "end": 60.176
+    },
+    {
+      "word": "millions",
+      "start": 60.235,
+      "end": 60.535
+    },
+    {
+      "word": "of",
+      "start": 60.563,
+      "end": 60.603
+    },
+    {
+      "word": "gallons",
+      "start": 60.65,
+      "end": 60.892
+    },
+    {
+      "word": "of",
+      "start": 60.921,
+      "end": 60.97
+    },
+    {
+      "word": "water",
+      "start": 61.028,
+      "end": 61.23
+    },
+    {
+      "word": "a",
+      "start": 61.28,
+      "end": 61.32
+    },
+    {
+      "word": "day,",
+      "start": 61.347,
+      "end": 61.666
+    },
+    {
+      "word": "and",
+      "start": 61.811,
+      "end": 61.927
+    },
+    {
+      "word": "a",
+      "start": 61.966,
+      "end": 62.006
+    },
+    {
+      "word": "single",
+      "start": 62.053,
+      "end": 62.324
+    },
+    {
+      "word": "speck",
+      "start": 62.353,
+      "end": 62.556
+    },
+    {
+      "word": "of",
+      "start": 62.595,
+      "end": 62.644
+    },
+    {
+      "word": "dust",
+      "start": 62.701,
+      "end": 62.905
+    },
+    {
+      "word": "can",
+      "start": 62.953,
+      "end": 63.05
+    },
+    {
+      "word": "kill",
+      "start": 63.098,
+      "end": 63.263
+    },
+    {
+      "word": "a",
+      "start": 63.311,
+      "end": 63.351
+    },
+    {
+      "word": "wafer.",
+      "start": 63.379,
+      "end": 63.755
+    },
+    {
+      "word": "Turns",
+      "start": 64.165,
+      "end": 64.425
+    },
+    {
+      "word": "out,",
+      "start": 64.477,
+      "end": 64.736
+    },
+    {
+      "word": "turning",
+      "start": 64.923,
+      "end": 65.213
+    },
+    {
+      "word": "sand",
+      "start": 65.275,
+      "end": 65.513
+    },
+    {
+      "word": "into",
+      "start": 65.555,
+      "end": 65.7
+    },
+    {
+      "word": "a",
+      "start": 65.762,
+      "end": 65.802
+    },
+    {
+      "word": "genius",
+      "start": 65.855,
+      "end": 66.167
+    },
+    {
+      "word": "takes",
+      "start": 66.198,
+      "end": 66.405
+    },
+    {
+      "word": "a",
+      "start": 66.436,
+      "end": 66.47600000000001
+    },
+    {
+      "word": "miracle.",
+      "start": 66.509,
+      "end": 66.986
+    },
+    {
+      "word": "So",
+      "start": 67.276,
+      "end": 67.39
+    },
+    {
+      "word": "the",
+      "start": 67.442,
+      "end": 67.503
+    },
+    {
+      "word": "beach",
+      "start": 67.556,
+      "end": 67.753
+    },
+    {
+      "word": "gets",
+      "start": 67.794,
+      "end": 67.96
+    },
+    {
+      "word": "to",
+      "start": 67.991,
+      "end": 68.053
+    },
+    {
+      "word": "stay",
+      "start": 68.094,
+      "end": 68.25
+    },
+    {
+      "word": "retired.",
+      "start": 68.302,
+      "end": 68.75
+    }
+  ],
+  "caption_groups": [
+    {
+      "text": "Your phone's",
+      "start": 0.08,
+      "end": 0.64
+    },
+    {
+      "text": "brain is made",
+      "start": 0.64,
+      "end": 1.313
+    },
+    {
+      "text": "from sand.",
+      "start": 1.313,
+      "end": 2.585
+    },
+    {
+      "text": "And it's",
+      "start": 2.585,
+      "end": 2.962
+    },
+    {
+      "text": "still smarter",
+      "start": 2.962,
+      "end": 3.705
+    },
+    {
+      "text": "than the",
+      "start": 3.705,
+      "end": 3.995
+    },
+    {
+      "text": "beach.",
+      "start": 3.995,
+      "end": 4.6
+    },
+    {
+      "text": "So scoop up",
+      "start": 4.6,
+      "end": 5.217
+    },
+    {
+      "text": "a bucket and",
+      "start": 5.217,
+      "end": 5.672
+    },
+    {
+      "text": "melt it,",
+      "start": 5.672,
+      "end": 6.011
+    },
+    {
+      "text": "right?",
+      "start": 6.011,
+      "end": 6.92
+    },
+    {
+      "text": "But regular",
+      "start": 6.92,
+      "end": 7.442
+    },
+    {
+      "text": "beach sand is",
+      "start": 7.442,
+      "end": 8.023
+    },
+    {
+      "text": "packed with",
+      "start": 8.023,
+      "end": 8.458
+    },
+    {
+      "text": "junk:",
+      "start": 8.458,
+      "end": 9.087
+    },
+    {
+      "text": "iron, dust,",
+      "start": 9.087,
+      "end": 9.997
+    },
+    {
+      "text": "and crushed",
+      "start": 9.997,
+      "end": 10.471
+    },
+    {
+      "text": "shells.",
+      "start": 10.471,
+      "end": 11.593
+    },
+    {
+      "text": "One stray",
+      "start": 11.593,
+      "end": 12.367
+    },
+    {
+      "text": "metal atom",
+      "start": 12.367,
+      "end": 12.899
+    },
+    {
+      "text": "ruins the",
+      "start": 12.899,
+      "end": 13.315
+    },
+    {
+      "text": "chip.",
+      "start": 13.315,
+      "end": 13.598
+    },
+    {
+      "text": "So factories",
+      "start": 13.598,
+      "end": 14.216
+    },
+    {
+      "text": "grab high-purity",
+      "start": 14.216,
+      "end": 15.009
+    },
+    {
+      "text": "quartz rock",
+      "start": 15.009,
+      "end": 15.628
+    },
+    {
+      "text": "and bake it",
+      "start": 15.628,
+      "end": 16.151
+    },
+    {
+      "text": "with carbon",
+      "start": 16.151,
+      "end": 16.596
+    },
+    {
+      "text": "past two",
+      "start": 16.596,
+      "end": 17.012
+    },
+    {
+      "text": "thousand degrees.",
+      "start": 17.012,
+      "end": 18.463
+    },
+    {
+      "text": "That strips",
+      "start": 18.463,
+      "end": 18.976
+    },
+    {
+      "text": "out oxygen",
+      "start": 18.976,
+      "end": 19.586
+    },
+    {
+      "text": "and leaves",
+      "start": 19.586,
+      "end": 19.982
+    },
+    {
+      "text": "shiny silicon,",
+      "start": 19.982,
+      "end": 21.21
+    },
+    {
+      "text": "about ninety-eight",
+      "start": 21.21,
+      "end": 22.062
+    },
+    {
+      "text": "percent pure.",
+      "start": 22.062,
+      "end": 22.78
+    },
+    {
+      "text": "But for a",
+      "start": 22.78,
+      "end": 23.202
+    },
+    {
+      "text": "processor, ninety-eight",
+      "start": 23.202,
+      "end": 24.373
+    },
+    {
+      "text": "percent is",
+      "start": 24.373,
+      "end": 24.828
+    },
+    {
+      "text": "basically mud.",
+      "start": 24.828,
+      "end": 25.911
+    },
+    {
+      "text": "Like spotting",
+      "start": 25.911,
+      "end": 26.492
+    },
+    {
+      "text": "one wrong",
+      "start": 26.492,
+      "end": 26.956
+    },
+    {
+      "text": "speck in a",
+      "start": 26.956,
+      "end": 27.333
+    },
+    {
+      "text": "whole bathtub",
+      "start": 27.333,
+      "end": 27.865
+    },
+    {
+      "text": "of sand.",
+      "start": 27.865,
+      "end": 29.055
+    },
+    {
+      "text": "So they turn",
+      "start": 29.055,
+      "end": 29.723
+    },
+    {
+      "text": "it into gas",
+      "start": 29.723,
+      "end": 30.371
+    },
+    {
+      "text": "and distill",
+      "start": 30.371,
+      "end": 30.836
+    },
+    {
+      "text": "it repeatedly",
+      "start": 30.836,
+      "end": 31.59
+    },
+    {
+      "text": "until it's",
+      "start": 31.59,
+      "end": 32.007
+    },
+    {
+      "text": "nine-nines pure.",
+      "start": 32.007,
+      "end": 32.906
+    },
+    {
+      "text": "But the atoms",
+      "start": 32.906,
+      "end": 33.351
+    },
+    {
+      "text": "are still",
+      "start": 33.351,
+      "end": 33.68
+    },
+    {
+      "text": "scrambled.",
+      "start": 33.68,
+      "end": 34.599
+    },
+    {
+      "text": "So they melt",
+      "start": 34.599,
+      "end": 35.151
+    },
+    {
+      "text": "it again, dip",
+      "start": 35.151,
+      "end": 36.031
+    },
+    {
+      "text": "in one tiny",
+      "start": 36.031,
+      "end": 36.718
+    },
+    {
+      "text": "seed crystal,",
+      "start": 36.718,
+      "end": 37.463
+    },
+    {
+      "text": "and slowly",
+      "start": 37.463,
+      "end": 38.014
+    },
+    {
+      "text": "spin-pull it",
+      "start": 38.014,
+      "end": 38.537
+    },
+    {
+      "text": "upward into a",
+      "start": 38.537,
+      "end": 39.118
+    },
+    {
+      "text": "single flawless",
+      "start": 39.118,
+      "end": 39.882
+    },
+    {
+      "text": "pillar.",
+      "start": 39.882,
+      "end": 41.072
+    },
+    {
+      "text": "That's the",
+      "start": 41.072,
+      "end": 41.439
+    },
+    {
+      "text": "Czochralski process.",
+      "start": 41.439,
+      "end": 42.464
+    },
+    {
+      "text": "Diamond wires",
+      "start": 42.464,
+      "end": 43.174
+    },
+    {
+      "text": "slice that",
+      "start": 43.174,
+      "end": 43.648
+    },
+    {
+      "text": "pillar into",
+      "start": 43.648,
+      "end": 44.132
+    },
+    {
+      "text": "mirror-flat wafers.",
+      "start": 44.132,
+      "end": 45.757
+    },
+    {
+      "text": "But how do",
+      "start": 45.757,
+      "end": 46.154
+    },
+    {
+      "text": "you pack",
+      "start": 46.154,
+      "end": 46.551
+    },
+    {
+      "text": "billions of",
+      "start": 46.551,
+      "end": 47.063
+    },
+    {
+      "text": "switches onto",
+      "start": 47.063,
+      "end": 47.663
+    },
+    {
+      "text": "a fingernail?",
+      "start": 47.663,
+      "end": 48.496
+    },
+    {
+      "text": "So machines",
+      "start": 48.496,
+      "end": 49.143
+    },
+    {
+      "text": "bounce invisible",
+      "start": 49.143,
+      "end": 50.16
+    },
+    {
+      "text": "extreme ultraviolet",
+      "start": 50.16,
+      "end": 51.398
+    },
+    {
+      "text": "light at",
+      "start": 51.398,
+      "end": 52.036
+    },
+    {
+      "text": "thirteen-point-five nanometers",
+      "start": 52.036,
+      "end": 53.449
+    },
+    {
+      "text": "through mirrors,",
+      "start": 53.449,
+      "end": 54.242
+    },
+    {
+      "text": "printing microscopic",
+      "start": 54.242,
+      "end": 55.172
+    },
+    {
+      "text": "transistors.",
+      "start": 55.172,
+      "end": 55.928
+    },
+    {
+      "text": "So what's the",
+      "start": 55.928,
+      "end": 56.413
+    },
+    {
+      "text": "catch?",
+      "start": 56.413,
+      "end": 57.39
+    },
+    {
+      "text": "One advanced",
+      "start": 57.39,
+      "end": 57.951
+    },
+    {
+      "text": "fab uses",
+      "start": 57.951,
+      "end": 58.483
+    },
+    {
+      "text": "enough power",
+      "start": 58.483,
+      "end": 58.957
+    },
+    {
+      "text": "for a small",
+      "start": 58.957,
+      "end": 59.441
+    },
+    {
+      "text": "town, drinks",
+      "start": 59.441,
+      "end": 60.235
+    },
+    {
+      "text": "millions of",
+      "start": 60.235,
+      "end": 60.65
+    },
+    {
+      "text": "gallons of",
+      "start": 60.65,
+      "end": 61.028
+    },
+    {
+      "text": "water a day,",
+      "start": 61.028,
+      "end": 61.811
+    },
+    {
+      "text": "and a single",
+      "start": 61.811,
+      "end": 62.353
+    },
+    {
+      "text": "speck of dust",
+      "start": 62.353,
+      "end": 62.953
+    },
+    {
+      "text": "can kill a",
+      "start": 62.953,
+      "end": 63.379
+    },
+    {
+      "text": "wafer.",
+      "start": 63.379,
+      "end": 64.165
+    },
+    {
+      "text": "Turns out,",
+      "start": 64.165,
+      "end": 64.923
+    },
+    {
+      "text": "turning sand",
+      "start": 64.923,
+      "end": 65.555
+    },
+    {
+      "text": "into a genius",
+      "start": 65.555,
+      "end": 66.198
+    },
+    {
+      "text": "takes a",
+      "start": 66.198,
+      "end": 66.509
+    },
+    {
+      "text": "miracle.",
+      "start": 66.509,
+      "end": 67.276
+    },
+    {
+      "text": "So the beach",
+      "start": 67.276,
+      "end": 67.794
+    },
+    {
+      "text": "gets to stay",
+      "start": 67.794,
+      "end": 68.302
+    },
+    {
+      "text": "retired.",
+      "start": 68.302,
+      "end": 68.89
+    }
+  ],
+  "shots": [
+    {
+      "id": "SH-01",
+      "scene": "SC-01",
+      "env": "ENV-01",
+      "name": "Hook X-Ray Phone",
+      "start": 0.0,
+      "end": 1.033
+    },
+    {
+      "id": "SH-02",
+      "scene": "SC-01",
+      "env": "ENV-01",
+      "name": "Sand Spiral To Chip",
+      "start": 1.033,
+      "end": 1.985
+    },
+    {
+      "id": "SH-03",
+      "scene": "SC-01",
+      "env": "ENV-01",
+      "name": "Hook Twist Pause Click",
+      "start": 1.985,
+      "end": 2.545
+    },
+    {
+      "id": "SH-04",
+      "scene": "SC-01",
+      "env": "ENV-01",
+      "name": "Hook Wave Punchline",
+      "start": 2.545,
+      "end": 4.55
+    },
+    {
+      "id": "SH-05",
+      "scene": "SC-02",
+      "env": "ENV-01",
+      "name": "Bucket Fail & Impurities",
+      "start": 4.55,
+      "end": 13.548
+    },
+    {
+      "id": "SH-06",
+      "scene": "SC-03",
+      "env": "ENV-02",
+      "name": "Quartz + 2000C Furnace",
+      "start": 13.548,
+      "end": 22.73
+    },
+    {
+      "id": "SH-07",
+      "scene": "SC-04",
+      "env": "ENV-02",
+      "name": "98% Mud Verdict",
+      "start": 22.73,
+      "end": 26.467
+    },
+    {
+      "id": "SH-08",
+      "scene": "SC-04",
+      "env": "ENV-02",
+      "name": "Bathtub Analogy (1 in 1B)",
+      "start": 26.467,
+      "end": 29.232
+    },
+    {
+      "id": "SH-09",
+      "scene": "SC-04",
+      "env": "ENV-02",
+      "name": "Gas Distillation 9N",
+      "start": 29.232,
+      "end": 32.856
+    },
+    {
+      "id": "SH-10",
+      "scene": "SC-05",
+      "env": "ENV-02",
+      "name": "Czochralski Crystal Pull",
+      "start": 32.856,
+      "end": 42.414
+    },
+    {
+      "id": "SH-11",
+      "scene": "SC-06",
+      "env": "ENV-02",
+      "name": "Diamond Wire Wafer Slice",
+      "start": 42.414,
+      "end": 46.051
+    },
+    {
+      "id": "SH-12",
+      "scene": "SC-07",
+      "env": "ENV-03",
+      "name": "EUV 13.5nm Lithography",
+      "start": 46.051,
+      "end": 55.878
+    },
+    {
+      "id": "SH-13",
+      "scene": "SC-08",
+      "env": "ENV-02",
+      "name": "Fab Cost Trade-Off",
+      "start": 55.878,
+      "end": 63.745
+    },
+    {
+      "id": "SH-14",
+      "scene": "SC-09",
+      "env": "ENV-01",
+      "name": "Retired Beach Bookend",
+      "start": 63.745,
+      "end": 69.44
+    }
+  ],
+  "cues": {
+    "brain": 0.64,
+    "sand": 1.534,
+    "beach_hit": 3.995,
+    "junk": 8.458,
+    "ruins": 12.899,
+    "furnace_2000": 17.012,
+    "silicon_98": 21.55,
+    "mud": 25.272,
+    "bathtub": 27.517,
+    "nine_nines": 23.976,
+    "seed": 36.718,
+    "czochralski": 41.439,
+    "wafers": 44.654,
+    "euv": 50.798,
+    "nm_135": 52.036,
+    "transistors": 55.172,
+    "power": 58.696,
+    "water": 61.028,
+    "dust": 62.701,
+    "retired": 68.302
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "project_id": "STB-002",
+  "cues": [
+    {
+      "file": "sfx_xray_shwing.mp3",
+      "time_sec": 0.26,
+      "gain_db": -10.5,
+      "note": "SH-01 X-ray reveal"
+    },
+    {
+      "file": "sfx_sand_spiral.mp3",
+      "time_sec": 1.053,
+      "gain_db": -9.5,
+      "note": "SH-02 Sand spiral"
+    },
+    {
+      "file": "sfx_chip_snap.mp3",
+      "time_sec": 1.735,
+      "gain_db": -6.0,
+      "note": "SH-02 Chip lock snap"
+    },
+    {
+      "file": "sfx_phone_click.mp3",
+      "time_sec": 2.205,
+      "gain_db": -8.5,
+      "note": "SH-03 Twist click"
+    },
+    {
+      "file": "sfx_castle_creak.mp3",
+      "time_sec": 2.995,
+      "gain_db": -12.0,
+      "note": "SH-04 Castle squint"
+    },
+    {
+      "file": "sfx_wave_sploosh.mp3",
+      "time_sec": 3.945,
+      "gain_db": -5.5,
+      "note": "SH-04 Wave sploosh"
+    },
+    {
+      "file": "sfx_phone_ding.mp3",
+      "time_sec": 4.13,
+      "gain_db": -6.5,
+      "note": "SH-04 Phone blink ding"
+    },
+    {
+      "file": "sfx_bucket_dump.mp3",
+      "time_sec": 4.9,
+      "gain_db": -7.5,
+      "note": "SH-05 Bucket sand dump"
+    },
+    {
+      "file": "sfx_nope_bonk.mp3",
+      "time_sec": 8.458,
+      "gain_db": -7.0,
+      "note": "SH-05 Junk alert"
+    },
+    {
+      "file": "sfx_nope_bonk.mp3",
+      "time_sec": 12.849,
+      "gain_db": -6.0,
+      "note": "SH-05 Stray atom ruins chip"
+    },
+    {
+      "file": "sfx_furnace_heat.mp3",
+      "time_sec": 15.348,
+      "gain_db": -8.0,
+      "note": "SH-06 2000C arc furnace"
+    },
+    {
+      "file": "sfx_chip_snap.mp3",
+      "time_sec": 21.55,
+      "gain_db": -7.5,
+      "note": "SH-06 98% bar slides out"
+    },
+    {
+      "file": "sfx_nope_bonk.mp3",
+      "time_sec": 25.272,
+      "gain_db": -7.0,
+      "note": "SH-07 Mud verdict"
+    },
+    {
+      "file": "sfx_phone_ding.mp3",
+      "time_sec": 27.517,
+      "gain_db": -10.5,
+      "note": "SH-08 Bathtub 1-in-1B ping"
+    },
+    {
+      "file": "sfx_distill_bubbles.mp3",
+      "time_sec": 29.382,
+      "gain_db": -8.5,
+      "note": "SH-09 Distillation bubbles"
+    },
+    {
+      "file": "sfx_phone_ding.mp3",
+      "time_sec": 23.976,
+      "gain_db": -7.5,
+      "note": "SH-09 Nine Nines chime"
+    },
+    {
+      "file": "sfx_crystal_pull.mp3",
+      "time_sec": 35.256,
+      "gain_db": -8.0,
+      "note": "SH-10 Czochralski ingot pull"
+    },
+    {
+      "file": "sfx_wire_slice.mp3",
+      "time_sec": 42.864,
+      "gain_db": -7.0,
+      "note": "SH-11 Diamond wire slices"
+    },
+    {
+      "file": "sfx_euv_laser.mp3",
+      "time_sec": 46.851,
+      "gain_db": -7.5,
+      "note": "SH-12 EUV 13.5nm laser"
+    },
+    {
+      "file": "sfx_chip_snap.mp3",
+      "time_sec": 55.172,
+      "gain_db": -7.5,
+      "note": "SH-12 Transistors lock"
+    },
+    {
+      "file": "sfx_furnace_heat.mp3",
+      "time_sec": 56.228,
+      "gain_db": -11.5,
+      "note": "SH-13 Power draw hum"
+    },
+    {
+      "file": "sfx_distill_bubbles.mp3",
+      "time_sec": 58.928,
+      "gain_db": -10.0,
+      "note": "SH-13 Water draining"
+    },
+    {
+      "file": "sfx_nope_bonk.mp3",
+      "time_sec": 62.681,
+      "gain_db": -6.0,
+      "note": "SH-13 Dust kills wafer"
+    },
+    {
+      "file": "sfx_shades_drop.mp3",
+      "time_sec": 67.952,
+      "gain_db": -5.5,
+      "note": "SH-14 Sunglasses drop"
+    }
+  ]
+}

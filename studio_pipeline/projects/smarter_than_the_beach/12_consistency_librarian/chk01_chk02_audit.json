@@ -1,0 +1,18 @@
+{
+  "project_id": "STB-002",
+  "auditor": "consistency_agent",
+  "chk_01_design_lock": {
+    "status": "PASS",
+    "palette_verified": true,
+    "scale_policy_applied": "reduced_diorama_v2 (hero 38-56% width, outlines 0.78x)",
+    "no_uncanny_faces": true,
+    "ip_originality": true
+  },
+  "chk_02_storyboard_lock": {
+    "status": "PASS",
+    "vo_word_timings_synced": true,
+    "avg_wpm": 195.5,
+    "safe_zones_verified": "callouts y=16-24%, captions y=80%, right rail clear",
+    "twist_pauses": ["SH-03 (0.56s)", "pre-SH-14 (0.44s)"]
+  }
+}

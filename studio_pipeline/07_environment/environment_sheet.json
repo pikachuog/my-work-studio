@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-001",
+  "style_guide_ref": "00_orchestrator/global_style_guide.md",
+  "script_ref": "01_script/script.md",
+  "character_sheet_ref": "02_character_design/character_sheet.json",
+  "environments": [
+    {
+      "env_id": "ENV-01",
+      "name": "Nocturnal Dawn Bedroom",
+      "appears_in_scenes": ["SC-01", "SC-04", "SC-05"],
+      "time_of_day": "07:00_blue_hour_dawn",
+      "weather_or_atmosphere": "calm dim morning haze through minimalist blinds",
+      "lighting_key": "Warm amber (#F59E0B) low bedside lamp from frame left balanced against deep slate (#0F172A) shadows and faint dawn window strips",
+      "palette_tokens": {
+        "base": "#0F172A",
+        "shadow": "#090F1D",
+        "highlight": "#F59E0B",
+        "accent": "#38BDF8"
+      },
+      "depth_layers": {
+        "foreground": "minimalist nightstand edge, subtle folded duvet corner",
+        "midground": "low platform bed, calm matte headboard, uncluttered wall space for character silhouette",
+        "background": "tall minimalist window with pale blue dawn blinds, soft geometric bookshelf"
+      },
+      "acoustic_profile": {
+        "room_size": "small_bedroom",
+        "reverb_feel": "soft_damped_intimate",
+        "ambient_bed_hint": "Quiet early-morning bedroom tone with soft curtain air and barely audible distant city hush"
+      },
+      "consistency_locks": {
+        "style_lock": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette",
+        "env_anchor": "Minimalist modern apartment bedroom at 7am dawn, flat matte slate-blue walls (#0F172A/#1E293B), low dark wood platform bed with navy quilt, small bedside lamp casting soft warm amber cone (#F59E0B), tall window with horizontal blinds letting in cool dawn strips, uncluttered center",
+        "negative_prompt": "characters, people, trademarked logos, legible gibberish text, messy clutter, harsh neon clipping, warped perspective, photorealistic textures, watermark",
+        "seed": 20261223,
+        "reference_images": {
+          "wide_plate": "07_environment/refs/ENV-01_bedroom.png",
+          "reverse_plate": "",
+          "vertical_check": "07_environment/refs/ENV-01_bedroom.png"
+        }
+      },
+      "status": "approved"
+    },
+    {
+      "env_id": "ENV-02",
+      "name": "Minimalist Neuroimaging Lab",
+      "appears_in_scenes": ["SC-02"],
+      "time_of_day": "neutral_controlled_interior",
+      "weather_or_atmosphere": "clean clinical editorial stillness",
+      "lighting_key": "Cool balanced cyan (#38BDF8) telemetry accents against deep slate (#0F172A/#1E293B) matte architectural arches",
+      "palette_tokens": {
+        "base": "#0F172A",
+        "shadow": "#0B1220",
+        "highlight": "#38BDF8",
+        "accent": "#F8FAFC"
+      },
+      "depth_layers": {
+        "foreground": "minimalist glass console rail",
+        "midground": "iconic circular fMRI scanner ring with soft cyan scan arc",
+        "background": "geometric slate acoustic wall panels with subtle grid lines"
+      },
+      "acoustic_profile": {
+        "room_size": "medium_clinical_lab",
+        "reverb_feel": "clean_dry_controlled",
+        "ambient_bed_hint": "Subtle low electronic HVAC ventilation hum and restrained MRI idle tone"
+      },
+      "consistency_locks": {
+        "style_lock": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette",
+        "env_anchor": "Minimalist editorial neuroimaging laboratory, sleek circular white-slate fMRI scanner gantry centered in dark slate room (#0F172A/#1E293B), subtle glowing cyan scanning ring (#38BDF8), floating clean graphic brain-wave lines with zero text, flat vector-like matte aesthetic",
+        "negative_prompt": "characters, people, readable gibberish text, messy cables, trademarked logos, harsh neon glare, watermark, photorealistic hospital grime",
+        "seed": 20261224,
+        "reference_images": {
+          "wide_plate": "07_environment/refs/ENV-02_lab.png",
+          "reverse_plate": "",
+          "vertical_check": "07_environment/refs/ENV-02_lab.png"
+        }
+      },
+      "status": "approved"
+    },
+    {
+      "env_id": "ENV-03",
+      "name": "Surreal Geometric Dream Corridor",
+      "appears_in_scenes": ["SC-03"],
+      "time_of_day": "timeless_dream_void",
+      "weather_or_atmosphere": "suspended nocturnal mist and drifting geometric fragments",
+      "lighting_key": "Cool cyan (#38BDF8) edge highlights and faint warm amber (#F59E0B) doorway glow fading into deep slate (#0F172A) void",
+      "palette_tokens": {
+        "base": "#0F172A",
+        "shadow": "#070C17",
+        "highlight": "#38BDF8",
+        "accent": "#F43F5E"
+      },
+      "depth_layers": {
+        "foreground": "floating translucent pixel-block memory shards",
+        "midground": "impossible curving minimalist hallway arching upward",
+        "background": "infinite deep slate dream horizon with thin wireframe arcs"
+      },
+      "acoustic_profile": {
+        "room_size": "infinite_surreal_space",
+        "reverb_feel": "soft_filtered_spacious",
+        "ambient_bed_hint": "Soft muffled nocturnal air swell with gentle low harmonic shimmer"
+      },
+      "consistency_locks": {
+        "style_lock": "Clean 2D animated science explainer editorial illustration, crisp minimalist shapes, flat matte shading with subtle paper grain, balanced midnight slate #0F172A, cool cyan #38BDF8, and warm amber #F59E0B palette",
+        "env_anchor": "Surreal minimalist geometric dream corridor curving upward into midnight slate void (#0F172A), repeated slate archways lit softly by cool cyan (#38BDF8) and distant warm amber (#F59E0B) doorway glow, floating translucent square pixel fragments representing reconstructed memory, clean 2D editorial vector art",
+        "negative_prompt": "characters, people, horror gore, scary monsters, readable text, chaotic rainbow neon, photorealistic render, watermark",
+        "seed": 20261225,
+        "reference_images": {
+          "wide_plate": "07_environment/refs/ENV-03_dream.png",
+          "reverse_plate": "",
+          "vertical_check": "07_environment/refs/ENV-03_dream.png"
+        }
+      },
+      "status": "approved"
+    }
+  ],
+  "qa_status": "pass"
+}

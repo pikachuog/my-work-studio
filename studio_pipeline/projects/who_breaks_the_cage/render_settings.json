@@ -1,0 +1,14 @@
+{
+  "resolution": "1080x1920",
+  "aspect_ratio": "9:16",
+  "fps": 60,
+  "duration_seconds": 40.0,
+  "total_frames": 2400,
+  "video_codec": "libx264",
+  "pixel_format": "yuv420p",
+  "crf": 18,
+  "preset": "medium",
+  "audio": "muted (no audio stream)",
+  "container": "mp4 (+faststart)",
+  "font_primary": "Bebas Neue"
+}

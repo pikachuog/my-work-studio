@@ -1,0 +1,97 @@
+# =============================================================================
+# My Work Studio — .gitignore (Cloud / Android Remote Agents)
+# Keeps all skills, MCP configs, AGENTS.md, WORKFLOW.md, prompts, scripts,
+# JSON manifests, templates, and reference docs tracked while excluding secrets,
+# caches, dependencies, and heavy rendered binaries.
+# =============================================================================
+
+# --- Local secrets & credentials (NEVER commit!) ---
+.env
+.env.*
+!.env.example
+!studio_pipeline/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*secret*.json
+*token*.json
+*_oauth*.json
+
+# --- Dependencies & runtime caches ---
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.venv/
+venv/
+*.egg-info/
+
+# --- OS & editor noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*.tmp
+*.bak
+*.log
+*.lock
+!package-lock.json
+
+# --- Large binary media, archives, 3D exports & SQLite DBs ---
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.glb
+*.gltf
+*.blend
+*.blend1
+*.fbx
+*.obj
+*.exr
+*.hdr
+*.psd
+*.db
+*.db-shm
+*.db-wal
+
+# --- Heavy temporary/output folders (source code & JSON stay tracked!) ---
+**/previews/
+**/renders/
+**/cleaned_clips/
+**/video_clips/
+**/audio_vo/
+**/audio_sfx/
+**/audio_music/
+**/out/
+**/_chunk_*.mp4
+**/_raw_*.png
+**/_tmp*
+day1_luxury_watch/checkpoints/
+
+# --- Explicitly ensure core Antigravity assets stay tracked ---
+!.agents/
+!.agents/mcp_config.json
+!.agents/skills/
+!AGENTS.md
+!WORKFLOW.md
+!**/SKILL.md

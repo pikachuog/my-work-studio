@@ -68,9 +68,11 @@ def main():
     audit = s11.run_full_audit()
     assert audit["passed"], f"Full pipeline audit FAILED: {audit['errors']}"
 
-    # Rapid Low-Quality Previews (Tree Audit Still + 12-Frame Contact Sheet + Full 960-Frame Silent MP4)
-    s09.render_fast_previews(render_full_mp4=True)
-    print("[main_pipeline] ALL STAGES (1-6 + FULL PREVIEW) COMPLETED SUCCESSFULLY.")
+    # Rapid Low-Quality Previews (Tree Audit Still + 12-Frame Contact Sheet; full low-res MP4 opt-in)
+    import os
+    render_mp4 = os.environ.get("RENDER_FULL_PREVIEW_MP4", "0") == "1"
+    s09.render_fast_previews(render_full_mp4=render_mp4)
+    print(f"[main_pipeline] ALL STAGES (1-6 + PREVIEW, full_mp4={render_mp4}) COMPLETED SUCCESSFULLY.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,25 @@
+{
+  "stage": "Stages 4, 5, 6 & Part 5 - Full Timeline Audit",
+  "fps": 24,
+  "frame_range": [
+    0,
+    959
+  ],
+  "total_frames": 960,
+  "duration_sec": 40.0,
+  "sound_strips": 0,
+  "audio_codec": "NONE",
+  "markers_verified": 13,
+  "max_reassembly_deviation_m": 0.0,
+  "balance_wheel_cycle_deg": [
+    -0.0,
+    135.0,
+    0.0,
+    -135.0,
+    -0.0
+  ],
+  "exploded_axial_span_m": 0.932,
+  "camera_name": "Main_Camera",
+  "errors": [],
+  "passed": true
+}

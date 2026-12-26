@@ -24,18 +24,46 @@ def _set_interp(obj, data_path, interp="BEZIER"):
 
 
 def animate_gift_box_lid():
-    """Shot 1 (Frames 0–143): Lid starts closed (0°), opens smoothly to -95° by Frame 110."""
-    lid = bpy.data.objects.get("GiftBox_Lid_Pivot")
-    if not lid:
-        return
-    lid.rotation_euler = (0.0, 0.0, 0.0)
-    lid.keyframe_insert("rotation_euler", frame=0)
-    lid.keyframe_insert("rotation_euler", frame=18)
+    """Shot 1 (Frames 0–143): Lid starts closed (0°), opens smoothly to -95° by Frame 110.
+    Velvet cushion cradles lower/flatter while lid is closed (F0–F20), then smoothly lifts
+    with Watch_Root into the proud ref_master_scene.png presentation pose by F95.
+    """
+    from mathutils import Euler, Vector
 
-    lid.rotation_euler = (math.radians(-95.0), 0.0, 0.0)
-    lid.keyframe_insert("rotation_euler", frame=110)
-    lid.keyframe_insert("rotation_euler", frame=959)
-    _set_interp(lid, "rotation_euler", "BEZIER")
+    lid = bpy.data.objects.get("GiftBox_Lid_Pivot")
+    if lid:
+        lid.rotation_euler = (0.0, 0.0, 0.0)
+        lid.keyframe_insert("rotation_euler", frame=0)
+        lid.keyframe_insert("rotation_euler", frame=18)
+
+        lid.rotation_euler = (math.radians(-95.0), 0.0, 0.0)
+        lid.keyframe_insert("rotation_euler", frame=110)
+        lid.keyframe_insert("rotation_euler", frame=959)
+        _set_interp(lid, "rotation_euler", "BEZIER")
+
+    cush = bpy.data.objects.get("GiftBox_Velvet_Cushion")
+    if cush:
+        open_watch_loc = Vector((0.0, -0.03, 0.45))
+        open_rot = Euler((math.radians(34.0), 0.0, 0.0), "XYZ")
+        closed_watch_loc = Vector((0.0, -0.03, 0.42))
+        closed_rot = Euler((math.radians(12.0), 0.0, 0.0), "XYZ")
+        local_offset = Vector((0.0, 0.0, -0.175))
+
+        closed_cush_loc = closed_watch_loc + closed_rot.to_matrix() @ local_offset
+        open_cush_loc = open_watch_loc + open_rot.to_matrix() @ local_offset
+
+        for f in (0, 20):
+            cush.location = closed_cush_loc
+            cush.rotation_euler = closed_rot
+            cush.keyframe_insert("location", frame=f)
+            cush.keyframe_insert("rotation_euler", frame=f)
+        for f in (95, 959):
+            cush.location = open_cush_loc
+            cush.rotation_euler = open_rot
+            cush.keyframe_insert("location", frame=f)
+            cush.keyframe_insert("rotation_euler", frame=f)
+        _set_interp(cush, "location", "BEZIER")
+        _set_interp(cush, "rotation_euler", "BEZIER")
 
 
 def animate_automatic_rotor():

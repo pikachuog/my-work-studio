@@ -10,13 +10,14 @@
 - **Style Consistency Lock:** Never silently bypass the locked Style Bible for a project or mix visual levels (`L1`–`L6`) unintentionally.
 - **Zero Secret Leakage:** Never hardcode, print, or commit plaintext API keys, tokens, or `.env` files. Read secrets strictly from environment variables (or untracked local `.env`).
 - **Originality Lock:** Capture reverse-engineered visual/narrative/audio grammar only — never copy scripts, props, characters, logos, or scenes from reference videos.
+- **Continuous Autonomous Auditing (`Section 12A`):** Operate simultaneously as production artist and independent senior QC supervisor (`AUDIT WHILE WORKING. CORRECT BEFORE PROCEEDING. VERIFY BEFORE APPROVING.`). Minimise post-delivery user corrections, and never trust zero exit codes alone without visual/audio verification.
 
 ---
 
 ## 2. Studio Architecture & Discovery Layout
 - **`.agents/skills/`** — **132 skill folders** (`130` auto-discovered `SKILL.md` bundles + `2` engine helpers: `gsap`, `stick-figure`). All 27 former global `~/.gemini/config/skills/` skills are consolidated here so Remote Agents loads them automatically.
 - **`.agents/mcp_config.json`** — Cloud HTTP MCP servers (`elevenlabs`, `figma`, `gemini-api-docs`) with zero plaintext secrets.
-- **`animation-production-system/`** — Shared forensic knowledge base, templates, and Style Bible (`references/consolidated-style-bible.md`, `references/studio-team-mapping.md`, `references/transferred-skills-catalog.md`, `references/stickman-vs-production-playbook.md`, `references/studio-style-bibles-extended.md`, `references/zack-d-films-style-bible.md`).
+- **`animation-production-system/`** — Shared forensic knowledge base, templates, and Style Bible (`references/consolidated-style-bible.md`, `references/continuous-autonomous-auditing.md`, `references/studio-team-mapping.md`, `references/transferred-skills-catalog.md`, `references/stickman-vs-production-playbook.md`, `references/studio-style-bibles-extended.md`, `references/zack-d-films-style-bible.md`).
 - **`studio_pipeline/`** — Core 13-agent production studio (`00_orchestrator/` through `12_consistency_librarian/`) plus active projects under `studio_pipeline/projects/` (`smarter_than_the_beach`, `who_breaks_the_cage`, etc.).
 - **`stickman_scripts/`** — Procedural dark-minimalist 60 fps stickman VS comparison scripts & pipelines (`festival_3d`, `festival_mystery`, `one_percent`, `stairs_or_elevator`, `the_mirror_race`, `whats_in_the_box`).
 - **`day1_luxury_watch/`** — Luxury watch production project configs, Colab runner notebook, scenes, and logs.
@@ -29,7 +30,8 @@ See [WORKFLOW.md](./WORKFLOW.md) for the full stage-by-stage checklist and team 
 1. **Mandatory 4-Parameter Brief Intake:** Before starting a new episode, confirm `topic`, `target length`, `platform` (`9:16` / `16:9`), and `tone` (plus `render_route` / `style_level`).
 2. **Strict Sequential Stages with QA Gates:**
    `00_orchestrator` → `01_script` (fact-check log!) → `04_voiceover` (recommended early VO-first lock) → `02_character_design` (**`CHK-01`**) → `07_environment` → `03_storyboard` (**`CHK-02`**) → `09_video_generation` / `blender_agent` (**`CHK-03`**) → `10_lipsync_vfx_cleanup` → `08_music` → `05_sound_effects` → `11_editor_assembly` → `06_qa_reports` (Final Release) → `assets_final/`.
-3. **Hard Revision Rule:** On any `CRITICAL`/`MAJOR` defect, stop downstream stages, route exact defect list to owner agent, reset impacted downstream statuses to `pending`, and re-verify before advancing.
+3. **Hard Revision Rule:** On any `CRITICAL` or `HIGH` (`MAJOR`) defect, stop downstream stages, diagnose root cause, route exact defect list to owner agent, reset impacted downstream statuses to `pending`, fix, and re-verify before advancing.
+4. **Continuous Autonomous Auditing (`Section 12A`):** Follow [animation-production-system/references/continuous-autonomous-auditing.md](./animation-production-system/references/continuous-autonomous-auditing.md) across every operation: run the 10-step cycle (`PLAN → EXECUTE → INSPECT → VALIDATE → IDENTIFY → DIAGNOSE → CORRECT → RETEST → APPROVE → RECORD`); perform asset, scene (start/mid/end + key transitions), animation/camera trajectory, audio/waveform timeline, and cross-scene consistency audits; preserve approved baselines against regressions (never overwrite an approved scene/asset with an unverified revision); automatically resolve all `CRITICAL`, `HIGH` (`MAJOR`), and `MEDIUM` defects (`LOW`/`MINOR` when practical); execute an independent start-to-end final review before delivery; and deliver the 5-point Production Audit Report with a live audit log.
 
 ---
 

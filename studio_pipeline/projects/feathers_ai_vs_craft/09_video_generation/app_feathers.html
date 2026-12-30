@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<title>Feathers: AI vs. Human Craft (VSL-02 Flat Stickman in 3D)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #141828; }
+  #wrap { position: relative; width: 100vw; height: 100vh; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/stickman_scripts/festival_3d/node_modules/three/build/three.module.js",
+    "three/addons/": "/stickman_scripts/festival_3d/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+const HIDE_CAPS = params.get('nocaps') === '1';
+
+const voResp = await fetch('/studio_pipeline/projects/feathers_ai_vs_craft/04_voiceover/vo_manifest.json');
+const voData = await voResp.json();
+const DURATION = voData.final_duration_s || 36.0;
+const CAPS = voData.captions || [];
+
+const glCanvas = document.getElementById('gl');
+const hudCanvas = document.getElementById('hud');
+glCanvas.width = W; glCanvas.height = H;
+hudCanvas.width = W; hudCanvas.height = H;
+const hctx = hudCanvas.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const fogColor = new THREE.Color('#6a4f78');
+scene.fog = new THREE.FogExp2(fogColor, 0.018);
+
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.08, 160);
+
+// Deterministic math helpers
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+const easeOutBack = (t) => { t = clamp(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123; return s - Math.floor(s); };
+
+// --- PROCEDURAL PBR TEXTURES ---
+function makeRockTex(baseHex, darkHex, lightHex, repeatX = 4, repeatY = 4) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = baseHex; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 2400; i++) {
+    const x = hash(i * 1.1) * 512, y = hash(i * 2.3) * 512;
+    const r = 1.5 + hash(i * 3.7) * 8;
+    g.fillStyle = (i % 2 === 0) ? darkHex : lightHex;
+    g.globalAlpha = 0.14 + hash(i * 4.9) * 0.18;
+    g.beginPath(); g.ellipse(x, y, r, r * 0.65, hash(i * 5.3) * Math.PI, 0, Math.PI * 2); g.fill();
+  }
+  g.globalAlpha = 0.18;
+  g.strokeStyle = darkHex; g.lineWidth = 2;
+  for (let i = 0; i < 45; i++) {
+    const x0 = hash(i * 7.1) * 512, y0 = hash(i * 8.3) * 512;
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (hash(i * 9.7) - 0.5) * 90, y0 + (hash(i * 10.1) - 0.5) * 40); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repeatX, repeatY);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const pathTex = makeRockTex('#6d6574', '#3f3848', '#9c8f9e', 8, 3);
+const stoneTex = makeRockTex('#7e828c', '#4b4f5a', '#adb2bd', 2, 2);
+const cliffTex = makeRockTex('#4d4658', '#2a2535', '#766b7e', 4, 4);
+
+// --- CUSTOM DUSK SKY DOME SHADER ---
+const skyUniforms = {
+  uTop: { value: new THREE.Color('#222848') },
+  uMid: { value: new THREE.Color('#6f4a7c') },
+  uHoriz: { value: new THREE.Color('#eb8c5a') },
+  uSunDir: { value: new THREE.Vector3(-0.35, 0.22, -0.91).normalize() },
+  uSunGlow: { value: 0.72 },
+  uSunColor: { value: new THREE.Color('#ffd392') },
+};
+const skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  depthWrite: false,
+  uniforms: skyUniforms,
+  vertexShader: `
+    varying vec3 vDir;
+    void main() {
+      vDir = normalize(position);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform vec3 uTop, uMid, uHoriz, uSunDir, uSunColor;
+    uniform float uSunGlow;
+    varying vec3 vDir;
+    void main() {
+      float h = clamp(vDir.y * 1.45 + 0.08, 0.0, 1.0);
+      vec3 col = mix(uHoriz, uMid, smoothstep(0.0, 0.42, h));
+      col = mix(col, uTop, smoothstep(0.36, 0.92, h));
+      float sd = max(dot(normalize(vDir), normalize(uSunDir)), 0.0);
+      col += uSunColor * (pow(sd, 10.0) * 0.42 + pow(sd, 120.0) * 1.1) * uSunGlow;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+});
+const skyDome = new THREE.Mesh(new THREE.SphereGeometry(110, 32, 24), skyMat);
+scene.add(skyDome);
+
+// --- LIGHTING RIG ---
+const hemiLight = new THREE.HemisphereLight('#c4a4dc', '#4b3f54', 0.92);
+scene.add(hemiLight);
+
+const sunLight = new THREE.DirectionalLight('#ffc78f', 2.25);
+sunLight.position.set(-10, 11, 8);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.camera.near = 1;
+sunLight.shadow.camera.far = 45;
+sunLight.shadow.camera.left = -16;
+sunLight.shadow.camera.right = 16;
+sunLight.shadow.camera.top = 14;
+sunLight.shadow.camera.bottom = -14;
+sunLight.shadow.bias = -0.0005;
+scene.add(sunLight);
+
+const rimLight = new THREE.DirectionalLight('#8ea8ff', 0.72);
+rimLight.position.set(10, 6, -10);
+scene.add(rimLight);
+
+// Scene 5 soft feathered golden breakthrough sunbeam shafts (zero hard edges!)
+const sunbeamGroup = new THREE.Group();
+const beamCanvas = document.createElement('canvas'); beamCanvas.width = 256; beamCanvas.height = 512;
+const bg2 = beamCanvas.getContext('2d');
+const bGradH = bg2.createLinearGradient(0, 0, 256, 0);
+bGradH.addColorStop(0, 'rgba(255,224,150,0)');
+bGradH.addColorStop(0.5, 'rgba(255,226,158,1)');
+bGradH.addColorStop(1, 'rgba(255,224,150,0)');
+bg2.fillStyle = bGradH; bg2.fillRect(0, 0, 256, 512);
+bg2.globalCompositeOperation = 'destination-in';
+const bGradV = bg2.createLinearGradient(0, 0, 0, 512);
+bGradV.addColorStop(0, 'rgba(255,255,255,0)');
+bGradV.addColorStop(0.25, 'rgba(255,255,255,0.85)');
+bGradV.addColorStop(0.75, 'rgba(255,255,255,0.45)');
+bGradV.addColorStop(1, 'rgba(255,255,255,0)');
+bg2.fillStyle = bGradV; bg2.fillRect(0, 0, 256, 512);
+const beamTex = new THREE.CanvasTexture(beamCanvas);
+const beamMat = new THREE.MeshBasicMaterial({
+  map: beamTex, transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending
+});
+for (let i = 0; i < 4; i++) {
+  const beam = new THREE.Mesh(new THREE.PlaneGeometry(3.4 + i * 0.8, 16), beamMat);
+  beam.position.set(-2.4 + i * 1.8, 5.2, -4.5 - i * 0.8);
+  beam.rotation.z = -0.38;
+  beam.rotation.y = 0.20;
+  sunbeamGroup.add(beam);
+}
+scene.add(sunbeamGroup);
+
+// --- BUILD DISTANT SOFT LAYERED DUSK MOUNTAIN RIDGES (natural broad silhouettes, zero sharp spikes) ---
+const mountainGroup = new THREE.Group();
+const mtnMats = [
+  new THREE.MeshStandardMaterial({ color: '#473c61', roughness: 0.96 }),
+  new THREE.MeshStandardMaterial({ color: '#5b4870', roughness: 0.96 }),
+  new THREE.MeshStandardMaterial({ color: '#372f4f', roughness: 0.98 }),
+];
+for (let i = 0; i < 20; i++) {
+  const ang = -Math.PI * 0.92 + (i / 19) * Math.PI * 1.25;
+  const dist = 42 + hash(i * 3.1) * 28;
+  const h = 4.2 + hash(i * 5.7) * 6.5;
+  const r = 10 + hash(i * 7.3) * 14;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), mtnMats[i % 3]);
+  m.scale.set(1.35, h / r, 0.85);
+  m.position.set(Math.sin(ang) * dist, -4.2, -Math.cos(ang) * dist);
+  m.rotation.y = hash(i * 2.1) * Math.PI;
+  mountainGroup.add(m);
+}
+scene.add(mountainGroup);
+
+// --- HELPER: FACETED ROCK / STONE MESH ---
+function makeStoneMesh(radius = 0.32, seed = 1, tint = '#8d929e') {
+  const geo = new THREE.IcosahedronGeometry(radius, 1);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+    const n = 0.78 + 0.38 * hash(seed * 97 + Math.round(vx * 19) * 13 + Math.round(vy * 23) * 7 + Math.round(vz * 29));
+    pos.setXYZ(i, vx * n * 1.12, vy * n * 0.84, vz * n);
+  }
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({
+    map: stoneTex, color: tint, roughness: 0.86, metalness: 0.04, flatShading: true
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+// --- ENVIRONMENT 1: ROCKY DUSK PATH (SC-01, SC-02, SC-06) ---
+const envPath = new THREE.Group();
+const groundMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(56, 1.4, 18),
+  new THREE.MeshStandardMaterial({ map: pathTex, color: '#6b6276', roughness: 0.92 })
+);
+groundMesh.position.set(10, -0.7, -1.5);
+groundMesh.receiveShadow = true;
+envPath.add(groundMesh);
+
+// Winding raised rocky path stepping slabs
+const slabMat = new THREE.MeshStandardMaterial({ map: pathTex, color: '#8d8392', roughness: 0.88 });
+for (let i = -8; i < 34; i++) {
+  const slab = new THREE.Mesh(new THREE.CylinderGeometry(0.95 + hash(i * 4.1) * 0.4, 1.05, 0.14, 7), slabMat);
+  slab.position.set(i * 1.35, -0.02, Math.sin(i * 0.35) * 0.45);
+  slab.scale.set(1.2, 1, 0.85);
+  slab.rotation.y = hash(i * 9.1) * Math.PI;
+  slab.receiveShadow = true;
+  envPath.add(slab);
+}
+
+// Path-side boulders, trail stones, and grass tufts
+const grassMat = new THREE.MeshStandardMaterial({ color: '#4c594e', roughness: 0.9 });
+for (let i = 0; i < 42; i++) {
+  const x = -8 + hash(i * 11.3) * 44;
+  const side = (i % 2 === 0) ? -1 : 1;
+  const z = side * (1.7 + hash(i * 13.7) * 5.2);
+  const r = 0.22 + hash(i * 17.9) * 0.65;
+  const b = makeStoneMesh(r, i + 10, i % 3 === 0 ? '#777685' : '#656072');
+  b.position.set(x, r * 0.45, z);
+  envPath.add(b);
+  if (i % 2 === 0) {
+    for (let k = 0; k < 3; k++) {
+      const blade = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.36 + hash(i * 3 + k) * 0.2, 4), grassMat);
+      blade.position.set(x + (k - 1) * 0.12, 0.16, z + 0.35);
+      blade.rotation.z = (k - 1) * 0.28;
+      envPath.add(blade);
+    }
+  }
+}
+scene.add(envPath);
+
+// --- ENVIRONMENT 2: WIDE CLIFF GAP (SC-03, SC-04, SC-05) ---
+const envCliff = new THREE.Group();
+// Near cliff ledge (ends sharply at x = +1.35)
+const nearCliff = new THREE.Mesh(
+  new THREE.BoxGeometry(14, 14, 16),
+  new THREE.MeshStandardMaterial({ map: cliffTex, color: '#5b5367', roughness: 0.92 })
+);
+nearCliff.position.set(-5.65, -7.0, 0);
+nearCliff.receiveShadow = true;
+envCliff.add(nearCliff);
+
+// Stratified jagged rocks along the cliff edge
+for (let i = 0; i < 16; i++) {
+  const z = -6.5 + i * 0.85;
+  const edgeRock = makeStoneMesh(0.45 + hash(i * 6.7) * 0.35, i + 200, '#6a6275');
+  edgeRock.position.set(1.15 + (hash(i * 2.9) - 0.5) * 0.35, -0.25 - hash(i * 4.3) * 0.6, z);
+  envCliff.add(edgeRock);
+}
+// Deeper cliff wall strata
+for (let i = 0; i < 12; i++) {
+  const strata = makeStoneMesh(1.1 + hash(i * 8.1) * 0.8, i + 250, '#463f54');
+  strata.position.set(0.8, -1.8 - i * 0.95, (hash(i * 3.7) - 0.5) * 8);
+  envCliff.add(strata);
+}
+
+// Opposite distant cliff plateau across the wide chasm (x = +10.2)
+const farCliff = new THREE.Mesh(
+  new THREE.BoxGeometry(18, 16, 22),
+  new THREE.MeshStandardMaterial({ map: cliffTex, color: '#4d465c', roughness: 0.94 })
+);
+farCliff.position.set(19.2, -7.85, -1.0);
+farCliff.receiveShadow = true;
+envCliff.add(farCliff);
+for (let i = 0; i < 8; i++) {
+  const fr = makeStoneMesh(0.75 + hash(i * 5.2) * 0.5, i + 310, '#5a526a');
+  fr.position.set(10.3 + hash(i * 3.1) * 2.5, 0.25, -4.5 + i * 1.4);
+  envCliff.add(fr);
+}
+
+// Soft misty fog planes inside the abyss
+const mistMat = new THREE.MeshBasicMaterial({
+  color: '#7c6b94', transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide
+});
+for (let i = 0; i < 4; i++) {
+  const mp = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), mistMat);
+  mp.rotation.x = -Math.PI / 2;
+  mp.position.set(5.5, -2.5 - i * 1.8, -2);
+  envCliff.add(mp);
+}
+
+// Background dressing rocks on near cliff
+for (let i = 0; i < 14; i++) {
+  const r = 0.22 + hash(i * 9.3) * 0.45;
+  const b = makeStoneMesh(r, i + 400, '#6a6778');
+  b.position.set(-1.5 - hash(i * 4.7) * 5.5, r * 0.4, (i % 2 === 0 ? -1 : 1) * (2.0 + hash(i * 7.1) * 3.5));
+  envCliff.add(b);
+}
+scene.add(envCliff);
+
+// --- PROP-01: SLEEK WHITE BOX-SHAPED MACHINE ON WHEELS WITH GLOWING BLUE SLOT ---
+const machine = new THREE.Group();
+const bodyMat = new THREE.MeshStandardMaterial({ color: '#f3f5f8', roughness: 0.24, metalness: 0.08 });
+const trimMat = new THREE.MeshStandardMaterial({ color: '#cfd6e0', roughness: 0.35, metalness: 0.45 });
+const darkMat = new THREE.MeshStandardMaterial({ color: '#1b202b', roughness: 0.55, metalness: 0.25 });
+const wheelMat = new THREE.MeshStandardMaterial({ color: '#1a1d24', roughness: 0.72, metalness: 0.1 });
+
+// Main rounded-bevelled chassis (layered box + chamfered caps for clean sleek silhouette)
+const mainBox = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.92, 0.88), bodyMat);
+mainBox.position.y = 0.68;
+mainBox.castShadow = true; mainBox.receiveShadow = true;
+machine.add(mainBox);
+
+const topBevel = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.09, 0.80), bodyMat);
+topBevel.position.y = 1.16;
+topBevel.castShadow = true;
+machine.add(topBevel);
+
+const baseSkirt = new THREE.Mesh(new THREE.BoxGeometry(1.10, 0.12, 0.92), trimMat);
+baseSkirt.position.y = 0.24;
+baseSkirt.castShadow = true;
+machine.add(baseSkirt);
+
+// Recessed dark intake frame on top
+const slotFrame = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.05, 0.42), darkMat);
+slotFrame.position.set(0, 1.21, 0);
+machine.add(slotFrame);
+
+// Glowing cyan-blue slot (emissive intensity animated!)
+const slotGlowMat = new THREE.MeshStandardMaterial({
+  color: '#52c8ff', emissive: new THREE.Color('#2eb8ff'), emissiveIntensity: 2.2, roughness: 0.15
+});
+const slotGlow = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.03, 0.30), slotGlowMat);
+slotGlow.position.set(0, 1.23, 0);
+machine.add(slotGlow);
+
+// Front subtle cyan status light strip
+const stripMat = new THREE.MeshStandardMaterial({
+  color: '#52c8ff', emissive: new THREE.Color('#2eb8ff'), emissiveIntensity: 1.8, roughness: 0.2
+});
+const statusStrip = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.055, 0.03), stripMat);
+statusStrip.position.set(0, 0.82, 0.445);
+machine.add(statusStrip);
+
+// Side feather dispenser chute
+const chute = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.34), trimMat);
+chute.position.set(-0.54, 0.72, 0);
+machine.add(chute);
+const chuteHole = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 0.24), darkMat);
+chuteHole.position.set(-0.60, 0.72, 0);
+machine.add(chuteHole);
+
+// Physical power toggle switch on front-left flank (used in Scene 5!)
+const switchHousing = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.20, 0.06), trimMat);
+switchHousing.position.set(-0.34, 0.90, 0.445);
+machine.add(switchHousing);
+const switchLeverPivot = new THREE.Group();
+switchLeverPivot.position.set(-0.34, 0.90, 0.47);
+const switchLeverMat = new THREE.MeshStandardMaterial({ color: '#e8523a', roughness: 0.35, metalness: 0.2 });
+const switchLever = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.08), switchLeverMat);
+switchLever.position.set(0, 0.04, 0.03);
+switchLeverPivot.add(switchLever);
+machine.add(switchLeverPivot);
+
+// 4 wheels with hubcaps
+const wheels = [];
+const wheelPos = [[-0.40, 0.18, 0.44], [0.40, 0.18, 0.44], [-0.40, 0.18, -0.44], [0.40, 0.18, -0.44]];
+for (const [wx, wy, wz] of wheelPos) {
+  const wg = new THREE.Group();
+  wg.position.set(wx, wy, wz);
+  const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 18), wheelMat);
+  tire.rotation.x = Math.PI / 2;
+  tire.castShadow = true;
+  wg.add(tire);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.135, 12), trimMat);
+  hub.rotation.x = Math.PI / 2;
+  wg.add(hub);
+  const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.025, 0.142), darkMat);
+  wg.add(spoke);
+  machine.add(wg);
+  wheels.push(wg);
+}
+
+// Machine point light + soft additive cyan bloom halo sprite (10x faster than full-screen CPU bloom!)
+const machineLight = new THREE.PointLight('#38b6ff', 3.4, 7.5, 1.8);
+machineLight.position.set(0, 1.48, 0.15);
+machine.add(machineLight);
+const haloCanvas = document.createElement('canvas'); haloCanvas.width = 128; haloCanvas.height = 128;
+const hg = haloCanvas.getContext('2d');
+const hgr = hg.createRadialGradient(64, 64, 4, 64, 64, 62);
+hgr.addColorStop(0, 'rgba(130,228,255,0.95)');
+hgr.addColorStop(0.35, 'rgba(56,182,255,0.45)');
+hgr.addColorStop(1, 'rgba(56,182,255,0)');
+hg.fillStyle = hgr; hg.fillRect(0, 0, 128, 128);
+const slotHaloMat = new THREE.SpriteMaterial({
+  map: new THREE.CanvasTexture(haloCanvas), transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending
+});
+const slotHalo = new THREE.Sprite(slotHaloMat);
+slotHalo.position.set(0, 1.32, 0.02);
+slotHalo.scale.set(1.55, 0.72, 1);
+machine.add(slotHalo);
+scene.add(machine);
+
+// --- HERO STONES (for SC-01, SC-02, SC-04, SC-05, SC-06) ---
+const stoneHero = makeStoneMesh(0.28, 71, '#8d929d');
+scene.add(stoneHero);
+
+const bigBoulder = makeStoneMesh(0.62, 83, '#7b808c');
+scene.add(bigBoulder);
+
+const smallStone = makeStoneMesh(0.26, 95, '#959aa6');
+scene.add(smallStone);
+
+// --- SCULPTED WHITE FEATHER FACTORY (crisp curved white feather with quill & barb silhouette) ---
+function makeFeatherTex() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 256, 128);
+  // Soft white feather body
+  g.save();
+  g.fillStyle = '#fcfdff';
+  g.strokeStyle = '#d3dce8';
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(22, 66);
+  g.bezierCurveTo(60, 16, 165, 12, 240, 58);
+  g.bezierCurveTo(175, 108, 68, 106, 22, 66);
+  g.closePath();
+  g.fill();
+  g.stroke();
+  // Delicate notches along barbs
+  g.globalCompositeOperation = 'destination-out';
+  const notches = [[105, 22, 92, 42], [162, 20, 148, 40], [132, 102, 120, 82], [188, 92, 174, 76]];
+  for (const [x1, y1, x2, y2] of notches) {
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.lineTo(x1 + 8, y1 + 4); g.closePath(); g.fill();
+  }
+  g.globalCompositeOperation = 'source-over';
+  // Central quill shaft
+  g.strokeStyle = '#dfe6f2';
+  g.lineWidth = 4;
+  g.beginPath();
+  g.moveTo(8, 70);
+  g.quadraticCurveTo(120, 58, 232, 58);
+  g.stroke();
+  g.restore();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+const featherTex = makeFeatherTex();
+const featherMat = new THREE.MeshStandardMaterial({
+  map: featherTex, transparent: true, alphaTest: 0.15, side: THREE.DoubleSide,
+  roughness: 0.55, emissive: new THREE.Color('#dce8ff'), emissiveIntensity: 0.14
+});
+
+function makeFeatherMesh(scale = 1.0) {
+  const geo = new THREE.PlaneGeometry(0.62 * scale, 0.30 * scale, 4, 1);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    pos.setZ(i, Math.sin((x / (0.31 * scale)) * 1.4) * 0.04 * scale);
+  }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, featherMat);
+  m.castShadow = false;
+  return m;
+}
+
+const heroFeather = makeFeatherMesh(1.05);
+scene.add(heroFeather);
+
+// Trail feathers for SC-02 (20 crisp readable white feathers)
+const trailFeathers = [];
+for (let i = 0; i < 20; i++) {
+  const f = makeFeatherMesh(1.05 + hash(i * 4.3) * 0.35);
+  f.visible = false;
+  scene.add(f);
+  trailFeathers.push(f);
+}
+
+// Bridge feathers for SC-03 (26 stacked feathers swept away by gust!)
+const bridgeFeathers = [];
+for (let i = 0; i < 26; i++) {
+  const f = makeFeatherMesh(1.0 + hash(i * 6.1) * 0.32);
+  f.visible = false;
+  scene.add(f);
+  bridgeFeathers.push(f);
+}
+
+// Soft curved tapered wind swoosh ribbons for SC-03 gust (zero rigid flat bars!)
+const windCanvas = document.createElement('canvas'); windCanvas.width = 512; windCanvas.height = 96;
+const wg2 = windCanvas.getContext('2d');
+const wGrad = wg2.createLinearGradient(0, 0, 512, 0);
+wGrad.addColorStop(0, 'rgba(232,240,255,0)');
+wGrad.addColorStop(0.35, 'rgba(232,240,255,0.65)');
+wGrad.addColorStop(0.75, 'rgba(232,240,255,0.35)');
+wGrad.addColorStop(1, 'rgba(232,240,255,0)');
+wg2.strokeStyle = wGrad;
+wg2.lineCap = 'round';
+wg2.lineWidth = 10;
+wg2.beginPath();
+wg2.moveTo(20, 58);
+wg2.bezierCurveTo(150, 22, 330, 82, 492, 36);
+wg2.stroke();
+wg2.lineWidth = 5;
+wg2.beginPath();
+wg2.moveTo(80, 74);
+wg2.bezierCurveTo(220, 48, 360, 86, 465, 58);
+wg2.stroke();
+const windTex = new THREE.CanvasTexture(windCanvas);
+const windRibbons = [];
+const windMat = new THREE.MeshBasicMaterial({
+  map: windTex, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false
+});
+for (let i = 0; i < 7; i++) {
+  const wMesh = new THREE.Mesh(new THREE.PlaneGeometry(4.4 + hash(i * 2.1) * 2.2, 0.72 + hash(i * 3.7) * 0.35), windMat);
+  wMesh.visible = false;
+  scene.add(wMesh);
+  windRibbons.push(wMesh);
+}
+
+// --- CHR-01: FLAT 2D BLACK STICKMAN WITH ROUND HEAD & ORANGE SCARF ON 3D UPRIGHT PLANE ---
+const stickCanvas = document.createElement('canvas');
+stickCanvas.width = 512;
+stickCanvas.height = 640;
+const sctx = stickCanvas.getContext('2d');
+const stickTex = new THREE.CanvasTexture(stickCanvas);
+stickTex.colorSpace = THREE.SRGBColorSpace;
+
+const stickMat = new THREE.MeshStandardMaterial({
+  map: stickTex, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide, roughness: 0.72
+});
+const stickPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.625), stickMat);
+stickPlane.castShadow = true;
+// Custom depth material so the flat transparent plane casts an accurate stickman shadow!
+stickPlane.customDepthMaterial = new THREE.MeshDepthMaterial({
+  depthPacking: THREE.RGBADepthPacking, map: stickTex, alphaTest: 0.25
+});
+scene.add(stickPlane);
+
+// Grounded soft contact shadow blob under stickman (guarantees zero floating look)
+const shCanvas = document.createElement('canvas'); shCanvas.width = 128; shCanvas.height = 128;
+const shg = shCanvas.getContext('2d');
+const shGrad = shg.createRadialGradient(64, 64, 6, 64, 64, 58);
+shGrad.addColorStop(0, 'rgba(10,8,18,0.58)');
+shGrad.addColorStop(1, 'rgba(10,8,18,0)');
+shg.fillStyle = shGrad; shg.fillRect(0, 0, 128, 128);
+const stickShadowBlob = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.15, 0.75),
+  new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shCanvas), transparent: true, depthWrite: false })
+);
+stickShadowBlob.rotation.x = -Math.PI / 2;
+scene.add(stickShadowBlob);
+
+/**
+ * Draws the expressive flat black stickman with round head & vibrant orange scarf.
+ * Anchor: feet rest at y = 595 inside 512x640 canvas (bottom of 3D plane at ground y=0).
+ */
+function drawStickman(cfg) {
+  const g = sctx;
+  g.clearRect(0, 0, 512, 640);
+  g.lineCap = 'round';
+  g.lineJoin = 'round';
+
+  const facing = cfg.facing ?? 1; // +1 right, -1 left
+  const crouch = cfg.crouch ?? 0; // 0..1
+  const lean = cfg.lean ?? 0; // radians forward
+  const tremble = cfg.tremble ?? 0; // hand tremor px
+  const t = cfg.t ?? 0;
+  const wind = cfg.wind ?? 0.25; // scarf flutter strength
+  const expr = cfg.expr ?? 'calm'; // delighted, skip, focused, shock, strain, hollow, resolve, hesitate
+  const closeHands = cfg.closeHands ?? false;
+
+  if (closeHands) {
+    // Special Scene 4 emotional close-up: centered head, scarf & both thin trembling dark hands clearly framed!
+    g.save();
+    const shakeL = Math.sin(t * 48) * tremble;
+    const shakeR = Math.cos(t * 53 + 1.2) * tremble;
+    const shakeY = Math.sin(t * 61) * tremble * 0.65;
+
+    // Centered head & orange scarf well inside top safe margin
+    g.globalAlpha = 0.94;
+    g.fillStyle = '#12131a';
+    g.beginPath(); g.arc(256, 206, 66, 0, Math.PI * 2); g.fill();
+    // Crisp warm dusk rim highlight on head
+    g.strokeStyle = 'rgba(255, 195, 145, 0.55)'; g.lineWidth = 4.5;
+    g.beginPath(); g.arc(256, 206, 63, Math.PI * 1.05, Math.PI * 1.85); g.stroke();
+    // Sad hollow eyes looking down at his trembling hands
+    g.fillStyle = '#f8f5ef';
+    g.beginPath(); g.ellipse(233, 220, 8.5, 10.5, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(279, 220, 8.5, 10.5, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#12131a';
+    g.beginPath(); g.arc(233, 224, 3.8, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(279, 224, 3.8, 0, Math.PI * 2); g.fill();
+    // Worried sloped brows
+    g.strokeStyle = '#f8f5ef'; g.lineWidth = 4.5;
+    g.beginPath(); g.moveTo(217, 205); g.lineTo(243, 197); g.stroke();
+    g.beginPath(); g.moveTo(295, 205); g.lineTo(269, 197); g.stroke();
+
+    // Orange scarf collar + side tail
+    g.strokeStyle = '#f06820'; g.lineWidth = 22;
+    g.beginPath(); g.moveTo(218, 282); g.quadraticCurveTo(156, 304, 134, 344); g.stroke();
+    g.fillStyle = '#f06820';
+    g.beginPath(); g.roundRect(204, 266, 104, 34, 16); g.fill();
+    g.fillStyle = '#c44a10';
+    g.beginPath(); g.roundRect(210, 284, 92, 14, 8); g.fill();
+
+    // Torso below scarf
+    g.strokeStyle = '#12131a'; g.lineWidth = 24;
+    g.beginPath(); g.moveTo(256, 296); g.lineTo(256, 560); g.stroke();
+
+    // Foreground trembling thin arms & open splayed thin hands centered cleanly in frame!
+    g.globalAlpha = 1.0;
+    const drawHand = (cx, cy, sgn, sx, sy) => {
+      g.save();
+      g.translate(cx + sx, cy + sy);
+      // Forearm curving inward from shoulder/bottom
+      g.strokeStyle = '#0d0e13'; g.lineWidth = 17;
+      g.beginPath(); g.moveTo(sgn * 56, 175); g.quadraticCurveTo(sgn * 34, 85, 0, 10); g.stroke();
+      // Bright lavender-warm rim edge so dark hands pop cleanly against dusk sky!
+      g.strokeStyle = 'rgba(245, 205, 175, 0.50)'; g.lineWidth = 3.5;
+      g.beginPath(); g.moveTo(sgn * 49, 172); g.quadraticCurveTo(sgn * 28, 84, -sgn * 6, 10); g.stroke();
+      // Palm
+      g.fillStyle = '#0d0e13';
+      g.beginPath(); g.ellipse(0, 0, 21, 24, sgn * -0.15, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = 'rgba(245, 205, 175, 0.45)'; g.lineWidth = 2.5;
+      g.stroke();
+      // 4 thin trembling fingers + thumb
+      g.strokeStyle = '#0d0e13'; g.lineWidth = 8.5;
+      const fAngles = [-0.52, -0.20, 0.08, 0.36];
+      for (const a of fAngles) {
+        const ang = -Math.PI / 2 + a * sgn;
+        g.beginPath();
+        g.moveTo(Math.cos(ang) * 14, Math.sin(ang) * 18);
+        g.lineTo(Math.cos(ang) * 46, Math.sin(ang) * 52);
+        g.stroke();
+      }
+      g.beginPath(); g.moveTo(-sgn * 14, 3); g.lineTo(-sgn * 36, -18); g.stroke();
+      // Crisp white tremor arcs beside shaking hands!
+      if (tremble > 1.5) {
+        g.strokeStyle = 'rgba(255, 244, 232, 0.78)'; g.lineWidth = 3.5;
+        for (let k = 0; k < 2; k++) {
+          const ox = sgn * (38 + k * 13);
+          g.beginPath();
+          g.arc(ox, -8, 22 + k * 8, sgn > 0 ? -0.65 : Math.PI - 0.65, sgn > 0 ? 0.65 : Math.PI + 0.65);
+          g.stroke();
+        }
+      }
+      g.restore();
+    };
+    drawHand(184, 392, -1, shakeL, shakeY);
+    drawHand(328, 392, 1, shakeR, -shakeY);
+    g.restore();
+    stickTex.needsUpdate = true;
+    return;
+  }
+
+  g.save();
+  g.translate(256, 595);
+  g.scale(facing, 1);
+
+  // Skeleton coordinates relative to feet (0, 0)
+  const hipY = lerp(-215, -135, crouch);
+  const hipX = lerp(0, -18, crouch);
+  const torsoLen = 158;
+  const shX = hipX + Math.sin(lean) * torsoLen;
+  const shY = hipY - Math.cos(lean) * torsoLen;
+  const headR = 66;
+  const headX = shX + Math.sin(lean * 0.7) * (headR + 8);
+  const headY = shY - Math.cos(lean * 0.7) * (headR + 6);
+
+  const ink = '#101218';
+  const rim = 'rgba(248, 178, 128, 0.42)';
+
+  // --- LEGS ---
+  const lFoot = cfg.lFoot || [-34, 0];
+  const rFoot = cfg.rFoot || [34, 0];
+  const drawLimb = (x0, y0, x1, y1, bendX, bendY, w = 22) => {
+    g.strokeStyle = ink; g.lineWidth = w;
+    g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(bendX, bendY, x1, y1); g.stroke();
+    g.strokeStyle = rim; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(x0 - 6, y0); g.quadraticCurveTo(bendX - 6, bendY, x1 - 5, y1); g.stroke();
+  };
+
+  const lKneeX = (hipX + lFoot[0]) * 0.5 + (cfg.lKneeBias ?? 18);
+  const lKneeY = (hipY + lFoot[1]) * 0.5 - (crouch * 12);
+  const rKneeX = (hipX + rFoot[0]) * 0.5 + (cfg.rKneeBias ?? 22);
+  const rKneeY = (hipY + rFoot[1]) * 0.5 - (crouch * 10);
+
+  // Back leg
+  drawLimb(hipX, hipY, lFoot[0], lFoot[1], lKneeX, lKneeY, 20);
+  // Front leg
+  drawLimb(hipX, hipY, rFoot[0], rFoot[1], rKneeX, rKneeY, 22);
+
+  // --- BACK ARM ---
+  const lHand = cfg.lHand || [shX + 68, shY + 55];
+  const rHand = cfg.rHand || [shX + 82, shY + 42];
+  const tx = tremble > 0 ? Math.sin(t * 52) * tremble : 0;
+  const ty = tremble > 0 ? Math.cos(t * 47) * tremble * 0.7 : 0;
+  const drawArm = (hx, hy, bendBiasY, w = 18) => {
+    const mx = (shX + hx) * 0.5 - 8;
+    const my = (shY + hy) * 0.5 + bendBiasY;
+    drawLimb(shX, shY + 12, hx + tx, hy + ty, mx, my, w);
+    // Clean round dot hand
+    g.fillStyle = ink;
+    g.beginPath(); g.arc(hx + tx, hy + ty, 13, 0, Math.PI * 2); g.fill();
+  };
+  drawArm(lHand[0], lHand[1], cfg.lElbowY ?? 26, 17);
+
+  // --- TORSO ---
+  g.strokeStyle = ink; g.lineWidth = 28;
+  g.beginPath();
+  g.moveTo(hipX, hipY);
+  g.quadraticCurveTo((hipX + shX) * 0.5 - 6, (hipY + shY) * 0.5, shX, shY);
+  g.stroke();
+
+  // --- VIBRANT ORANGE SCARF TAILS (behind neck, wind-reactive!) ---
+  const drawScarfTail = (len, width, phase, yOff, col) => {
+    const w1 = Math.sin(t * (3.5 + wind * 9) + phase) * (12 + wind * 28);
+    const w2 = Math.cos(t * (4.2 + wind * 11) + phase * 1.4) * (18 + wind * 42);
+    const dirX = -(0.65 + wind * 0.95);
+    const dropY = 1.0 - Math.min(0.85, wind * 0.78);
+    const x1 = shX + dirX * len * 0.52;
+    const y1 = shY + yOff + dropY * len * 0.45 + w1;
+    const x2 = shX + dirX * len;
+    const y2 = shY + yOff + dropY * len * 0.75 + w2;
+    g.strokeStyle = col;
+    g.lineWidth = width;
+    g.beginPath(); g.moveTo(shX - 8, shY + yOff); g.quadraticCurveTo(x1, y1, x2, y2); g.stroke();
+  };
+  drawScarfTail(112, 22, 0.7, 10, '#c24610');
+  drawScarfTail(132, 26, 0.0, 4, '#f06820');
+
+  // --- ROUND BLACK STICKMAN HEAD ---
+  g.fillStyle = ink;
+  g.beginPath(); g.arc(headX, headY, headR, 0, Math.PI * 2); g.fill();
+  // Crisp warm dusk rim light along crown/back of head
+  g.strokeStyle = 'rgba(255, 195, 145, 0.52)'; g.lineWidth = 4.5;
+  g.beginPath(); g.arc(headX, headY, headR - 3, -Math.PI * 0.85, -Math.PI * 0.15); g.stroke();
+
+  // --- SCARF NECK WRAP (front) ---
+  g.fillStyle = '#f06820';
+  g.beginPath();
+  g.ellipse(shX + 2, shY + 4, 34, 15, lean * 0.6, 0, Math.PI * 2);
+  g.fill();
+  g.strokeStyle = '#a8390a'; g.lineWidth = 3.5;
+  g.beginPath();
+  g.arc(shX + 2, shY + 4, 32, 0.15, Math.PI - 0.15);
+  g.stroke();
+
+  // --- EXPRESSIVE EYES & MOUTH (crisp warm ivory on pure black round head) ---
+  const exBase = headX + (cfg.lookX ?? 16);
+  const eyBase = headY + (cfg.lookY ?? -4);
+  g.strokeStyle = '#f8f5ef';
+  g.fillStyle = '#f8f5ef';
+  g.lineWidth = 6.5;
+
+  if (expr === 'delighted' || expr === 'skip') {
+    // Happy ^ ^ curved eyes + delighted open grin
+    for (const ox of [-15, 16]) {
+      g.beginPath();
+      g.arc(exBase + ox, eyBase + 2, 10, Math.PI * 1.1, Math.PI * 1.9);
+      g.stroke();
+    }
+    g.beginPath();
+    g.arc(exBase + 1, eyBase + 18, 16, 0.08 * Math.PI, 0.92 * Math.PI);
+    g.fill();
+  } else if (expr === 'shock') {
+    // Wide startled white eyes + small O mouth
+    for (const ox of [-15, 16]) {
+      g.beginPath(); g.arc(exBase + ox, eyBase - 2, 12, 0, Math.PI * 2); g.fill();
+      g.fillStyle = ink;
+      g.beginPath(); g.arc(exBase + ox + 2, eyBase - 2, 4.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#f8f5ef';
+    }
+    g.beginPath(); g.ellipse(exBase + 2, eyBase + 24, 9, 12, 0, 0, Math.PI * 2); g.stroke();
+  } else if (expr === 'strain') {
+    // Tight squeezed > < eyes + gritted jaw + blue sweat drop
+    g.beginPath(); g.moveTo(exBase - 23, eyBase - 8); g.lineTo(exBase - 8, eyBase); g.lineTo(exBase - 23, eyBase + 8); g.stroke();
+    g.beginPath(); g.moveTo(exBase + 25, eyBase - 8); g.lineTo(exBase + 10, eyBase); g.lineTo(exBase + 25, eyBase + 8); g.stroke();
+    g.beginPath(); g.roundRect(exBase - 14, eyBase + 16, 28, 12, 5); g.stroke();
+    // Blue sweat drop
+    g.fillStyle = '#6ad4ff';
+    g.beginPath();
+    g.moveTo(headX - 36, headY - 30);
+    g.quadraticCurveTo(headX - 46, headY - 10, headX - 36, headY - 6);
+    g.quadraticCurveTo(headX - 26, headY - 10, headX - 36, headY - 30);
+    g.fill();
+  } else if (expr === 'resolve') {
+    // Focused determined eyes + slight firm brows + warm slight smile
+    for (const ox of [-14, 15]) {
+      g.beginPath(); g.ellipse(exBase + ox, eyBase, 6.5, 9, 0, 0, Math.PI * 2); g.fill();
+    }
+    g.lineWidth = 5;
+    g.beginPath(); g.moveTo(exBase - 23, eyBase - 14); g.lineTo(exBase - 6, eyBase - 10); g.stroke();
+    g.beginPath(); g.moveTo(exBase + 24, eyBase - 14); g.lineTo(exBase + 7, eyBase - 10); g.stroke();
+    g.beginPath(); g.arc(exBase + 1, eyBase + 16, 12, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke();
+  } else if (expr === 'hesitate') {
+    // Shifting gaze eyes (cfg.gazeShift -1..+1) + calm neutral mouth
+    const gs = (cfg.gazeShift ?? 0) * 8;
+    for (const ox of [-14, 15]) {
+      g.beginPath(); g.ellipse(exBase + ox + gs, eyBase, 7, 10, 0, 0, Math.PI * 2); g.fill();
+    }
+    g.lineWidth = 5;
+    g.beginPath(); g.moveTo(exBase - 10, eyBase + 22); g.lineTo(exBase + 12, eyBase + 22); g.stroke();
+  } else {
+    // Focused / calm default eyes
+    for (const ox of [-14, 15]) {
+      g.beginPath(); g.ellipse(exBase + ox, eyBase, 6.5, 9.5, 0, 0, Math.PI * 2); g.fill();
+    }
+    g.lineWidth = 5;
+    g.beginPath(); g.moveTo(exBase - 9, eyBase + 20); g.lineTo(exBase + 10, eyBase + 19); g.stroke();
+  }
+
+  // --- FRONT ARM (on top of torso/scarf) ---
+  drawArm(rHand[0], rHand[1], cfg.rElbowY ?? 22, 19);
+
+  // Subtle tremor lines near hands when lifting shaky stone in Scene 5
+  if (tremble > 1.8) {
+    g.strokeStyle = 'rgba(255, 240, 215, 0.6)'; g.lineWidth = 3.5;
+    g.beginPath(); g.arc(rHand[0] + 24, rHand[1], 18, -0.7, 0.7); g.stroke();
+  }
+
+  g.restore();
+  stickTex.needsUpdate = true;
+}
+
+// --- FLOATING DUSK DUST MOTES ---
+const moteCount = 90;
+const moteGeo = new THREE.BufferGeometry();
+const motePos = new Float32Array(moteCount * 3);
+for (let i = 0; i < moteCount; i++) {
+  motePos[i * 3] = (hash(i * 1.9) - 0.3) * 26;
+  motePos[i * 3 + 1] = 0.4 + hash(i * 2.7) * 6.5;
+  motePos[i * 3 + 2] = (hash(i * 3.5) - 0.5) * 14;
+}
+moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+const moteMat = new THREE.PointsMaterial({ color: '#ffd9b0', size: 0.075, transparent: true, opacity: 0.45 });
+const motes = new THREE.Points(moteGeo, moteMat);
+scene.add(motes);
+
+// --- CRISP HUD CAPTIONS (3-5 words exact spoken lines, y=77%, zero clunky box) ---
+function drawCaptions(t) {
+  hctx.clearRect(0, 0, W, H);
+  if (HIDE_CAPS) return;
+  let active = null;
+  for (const c of CAPS) {
+    if (t >= c.start && t <= c.end) { active = c; break; }
+  }
+  if (!active) return;
+
+  const fontSize = Math.round(W * 0.068); // ~73px at 1080p (crisp mobile readability!)
+  hctx.save();
+  hctx.font = `800 ${fontSize}px "Montserrat", "Bahnschrift", "Segoe UI", sans-serif`;
+  hctx.textAlign = 'center';
+  hctx.textBaseline = 'middle';
+  hctx.lineJoin = 'round';
+
+  // Soft pop-in over 0.08s
+  const age = t - active.start;
+  const alpha = clamp(age / 0.08, 0, 1) * clamp((active.end - t) / 0.08, 0, 1);
+  hctx.globalAlpha = alpha;
+
+  const cx = W * 0.5;
+  const cy = H * 0.775;
+
+  // Wrap cleanly if wider than 84% of frame width
+  const maxW = W * 0.84;
+  const words = active.text.split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (hctx.measureText(test).width > maxW && cur) {
+      lines.push(cur); cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+
+  const lineH = fontSize * 1.24;
+  const startY = cy - ((lines.length - 1) * lineH) * 0.5;
+
+  for (let i = 0; i < lines.length; i++) {
+    const ly = startY + i * lineH;
+    // Soft shadow
+    hctx.shadowColor = 'rgba(8, 8, 16, 0.75)';
+    hctx.shadowBlur = Math.round(W * 0.015);
+    hctx.shadowOffsetY = Math.round(W * 0.005);
+    // Crisp dark ink outline
+    hctx.strokeStyle = '#11121a';
+    hctx.lineWidth = Math.max(4, Math.round(fontSize * 0.21));
+    hctx.strokeText(lines[i], cx, ly);
+    // Pure warm-white fill
+    hctx.shadowBlur = 0; hctx.shadowOffsetY = 0;
+    hctx.fillStyle = '#fbfaf6';
+    hctx.fillText(lines[i], cx, ly);
+  }
+  hctx.restore();
+}
+
+// --- MASTER FRAME EVALUATOR (pure deterministic function of timestamp t in [0, 36]) ---
+window.renderAtTime = function renderAtTime(t) {
+  t = clamp(t, 0, DURATION);
+
+  // Reset shared visibilities
+  envPath.visible = false;
+  envCliff.visible = false;
+  stoneHero.visible = false;
+  bigBoulder.visible = false;
+  smallStone.visible = false;
+  heroFeather.visible = false;
+  for (const f of trailFeathers) f.visible = false;
+  for (const f of bridgeFeathers) f.visible = false;
+  for (const w of windRibbons) w.visible = false;
+  beamMat.opacity = 0.0;
+  sunbeamGroup.visible = false;
+  machine.visible = true;
+  stickPlane.visible = true;
+  stickShadowBlob.visible = true;
+  stickPlane.scale.set(1, 1, 1);
+  stickPlane.rotation.set(0, 0, 0);
+
+  // Animate subtle dust drift
+  motes.position.y = Math.sin(t * 0.6) * 0.18;
+  motes.position.x = -t * 0.12;
+
+  // Helper to set sky + lighting mood
+  const setMood = (top, mid, horiz, fogHex, sunInt, hemiInt, sunGlowVal) => {
+    skyUniforms.uTop.value.set(top);
+    skyUniforms.uMid.value.set(mid);
+    skyUniforms.uHoriz.value.set(horiz);
+    scene.fog.color.set(fogHex);
+    sunLight.intensity = sunInt;
+    hemiLight.intensity = hemiInt;
+    skyUniforms.uSunGlow.value = sunGlowVal;
+  };
+
+  const setMachinePower = (pwr) => {
+    slotGlowMat.emissiveIntensity = 2.4 * pwr;
+    slotGlowMat.color.set('#1f2a38').lerp(new THREE.Color('#66d4ff'), pwr);
+    stripMat.emissiveIntensity = 1.9 * pwr;
+    stripMat.color.set('#1f2a38').lerp(new THREE.Color('#52c8ff'), pwr);
+    machineLight.intensity = 3.6 * pwr;
+    slotHaloMat.opacity = clamp(0.88 * pwr, 0, 1);
+  };
+
+  // =========================================================================
+  // SCENE 1 (0.00 - 5.00s): Drops heavy stone into sleek white machine -> feather floats out -> grins!
+  // =========================================================================
+  if (t < 5.0) {
+    const lt = t;
+    envPath.visible = true;
+    setMood('#222848', '#6f4a7c', '#eb8c5a', '#6b5179', 2.25, 0.94, 0.78);
+    sunLight.color.set('#ffc78f');
+    sunLight.position.set(-10, 10, 7);
+
+    // Machine positioned right of stickman on rocky dusk path
+    machine.position.set(1.02, 0.04, 0.0);
+    machine.rotation.set(0, -0.22, 0);
+    switchLeverPivot.rotation.x = -0.35; // ON (up)
+    const slotPulse = 0.92 + 0.16 * Math.sin(lt * 6.0) + (lt > 1.2 && lt < 2.5 ? 0.55 * Math.sin((lt - 1.2) * 14) : 0);
+    setMachinePower(clamp(slotPulse, 0.7, 1.5));
+
+    // Stickman left-of-center dropping heavy grey stone into glowing blue slot
+    stickPlane.position.set(-0.62, 1.31, 0.08);
+    stickShadowBlob.position.set(-0.62, 0.05, 0.08);
+
+    const liftP = smooth(clamp(lt / 0.95));
+    const dropP = smooth(clamp((lt - 0.95) / 0.35));
+    const reactP = smooth(clamp((lt - 2.35) / 0.55));
+
+    // Stone trajectory: held -> lifted over slot -> drops into slot at t=1.25s
+    if (lt < 1.35) {
+      stoneHero.visible = true;
+      const sx = lerp(-0.12, 0.95, liftP);
+      const sy = lt < 0.95 ? lerp(1.05, 1.68, liftP) : lerp(1.68, 1.15, dropP);
+      stoneHero.position.set(sx, sy, 0.06);
+      stoneHero.rotation.set(lt * 1.4, lt * 0.9, 0);
+      stoneHero.scale.setScalar(lt > 1.18 ? clamp(1 - (lt - 1.18) / 0.16, 0.05, 1) : 1);
+    }
+
+    // Single white feather floats out gracefully at t=2.25s -> 5.0s!
+    if (lt >= 2.20) {
+      const fp = clamp((lt - 2.20) / 2.80);
+      heroFeather.visible = true;
+      heroFeather.position.set(
+        lerp(0.42, -0.05, easeOutCubic(fp)) + Math.sin(fp * 5.2) * 0.14,
+        lerp(1.08, 1.85, easeOutCubic(fp)) + Math.cos(fp * 3.8) * 0.06,
+        0.38
+      );
+      heroFeather.rotation.set(0.2, Math.sin(fp * 4) * 0.3, -0.22 + Math.sin(fp * 5) * 0.25);
+    }
+
+    // Stickman pose & expression
+    let rHand = [92, -305], lHand = [76, -295], expr = 'calm';
+    if (lt < 1.25) {
+      rHand = [lerp(64, 128, liftP), lerp(-280, -340, liftP)];
+      lHand = [lerp(48, 114, liftP), lerp(-276, -334, liftP)];
+    } else if (lt < 2.35) {
+      rHand = [82, -260]; lHand = [58, -265]; expr = 'calm';
+    } else {
+      // Delighted grin reaching lightly toward floating feather!
+      rHand = [lerp(82, 102, reactP), lerp(-260, -318, reactP)];
+      lHand = [lerp(58, -44, reactP), lerp(-265, -278, reactP)];
+      expr = 'delighted';
+    }
+    drawStickman({ t: lt, facing: 1, lean: lt < 1.25 ? 0.14 : -0.04, wind: 0.22, expr, lHand, rHand });
+
+    // Medium shot, slow push-in (hero sits cleanly inside ~42% frame width!)
+    const camP = smooth(lt / 5.0);
+    camera.fov = 44;
+    camera.updateProjectionMatrix();
+    camera.position.set(lerp(0.18, 0.22, camP), lerp(1.75, 1.62, camP), lerp(6.85, 5.75, camP));
+    camera.lookAt(0.20, 1.18, 0.0);
+  }
+
+  // =========================================================================
+  // SCENE 2 (5.00 - 11.00s): Side tracking shot — skipping down path, tossing stones faster & faster!
+  // =========================================================================
+  else if (t < 11.0) {
+    const lt = t - 5.0;
+    envPath.visible = true;
+    const duskShift = smooth(lt / 6.0);
+    setMood('#202646', '#694778', '#e08056', '#644c74', lerp(2.2, 1.9, duskShift), 0.90, lerp(0.75, 0.55, duskShift));
+    sunLight.color.set('#ffbe86');
+    sunLight.position.set(-6 + lt * 1.4, 10, 7);
+
+    // Travel smoothly right along rocky path
+    const travelX = -1.5 + lt * 2.15;
+    const skipFreq = 2.6 + lt * 0.25;
+    const skipBob = Math.abs(Math.sin(lt * skipFreq * Math.PI)) * 0.36;
+
+    // Machine rolls happily beside/slightly ahead of stickman
+    machine.position.set(travelX + 1.55, 0.05 + Math.sin(lt * 10) * 0.012, -0.18);
+    machine.rotation.set(0, -0.14, 0);
+    switchLeverPivot.rotation.x = -0.35;
+    for (const wg of wheels) wg.rotation.z = -travelX * 4.8;
+
+    // 5 accelerating stone toss cycles synced with SFX toss_times (5.55, 6.90, 8.05, 9.05, 9.85)
+    const tossLocal = [0.55, 1.90, 3.05, 4.05, 4.85];
+    let activeToss = -1, tossP = 0, pulseBoost = 0;
+    for (let k = 0; k < tossLocal.length; k++) {
+      const dt = lt - (tossLocal[k] - 0.38);
+      if (dt >= 0 && dt <= 0.45) {
+        activeToss = k; tossP = dt / 0.45;
+      }
+      if (lt >= tossLocal[k] && lt <= tossLocal[k] + 0.35) {
+        pulseBoost = Math.max(pulseBoost, 1 - (lt - tossLocal[k]) / 0.35);
+      }
+    }
+    setMachinePower(1.0 + pulseBoost * 0.75);
+
+    if (activeToss >= 0) {
+      stoneHero.visible = true;
+      const sx = lerp(travelX + 0.25, travelX + 1.52, tossP);
+      const sy = lerp(1.15, 1.24, tossP) + Math.sin(tossP * Math.PI) * 0.95;
+      stoneHero.position.set(sx, sy, -0.05);
+      stoneHero.rotation.set(tossP * 5, tossP * 3, 0);
+      stoneHero.scale.setScalar(0.82);
+    }
+
+    // Growing trail of white feathers drifting behind them!
+    for (let i = 0; i < trailFeathers.length; i++) {
+      const spawnT = 0.75 + i * 0.27;
+      if (lt >= spawnT) {
+        const age = lt - spawnT;
+        const f = trailFeathers[i];
+        f.visible = true;
+        const sx = -1.5 + spawnT * 2.15 + 0.95;
+        f.position.set(
+          sx - age * (0.55 + hash(i * 2.7) * 0.45),
+          1.12 + hash(i * 5.1) * 0.95 + Math.sin(age * 2.6 + i) * 0.16,
+          -0.15 + (hash(i * 8.3) - 0.5) * 1.15
+        );
+        f.rotation.set(Math.sin(age * 2 + i) * 0.4, age * 0.8 + i, Math.cos(age * 2.4 + i) * 0.45);
+      }
+    }
+
+    // Stickman skipping animation
+    stickPlane.position.set(travelX, 1.31 + skipBob, 0.16);
+    stickShadowBlob.position.set(travelX, 0.05, 0.16);
+    stickShadowBlob.scale.setScalar(1.0 - skipBob * 0.35);
+
+    const stride = Math.sin(lt * skipFreq * Math.PI);
+    const lFoot = [-stride * 58, Math.max(0, stride * 34) * -1];
+    const rFoot = [stride * 58, Math.max(0, -stride * 34) * -1];
+    const throwRaise = activeToss >= 0 ? Math.sin(tossP * Math.PI) : 0;
+    const rHand = [lerp(66, 128, throwRaise), lerp(-270, -370, throwRaise)];
+    const lHand = [-62 + stride * 35, -260 - Math.abs(stride) * 28];
+    drawStickman({
+      t: lt, facing: 1, lean: 0.16, wind: 0.52, expr: 'skip',
+      lFoot, rFoot, lHand, rHand, lKneeBias: 24, rKneeBias: 24
+    });
+
+    // Side tracking camera gliding alongside them
+    camera.fov = 45;
+    camera.updateProjectionMatrix();
+    camera.position.set(travelX + 0.72, 1.85 + Math.sin(lt * 1.4) * 0.05, 7.1);
+    camera.lookAt(travelX + 0.65, 1.25, 0.0);
+  }
+
+  // =========================================================================
+  // SCENE 3 (11.00 - 18.00s): Wide cliff gap — stacks feather bridge, gust blows them all away!
+  // =========================================================================
+  else if (t < 18.0) {
+    const lt = t - 11.0;
+    envCliff.visible = true;
+    const gustP = smooth(clamp((lt - 3.15) / 0.85)); // gust hits right at t=14.15s!
+    setMood('#171e38', '#463d60', '#ba7258', '#4c4364', 1.45, 0.78, 0.36);
+    sunLight.color.set('#e6a98a');
+    sunLight.position.set(-8, 8, 6);
+
+    // Sleek white machine sits visibly behind him on the cliff ledge!
+    machine.position.set(-1.12, 0.02, -0.58);
+    machine.rotation.set(0, 0.35, 0);
+    switchLeverPivot.rotation.x = -0.35;
+    setMachinePower(0.95);
+
+    // Heavy boulder waiting nearby for Scene 4 continuity!
+    bigBoulder.visible = true;
+    bigBoulder.position.set(-0.35, 0.44, -1.65);
+
+    // Stickman kneels at cliff rim (x=0.68) stacking white feathers out over the abyss
+    stickPlane.position.set(0.68, 1.30, 0.12);
+    stickShadowBlob.position.set(0.68, 0.04, 0.12);
+
+    // Bridge feathers: stacked carefully out over gap (x=1.2..4.4), then violently swept away at t=14.15s!
+    for (let i = 0; i < bridgeFeathers.length; i++) {
+      const f = bridgeFeathers[i];
+      const placeTime = i * 0.11;
+      if (lt >= placeTime) {
+        f.visible = true;
+        const row = Math.floor(i / 2);
+        const sideZ = (i % 2 === 0 ? -0.18 : 0.18) + (hash(i * 3.1) - 0.5) * 0.14;
+        const bx = 1.22 + row * 0.28;
+        const by = 0.12 + (i % 3) * 0.055;
+        if (lt < 3.15) {
+          const settle = easeOutCubic(clamp((lt - placeTime) / 0.22));
+          f.position.set(bx, lerp(by + 0.45, by, settle) + Math.sin(lt * 3 + i) * 0.015, sideZ);
+          f.rotation.set(-Math.PI / 2 + 0.24, 0.12 * (i % 2 ? 1 : -1), Math.sin(lt * 2 + i) * 0.08);
+        } else {
+          const gAge = Math.max(0, lt - 3.15 - (1 - row / 13) * 0.16);
+          const sweep = gAge * gAge * 1.85 + gAge * 2.35;
+          f.position.set(
+            bx + sweep * (0.95 + hash(i * 7.1) * 0.65),
+            by + Math.sin(gAge * 4.5 + i) * 0.55 + gAge * (1.05 + (hash(i * 4.3) - 0.25) * 1.25),
+            sideZ - gAge * (1.1 + hash(i * 5.9) * 1.3)
+          );
+          f.rotation.set(gAge * 4.2 + i, gAge * 3.0, gAge * 4.8);
+        }
+      }
+    }
+
+    // Soft curved translucent wind swooshes whipping across the chasm during gust!
+    if (lt >= 2.95) {
+      const wVis = clamp((lt - 2.95) / 0.45) * clamp((7.0 - lt) / 0.8);
+      windMat.opacity = 0.65 * wVis;
+      for (let i = 0; i < windRibbons.length; i++) {
+        const wr = windRibbons[i];
+        wr.visible = true;
+        const speed = 6.2 + hash(i * 3.3) * 4.0;
+        const wx = -3.8 + (((lt - 2.95) * speed + i * 2.3) % 14);
+        wr.position.set(wx, 0.55 + hash(i * 6.7) * 3.0 + Math.sin(lt * 4 + i) * 0.22, -1.4 + hash(i * 9.1) * 2.8);
+        wr.rotation.z = 0.06 + Math.sin(lt * 3 + i) * 0.06;
+      }
+    }
+
+    // Stickman kneels carefully -> recoils in shock when gust sweeps feathers away
+    const stackWave = Math.sin(lt * 5.5) * 26;
+    const isShock = lt >= 3.25;
+    drawStickman({
+      t: lt,
+      facing: 1,
+      crouch: isShock ? lerp(0.85, 0.32, smooth((lt - 3.25) / 0.6)) : 0.88,
+      lean: isShock ? -0.14 : 0.42,
+      wind: isShock ? 1.55 : 0.35,
+      expr: isShock ? 'shock' : 'focused',
+      lFoot: [-56, 0], rFoot: [44, 0],
+      lHand: isShock ? [-40, -295] : [115, -185 + stackWave * 0.5],
+      rHand: isShock ? [98, -325] : [142, -165 - stackWave * 0.6],
+      lookY: isShock ? -10 : 8
+    });
+
+    // Wide shot showing machine behind him + kneeling stickman + feather bridge + chasm gap + far plateau!
+    const camP = smooth(lt / 7.0);
+    camera.fov = 52;
+    camera.updateProjectionMatrix();
+    camera.position.set(lerp(0.65, 1.35, camP), lerp(2.45, 2.72, camP), lerp(8.8, 9.6, camP));
+    camera.lookAt(lerp(0.82, 1.45, camP), 0.86, -0.35);
+  }
+
+  // =========================================================================
+  // SCENE 4 (18.00 - 25.00s): Strains to lift heavy stone (doesn't move) -> trembling hands close-up!
+  // =========================================================================
+  else if (t < 25.0) {
+    const lt = t - 18.0;
+    envCliff.visible = true;
+    // Lifted twilight dusk sky so black stickman & trembling hands pop cleanly (lum ~ 75-95)!
+    setMood('#242b4d', '#5c4b75', '#d98966', '#5c4c72', 1.85, 1.05, 0.58);
+    sunLight.color.set('#f2b692');
+    sunLight.position.set(-7, 8, 7);
+
+    machine.position.set(-2.45, 0.02, -0.95);
+    machine.rotation.set(0, 0.35, 0);
+    setMachinePower(0.75);
+
+    const straining = lt < 3.05;
+    bigBoulder.visible = straining;
+    const scrapeJiggle = (lt > 0.6 && lt < 2.85) ? Math.sin(lt * 46) * 0.018 : 0;
+    bigBoulder.position.set(0.32 + scrapeJiggle, 0.44, 0.08);
+    bigBoulder.rotation.z = scrapeJiggle * 0.4;
+
+    if (straining) {
+      // Part A (0.0 - 3.05s): Gripping & straining desperately against immovable boulder
+      stickPlane.position.set(-0.56, 1.30, 0.14);
+      stickShadowBlob.position.set(-0.56, 0.04, 0.14);
+      drawStickman({
+        t: lt, facing: 1, crouch: 0.72, lean: 0.56, wind: 0.28, expr: 'strain',
+        tremble: 4.5,
+        lFoot: [-64, 0], rFoot: [40, 0],
+        lHand: [148, -165], rHand: [165, -148],
+        lElbowY: 42, rElbowY: 46
+      });
+      const pA = smooth(lt / 3.05);
+      camera.fov = 44;
+      camera.updateProjectionMatrix();
+      camera.position.set(lerp(-0.12, -0.04, pA), lerp(1.38, 1.28, pA), lerp(5.3, 4.55, pA));
+      camera.lookAt(-0.08, 1.02, 0.10);
+    } else {
+      // Part B (3.05 - 7.00s): Lets go, slow emotional close-up onto centered head + trembling hands against warm dusk sky!
+      const pB = smooth((lt - 3.05) / 3.95);
+      stickPlane.position.set(-0.55, 1.34, 0.16);
+      stickShadowBlob.position.set(-0.55, 0.04, 0.16);
+      drawStickman({
+        t: lt, closeHands: true, tremble: 5.5 + Math.sin(lt * 5) * 1.5
+      });
+      camera.fov = 42;
+      camera.updateProjectionMatrix();
+      // Slightly low angle looking up slightly so bright dusk horizon backs his trembling hands cleanly!
+      camera.position.set(-0.55, lerp(1.18, 1.12, pB), lerp(4.25, 3.35, pB));
+      camera.lookAt(-0.55, lerp(1.42, 1.35, pB), 0.16);
+    }
+  }
+
+  // =========================================================================
+  // SCENE 5 (25.00 - 31.00s): Low angle — switches machine OFF, warm sunlight breaks, lifts small stone!
+  // =========================================================================
+  else if (t < 31.0) {
+    const lt = t - 25.0;
+    envCliff.visible = true;
+    // Balanced warm golden sunlight breaking through parting dusk clouds (rich golden contrast, zero white washout!)
+    const warmP = smooth(clamp((lt - 0.35) / 2.2));
+    const topC = new THREE.Color('#1d2544').lerp(new THREE.Color('#303d6e'), warmP);
+    const midC = new THREE.Color('#56456a').lerp(new THREE.Color('#9c5f72'), warmP);
+    const horC = new THREE.Color('#c87959').lerp(new THREE.Color('#f5ad62'), warmP);
+    skyUniforms.uTop.value.copy(topC);
+    skyUniforms.uMid.value.copy(midC);
+    skyUniforms.uHoriz.value.copy(horC);
+    scene.fog.color.set('#554868').lerp(new THREE.Color('#a07264'), warmP);
+    sunLight.color.set('#e8a880').lerp(new THREE.Color('#ffd388'), warmP);
+    sunLight.intensity = lerp(1.5, 2.35, warmP);
+    hemiLight.intensity = lerp(0.82, 1.02, warmP);
+    skyUniforms.uSunGlow.value = lerp(0.35, 0.85, warmP);
+    sunLight.position.set(-8, 9, 5);
+
+    sunbeamGroup.visible = warmP > 0.02;
+    beamMat.opacity = 0.24 * warmP;
+
+    // Machine positioned on left; switch flips DOWN at lt=0.35s, blue glow dies!
+    machine.position.set(-1.35, 0.02, -0.25);
+    machine.rotation.set(0, 0.28, 0);
+    const swOff = smooth(clamp((lt - 0.25) / 0.25));
+    switchLeverPivot.rotation.x = lerp(-0.35, 0.45, swOff);
+    setMachinePower(1.0 - swOff);
+
+    // Big boulder sits off to the back-left as reminder
+    bigBoulder.visible = true;
+    bigBoulder.position.set(-2.35, 0.44, -1.55);
+
+    // Smaller liftable grey stone: tightly locked to stickman's shaking hands during lift & set down!
+    smallStone.visible = true;
+    const grabP = smooth(clamp((lt - 1.15) / 0.65));
+    const liftP = smooth(clamp((lt - 1.85) / 1.55));
+    const carryP = smooth(clamp((lt - 3.40) / 1.15));
+    const shakeS = (lt > 1.85 && lt < 4.55) ? Math.sin(lt * 44) * 0.024 : 0;
+
+    // Stickman choreography: flip switch left (0..1.0s) -> turn right, crouch, lift small stone shaking, set firmly!
+    let sx = -0.35, facing = -1, crouch = 0.12, lean = 0.15, tremble = 0;
+    let lHand = [72, -260], rHand = [110, -295], expr = 'resolve';
+    let stX = 0.32, stY = 0.22, stZ = 0.18;
+    if (lt < 1.05) {
+      sx = -0.35; facing = -1;
+      const press = Math.sin(clamp((lt - 0.1) / 0.65) * Math.PI);
+      rHand = [lerp(65, 138, press), lerp(-255, -295, press)];
+      lHand = [-35, -245];
+    } else if (lt < 1.85) {
+      sx = lerp(-0.35, -0.14, grabP); facing = 1;
+      crouch = lerp(0.1, 0.72, grabP); lean = lerp(0.05, 0.42, grabP);
+      rHand = [116, -155]; lHand = [100, -165];
+      stX = 0.32; stY = 0.22;
+    } else if (lt < 3.40) {
+      sx = lerp(-0.14, 0.05, liftP); facing = 1;
+      crouch = lerp(0.72, 0.18, liftP); lean = lerp(0.42, 0.08, liftP);
+      tremble = 3.8; expr = liftP < 0.72 ? 'strain' : 'resolve';
+      const handY = lerp(-155, -268, liftP);
+      rHand = [102, handY]; lHand = [88, handY - 8];
+      // Stone stays locked tightly inside his hands!
+      stX = sx + 0.40 + shakeS;
+      stY = lerp(0.24, 1.18, liftP) + shakeS * 0.5;
+    } else {
+      sx = lerp(0.05, 0.44, carryP); facing = 1;
+      crouch = lerp(0.18, 0.52, carryP); lean = lerp(0.08, 0.34, carryP);
+      tremble = lt < 4.55 ? 2.6 : 0; expr = 'resolve';
+      const handY = lerp(-268, -156, easeOutCubic(carryP));
+      rHand = [lerp(102, 126, carryP), handY];
+      lHand = [lerp(88, 112, carryP), handY - 8];
+      stX = sx + 0.46 + shakeS;
+      stY = lerp(1.18, 0.23, easeOutCubic(carryP));
+    }
+    smallStone.position.set(stX, stY, stZ);
+    stickPlane.position.set(sx, 1.30, 0.14);
+    stickShadowBlob.position.set(sx, 0.04, 0.14);
+    drawStickman({ t: lt, facing, crouch, lean, wind: 0.30, expr, tremble, lHand, rHand });
+
+    // Empowering low angle shot looking slightly upward into breaking golden light
+    const camP = smooth(lt / 6.0);
+    camera.fov = 46;
+    camera.updateProjectionMatrix();
+    camera.position.set(lerp(-0.15, 0.32, camP), lerp(0.92, 1.08, camP), lerp(5.45, 5.25, camP));
+    camera.lookAt(lerp(-0.15, 0.22, camP), 1.32, 0.0);
+  }
+
+  // =========================================================================
+  // SCENE 6 (31.00 - 36.00s): Back on rocky dusk path — machine lights back up, hesitates -> LOOPS TO SC-01!
+  // =========================================================================
+  else {
+    const lt = t - 31.0;
+    envPath.visible = true;
+    // Matches Scene 1 dusk gradient identically for seamless loop!
+    setMood('#222848', '#6f4a7c', '#eb8c5a', '#6b5179', 2.25, 0.94, 0.78);
+    sunLight.color.set('#ffc78f');
+    sunLight.position.set(-10, 10, 7);
+
+    // Exact Scene 1 machine position & angle!
+    machine.position.set(1.02, 0.04, 0.0);
+    machine.rotation.set(0, -0.22, 0);
+    switchLeverPivot.rotation.x = -0.35;
+    // Blue slot slowly wakes back up from 0.05 -> 0.95 to seamlessly meet Scene 1!
+    const wakeP = smooth(clamp((lt - 0.35) / 4.2));
+    setMachinePower(lerp(0.05, 0.95, wakeP));
+
+    // Heavy grey stone sitting directly in front of stickman on rocky path
+    stoneHero.visible = true;
+    stoneHero.position.set(-0.08, 0.24, 0.32);
+    stoneHero.rotation.set(0.2, 0.4, 0.1);
+    stoneHero.scale.setScalar(1.05);
+
+    // Exact Scene 1 stickman anchor, eyes shifting slowly between glowing machine & heavy stone!
+    stickPlane.position.set(-0.62, 1.31, 0.08);
+    stickShadowBlob.position.set(-0.62, 0.05, 0.08);
+    const gazeShift = Math.sin(lt * 1.45); // looks right (machine) -> down/center (stone) -> right
+    drawStickman({
+      t: lt, facing: 1, crouch: 0.04, lean: 0.04, wind: 0.22,
+      expr: 'hesitate', gazeShift,
+      lookY: gazeShift < 0 ? 6 : -4,
+      lHand: [-36, -242], rHand: [46, -248]
+    });
+
+    // Centered medium shot easing smoothly onto exact Scene 1 frame-0 camera transform!
+    const camP = smooth(lt / 5.0);
+    camera.fov = 44;
+    camera.updateProjectionMatrix();
+    camera.position.set(lerp(0.14, 0.18, camP), lerp(1.62, 1.75, camP), lerp(6.35, 6.85, camP));
+    camera.lookAt(0.20, 1.18, 0.0);
+  }
+
+  renderer.render(scene, camera);
+  drawCaptions(t);
+};
+
+window.renderAtTime(0);
+window.__ready = true;
+</script>
+</body>
+</html>

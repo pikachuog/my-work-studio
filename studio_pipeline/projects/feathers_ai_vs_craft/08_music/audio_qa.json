@@ -1,0 +1,7 @@
+{
+  "master_wav": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\feathers_ai_vs_craft\\08_music\\audio_music\\feathers_audio_master.wav",
+  "duration_s": 36.0,
+  "peak_dbfs": -0.99,
+  "stereo_correlation": 0.9297,
+  "ebur128_summary": "  Integrated loudness:\n    I:         -14.4 LUFS\n    Threshold: -25.5 LUFS\n\n  Loudness range:\n    LRA:         5.5 LU\n    Threshold: -35.5 LUFS\n    LRA low:   -19.1 LUFS\n    LRA high:  -13.7 LUFS\n\n  True peak:\n    Peak:       -1.0 dBFS\n[out#0/null @ 0000028d30cc8b40] video:0KiB audio:6750KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:36.00 bitrate=N/A speed=25.9x elapsed=0:00:01.39    "
+}

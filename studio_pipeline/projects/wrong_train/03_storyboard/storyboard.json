@@ -1,0 +1,28 @@
+{
+  "project_id": "PRJ-WRONG-TRAIN",
+  "schema_version": "1.0.0",
+  "runtime_sec": 52.0,
+  "fps": 30,
+  "dimensions": [1080, 1920],
+  "audio_mode": "silent_vo_sfx_music",
+  "shots": [
+    {"shot_id":"S01","start":0.0,"end":2.8,"env":"terminus_indigo","title":"Hook: Endless Ticket","palette":["#232836","#161A24"],"env_text":"RETURN: NO TRAINS | END OF LINE"},
+    {"shot_id":"S02","start":2.8,"end":5.2,"env":"stop0_pink","title":"Snap-Rewind to Stop 0","palette":["#FBE4EC","#F4B8CC"],"env_text":"STOP 0 • NOW BOARDING | FREE EXIT"},
+    {"shot_id":"S03","start":5.2,"end":8.2,"env":"carriage_pink","title":"First Ride: Shared Bench","palette":["#FBE4EC","#FFF6E8"],"bubbles":["HIM: Where to?","HER: Let's see ♥"]},
+    {"shot_id":"S04","start":8.2,"end":10.6,"env":"stop1_lavender","title":"Stop 1: Open Door & Phone Ping","palette":["#DFD5E2","#C7BDCB"],"env_text":"STOP 1 | EXIT"},
+    {"shot_id":"S05","start":10.6,"end":13.6,"env":"carriage_lavender","title":"Stop 1: First Avoidance & Cyan Seam","palette":["#DFD5E2","#A8C7D6"],"bubbles":["HIM: Okay?","HER: just tired."]},
+    {"shot_id":"S06","start":13.6,"end":16.2,"env":"carriage_floor_rail","title":"Stop 1: Bench Unlocks & Prints","palette":["#DFD5E2","#C7BDCB"],"env_text":"RETURN: 1 STOP","subtitle":"He could've stepped off here."},
+    {"shot_id":"S07","start":16.2,"end":18.8,"env":"window_grey","title":"Stop 2: Coffee Window Sketch","palette":["#C2C6CE","#D8DFE6"],"env_text":"[☕?]","bubbles":["HIM: Coffee next stop?"]},
+    {"shot_id":"S08","start":18.8,"end":21.6,"env":"window_grey","title":"Stop 2: Accidental Wipe","palette":["#C2C6CE","#B2B8C4"],"bubbles":["HER: maybe later."]},
+    {"shot_id":"S09","start":21.6,"end":24.6,"env":"express_aisle","title":"Midpoint: Express Jump to Stop 12","palette":["#AEB4BF","#9EA5B2"],"env_text":"EXPRESS • NEXT: STOP 12 | RETURN: 12 STOPS"},
+    {"shot_id":"S10","start":24.6,"end":27.2,"env":"stop12_tunnel","title":"Stop 12: Emerald Exit","palette":["#6B7586","#34D399"],"env_text":"STOP 12 • LAST TRANSFER | EXIT"},
+    {"shot_id":"S11","start":27.2,"end":30.0,"env":"stop12_door","title":"One Inch From Leaving","palette":["#5B6576","#34D399"],"thought":"What if I go now?"},
+    {"shot_id":"S12","start":30.0,"end":32.8,"env":"carriage_sunk","title":"2 Years Tag & Tired HER","palette":["#565F70","#8A93A2"],"env_text":"2 YEARS","thought":"I've come too far…"},
+    {"shot_id":"S13","start":32.8,"end":35.0,"env":"carriage_locked","title":"Doors Slam: No Return","palette":["#343B4B","#1E2430"],"env_text":"NO RETURN","subtitle":"So he paid to stay lost."},
+    {"shot_id":"S14","start":35.0,"end":37.6,"env":"terminus_indigo","title":"End of Line: Tiny vs Huge Ticket","palette":["#232836","#161A24"],"env_text":"END OF LINE"},
+    {"shot_id":"S15","start":37.6,"end":42.2,"env":"split_unsent","title":"Unsent Goodbye (1.5s Silence)","palette":["#1B202D","#131722"],"bubbles":["HIM: I stayed for us.","HER (unsent): I got off a while ago."]},
+    {"shot_id":"S16","start":42.2,"end":44.8,"env":"terminus_tear","title":"Twist: TEAR HERE Seam","palette":["#232836","#38BDF8"],"env_text":"TEAR HERE"},
+    {"shot_id":"S17","start":44.8,"end":49.0,"env":"sunrise_tracks","title":"Walking Home: Color Returns","palette":["#FFD9B8","#CFE8F8"],"subtitle":"The longer you stay on the wrong train, the costlier the trip home."},
+    {"shot_id":"S18","start":49.0,"end":52.0,"env":"sunrise_horizon","title":"Outro: Which Stop Are You At?","palette":["#F7B28E","#CFE8F8"],"env_text":"HOME →","subtitle":"Which stop are you at?"}
+  ]
+}

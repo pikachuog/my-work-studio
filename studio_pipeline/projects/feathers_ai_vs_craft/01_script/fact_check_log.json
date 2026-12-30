@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-FEATHERS-001",
+  "note": "Original allegorical/parable fiction script supplied directly by the user; zero real-world statistics, historical quotes, or identifiable real people depicted.",
+  "claims": [
+    {
+      "claim_id": "FC-001",
+      "claim": "Allegorical narrative exploring cognitive/skill atrophy from over-relying on automated shortcuts (framed as original fable, not a medical/statistical claim).",
+      "status": "verified",
+      "source": "User-supplied original parable script (Feathers: AI vs. Human Craft); clearly allegorical visual storytelling."
+    }
+  ]
+}

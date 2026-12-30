@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-WRONG-TRAIN",
+  "slug": "wrong_train",
+  "title": "WRONG TRAIN — The longer you stay, the costlier the trip home.",
+  "aspect_ratio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "fps": 30,
+  "optional_high_fps_render": 60,
+  "target_duration_sec": 52.0,
+  "duration_tolerance_pct": 10,
+  "codec": "H.264 (avc1)",
+  "pixel_format": "yuv420p",
+  "color_space": "bt709",
+  "color_range": "tv",
+  "animation_style": "2D minimalist stickman cinema (clean charcoal-black outlines #14161D, soft pastel watercolor/paper-grain backgrounds)",
+  "render_route": "local_procedural_2d_python_pillow_or_html5_playwright",
+  "audio_mode": "silent_vo_sfx_music",
+  "strict_no_vo": true,
+  "strict_no_mouths": true,
+  "vo_stage_status": "skipped_by_project_mandate",
+  "mastering_targets": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp_max": -1.0,
+    "sample_rate_hz": 48000,
+    "bit_depth": 24,
+    "preserve_dead_silence_windows": [
+      {
+        "window_id": "SIL-01",
+        "start_sec": 39.1,
+        "end_sec": 40.6,
+        "duration_sec": 1.5,
+        "label": "HER unsent draft hold ('I got off a while ago.')"
+      },
+      {
+        "window_id": "SIL-02",
+        "start_sec": 42.8,
+        "end_sec": 43.4,
+        "duration_sec": 0.6,
+        "label": "Pre-tear stillness before RRRIIIP paper rip"
+      }
+    ]
+  },
+  "safe_margins_9_16": {
+    "top_pct": 12,
+    "bottom_pct": 20,
+    "right_pct": 15,
+    "subtitle_band_y_pct": [78, 83]
+  },
+  "style_guide_path": "00_orchestrator/global_style_guide.md",
+  "brief_path": "00_orchestrator/brief.md",
+  "locked_script_path": "01_script/script.md",
+  "script_draft": "Draft 3 (Redeveloped Production Lock)",
+  "shot_count": 18
+}

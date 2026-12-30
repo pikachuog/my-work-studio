@@ -1,0 +1,318 @@
+{
+  "schema_version": "3.0.0",
+  "project_id": "PRJ-WRONG-BUS-S2-3D",
+  "project_folder": "wrong_train_s2_3d",
+  "base_story_id": "PRJ-WRONG-BUS",
+  "style_id": "02-flat-stickmen-in-3d",
+  "style_lock": "Game-engine UE5-style stylized-realistic PBR 3D Three.js city-bus and street environments. ZERO ink outlines on 3D geometry. Real PBR roughness/normal/albedo textures (cracked asphalt, concrete sidewalk slabs, painted bus aluminum with rivets, ribbed non-slip grey rubber floor with boot grit, geometric woven moquette bus seat fabric, scuffed molded plastic seat shells, brushed yellow powder-coated stanchion steel, acrylic plexiglass with subtle scratches, wet puddle specular reflections, timber benches, road gravel), slightly toy-like saturation, dense authentic public-transit micro-details (16-20 concrete props per set!).",
+  "post_processing_and_optics": {
+    "selective_emissive_bloom": {
+      "enabled": true,
+      "rule": "Apply bloom ONLY to genuine emissive materials (luminance > 1.0): glowing amber LED route headers, red ceiling STOP REQUESTED lamp, dashboard return-fare meter digits ($2 -> $25), overhead fluorescent bus strips, emerald LAST RETURN BUS shelter beacon, golden-amber streetlamps on her destination street, red bus taillights, smartphone screens, sun/moon disk.",
+      "banned_targets": "ZERO bloom on matte rubber floor, moquette upholstery, concrete sidewalks, painted bus panels, or flat 2D stickman billboard heads."
+    },
+    "depth_of_field": {
+      "wides": "NONE (tack sharp road fork, amber LED headers, aerial skyline haze, and dense transit props).",
+      "in_bus_close_ups": "Mild 1-2 px bokeh softening far windows and passing storefronts.",
+      "macro_inserts": "Strong shallow DOF isolating dashboard return-fare meter ($2 -> $25 -> dark), worn brass '2 YEARS' tag, and hand gripping yellow pull-cord."
+    },
+    "measured_image_targets": {
+      "luminance_mean": "0.24 - 0.43",
+      "luminance_p2": "0.003 - 0.11",
+      "luminance_p98": "0.92 - 0.98",
+      "saturation_mean": "0.33 - 0.53"
+    },
+    "camera_and_transitions": {
+      "lens_mm_equiv": "24-35mm wide lens, low height (0.5-1.2 m street curb, seat height inside bus aisle)",
+      "constant_motion": "85-88% of frames measurably moving (slow push 0.2-0.5%/f, orbit 0.3 deg/f, ease-in/out fly-through)",
+      "default_join": "4-8 frame moving cross-dissolve; 14-frame dissolve for day-to-night pivot on 'So one night at Stop Three'; hard cuts only for Beat 4 reaction & confrontations"
+    }
+  },
+  "global_lighting_and_sky_states": {
+    "day_morning_stop0_to_stop1": {
+      "sun_hex": "#FFF1DC",
+      "sun_elevation_deg": "35-45",
+      "shadow_tint": "crisp long blue-violet shadows (#4B558A)",
+      "sky_gradient_top": "#3F5FD0",
+      "sky_gradient_horizon": "#C9D6EE",
+      "clouds_and_haze": "Soft cumulus clouds + strong aerial haze across distant downtown skyline"
+    },
+    "overcast_suburban_stop2": {
+      "sun_hex": "#DDE3EE",
+      "shadow_tint": "muted cool indigo-grey (#5D667A)",
+      "sky_gradient_top": "#6D7991",
+      "sky_gradient_horizon": "#C2C6CE",
+      "clouds_and_haze": "Flat overcast deck + damp road mist haze"
+    },
+    "night_outskirts_stop3": {
+      "sky_gradient_top": "#181E2C",
+      "sky_gradient_horizon": "#252B41",
+      "fluorescent_interior_hex": "#DCE8F2",
+      "emerald_exit_key_hex": "#34D399",
+      "character_face_shift": "warm cream #F7EDD4",
+      "shadow_tint": "deep slate-green (#1E2A2B)"
+    },
+    "terminus_split_her_street_vs_cold_curb": {
+      "sky_gradient_top": "#161A24",
+      "sky_gradient_horizon": "#252B41",
+      "her_street_amber_lamps": "#F5B041",
+      "cold_curb_sodium_lamp": "#D8E2F0",
+      "taillight_red": "#EF4444",
+      "character_face_shift": "warm cream #F7EDD4"
+    },
+    "sunrise_finale_home": {
+      "sun_hex": "#FFE2C2",
+      "sun_elevation_deg": "10-16",
+      "sky_gradient_top": "#5F93D8",
+      "sky_gradient_mid": "#CFE8F8",
+      "sky_gradient_horizon_peach": "#FFD9B8",
+      "sky_gradient_horizon_apricot": "#F7B28E",
+      "shadow_tint": "long soft lavender-blue ground shadows (#636991)",
+      "clouds_and_haze": "Warm peach backlit cumulus + golden-clear aerial haze"
+    }
+  },
+  "story_and_joke_signage_master_index": [
+    { "sign_text": "STOP 0 • HOME: 0 MIN", "env_id": "ENV-01", "carrier": "City-center bus-stop pole disc & enamel route sign" },
+    { "sign_text": "ROUTE 9 • HER DIRECTION", "env_id": "ENV-01", "carrier": "Glowing amber front dot-matrix bus LED header (also elevated macro in B7)" },
+    { "sign_text": "STAND BEHIND YELLOW LINE", "env_id": "ENV-02", "carrier": "Curved worn safety decal painted on ribbed grey rubber bus floor beside farebox" },
+    { "sign_text": "HOME: 5 MIN WALK • $2", "env_id": "ENV-02", "carrier": "Bright green Stop 1 street placard outside open rear accordion doors" },
+    { "sign_text": "PULL CORD TO EXIT", "env_id": "ENV-02", "carrier": "Overhead interior bus placard beside yellow pull-cord (Beat 4 behind CHR-03)" },
+    { "sign_text": "HOME: 1 HR WALK • $25", "env_id": "ENV-03", "carrier": "Grey suburban Stop 2 shelter placard beside scratched plexiglass timetable" },
+    { "sign_text": "LAST RETURN BUS • HOME: 15 MILES", "env_id": "ENV-04", "carrier": "Glowing emerald Stop 3 outskirts highway-ramp beacon" },
+    { "sign_text": "2 YEARS", "env_id": "ENV-04", "carrier": "Worn engraved brass tag hanging from HIM's canvas shoulder bag (also ENV-05, ENV-06)" },
+    { "sign_text": "HER ROUTE / HIS HOME", "env_id": "ENV-05", "carrier": "Overhead highway gantry fork signs diverging miles apart in Beat 8 elevated shot" },
+    { "sign_text": "5 MI -> 15 MI -> 40 MI", "env_id": "ENV-05", "carrier": "Sliding roadside highway mileposts emphasizing every ignored cue" },
+    { "sign_text": "$2 -> $25 -> --", "env_id": "ENV-05", "carrier": "Dashboard digital return-fare meter flipping upward then sparking completely dark" },
+    { "sign_text": "NO RETURN BUSES / ← HOME: 40 MILES", "env_id": "ENV-05", "carrier": "Stark cold metal terminus signpost & directional highway arrow (also Beat 1 hook)" },
+    { "sign_text": "HOME ↑", "env_id": "ENV-06", "carrier": "Sunlit painted roadside marker along peach-apricot sunrise footpath" }
+  ],
+  "environments": [
+    {
+      "env_id": "ENV-01",
+      "name": "Stop 0 — Sunlit Morning City-Center Curb & Bus Exterior",
+      "appears_in_beats": ["B1_HOOK", "B2_SETUP"],
+      "appears_in_scenes": ["B1_HOOK_01", "B2_SETUP_01", "B2_SETUP_02"],
+      "env_anchor": "ENV-01: UE5-style PBR sunlit morning city-center bus stop (zero 3D ink outlines), bright city bus pulling to curb with glowing amber front LED 'ROUTE 9 • HER DIRECTION', black rubber accordion doors, yellow-nosed entry steps, farebox & clear acrylic driver partition visible inside, 'STOP 0 • HOME: 0 MIN' pole sign, cylindrical route-map tube, scratched plexiglass shelter with laminated paper timetable, cracked bench, crumpled receipt by yellow curb, storm drain grate, dented trash bin, street trees, blue-violet shadows under #FFF1DC sun, #3F5FD0->#C9D6EE skyline haze.",
+      "lighting_preset": "day_morning_stop0_to_stop1",
+      "pbr_material_notes": "Aggregate sidewalk slabs with hairline expansion joints, painted riveted city-bus aluminum skin, black matte rubber accordion door seals, brushed yellow powder-coated step edge, scratched acrylic shelter glass with subtle sky Fresnel, weathered wood bench slats, damp curb gutter specular.",
+      "readable_signage": ["STOP 0 • HOME: 0 MIN", "ROUTE 9 • HER DIRECTION", "STAND BEHIND YELLOW LINE"],
+      "prop_count": 18,
+      "props": [
+        "1. Boxy low-floor city bus exterior with glowing amber dot-matrix LED 'ROUTE 9 • HER DIRECTION'",
+        "2. Black rubber accordion folding bus doors with hinged pneumatic arms & yellow-nosed steps",
+        "3. Front tap-card farebox, coin drop slot & clear acrylic driver safety partition inside cab",
+        "4. Metal bus-stop signpost reading 'STOP 0 • HOME: 0 MIN' with round Route 9 disc",
+        "5. Cylindrical weatherproof bus-stop route-map tube bolted along shelter pole",
+        "6. Scratched plexiglass bus shelter with laminated paper timetable taped inside aluminum frame",
+        "7. Slightly cracked slatted wooden & steel shelter waiting bench",
+        "8. Dented dark-green municipal street trash bin with domed flip flap",
+        "9. Painted yellow curb edge lining iron storm-drain grate",
+        "10. Crumpled pale paper transit receipt wedged near curb expansion seam",
+        "11. Hanging vinyl passenger hand-straps glimpsed cleanly through wide sunlit side windows",
+        "12. Front dual windshield wipers, amber side marker lamps & convex blind-spot mirrors",
+        "13. Overhead daytime streetlamp mast & hanging crosswalk countdown box",
+        "14. Concrete curb planters with trimmed leafy city street trees",
+        "15. Small bolted steel sidewalk safety bollards flanking shelter corner",
+        "16. Warm sunlit concrete sidewalk slabs with subtle scuff marks & blue-violet shadows",
+        "17. Passing background parked cars & low-poly PBR downtown skyline in aerial haze",
+        "18. Subtle damp asphalt curb puddle catching bright blue morning sky reflection"
+      ],
+      "acoustic_profile": {
+        "room_size": "open_morning_city_street",
+        "reverb_feel": "short crisp airy tail (~0.30s)",
+        "ambient_bed_hint": "Morning street air, idling diesel bus thrum, pneumatic door hiss, cheerful two-note bus chime"
+      },
+      "figure_ground_note": "Bright daylight curb and #3F5FD0->#C9D6EE sky pop CHR-01's royal-blue jacket/scarf (#25589E/#3B82F6), CHR-02's rose dress/bow (#C84252/#E14957), and amber LED header instantly.",
+      "negative_prompt": "ink outlines on 3D bus or buildings, real brand transit logos, gibberish ad text, gritty horror trash piles, dark shadows"
+    },
+    {
+      "env_id": "ENV-02",
+      "name": "Low-Floor City Bus Interior — Stop 1 & Skeptic Beat",
+      "appears_in_beats": ["B2_SETUP", "B3_CUE1", "B4_SKEPTIC"],
+      "appears_in_scenes": ["B2_SETUP_02", "B3_CUE1_01", "B3_CUE1_02", "B4_SKEPTIC_01"],
+      "env_anchor": "ENV-02: UE5-style PBR low-floor city-bus interior (zero 3D ink outlines), packed with overlooked public-transit details: ribbed non-slip grey rubber aisle floor with boot grit, 'STAND BEHIND YELLOW LINE' floor decal, geometric patterned moquette seats with scuffed plastic shells & wheel-well humps, yellow vertical stanchion poles with red STOP push-buttons, overhead yellow pull-cord, swaying vinyl hanging hand-straps, front tap-card farebox + coin slot + acrylic driver partition, glowing amber LED 'ROUTE 9 • HER DIRECTION', red ceiling 'STOP REQUESTED' lamp, overhead strip ad cards, 'PULL CORD TO EXIT' placard behind CHR-03, ceiling A/C vents & roof hatch, red emergency window-break hammer, priority-seating wheelchair placard, open rubber accordion doors revealing sunny green placard 'HOME: 5 MIN WALK • $2'.",
+      "lighting_preset": "day_morning_stop0_to_stop1",
+      "pbr_material_notes": "Non-slip ribbed rubber floor shader with specked dirt roughness variation, woven multi-tone moquette upholstery normals, matte scuffed ABS plastic seatback shells, glossy powder-coated yellow stanchion steel, translucent acrylic partition with faint smudges, dusty side glass with slight edge condensation.",
+      "readable_signage": ["ROUTE 9 • HER DIRECTION", "STAND BEHIND YELLOW LINE", "PULL CORD TO EXIT", "HOME: 5 MIN WALK • $2", "STOP REQUESTED"],
+      "prop_count": 20,
+      "props": [
+        "1. Ribbed non-slip grey rubber aisle floor with subtle boot-grit roughness & aluminum trim",
+        "2. Curved worn yellow floor decal reading 'STAND BEHIND YELLOW LINE' near front entry",
+        "3. Geometric patterned moquette upholstered double seats with scuffed molded-plastic backs",
+        "4. Raised rear wheel-well hump seating platform with textured vinyl edge trim",
+        "5. Yellow powder-coated vertical stanchion poles with red 'STOP' push-buttons",
+        "6. Overhead yellow looped pull-cord strung along upper window bays with brass eyelets",
+        "7. Twelve swaying vinyl hanging hand-straps with scuffed triangular grips & track rings",
+        "8. Front tap-card farebox, coin drop slot, bill acceptor & receipt chute",
+        "9. Clear acrylic driver safety partition with faint fingerprint sheen & steel latch",
+        "10. Glowing amber front dot-matrix LED header ('ROUTE 9 • HER DIRECTION')",
+        "11. Red ceiling 'STOP REQUESTED' indicator box (emissive glow when pressed)",
+        "12. Overhead curved transit strip ad cards (clean fictional civic notices, zero gibberish)",
+        "13. Ceiling A/C louver vents, emergency roof-hatch latch & ribbed fluorescent light strips",
+        "14. Red emergency window-break hammer mounted in side pillar plastic bracket",
+        "15. Priority-seating wheelchair placard decal next to fold-up front bench",
+        "16. Black rubber accordion bus-door edge seals & hinged pneumatic closing arms",
+        "17. Overhead placard reading 'PULL CORD TO EXIT' framed squarely behind CHR-03 (Beat 4)",
+        "18. Sliding top window transom vent latches & faint lower-glass hand smudges",
+        "19. Sunny neighborhood curb sign visible outside open doors: 'HOME: 5 MIN WALK • $2'",
+        "20. Small folded cream plan card held by CHR-01 & glowing smartphone in CHR-02's dot hand"
+      ],
+      "acoustic_profile": {
+        "room_size": "enclosed_low_floor_city_bus",
+        "reverb_feel": "tight dampened cabin (~0.24s)",
+        "ambient_bed_hint": "Diesel idle hum, slight interior rattle, HVAC vent whisper, phone buzz, snappy Beat 4 woodblock pop"
+      },
+      "figure_ground_note": "Mid-value moquette seats and matte grey rubber floor create crisp readability for #1B1517 stickman outlines, mustard vest CHR-03 (#E8B820), royal-blue CHR-01, and rose-red CHR-02.",
+      "negative_prompt": "ink outlines on 3D bus seats or poles, plush luxury tour-bus leather, vandalized smashed glass, real commercial trademarks, gibberish ad text"
+    },
+    {
+      "env_id": "ENV-03",
+      "name": "Stop 2 — Overcast Grey Suburban Bus & Shelter ('HOME: 1 HR WALK • $25')",
+      "appears_in_beats": ["B3_CUE2"],
+      "appears_in_scenes": ["B3_CUE2_01", "B3_CUE2_02"],
+      "env_anchor": "ENV-03: UE5-style PBR overcast grey suburban bus stop & cabin (#C2C6CE/#9EA5B2, zero 3D ink outlines), rain-streaked panoramic bus glass, bulging kraft shopping bags straining cabin aisle, dimmed phone ping 'Dinner tonight?', overhead fluorescent bus strips, yellow stanchion & red STOP buttons, open accordion doors framing scratched plexiglass suburban shelter with laminated paper timetable, cracked bench, route-map tube, dented trash bin, crumpled curb receipt, wet asphalt puddles, stark placard 'HOME: 1 HR WALK • $25'.",
+      "lighting_preset": "overcast_suburban_stop2",
+      "pbr_material_notes": "Rain-streaked glass normal/roughness mask, damp dark asphalt puddles with subtle glossy sky reflections, oxidized aluminum shelter framing, worn wood bench slats, matte grey concrete sidewalk slabs, damp cardboard/kraft shopping bags.",
+      "readable_signage": ["STOP 2", "HOME: 1 HR WALK • $25", "PULL CORD TO EXIT", "STAND BEHIND YELLOW LINE"],
+      "prop_count": 17,
+      "props": [
+        "1. Overcast grey suburban bus-stop signpost placard reading 'HOME: 1 HR WALK • $25'",
+        "2. Scratched plexiglass bus shelter with laminated paper timetable inside metal case",
+        "3. Cracked damp wooden-and-steel shelter waiting bench",
+        "4. Cylindrical bus-stop route-map tube bolted to shelter post",
+        "5. Wet asphalt curb puddles reflecting grey sky & bus amber marker lights",
+        "6. Dented dark-green municipal street trash bin beside iron gutter grate",
+        "7. Crumpled pale paper receipt caught near yellow curb seam",
+        "8. Rain-streaked double-glazed bus side windows with sliding transom vents",
+        "9. Yellow stanchion poles with red 'STOP' push-buttons & yellow overhead pull-cord",
+        "10. Swaying vinyl hanging hand-straps hanging along ribbed fluorescent ceiling strip",
+        "11. Geometric moquette seats with scuffed plastic shells & ribbed grey floor grit",
+        "12. Overhead transit strip ad cards & ceiling A/C vent louvers",
+        "13. Red emergency window-break hammer clipped to damp window pillar",
+        "14. Black rubber accordion bus-door seals standing open to grey curb",
+        "15. Two bulging kraft/canvas shopping bags balanced heavily across CHR-01's knees",
+        "16. Muted glowing phone displaying friend dinner ping ('Dinner tonight?' -> Decline)",
+        "17. Passing muted grey suburban storefronts, sagging utility lines & overcast skyline haze"
+      ],
+      "acoustic_profile": {
+        "room_size": "open_overcast_suburban_bus_stop",
+        "reverb_feel": "dampened cabin-to-curb blend (~0.32s)",
+        "ambient_bed_hint": "Wet tire swoosh outside, shopping bag crinkle, phone buzz, distant overcast bus horn"
+      },
+      "figure_ground_note": "Desaturated cool slate-grey shelter palette pushes the stark '$25' cost hike and CHR-01's cooling blue scarf (#7B96B4 -> #607B9C) unmistakably forward.",
+      "negative_prompt": "ink outlines on 3D geometry, thunderstorm lightning, heavy mud/sludge clutter, real retail brand logos on shopping bags, gibberish signs"
+    },
+    {
+      "env_id": "ENV-04",
+      "name": "Stop 3 — Night Highway-Ramp Outskirts ('LAST RETURN BUS • 15 MILES')",
+      "appears_in_beats": ["B5_NIGHT_ACT", "B6_CONSEQ"],
+      "appears_in_scenes": ["B5_NIGHT_01", "B6_CONSEQ_01", "B6_CONSEQ_02"],
+      "env_anchor": "ENV-04: UE5-style PBR dark navy outskirts highway bus stop (#252B41/#181E2C, zero 3D ink outlines), glowing fluorescent bus strip lamps, open rubber accordion doors sliced by luminous emerald shelter beacon 'LAST RETURN BUS • HOME: 15 MILES', trembling dot hand gripping overhead yellow pull-cord beside worn brass '2 YEARS' bag tag, corrugated concrete/steel highway guardrail, roadside cat's-eye reflectors, wet asphalt puddles reflecting green beacon & red taillights, dented trash bin, milepost '15 MI', red emergency hammer, scuffed moquette seats.",
+      "lighting_preset": "night_outskirts_stop3",
+      "pbr_material_notes": "Wet matte dark highway asphalt with specular emerald & red reflections, galvanized steel guardrail normal map, glowing polycarbonate emerald lightbox (emissive >1.0 for selective bloom), dusty cool interior fluorescents, tarnished brass tag specular glint.",
+      "readable_signage": ["LAST RETURN BUS • HOME: 15 MILES", "STOP 3 • OUTSKIRTS", "2 YEARS", "5 MIN -> 1 HR -> 15 MILES"],
+      "prop_count": 17,
+      "props": [
+        "1. Luminous emerald glowing shelter beacon reading 'LAST RETURN BUS • HOME: 15 MILES'",
+        "2. Bus amber LED header flashing 'STOP 3 • OUTSKIRTS' (transitioning counter 5 MIN->1 HR->15 MILES)",
+        "3. Overhead yellow pull-cord tautly gripped by CHR-01's dot hand (Beat 5 climax)",
+        "4. Worn engraved brass luggage tag reading '2 YEARS' dangling off canvas shoulder bag",
+        "5. Yellow stanchion pole fitted with red 'STOP' push-button beside doorway",
+        "6. Overhead flickering fluorescent bus light strips & red ceiling 'STOP REQUESTED' box",
+        "7. Scratched plexiglass outskirts shelter with laminated paper night timetable",
+        "8. Dented trash bin & lonely wet wooden/steel shelter bench in shadow",
+        "9. Black rubber accordion doors with yellow-lit ribbed step nosing",
+        "10. Corrugated steel/concrete highway guardrail flanking empty dark ramp",
+        "11. Glowing roadside cat's-eye reflectors curving down highway shoulder",
+        "12. Wet asphalt curb puddles reflecting emerald beacon and red taillights",
+        "13. Reflective green roadside highway milepost marker reading '15 MI'",
+        "14. Ribbed grey rubber aisle floor with boot grit & scuffed moquette seats",
+        "15. Swaying vinyl hanging hand-straps & overhead transit strip ad cards",
+        "16. Red emergency window-break hammer & ceiling emergency roof hatch",
+        "17. Rain-misted dark side windows catching passing highway sodium specks"
+      ],
+      "acoustic_profile": {
+        "room_size": "open_night_highway_pullout",
+        "reverb_feel": "hollow sparse outdoor slap (~0.65s)",
+        "ambient_bed_hint": "Night highway wind whoosh, taut yellow cord creak, brass tag clink, hydraulic door THUD, counter clack ticks"
+      },
+      "figure_ground_note": "Deep navy night void makes the emerald 'LAST RETURN BUS' beacon, yellow pull-cord, brass '2 YEARS' glint, and cream #F7EDD4 face impossible to miss.",
+      "negative_prompt": "ink outlines on 3D highway, padlocks or chains on exit, horror creatures, siren strobes, overexposed bloom haze"
+    },
+    {
+      "env_id": "ENV-05",
+      "name": "Terminus Split & Beat 8 Literal 3D Mechanism ('HER ROUTE' / Meter / Mileposts)",
+      "appears_in_beats": ["B6_CONSEQ", "B7_PIVOT", "B8_MECHANISM"],
+      "appears_in_scenes": ["B6_CONSEQ_03", "B7_PIVOT_01", "B8_MECH_01", "B8_MECH_02", "B8_MECH_03", "B8_MECH_04"],
+      "env_anchor": "ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf.",
+      "lighting_preset": "terminus_split_her_street_vs_cold_curb",
+      "pbr_material_notes": "Wet cracked night asphalt catching amber streetlamps & red taillights, warm lit brick/plaster building facades on HER street, dark matte concrete highway overpass deck, brushed aluminum gantry signposts, glossy backlit dashboard meter glass with spark emitter.",
+      "readable_signage": ["NO RETURN BUSES", "← HOME: 40 MILES", "HER DIRECTION", "HER ROUTE", "HIS HOME", "5 MI -> 15 MI -> 40 MI", "$2 -> $25 -> --", "2 YEARS"],
+      "prop_count": 19,
+      "props": [
+        "1. Stark cold metal terminus signpost reading 'NO RETURN BUSES' + arrow '← HOME: 40 MILES'",
+        "2. Departing city bus rear end showing glowing red taillights (#EF4444) & LED 'HER DIRECTION'",
+        "3. Warm golden-amber destination streetlamps (#F5B041) illuminating HER bright sidewalk",
+        "4. Bright boutique-lit storefronts & awnings exclusively lining HER destination street",
+        "5. Single cold overhead sodium-white terminus streetlamp (#D8E2F0) pooling on cracked curb",
+        "6. Elevated 3D highway road fork gantry signs splitting 'HER ROUTE' vs 'HIS HOME'",
+        "7. Sliding reflective highway milepost markers ticking '5 MI' -> '15 MI' -> '40 MI'",
+        "8. Dashboard digital return-fare meter flipping '$2' -> '$25' -> sparking dark ('--')",
+        "9. Physical 3D balance-scale weight prop pairing brass '2 YEARS' tag against frayed scarf",
+        "10. Cracked damp asphalt curb puddles reflecting shrinking red taillights & sodium lamp",
+        "11. Scratched plexiglass terminus shelter with dark unlit timetable frame",
+        "12. Cold slatted metal-and-wood terminus bench beside dented street trash bin",
+        "13. Front bus cab tap-card farebox & acrylic partition glimpse during dashboard meter macro",
+        "14. Corrugated steel highway guardrail & glowing cat's-eye road reflectors",
+        "15. Cylindrical weatherproof bus-stop route-map tube reading 'END OF LINE'",
+        "16. Storm drain iron grate & chipped faded yellow curb paint",
+        "17. Overhead highway sodium arch lights receding into deep navy horizon haze",
+        "18. Crumpled paper receipt resting near empty bus tire mark",
+        "19. Distant dark city skyline silhouettes beneath full moon & faint aerial haze"
+      ],
+      "acoustic_profile": {
+        "room_size": "vast_empty_night_highway_terminus",
+        "reverb_feel": "sparse cavernous night decay (~1.1s)",
+        "ambient_bed_hint": "Dying diesel rumble, fading footsteps, relay clacks, rising meter ticks, electric zap-off on dark meter, heartbeat thud"
+      },
+      "figure_ground_note": "Stark warm-amber (HER) vs cold-sodium (HIM) split visually encodes the thesis without a single wasted frame; cream #F7EDD4 face stays >=70% legible.",
+      "negative_prompt": "ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze"
+    },
+    {
+      "env_id": "ENV-06",
+      "name": "Peach-Apricot Sunrise Highway Footpath ('HOME ↑')",
+      "appears_in_beats": ["B9_PAYOFF"],
+      "appears_in_scenes": ["B9_PAYOFF_01", "B9_PAYOFF_02"],
+      "env_anchor": "ENV-06: UE5-style PBR peach-apricot sunrise roadside footpath (#FFD9B8/#F7B28E -> #CFE8F8/#5F93D8, zero 3D ink outlines). Long straight gravel/asphalt walking shoulder parallel to highway guardrail & cat's-eye reflectors, weathered roadside mile markers ('39 MI', '38 MI'), sunlit signpost 'HOME ↑', receding empty city bus with closing accordion doorway & two glowing red taillights shrinking into morning haze as HIM walks forward scarf vivid #2563EB.",
+      "lighting_preset": "sunrise_finale_home",
+      "pbr_material_notes": "Coarse sunlit road gravel shoulder, weathered warm asphalt cracking with golden rim light, matte timber/metal roadside marker paint, oxidized galvanized steel guardrail, warm morning dust-mote sprites, clean PBR cumulus sky dome.",
+      "readable_signage": ["HOME ↑", "39 MI", "38 MI", "2 YEARS"],
+      "prop_count": 16,
+      "props": [
+        "1. Sunlit painted roadside marker signpost pointing straight ahead reading 'HOME ↑'",
+        "2. Long straight sunlit gravel-and-asphalt roadside walking footpath",
+        "3. Weathered highway mile marker posts passing cleanly ('39 MI' -> '38 MI')",
+        "4. Empty departing city bus silhouette with closing accordion doors & glowing red taillights",
+        "5. Galvanized steel highway guardrail catching warm peach-apricot rim light",
+        "6. Roadside cat's-eye reflectors spaced evenly down dawn shoulder",
+        "7. Small weathered wooden trailhead rest bench beside grassy rise",
+        "8. Dented rural dark-green transit stop trash bin near shoulder pull-out",
+        "9. Compact weathered metal roadside bus-stop sign pole with faded route disc",
+        "10. Minimalist concrete drainage culvert & faint morning curb grass tufts",
+        "11. Tall silhouetted morning highway lamp masts fading back into dawn haze",
+        "12. Subtle golden-hazed distant downtown skyline far ahead toward home",
+        "13. Canvas shoulder bag carrying gleaming worn brass tag ('2 YEARS') at CHR-01's hip",
+        "14. Short painted yellow pedestrian crossing pad stripe at footpath bend",
+        "15. Gentle dew-damped asphalt patch catching warm peach sunrise sheen",
+        "16. Warm golden-peach floating morning dust motes backlit by rising sun"
+      ],
+      "acoustic_profile": {
+        "room_size": "wide_open_morning_highway",
+        "reverb_feel": "gentle natural open air",
+        "ambient_bed_hint": "Crisp sunlit gravel footsteps, warm breeze, faint birdsong, warm chord peak resolving right on 'home.' for seamless f0 loop"
+      },
+      "figure_ground_note": "Complementary warm peach-apricot sunrise glow pushes CHR-01's restored vivid sky-blue scarf (#2563EB/#38BDF8) brightly forward for effortless emotional payoff.",
+      "negative_prompt": "ink outlines on 3D landscape, storm clouds, lens flare whiteout, traffic jam clutter, neon orange wash"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "file": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\wrong_train\\assets_final\\wrong_train_final.mp4",
+  "size_mb": 5.91,
+  "duration_sec": 52.0,
+  "video": {
+    "codec": "h264",
+    "tag": "avc1",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "fps": "30/1",
+    "nb_frames": "1560",
+    "color_space": "bt709",
+    "color_range": "tv"
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "peak_dbfs": -1.44,
+    "clipped_samples": 0,
+    "lr_corr": 0.975,
+    "ebur128": [
+      "I:         -14.1 LUFS",
+      "LRA:        10.8 LU",
+      "Peak:       -1.4 dBFS"
+    ]
+  },
+  "decode_clean": true,
+  "black_segments": [],
+  "silence_windows_rms_dbfs": {
+    "hook_0_2.8s": -17.91,
+    "unsent_hold_39.15_40.55s": -180.0,
+    "pre_tear_breath_42.85_43.33s": -180.0,
+    "paper_rip_43.38_43.90s": -14.22,
+    "sunrise_45.2_51.0s": -15.2
+  },
+  "sample_frame_mean_luma": {
+    "S01 Hook": 70.2,
+    "S02 Rewind": 219.5,
+    "S03 Shared": 202.1,
+    "S05 Cyan": 186.3,
+    "S06 Rail": 181.5,
+    "S07 Coffee": 173.8,
+    "S08 Wipe": 167.9,
+    "S09 Express": 142.8,
+    "S14 Stub/Coil": 69.5,
+    "S15 Unsent": 64.0,
+    "S16 Tear": 78.6,
+    "S18 Outro": 202.2
+  },
+  "audit_sheet": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\wrong_train\\09_video_generation\\out\\wt_final_mp4_audit.png"
+}

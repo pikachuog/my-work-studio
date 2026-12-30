@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<title>WRONG TRAIN — Style 1 (01-ink-stickman)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #161a24; font-family: 'Segoe UI', Arial, sans-serif; }
+  #wrap { position: relative; width: 100vw; height: 100vh; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/stickman_scripts/festival_3d/node_modules/three/build/three.module.js",
+    "three/addons/": "/stickman_scripts/festival_3d/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '360', 10);
+const H = parseInt(params.get('h') || '640', 10);
+const DURATION = 52.0;
+
+const glCanvas = document.getElementById('gl');
+const hudCanvas = document.getElementById('hud');
+glCanvas.width = W; glCanvas.height = H;
+hudCanvas.width = W; hudCanvas.height = H;
+const hctx = hudCanvas.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#232836');
+scene.fog = new THREE.Fog('#232836', 9, 28);
+
+const camera = new THREE.PerspectiveCamera(54, W / H, 0.1, 60);
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+const easeOut = (t) => { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+const easeBack = (t) => { t = clamp(t); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+const lerpCol = (c1, c2, t) => new THREE.Color(c1).lerp(new THREE.Color(c2), clamp(t));
+
+// Procedural textured slab / wood / sign canvases (01-ink-stickman dimensional set!)
+function makeSlabTex(baseHex, seamHex, tileN = 4, grain = 10) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = baseHex; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 650; i++) {
+    const x = (i * 197) % 512, y = (i * 311) % 512, a = 0.04 + ((i * 29) % 10) * 0.006;
+    g.fillStyle = i % 2 ? `rgba(255,255,255,${a})` : `rgba(20,16,18,${a})`;
+    g.fillRect(x, y, 6, 4);
+  }
+  g.strokeStyle = seamHex; g.lineWidth = 4;
+  const step = 512 / tileN;
+  for (let i = 0; i <= tileN; i++) {
+    g.beginPath(); g.moveTo(i * step, 0); g.lineTo(i * step, 512); g.stroke();
+    g.beginPath(); g.moveTo(0, i * step); g.lineTo(512, i * step); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeSignTex(text, bg = '#1e222c', fg = '#f2e8ce', accent = null, w = 512, h = 112) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#1b1517'; g.lineWidth = 10; g.strokeRect(5, 5, w - 10, h - 10);
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(10, h / 2 - 2, w - 20, 4);
+  g.fillStyle = accent || fg;
+  let fs = Math.floor(h * 0.42);
+  g.font = `700 ${fs}px "Segoe UI", Arial, sans-serif`;
+  const maxW = w - 48;
+  while (fs > 18 && g.measureText(text).width > maxW) {
+    fs -= 2;
+    g.font = `700 ${fs}px "Segoe UI", Arial, sans-serif`;
+  }
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, w / 2, h / 2 + 2);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// ---------------------------------------------------------------------------
+// Lighting Rig
+// ---------------------------------------------------------------------------
+const hemiLight = new THREE.HemisphereLight('#ffe9ee', '#4a3d4e', 0.95);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight('#fff2df', 1.45);
+keyLight.position.set(4.5, 8.5, 6.2);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.camera.near = 1; keyLight.shadow.camera.far = 25;
+keyLight.shadow.camera.left = -7; keyLight.shadow.camera.right = 7;
+keyLight.shadow.camera.top = 7; keyLight.shadow.camera.bottom = -4;
+keyLight.shadow.bias = -0.0005;
+scene.add(keyLight);
+
+const poolLight = new THREE.PointLight('#d8e2f0', 14, 12, 1.4);
+poolLight.position.set(0, 4.4, 0.8);
+scene.add(poolLight);
+
+const exitLight = new THREE.PointLight('#34d399', 0, 11, 1.2);
+exitLight.position.set(3.2, 2.0, -0.4);
+scene.add(exitLight);
+
+// ---------------------------------------------------------------------------
+// Dimensional 3D Sets (Platform Terminus / Carriage Interior / Sunrise Trail)
+// ---------------------------------------------------------------------------
+const platformGroup = new THREE.Group();
+const platFloorMat = new THREE.MeshStandardMaterial({ map: makeSlabTex('#d8c4cc', '#8b7680', 4), roughness: 0.86 });
+platFloorMat.map.repeat.set(4, 2);
+const platFloor = new THREE.Mesh(new THREE.BoxGeometry(18, 0.4, 9), platFloorMat);
+platFloor.position.set(0, -0.2, 0.4); platFloor.receiveShadow = true;
+platformGroup.add(platFloor);
+
+const yellowStrip = new THREE.Mesh(new THREE.BoxGeometry(18, 0.03, 0.28), new THREE.MeshStandardMaterial({ color: '#e8c456', roughness: 0.6 }));
+yellowStrip.position.set(0, 0.015, 2.2); yellowStrip.receiveShadow = true;
+platformGroup.add(yellowStrip);
+
+// Dimensional station train car behind platform
+const trainBodyMat = new THREE.MeshStandardMaterial({ color: '#d89ab0', roughness: 0.48, metalness: 0.15 });
+const trainBody = new THREE.Mesh(new THREE.BoxGeometry(11.5, 3.6, 2.6), trainBodyMat);
+trainBody.position.set(-1.6, 1.8, -1.6); trainBody.castShadow = true; trainBody.receiveShadow = true;
+platformGroup.add(trainBody);
+// Side carriage trims split cleanly left/right of doorway (never cross glowing door opening!)
+const trimMat = new THREE.MeshStandardMaterial({ color: '#f7eee2', roughness: 0.5 });
+const trimL = new THREE.Mesh(new THREE.BoxGeometry(5.95, 0.36, 2.66), trimMat);
+trimL.position.set(-4.35, 0.85, -1.6);
+const trimR = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.36, 2.66), trimMat);
+trimR.position.set(2.42, 0.85, -1.6);
+platformGroup.add(trimL, trimR);
+// Glowing doorway recess on platform train
+const doorGlowMat = new THREE.MeshBasicMaterial({ color: '#fff3df' });
+const doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 2.85), doorGlowMat);
+doorGlow.position.set(-0.3, 1.44, -0.28);
+platformGroup.add(doorGlow);
+// Ticket printer wall slot next to doorway
+const slotMesh = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.52, 0.16), new THREE.MeshStandardMaterial({ color: '#2b303c', metalness: 0.6, roughness: 0.3 }));
+slotMesh.position.set(-1.35, 1.25, -0.24);
+platformGroup.add(slotMesh);
+// Sliding doors
+const doorL = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.9, 0.1), trainBodyMat);
+const doorR = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.9, 0.1), trainBodyMat);
+doorL.position.set(-1.1, 1.46, -0.22); doorR.position.set(0.5, 1.46, -0.22);
+platformGroup.add(doorL, doorR);
+// Overhead hanging split-flap board (platform)
+const platSignMat = new THREE.MeshBasicMaterial({ map: makeSignTex('RETURN: NO TRAINS', '#1c202a', '#f87171') });
+const platSign = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.72, 0.14), [
+  new THREE.MeshStandardMaterial({ color: '#1b1517' }), new THREE.MeshStandardMaterial({ color: '#1b1517' }),
+  new THREE.MeshStandardMaterial({ color: '#1b1517' }), new THREE.MeshStandardMaterial({ color: '#1b1517' }),
+  platSignMat, new THREE.MeshStandardMaterial({ color: '#1b1517' }),
+]);
+platSign.position.set(0.0, 3.65, 0.25);
+platformGroup.add(platSign);
+// Lamp housing & pool cone
+const lampHousing = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.16, 0.38), new THREE.MeshStandardMaterial({ color: '#1b1517' }));
+lampHousing.position.set(0.0, 4.35, 0.25);
+platformGroup.add(lampHousing);
+const lampBulbMat = new THREE.MeshBasicMaterial({ color: '#e6eefb' });
+const lampBulb = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.08, 0.24), lampBulbMat);
+lampBulb.position.set(0.0, 4.26, 0.25);
+platformGroup.add(lampBulb);
+const coneMat = new THREE.MeshBasicMaterial({ color: '#d8e2f0', transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide });
+const lampCone = new THREE.Mesh(new THREE.ConeGeometry(2.6, 4.3, 24, 1, true), coneMat);
+lampCone.position.set(0.0, 2.15, 0.25);
+platformGroup.add(lampCone);
+// Flat crisp paper strip ribbon on platform (not round tube!)
+const ribbonPts = [
+  new THREE.Vector3(-1.35, 1.25, -0.14),
+  new THREE.Vector3(-0.7, 0.45, 0.22),
+  new THREE.Vector3(0.05, 0.08, 0.72),
+  new THREE.Vector3(0.75, 0.12, 0.78),
+  new THREE.Vector3(0.98, 0.72, 0.42),
+  new THREE.Vector3(0.82, 1.15, 0.22),
+];
+const ribbonGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ribbonPts), 36, 0.075, 4, false);
+const ribbonMat = new THREE.MeshStandardMaterial({ color: '#f6f3ec', roughness: 0.92 });
+const ribbonMesh = new THREE.Mesh(ribbonGeo, ribbonMat);
+ribbonMesh.scale.set(1, 1, 0.22); // flatten into crisp paper ribbon!
+ribbonMesh.castShadow = true;
+platformGroup.add(ribbonMesh);
+// Messy folded loops paper pile on platform (S14/S16)
+const platPile = new THREE.Group();
+for (let i = 0; i < 6; i++) {
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.48 - i * 0.045, 0.068, 4, 22), ribbonMat);
+  loop.rotation.set(Math.PI / 2 + (i % 2 ? 0.18 : -0.14), i * 0.45, (i % 3 - 1) * 0.2);
+  loop.scale.set(1.18, 0.85, 0.28);
+  loop.position.set((i % 2 - 0.5) * 0.14, 0.06 + i * 0.075, (i % 3 - 1) * 0.06);
+  loop.castShadow = true;
+  platPile.add(loop);
+}
+platPile.position.set(-0.75, 0, 0.45);
+platformGroup.add(platPile);
+// Platform side storefront trim / mint pillar for dimensional depth
+const pillarMat = new THREE.MeshStandardMaterial({ color: '#135155', roughness: 0.72 });
+[-4.2, 4.2].forEach((px) => {
+  const p = new THREE.Mesh(new THREE.BoxGeometry(0.45, 5.2, 0.45), pillarMat);
+  p.position.set(px, 2.6, 0.4); p.castShadow = true; p.receiveShadow = true;
+  platformGroup.add(p);
+});
+scene.add(platformGroup);
+
+// --- CARRIAGE INTERIOR GROUP ---
+const carGroup = new THREE.Group();
+const carWallMat = new THREE.MeshStandardMaterial({ map: makeSlabTex('#ecd4dc', '#bfa8b2', 2), roughness: 0.82 });
+const carBack = new THREE.Mesh(new THREE.BoxGeometry(10.5, 4.8, 0.3), carWallMat);
+carBack.position.set(0, 2.4, -1.65); carBack.receiveShadow = true;
+carGroup.add(carBack);
+
+const carFloorMat = new THREE.MeshStandardMaterial({ map: makeSlabTex('#cbb8c0', '#8d7a84', 6), roughness: 0.78 });
+carFloorMat.map.repeat.set(3, 2);
+const carFloor = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.3, 5.8), carFloorMat);
+carFloor.position.set(0, -0.15, 0.9); carFloor.receiveShadow = true;
+carGroup.add(carFloor);
+
+// Brass floor rail track beneath benches!
+const brassMat = new THREE.MeshStandardMaterial({ color: '#c8a048', metalness: 0.75, roughness: 0.28 });
+const floorRail = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.06, 0.22), brassMat);
+floorRail.position.set(0, 0.03, 0.0); floorRail.receiveShadow = true;
+carGroup.add(floorRail);
+
+// Panoramic recessed window + exterior sky plane + cyan reflection seam
+const winSkyMat = new THREE.MeshBasicMaterial({ color: '#fff3e2' });
+const winSky = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 2.15), winSkyMat);
+winSky.position.set(0, 2.15, -1.48);
+carGroup.add(winSky);
+// Exterior trees offset away from behind actor heads!
+const treesGroup = new THREE.Group();
+[-2.25, 0.0, 2.25].forEach((tx) => {
+  const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.7, 6), new THREE.MeshStandardMaterial({ color: '#806458' }));
+  tr.position.set(tx, 1.45, -1.46);
+  const fl = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8), new THREE.MeshStandardMaterial({ color: '#9ed2aa', roughness: 0.9 }));
+  fl.position.set(tx, 2.0, -1.45);
+  treesGroup.add(tr, fl);
+});
+carGroup.add(treesGroup);
+// Cyan reflection seam bisecting window (Shot 05!)
+const cyanSeamMat = new THREE.MeshBasicMaterial({ color: '#a8d6e8', transparent: true, opacity: 0.95 });
+const cyanSeam = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 2.15), cyanSeamMat);
+cyanSeam.position.set(0, 2.15, -1.44);
+carGroup.add(cyanSeam);
+// Window frame bars
+const frameMat = new THREE.MeshStandardMaterial({ color: '#1b1517', roughness: 0.6 });
+[[0, 3.24, 5.8, 0.14], [0, 1.06, 5.8, 0.14], [-2.85, 2.15, 0.14, 2.3], [2.85, 2.15, 0.14, 2.3]].forEach(([x, y, w, h]) => {
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.16), frameMat);
+  bar.position.set(x, y, -1.46);
+  carGroup.add(bar);
+});
+// Sliding wooden benches (driven by benchGap!)
+const benchMat = new THREE.MeshStandardMaterial({ color: '#8b5a68', roughness: 0.62 });
+function makeBench(bw = 1.45) {
+  const g = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.14, 0.72), benchMat);
+  top.position.y = 0.56; top.castShadow = true; top.receiveShadow = true;
+  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.54, 0.58), frameMat); legL.position.set(-bw * 0.4, 0.27, 0);
+  const legR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.54, 0.58), frameMat); legR.position.set(bw * 0.4, 0.27, 0);
+  g.add(top, legL, legR);
+  return g;
+}
+const benchHim = makeBench(1.25); benchHim.position.set(-0.62, 0, -0.35);
+const benchHer = makeBench(1.25); benchHer.position.set(0.62, 0, -0.35);
+carGroup.add(benchHim, benchHer);
+
+// Recessed left wall printer slot + unspooling ribbon + pile
+const carSlot = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.5, 0.18), new THREE.MeshStandardMaterial({ color: '#2b303c', metalness: 0.6, roughness: 0.3 }));
+carSlot.position.set(-3.15, 1.32, -1.42);
+carGroup.add(carSlot);
+const carPile = new THREE.Group();
+for (let i = 0; i < 6; i++) {
+  const loop = new THREE.Mesh(new THREE.TorusGeometry(0.44 - i * 0.04, 0.062, 4, 22), ribbonMat);
+  loop.rotation.set(Math.PI / 2 + (i % 2 ? 0.18 : -0.14), i * 0.5, (i % 3 - 1) * 0.22);
+  loop.scale.set(1.16, 0.85, 0.28);
+  loop.position.set((i % 2 - 0.5) * 0.12, 0.06 + i * 0.072, (i % 3 - 1) * 0.06);
+  carPile.add(loop);
+}
+carPile.position.set(-1.35, 0, 0.2);
+carGroup.add(carPile);
+
+// Vintage brown suitcase with brass '2 YEARS' tag!
+const suitcaseGroup = new THREE.Group();
+const scBody = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.44, 0.24), new THREE.MeshStandardMaterial({ color: '#9e7a5c', roughness: 0.72 }));
+scBody.position.y = 0.22; scBody.castShadow = true;
+const scTag = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.12, 0.02), new THREE.MeshStandardMaterial({ color: '#eece7c', metalness: 0.5, roughness: 0.35 }));
+scTag.position.set(0.32, 0.38, 0.13);
+suitcaseGroup.add(scBody, scTag);
+suitcaseGroup.position.set(-0.95, 0, 0.52);
+carGroup.add(suitcaseGroup);
+
+// Side open exit doorways (left Stop 1, right Stop 12 emerald!)
+const exitLeftMat = new THREE.MeshBasicMaterial({ color: '#fff8ea' });
+const exitLeft = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 2.95), exitLeftMat);
+exitLeft.position.set(-3.15, 1.48, -0.5); exitLeft.rotation.y = Math.PI / 2;
+carGroup.add(exitLeft);
+const exitRightMat = new THREE.MeshBasicMaterial({ color: '#34d399' });
+const exitRight = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 3.0), exitRightMat);
+exitRight.position.set(3.25, 1.5, -0.2); exitRight.rotation.y = -Math.PI / 2;
+carGroup.add(exitRight);
+const exitFloorSpill = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.6), new THREE.MeshBasicMaterial({ color: '#34d399', transparent: true, opacity: 0.24, depthWrite: false }));
+exitFloorSpill.rotation.x = -Math.PI / 2; exitFloorSpill.position.set(1.9, 0.02, 0.2);
+carGroup.add(exitFloorSpill);
+// Silver handrail for Stop 12 hover
+const handrail = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.6, 12), new THREE.MeshStandardMaterial({ color: '#e2f4ee', metalness: 0.85, roughness: 0.2 }));
+handrail.position.set(2.45, 1.3, 0.1);
+carGroup.add(handrail);
+
+// Carriage overhead split-flap sign lowered inside safe top band
+const carSignMat = new THREE.MeshBasicMaterial({ map: makeSignTex('STOP 1', '#f6f4ef', '#1b1517') });
+const carSign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.62), carSignMat);
+carSign.position.set(0, 3.68, -1.38);
+carGroup.add(carSign);
+scene.add(carGroup);
+
+// --- SUNRISE TRAIL GROUP (S17 / S18) ---
+const sunGroup = new THREE.Group();
+const sunGround = new THREE.Mesh(new THREE.BoxGeometry(24, 0.3, 14), new THREE.MeshStandardMaterial({ map: makeSlabTex('#d6a88c', '#b4866c', 6), roughness: 0.92 }));
+sunGround.position.set(0, -0.15, 0); sunGround.receiveShadow = true;
+sunGroup.add(sunGround);
+const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(1.85, 32), new THREE.MeshBasicMaterial({ color: '#fff2cc' }));
+sunDisc.position.set(1.6, 2.1, -6.5);
+sunGroup.add(sunDisc);
+// Retreating dark train on left with twin red taillights!
+const retreatTrain = new THREE.Group();
+const rtBox = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.8, 3.2), new THREE.MeshStandardMaterial({ color: '#343a4c', roughness: 0.7 }));
+rtBox.position.y = 0.9;
+const tlL = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), new THREE.MeshBasicMaterial({ color: '#ef4444' }));
+tlL.position.set(-0.62, 0.65, 1.62);
+const tlR = tlL.clone(); tlR.position.x = 0.62;
+retreatTrain.add(rtBox, tlL, tlR);
+retreatTrain.position.set(-2.3, 0, -2.5);
+sunGroup.add(retreatTrain);
+// Wooden HOME signpost positioned inside left safe zone
+const signPost = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.45, 0.12), new THREE.MeshStandardMaterial({ color: '#7a563e' }));
+signPost.position.set(-0.62, 0.72, 0.5);
+const homeBoard = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 0.44), new THREE.MeshBasicMaterial({ map: makeSignTex('HOME →', '#f4d6ac', '#1b1517', '#1b1517', 384, 112) }));
+homeBoard.position.set(-0.62, 1.38, 0.57);
+sunGroup.add(signPost, homeBoard);
+scene.add(sunGroup);
+
+// ---------------------------------------------------------------------------
+// 01-INK-STICKMAN Upright Billboard Actors (Bezier limbs, eyes-first, ZERO mouth!)
+// ---------------------------------------------------------------------------
+function makeActor(isHer) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 640;
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.04, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.62), mat);
+  mesh.castShadow = true;
+  mesh.position.y = 1.31;
+  scene.add(mesh);
+  return { c, g: c.getContext('2d'), tex, mesh, isHer };
+}
+
+const actorHim = makeActor(false);
+const actorHer = makeActor(true);
+
+function drawBezierLimb(g, x0, y0, cx, cy, x1, y1, w, col = '#1b1517') {
+  g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(cx, cy, x1, y1); g.stroke();
+}
+
+function drawInkActor(act, opts) {
+  const { g, c, tex, isHer } = act;
+  g.clearRect(0, 0, c.width, c.height);
+  const {
+    t = 0, pose = 'stand', expr = 'neutral', eyeLead = 0, headLead = 0, facing = 1,
+    scarfCol = '#3b82f6', scarfHi = '#60a5fa', frayed = 0, wind = 0.25,
+    bowCol = '#e14957', bagOnLap = false, phoneGlow = false, suitcase = false,
+    blink = false, phase = 0,
+  } = opts;
+
+  const ink = '#1b1517';
+  const f = facing >= 0 ? 1 : -1;
+  const H = 96; // head diameter (exact 01_SKILL.md ratios!)
+  const lw = H * 0.043 * 1.9; // scaled cleanly for crisp read at 360w preview & 1080w final
+  const cx = 256, gy = 595;
+
+  // Compute skeleton points
+  let hipX = cx, hipY = pose.startsWith('sit') ? gy - H * 1.15 : gy - H * 1.95;
+  if (pose === 'walk') hipY -= Math.abs(Math.sin(phase)) * 12;
+  const torsoH = H * (isHer ? 1.0 : 1.08);
+  const torsoW = H * (isHer ? 0.68 : 0.77);
+  const lean = pose === 'sit_slumped' ? 14 : (pose === 'sit_eager' || pose === 'draw_glass' || pose === 'reach_rail' ? 12 : 0);
+  const shX = hipX + f * lean + headLead * f * 5, shY = hipY - torsoH;
+  const hdX = shX + f * (headLead * 10), hdY = shY - H * 0.56;
+
+  // Subtle floor shadow disc on plane bottom
+  g.fillStyle = 'rgba(20,16,18,0.16)';
+  g.beginPath(); g.ellipse(cx, gy + 2, 54, 11, 0, 0, Math.PI * 2); g.fill();
+
+  // Legs (1.10 H long, Bezier curved!)
+  if (pose.startsWith('sit')) {
+    drawBezierLimb(g, hipX - 12 * f, hipY, hipX + f * 58, hipY - 4, hipX + f * 66, gy - 8, lw, ink);
+    drawBezierLimb(g, hipX + 12 * f, hipY, hipX + f * 46, hipY + 2, hipX + f * 52, gy - 8, lw, ink);
+  } else if (pose === 'walk') {
+    const st = Math.sin(phase) * 44;
+    drawBezierLimb(g, hipX, hipY, hipX + f * st * 0.5, (hipY + gy) * 0.5, hipX + f * st, gy - 6 - Math.max(0, Math.cos(phase)) * 16, lw, ink);
+    drawBezierLimb(g, hipX, hipY, hipX - f * st * 0.5, (hipY + gy) * 0.5, hipX - f * st, gy - 6 - Math.max(0, -Math.cos(phase)) * 16, lw, ink);
+  } else {
+    drawBezierLimb(g, hipX - 16, hipY, hipX - 24, (hipY + gy) * 0.5, hipX - 22, gy - 6, lw, ink);
+    drawBezierLimb(g, hipX + 16, hipY, hipX + 24, (hipY + gy) * 0.5, hipX + 22, gy - 6, lw, ink);
+  }
+
+  // Textured Clothing (wool coat for HIM, rose A-line cardigan dress for HER!)
+  g.strokeStyle = ink; g.lineWidth = lw * 0.9; g.lineJoin = 'round';
+  if (isHer) {
+    g.fillStyle = '#d96b78';
+    g.beginPath();
+    g.moveTo(shX - torsoW * 0.36, shY + 6);
+    g.lineTo(shX + torsoW * 0.36, shY + 6);
+    g.lineTo(hipX + torsoW * 0.72, hipY + 24);
+    g.lineTo(hipX - torsoW * 0.72, hipY + 24);
+    g.closePath();
+    g.fill(); g.stroke();
+    // Subtle cardigan weave lines
+    g.strokeStyle = 'rgba(255,230,234,0.35)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(shX, shY + 14); g.lineTo(hipX, hipY + 18); g.stroke();
+  } else {
+    g.fillStyle = '#3d4b5e';
+    g.beginPath();
+    g.roundRect(shX - torsoW * 0.5, shY + 4, torsoW, torsoH + 10, 22);
+    g.fill(); g.stroke();
+    // Lapel accent & wool button
+    g.strokeStyle = '#1b1517'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(shX - 10, shY + 10); g.lineTo(shX + f * 6, shY + 46); g.stroke();
+    g.fillStyle = '#1b1517'; g.beginPath(); g.arc(shX + f * 4, shY + 66, 4.5, 0, Math.PI * 2); g.fill();
+  }
+
+  // Flexible Bezier Arms + world-tracking props
+  let handX = shX + f * 58, handY = shY + 72;
+  if (pose === 'reach_rail' || pose === 'draw_glass' || pose === 'sit_draw') { handX = shX + f * 108; handY = shY + (pose === 'reach_rail' ? 8 : -16); }
+  else if (pose === 'hold_ticket' || pose === 'tear_ticket') { handX = shX + f * 82; handY = shY + 34; }
+  else if (pose === 'wave') { handX = shX + f * 78; handY = shY - 26 + Math.sin(t * 7) * 18; }
+  else if (pose === 'sit_phone') { handX = shX + f * 66; handY = shY + 40; }
+  else if (pose === 'sit_wipe') { handX = shX + f * 88 + Math.sin(t * 8) * 14; handY = shY - 18 + Math.cos(t * 8) * 10; }
+  drawBezierLimb(g, shX - f * 24, shY + 16, shX - f * 44, shY + 56, shX - f * 26, shY + 90, lw * 0.9, ink);
+  drawBezierLimb(g, shX + f * 18, shY + 16, (shX + handX) * 0.5, (shY + handY) * 0.5 + 18, handX, handY, lw * 0.9, ink);
+  // Suitcase in hand (S16/S17/S18!)
+  if (suitcase && !isHer) {
+    g.fillStyle = '#9e7a5c'; g.strokeStyle = ink; g.lineWidth = 5;
+    g.beginPath(); g.roundRect(handX - 42, handY + 14, 84, 54, 10); g.fill(); g.stroke();
+    g.fillStyle = '#eece7c'; g.beginPath(); g.roundRect(handX + 24, handY + 26, 26, 16, 3); g.fill(); g.stroke();
+  }
+  // Crossbody bag (HER hip -> lap!)
+  if (isHer) {
+    const bx = bagOnLap ? hipX + f * 44 : hipX - f * 38;
+    const by = bagOnLap ? hipY - 10 : hipY + 8;
+    g.strokeStyle = '#5c3e44'; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(shX, shY + 12); g.lineTo(bx, by - 10); g.stroke();
+    g.fillStyle = '#8a4852'; g.strokeStyle = ink; g.lineWidth = 4;
+    g.beginPath(); g.roundRect(bx - 22, by - 14, 44, 30, 7); g.fill(); g.stroke();
+  }
+  // Soft phone glow
+  if (phoneGlow) {
+    const rg = g.createRadialGradient(handX + f * 8, handY, 2, handX + f * 8, handY, 44);
+    rg.addColorStop(0, isHer ? 'rgba(255,214,226,0.72)' : 'rgba(196,228,255,0.72)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = rg; g.beginPath(); g.arc(handX + f * 8, handY, 44, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#f2f7ff'; g.strokeStyle = ink; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(handX + f * 2, handY - 16, 14, 26, 3); g.fill(); g.stroke();
+  }
+
+  // Head (#F7F5F0 warm off-white, #1B1517 ink outline)
+  g.fillStyle = '#f7f5f0'; g.strokeStyle = ink; g.lineWidth = lw;
+  g.beginPath(); g.arc(hdX, hdY, H * 0.5, 0, Math.PI * 2); g.fill(); g.stroke();
+
+  // EYES-FIRST MICRO ACTING (ZERO MOUTH — strict NO-VO WRONG TRAIN lock!)
+  const exOff = f * (eyeLead * 10 + 5);
+  const ey = hdY + 4;
+  g.fillStyle = ink; g.strokeStyle = ink; g.lineCap = 'round';
+  if (blink || expr === 'closed') {
+    g.lineWidth = 5;
+    [-16, 16].forEach((ox) => { g.beginPath(); g.arc(hdX + exOff + ox, ey, 8, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); });
+  } else if (expr === 'smile') {
+    g.lineWidth = 5.5;
+    [-16, 16].forEach((ox) => { g.beginPath(); g.arc(hdX + exOff + ox, ey + 2, 8.5, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); });
+  } else {
+    [-16, 16].forEach((ox) => { g.beginPath(); g.ellipse(hdX + exOff + ox, ey, 6, 7.5, 0, 0, Math.PI * 2); g.fill(); });
+    g.lineWidth = 4.5;
+    if (expr === 'worried' || expr === 'regret' || expr === 'tired') {
+      g.beginPath(); g.moveTo(hdX + exOff - 24, ey - 14); g.lineTo(hdX + exOff - 8, ey - 22); g.stroke();
+      g.beginPath(); g.moveTo(hdX + exOff + 8, ey - 22); g.lineTo(hdX + exOff + 24, ey - 14); g.stroke();
+    } else if (expr === 'down') {
+      g.beginPath(); g.moveTo(hdX + exOff - 22, ey - 12); g.lineTo(hdX + exOff - 8, ey - 15); g.stroke();
+      g.beginPath(); g.moveTo(hdX + exOff + 8, ey - 15); g.lineTo(hdX + exOff + 22, ey - 12); g.stroke();
+    }
+  }
+
+  // Independent Accessories: HIM's knit BLUE SCARF / HER's twin-loop RED BOW!
+  if (!isHer) {
+    const sw = Math.sin(t * 4.5) * (8 + wind * 20);
+    // Two fluttering tails behind neck
+    [[14, 24, 58, 72], [6, 36, 42, 92]].forEach(([dx1, dy1, dx2, dy2]) => {
+      g.strokeStyle = ink; g.lineWidth = 28; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(shX - f * dx1, shY + dy1 * 0.4); g.quadraticCurveTo(shX - f * (dx1 + 26 + wind * 20), shY + dy1 + sw, shX - f * (dx2 + wind * 32), shY + dy2 + sw * 0.7); g.stroke();
+      g.strokeStyle = scarfCol; g.lineWidth = 18; g.stroke();
+      g.strokeStyle = scarfHi; g.lineWidth = 5; g.stroke();
+    });
+    if (frayed > 0.2) {
+      const fx = shX - f * (58 + wind * 32), fy = shY + 72 + sw * 0.7;
+      g.strokeStyle = scarfCol; g.lineWidth = 3;
+      [[-14, 10], [-18, -2], [-10, 20]].forEach(([ox, oy]) => { g.beginPath(); g.moveTo(fx, fy); g.lineTo(fx + f * ox * frayed, fy + oy * frayed); g.stroke(); });
+    }
+    // Wrapped collar
+    g.fillStyle = scarfCol; g.strokeStyle = ink; g.lineWidth = 6;
+    g.beginPath(); g.roundRect(shX - 36, shY - 12, 72, 30, 12); g.fill(); g.stroke();
+  } else {
+    const bx = hdX - f * 22, by = hdY - H * 0.46;
+    g.fillStyle = bowCol; g.strokeStyle = ink; g.lineWidth = 5;
+    // Left & right sculpted bow loops
+    g.beginPath(); g.moveTo(bx, by); g.lineTo(bx - 30, by - 22); g.lineTo(bx - 34, by + 12); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + 30, by - 22); g.lineTo(bx + 34, by + 12); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.arc(bx, by, 10, 0, Math.PI * 2); g.fill(); g.stroke();
+  }
+
+  tex.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------------------
+// Crisp 2D HUD Overlays (Bubbles, Unsent Draft Dissolve, Poetic Subtitles)
+// ---------------------------------------------------------------------------
+function drawBubble(cx, cy, text, who = 'him', pop = 1, heart = false) {
+  if (pop <= 0.02) return;
+  const s = easeBack(Math.min(1, pop)) * (H / 1920);
+  hctx.save();
+  hctx.translate(cx * W, cy * H);
+  hctx.scale(s, s);
+  hctx.font = who === 'him' ? '700 44px "Segoe UI", Arial, sans-serif' : '700 42px "Trebuchet MS", Arial, sans-serif';
+  const tw = hctx.measureText(text).width + (heart ? 42 : 0);
+  const bw = tw + 68, bh = 86, r = who === 'him' ? 28 : 18;
+  hctx.fillStyle = who === 'him' ? '#eef6ff' : '#fff1f2';
+  hctx.strokeStyle = who === 'him' ? '#3b82f6' : '#d94857';
+  hctx.lineWidth = 6;
+  hctx.shadowColor = 'rgba(20,22,29,0.22)'; hctx.shadowBlur = 10; hctx.shadowOffsetY = 5;
+  hctx.beginPath(); hctx.roundRect(-bw / 2, -bh / 2, bw, bh, r); hctx.fill(); hctx.stroke();
+  hctx.shadowColor = 'transparent';
+  hctx.fillStyle = who === 'him' ? '#182642' : '#401820';
+  hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+  hctx.fillText(text, heart ? -18 : 0, 2);
+  if (heart) { hctx.fillStyle = '#e14957'; hctx.font = '700 38px Arial'; hctx.fillText('♥', bw / 2 - 36, 3); }
+  hctx.restore();
+}
+
+function drawSub(lines, yFrac = 0.80, dark = true, alpha = 1, dotPhase = -1) {
+  if (alpha <= 0.02) return;
+  const sc = H / 1920;
+  hctx.save();
+  hctx.globalAlpha = clamp(alpha);
+  hctx.font = `800 ${Math.round(52 * sc)}px "Segoe UI", Arial, sans-serif`;
+  hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+  hctx.lineJoin = 'round';
+  const lh = 64 * sc, y0 = H * yFrac - (lines.length - 1) * lh * 0.5;
+  lines.forEach((ln, i) => {
+    const yy = y0 + i * lh;
+    hctx.strokeStyle = dark ? '#14161d' : 'rgba(255,248,240,0.92)';
+    hctx.lineWidth = 10 * sc;
+    hctx.strokeText(ln, W * 0.5 - (dotPhase >= 0 ? 14 * sc : 0), yy);
+    hctx.fillStyle = dark ? '#fcfaf6' : '#181c26';
+    hctx.fillText(ln, W * 0.5 - (dotPhase >= 0 ? 14 * sc : 0), yy);
+    if (dotPhase >= 0 && i === lines.length - 1) {
+      const tw = hctx.measureText(ln).width;
+      const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(dotPhase * 4.5));
+      hctx.fillStyle = `rgba(56,189,248,${a})`;
+      hctx.beginPath(); hctx.arc(W * 0.5 + tw * 0.5 + 6 * sc, yy + 2 * sc, 9 * sc, 0, Math.PI * 2); hctx.fill();
+    }
+  });
+  hctx.restore();
+}
+
+function drawThought(text, yFrac = 0.34, alpha = 1) {
+  if (alpha <= 0.02) return;
+  const sc = H / 1920;
+  hctx.save();
+  hctx.globalAlpha = clamp(alpha);
+  hctx.font = `italic 600 ${Math.round(52 * sc)}px Georgia, serif`;
+  hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+  hctx.strokeStyle = 'rgba(16,20,28,0.82)'; hctx.lineWidth = 7 * sc;
+  hctx.strokeText(text, W * 0.5, H * yFrac);
+  hctx.fillStyle = '#f0f6ff';
+  hctx.fillText(text, W * 0.5, H * yFrac);
+  hctx.restore();
+}
+
+// ---------------------------------------------------------------------------
+// Master Deterministic Render(t) — 18 Contiguous Shots (52.0s)
+// ---------------------------------------------------------------------------
+const _s1SignCache = {};
+let _s1LastPlat = '', _s1LastCar = '';
+function setPlatSign(txt, bg, fg) {
+  const k = `${txt}|${bg}|${fg}`;
+  if (k === _s1LastPlat) return;
+  _s1LastPlat = k;
+  if (!_s1SignCache[k]) _s1SignCache[k] = makeSignTex(txt, bg, fg);
+  platSignMat.map = _s1SignCache[k]; platSignMat.needsUpdate = true;
+}
+function setCarSign(txt, bg, fg) {
+  const k = `${txt}|${bg}|${fg}`;
+  if (k === _s1LastCar) return;
+  _s1LastCar = k;
+  if (!_s1SignCache[k]) _s1SignCache[k] = makeSignTex(txt, bg, fg);
+  carSignMat.map = _s1SignCache[k]; carSignMat.needsUpdate = true;
+}
+
+window.renderAtTime = function (t) {
+  t = clamp(t, 0, DURATION);
+  hctx.clearRect(0, 0, W, H);
+  const blink = (t % 2.9) > 2.83;
+
+  // Hide all groups first
+  platformGroup.visible = false;
+  carGroup.visible = false;
+  sunGroup.visible = false;
+  actorHim.mesh.visible = false;
+  actorHer.mesh.visible = false;
+  ribbonMesh.visible = false;
+  platPile.visible = false;
+  carPile.visible = false;
+  suitcaseGroup.visible = false;
+  treesGroup.visible = false;
+  cyanSeam.visible = false;
+  exitLeft.visible = false;
+  exitRight.visible = false;
+  exitFloorSpill.visible = false;
+  exitLight.intensity = 0;
+  benchHim.visible = true; benchHer.visible = true;
+
+  if (t < 2.8) { // S01 HOOK: INDIGO TERMINUS
+    platformGroup.visible = true; ribbonMesh.visible = true; actorHim.mesh.visible = true;
+    scene.background.set('#232836'); scene.fog.color.set('#232836');
+    platFloorMat.color.set('#444c5e'); trainBodyMat.color.set('#4a5468');
+    doorGlowMat.color.set('#e2ecf8'); lampCone.visible = true;
+    doorL.position.x = -1.6; doorR.position.x = 1.0;
+    setPlatSign('RETURN: NO TRAINS', '#1c202a', '#f87171');
+    hemiLight.intensity = 0.55; keyLight.intensity = 0.65; poolLight.intensity = 18;
+    camera.position.set(0.05, 1.95, lerp(8.2, 7.6, easeOut(t / 2.8))); camera.lookAt(0.0, 1.65, 0);
+    actorHim.mesh.position.set(0.82, 1.31, 0.25);
+    drawInkActor(actorHim, { t, pose: 'hold_ticket', expr: 'down', facing: -1, scarfCol: '#607b9c', scarfHi: '#8aa2be', frayed: 1, wind: 0.2, blink });
+    hctx.save(); drawSub(['END OF LINE'], 0.72, true, 0.92); hctx.restore();
+  } else if (t < 5.2) { // S02 SNAP-REWIND TO STOP 0 (HIM solo matching CHK-02 pruned SH-02-01!)
+    const lt = t - 2.8;
+    platformGroup.visible = true; actorHim.mesh.visible = true;
+    scene.background.set('#fbe4ec'); scene.fog.color.set('#fbe4ec');
+    platFloorMat.color.set('#efd6e0'); trainBodyMat.color.set('#f4b4ca');
+    doorGlowMat.color.set('#fff6e8'); lampCone.visible = false;
+    doorL.position.x = -1.65; doorR.position.x = 1.05;
+    setPlatSign('STOP 0 • NOW BOARDING', '#fffaf4', '#1b1517');
+    hemiLight.intensity = 1.15; keyLight.intensity = 1.55; poolLight.intensity = 0;
+    camera.position.set(0.0, 1.9, lerp(8.6, 7.8, easeOut(lt / 2.4))); camera.lookAt(0.0, 1.65, 0);
+    actorHim.mesh.position.set(0.55, 1.31, 0.35);
+    drawInkActor(actorHim, { t, pose: 'stand', expr: 'smile', facing: -1, scarfCol: '#3b82f6', scarfHi: '#60a5fa', wind: 0.45, blink });
+    if (lt > 0.45) drawBubble(0.52, 0.36, 'FREE EXIT • STOP 0', 'him', (lt - 0.45) / 0.35);
+  } else if (t < 8.2) { // S03 SHARED BENCH
+    const lt = t - 5.2;
+    carGroup.visible = true; treesGroup.visible = true; actorHim.mesh.visible = true; actorHer.mesh.visible = true;
+    scene.background.set('#fbe4ec'); scene.fog.color.set('#fbe4ec');
+    carWallMat.color.set('#f6d8e4'); winSkyMat.color.set('#fff4e2');
+    benchHim.position.x = -0.56; benchHer.position.x = 0.56;
+    setCarSign('STOP 0', '#fffaf4', '#1b1517');
+    hemiLight.intensity = 1.15; keyLight.intensity = 1.5; poolLight.intensity = 0;
+    camera.position.set(lerp(-0.2, 0.1, lt / 3.0), 1.9, 7.6); camera.lookAt(0, 1.65, -0.35);
+    actorHim.mesh.position.set(-0.56, 1.36, -0.22); actorHer.mesh.position.set(0.56, 1.36, -0.22);
+    drawInkActor(actorHim, { t, pose: 'sit_eager', expr: 'smile', facing: 1, eyeLead: 0.6, headLead: 0.5, scarfCol: '#3b82f6', scarfHi: '#60a5fa', blink });
+    drawInkActor(actorHer, { t, pose: 'sit', expr: 'smile', facing: -1, bowCol: '#e14957', blink });
+    if (lt > 0.4) drawBubble(0.32, 0.42, 'Where to?', 'him', (lt - 0.4) / 0.35);
+    if (lt > 1.3) drawBubble(0.68, 0.35, "Let's see", 'her', (lt - 1.3) / 0.35, true);
+  } else if (t < 10.6) { // S04 STOP 1 OPEN DOOR
+    const lt = t - 8.2;
+    carGroup.visible = true; treesGroup.visible = true; exitLeft.visible = true; actorHim.mesh.visible = true; actorHer.mesh.visible = true;
+    scene.background.set('#dfd5e2'); scene.fog.color.set('#dfd5e2');
+    carWallMat.color.set('#dfd5e2'); winSkyMat.color.set('#d2dde8');
+    benchHim.position.x = -0.58; benchHer.position.x = 0.60;
+    setCarSign('STOP 1', '#f6f4ef', '#1b1517');
+    hemiLight.intensity = 1.0; keyLight.intensity = 1.25;
+    camera.position.set(-0.15, 1.9, 7.8); camera.lookAt(-0.1, 1.65, -0.35);
+    actorHim.mesh.position.set(-0.58, 1.36, -0.22); actorHer.mesh.position.set(0.60, 1.36, -0.22);
+    const turn = lt > 0.45 ? 1 : -1;
+    drawInkActor(actorHim, { t, pose: 'sit', expr: 'hopeful', facing: 1, eyeLead: 0.7, scarfCol: '#3b82f6', scarfHi: '#60a5fa', blink });
+    drawInkActor(actorHer, { t, pose: 'sit_phone', expr: 'down', facing: turn, bowCol: '#e14957', phoneGlow: lt > 0.35, blink });
+  } else if (t < 13.6) { // S05 CYAN SEAM
+    const lt = t - 10.6;
+    carGroup.visible = true; cyanSeam.visible = true; actorHim.mesh.visible = true; actorHer.mesh.visible = true;
+    scene.background.set('#d7d0dc'); scene.fog.color.set('#d7d0dc');
+    carWallMat.color.set('#d7d0dc'); winSkyMat.color.set('#c4d6e4');
+    cyanSeam.scale.y = clamp((lt - 1.5) / 0.55, 0.01, 1);
+    benchHim.position.x = -0.62; benchHer.position.x = 0.68;
+    hemiLight.intensity = 0.95; keyLight.intensity = 1.15;
+    camera.position.set(0, 1.8, 6.8); camera.lookAt(0, 1.6, -0.3);
+    actorHim.mesh.position.set(-0.62, 1.36, -0.22); actorHer.mesh.position.set(0.68, 1.36, -0.22);
+    drawInkActor(actorHim, { t, pose: 'sit_eager', expr: 'worried', facing: 1, eyeLead: 0.7, headLead: 0.5, scarfCol: '#5b8cc4', scarfHi: '#88b0dc', blink });
+    drawInkActor(actorHer, { t, pose: 'sit_phone', expr: 'down', facing: 1, bowCol: '#d4505d', phoneGlow: true, blink });
+    if (lt > 0.4) drawBubble(0.30, 0.38, 'Okay?', 'him', (lt - 0.4) / 0.3);
+    if (lt > 1.65) drawBubble(0.68, 0.30, 'just tired.', 'her', (lt - 1.65) / 0.3);
+  } else if (t < 16.2) { // S06 RAIL UNLOCK + PRINT
+    const lt = t - 13.6;
+    carGroup.visible = true; actorHim.mesh.visible = true; actorHer.mesh.visible = true;
+    const gap = lerp(0.05, 0.42, smooth((lt - 0.5) / 0.8));
+    benchHim.position.x = -0.65 - gap * 0.4; benchHer.position.x = 0.65 + gap * 0.9;
+    setCarSign('RETURN: 1 STOP', '#f6f4ef', '#9a2c36');
+    camera.position.set(0, 1.55, 7.6); camera.lookAt(0, 1.55, -0.35);
+    actorHim.mesh.position.set(benchHim.position.x, 1.36, -0.22); actorHer.mesh.position.set(benchHer.position.x, 1.36, -0.22);
+    drawInkActor(actorHim, { t, pose: 'sit', expr: 'worried', facing: lt < 0.7 ? -1 : 1, scarfCol: '#6e90b4', scarfHi: '#96b2ce', blink });
+    drawInkActor(actorHer, { t, pose: 'sit_phone', expr: 'down', facing: 1, bowCol: '#c6525e', phoneGlow: true, blink });
+    drawSub(["He could've stepped off here."], 0.80, false, easeOut((lt - 0.4) / 0.4));
+  } else if (t < 21.6) { // S07 + S08 COFFEE SKETCH & ACCIDENTAL WIPE
+    const lt = t - 16.2; const isWipe = t >= 18.8;
+    carGroup.visible = true; actorHim.mesh.visible = true; actorHer.mesh.visible = true;
+    scene.background.set('#c2c6ce'); scene.fog.color.set('#c2c6ce');
+    carWallMat.color.set('#c2c6ce'); winSkyMat.color.set('#b4bcc8');
+    benchHim.position.x = -0.82; benchHer.position.x = 0.82;
+    setCarSign('STOP 2', '#f6f4ef', '#1b1517');
+    hemiLight.intensity = 0.88; keyLight.intensity = 1.05;
+    camera.position.set(isWipe ? 0.15 : 0.0, 1.8, 7.0); camera.lookAt(0, 1.65, -0.35);
+    actorHim.mesh.position.set(-0.82, 1.36, -0.22); actorHer.mesh.position.set(0.82, 1.36, -0.22);
+    drawInkActor(actorHim, { t, pose: isWipe ? 'sit_slumped' : 'sit_draw', expr: isWipe ? 'worried' : 'hopeful', facing: 1, scarfCol: '#7b96b4', scarfHi: '#9eb4cc', blink });
+    drawInkActor(actorHer, { t, pose: isWipe && lt < 4.0 ? 'sit_wipe' : 'sit_phone', expr: 'tired', facing: isWipe && lt < 4.0 ? -1 : 1, bowCol: '#b8535e', bagOnLap: isWipe, phoneGlow: !isWipe || lt >= 4.0, blink });
+    // Coffee sketch w/ handle + steam curls + wipe streak!
+    const sc = H / 1920;
+    hctx.save();
+    hctx.strokeStyle = 'rgba(250,252,255,0.92)'; hctx.lineWidth = 7 * sc; hctx.lineCap = 'round';
+    if (!isWipe) {
+      hctx.beginPath(); hctx.moveTo(W * 0.42, H * 0.35); hctx.lineTo(W * 0.435, H * 0.41); hctx.lineTo(W * 0.515, H * 0.41); hctx.lineTo(W * 0.53, H * 0.35); hctx.closePath(); hctx.stroke();
+      hctx.beginPath(); hctx.arc(W * 0.53, H * 0.38, 16 * sc, -Math.PI * 0.45, Math.PI * 0.45); hctx.stroke();
+      hctx.lineWidth = 4.5 * sc;
+      [0.45, 0.49].forEach((fx) => { hctx.beginPath(); hctx.moveTo(W * fx, H * 0.34); hctx.quadraticCurveTo(W * fx + 10 * sc, H * 0.32, W * fx - 4 * sc, H * 0.30); hctx.stroke(); });
+      hctx.fillStyle = 'rgba(250,252,255,0.92)'; hctx.font = `700 ${Math.round(64 * sc)}px sans-serif`; hctx.fillText('?', W * 0.57, H * 0.40);
+      if (lt > 0.7) drawBubble(0.34, 0.30, 'Coffee next stop?', 'him', (lt - 0.7) / 0.35);
+    } else {
+      hctx.strokeStyle = 'rgba(220,234,248,0.45)'; hctx.lineWidth = 34 * sc;
+      hctx.beginPath(); hctx.arc(W * 0.48, H * 0.37, 68 * sc, Math.PI * 0.65, Math.PI * 1.45); hctx.stroke();
+      hctx.fillStyle = 'rgba(250,252,255,0.88)'; hctx.font = `700 ${Math.round(64 * sc)}px sans-serif`; hctx.fillText('?', W * 0.57, H * 0.40);
+      if (lt > 3.7) drawBubble(0.66, 0.30, 'maybe later.', 'her', (lt - 3.7) / 0.3);
+    }
+    hctx.restore();
+  } else if (t < 24.6) { // S09 MIDPOINT EXPRESS JUMP (both actors + full sign + pile inside 9:16!)
+    const lt = t - 21.6;
+    carGroup.visible = true; carPile.visible = true; actorHim.mesh.visible = true; actorHer.mesh.visible = true;
+    const gap = lerp(0.42, 0.95, easeOut(lt / 1.4));
+    benchHim.position.x = -0.58 - gap * 0.65; benchHer.position.x = 0.58 + gap * 0.65;
+    carPile.position.x = benchHim.position.x + 0.05; carPile.scale.setScalar(lerp(0.35, 1.05, easeOut(lt / 1.6)));
+    setCarSign(lt < 0.3 ? 'STOP 2' : 'EXPRESS • NEXT: STOP 12', '#1c202a', '#fbbf24');
+    camera.position.set(0, 1.9, lerp(7.8, 9.6, easeOut(lt / 2.2))); camera.lookAt(0, 1.65, -0.35);
+    actorHim.mesh.position.set(benchHim.position.x, 1.36, -0.22); actorHer.mesh.position.set(benchHer.position.x, 1.36, -0.22);
+    drawInkActor(actorHim, { t, pose: 'sit_slumped', expr: 'worried', facing: 1, scarfCol: '#607b9c', scarfHi: '#88a0bc', frayed: 1, wind: 0.65, blink });
+    drawInkActor(actorHer, { t, pose: 'sit_phone', expr: 'down', facing: 1, bowCol: '#b8535e', bagOnLap: true, phoneGlow: true, blink });
+  } else if (t < 35.0) { // S10-S13 STOP 12 TUNNEL / EMERALD / 2 YEARS / SLAM
+    carGroup.visible = true; carPile.visible = true; suitcaseGroup.visible = true; actorHim.mesh.visible = true; actorHer.mesh.visible = true;
+    scene.background.set('#4c5466'); scene.fog.color.set('#3e4656');
+    carWallMat.color.set('#5a6478'); winSkyMat.color.set('#222836');
+    benchHim.position.x = -1.9; benchHer.position.x = 1.9;
+    carPile.position.set(-1.75, 0, 0.25); carPile.scale.setScalar(1.0);
+    const doorOn = t < 33.4;
+    exitRight.visible = doorOn; exitFloorSpill.visible = doorOn; exitLight.intensity = doorOn ? 18 : 0;
+    hemiLight.intensity = 0.62; keyLight.intensity = 0.72;
+    if (t < 27.2) {
+      setCarSign('STOP 12 • LAST TRANSFER', '#1c202a', '#34d399');
+      camera.position.set(0.2, 1.9, 9.2); camera.lookAt(0.2, 1.65, -0.2);
+      actorHim.mesh.position.set(-1.8, 1.36, -0.22); actorHer.mesh.position.set(1.8, 1.36, -0.22);
+      drawInkActor(actorHim, { t, pose: 'sit', expr: 'hopeful', facing: 1, scarfCol: '#607b9c', scarfHi: '#8aa2be', frayed: 1, blink });
+      drawInkActor(actorHer, { t, pose: 'sit', expr: 'closed', facing: -1, bowCol: '#b8535e', bagOnLap: true });
+    } else if (t < 30.0) {
+      benchHim.visible = false; benchHer.visible = false;
+      camera.position.set(0.75, 1.75, 6.2); camera.lookAt(1.5, 1.55, -0.1);
+      actorHim.mesh.position.set(1.42, 1.31, 0.25); actorHer.mesh.visible = false;
+      drawInkActor(actorHim, { t, pose: 'reach_rail', expr: 'worried', facing: 1, scarfCol: '#607b9c', scarfHi: '#8aa2be', frayed: 1, wind: 0.9, blink });
+      drawThought('What if I go now?', 0.30, easeOut((t - 27.4) / 0.4));
+    } else if (t < 32.8) {
+      benchHim.visible = true; benchHer.visible = true;
+      camera.position.set(0, 1.65, 8.8); camera.lookAt(0, 1.45, 0);
+      actorHim.mesh.position.set(-1.85, 1.36, -0.22); actorHer.mesh.position.set(1.85, 1.36, -0.22);
+      drawInkActor(actorHim, { t, pose: 'sit_slumped', expr: 'down', facing: 1, scarfCol: '#607b9c', scarfHi: '#8aa2be', frayed: 1 });
+      drawInkActor(actorHer, { t, pose: 'sit', expr: 'closed', facing: -1, bowCol: '#b8535e', bagOnLap: true });
+      drawThought("I've come too far...", 0.41, easeOut((t - 30.3) / 0.4));
+      drawSub(['2 YEARS'], 0.66, true, 0.92);
+    } else {
+      setCarSign('NO RETURN', '#1c202a', '#f87171');
+      camera.position.set(0, 1.9, 9.2); camera.lookAt(0, 1.6, -0.2);
+      actorHim.mesh.position.set(-1.85, 1.36, -0.22); actorHer.mesh.position.set(1.85, 1.36, -0.22);
+      drawInkActor(actorHim, { t, pose: 'sit_slumped', expr: 'down', facing: 1, scarfCol: '#607b9c', scarfHi: '#8aa2be', frayed: 1 });
+      drawInkActor(actorHer, { t, pose: 'sit', expr: 'closed', facing: -1, bowCol: '#b8535e', bagOnLap: true });
+      drawSub(['So he paid to stay lost.'], 0.80, true, easeOut((t - 33.1) / 0.4));
+    }
+  } else if (t < 42.2) { // S14 + S15 END OF LINE & UNSENT DISSOLVE
+    platformGroup.visible = true; platPile.visible = true; actorHim.mesh.visible = true; actorHer.mesh.visible = true;
+    scene.background.set('#232836'); scene.fog.color.set('#232836');
+    platFloorMat.color.set('#444c5e'); trainBodyMat.color.set('#4a5468');
+    doorGlowMat.color.set('#dce6f4'); lampCone.visible = true;
+    setPlatSign('END OF LINE', '#1c202a', '#f2e8ce');
+    hemiLight.intensity = 0.62; keyLight.intensity = 0.65; poolLight.intensity = 18;
+    const isS15 = t >= 37.6;
+    camera.position.set(0.0, 1.85, isS15 ? 8.2 : 8.8); camera.lookAt(0.0, 1.55, 0.2);
+    actorHim.mesh.position.set(-0.72, 1.31, 0.35);
+    actorHer.mesh.position.set(isS15 && t > 41.6 ? 0.78 + (t - 41.6) * 2.5 : 0.78, 1.31, 0.35);
+    drawInkActor(actorHim, { t, pose: 'stand', expr: 'worried', facing: 1, scarfCol: '#607b9c', scarfHi: '#8aa2be', frayed: 1, phoneGlow: isS15, blink });
+    drawInkActor(actorHer, { t, pose: isS15 && t > 41.6 ? 'walk' : 'stand', expr: 'regret', facing: isS15 && t > 41.6 ? 1 : -1, bowCol: '#b8535e', phoneGlow: isS15 && t < 41.6, phase: (t - 41.6) * 8, blink });
+    if (!isS15) {
+      drawBubble(0.70, 0.36, 'FREE EXIT', 'her', (t - 35.3) / 0.35);
+      drawSub(['RETURN: 12 STOPS'], 0.74, true, 0.94);
+    } else {
+      const lt = t - 37.6;
+      if (lt > 0.2) drawBubble(0.32, 0.62, 'I stayed for us.', 'him', (lt - 0.2) / 0.3);
+      if (lt > 0.6 && lt < 4.0) {
+        const draft = 'I got off a while ago.';
+        const shown = lt < 1.5 ? draft.slice(0, Math.floor(clamp((lt - 0.6) / 0.85) * draft.length))
+          : (lt < 3.0 ? draft : draft.slice(0, Math.floor((1 - clamp((lt - 3.0) / 1.0)) * draft.length)));
+        const diss = lt >= 3.0 ? clamp((lt - 3.0) / 1.0) : 0;
+        const sc = H / 1920;
+        hctx.save();
+        hctx.globalAlpha = 1 - diss * 0.85;
+        hctx.fillStyle = 'rgba(22,26,36,0.88)'; hctx.strokeStyle = '#ee7e8a'; hctx.lineWidth = 4.5 * sc;
+        hctx.setLineDash([12 * sc, 10 * sc]);
+        hctx.beginPath(); hctx.roundRect(W * 0.12, H * 0.22, W * 0.76, 98 * sc, 20 * sc); hctx.fill(); hctx.stroke();
+        hctx.setLineDash([]);
+        hctx.fillStyle = '#fff0f3'; hctx.font = `700 ${Math.round(44 * sc)}px "Trebuchet MS", sans-serif`;
+        hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+        if (shown) hctx.fillText(shown, W * 0.5, H * 0.22 + 49 * sc);
+        hctx.restore();
+      }
+    }
+  } else if (t < 44.8) { // S16 TEAR HERE TWIST
+    const lt = t - 42.2; const torn = lt >= 1.2;
+    platformGroup.visible = true; actorHim.mesh.visible = true;
+    ribbonMesh.visible = !torn; platPile.visible = torn;
+    scene.background.set('#282e3f'); scene.fog.color.set('#282e3f');
+    hemiLight.intensity = 0.72; keyLight.intensity = 0.85; poolLight.intensity = 16;
+    const shake = torn && lt < 1.55 ? Math.sin(lt * 80) * 0.12 * Math.exp(-(lt - 1.2) * 12) : 0;
+    camera.position.set(shake, 1.85, 8.2); camera.lookAt(0, 1.6, 0);
+    actorHim.mesh.position.set(torn ? 0.85 : 0.72, 1.31, 0.35);
+    const bl = torn ? clamp((lt - 1.2) / 0.9) : 0;
+    const scCol = '#' + lerpCol('#607b9c', '#2563eb', bl).getHexString();
+    drawInkActor(actorHim, { t, pose: torn ? 'stand' : 'tear_ticket', expr: 'hopeful', facing: torn ? 1 : -1, scarfCol: scCol, scarfHi: '#60a5fa', frayed: 1 - bl, suitcase: torn, wind: torn ? 0.65 : 0.2, blink });
+    if (!torn && lt > 0.35) drawSub(['TEAR HERE'], 0.30, true, 1);
+  } else { // S17 + S18 SUNRISE WALK & OUTRO
+    const lt = t - 44.8;
+    sunGroup.visible = true; actorHim.mesh.visible = true;
+    scene.background.set('#ffd9b8'); scene.fog.color.set('#f9d6be');
+    hemiLight.intensity = 1.25; keyLight.intensity = 1.55; poolLight.intensity = 0;
+    retreatTrain.position.set(lerp(-1.9, -4.0, lt / 7.2), 0, lerp(-2.2, -6.2, lt / 7.2));
+    retreatTrain.scale.setScalar(lerp(0.9, 0.35, lt / 7.2));
+    camera.position.set(lerp(0.0, 0.35, lt / 7.2), 1.9, lerp(7.8, 8.6, lt / 7.2)); camera.lookAt(0.25, 1.55, -0.5);
+    actorHim.mesh.position.set(lerp(-0.1, 1.15, lt / 7.2), 1.31, 0.45);
+    drawInkActor(actorHim, { t, pose: 'walk', expr: 'smile', facing: 1, scarfCol: '#2563eb', scarfHi: '#38bdf8', frayed: 0, suitcase: true, wind: 0.78, phase: lt * 5.2, blink });
+    if (t < 49.0) {
+      drawSub(['The longer you stay on the wrong train,', 'the costlier the trip home.'], 0.79, false, easeOut(lt / 0.6));
+    } else {
+      drawSub(['Which stop are you at?'], 0.79, false, easeOut((t - 49.0) / 0.5), t);
+    }
+  }
+
+  // Face billboards smoothly around vertical Y axis toward camera (01_SKILL.md!)
+  [actorHim, actorHer].forEach((a) => {
+    if (a.mesh.visible) a.mesh.rotation.y = Math.atan2(camera.position.x - a.mesh.position.x, camera.position.z - a.mesh.position.z);
+  });
+
+  renderer.render(scene, camera);
+};
+
+window.__ready = true;
+window.renderAtTime(0);
+</script>
+</body>
+</html>

@@ -4,8 +4,22 @@
   "role": "cross_cutting",
   "channels": [],
   "topic_intelligence_backlog": [],
-  "publishing_packages": [],
+  "publishing_packages": [
+    {
+      "package_id": "PUB-001",
+      "project_id": "PRJ-FEATHERS-001",
+      "slug": "feathers_ai_vs_craft",
+      "primary_platform": "youtube_shorts",
+      "recommended_title": "The Hidden Cost of Letting AI Think for You",
+      "package_doc": "projects/feathers_ai_vs_craft/13_content_publishing/publishing_package.md",
+      "final_video": "projects/feathers_ai_vs_craft/assets_final/feathers_ai_vs_craft_1080x1920_30fps.mp4",
+      "thumbnail_status": "option_3_preview_delivered",
+      "selected_thumbnail_option": "Option 3 — One Feather, One Boulder (Original Creative Concept)",
+      "thumbnail_path": "projects/feathers_ai_vs_craft/13_content_publishing/thumbnails/THM-001_option3_one_feather_one_boulder_9x16.png",
+      "created_at": "2026-12-30T15:42:00Z"
+    }
+  ],
   "thumbnail_selections": [],
   "analytics_learnings": [],
-  "updated_at": "2026-12-30T13:20:00Z"
+  "updated_at": "2026-12-30T15:42:00Z"
 }

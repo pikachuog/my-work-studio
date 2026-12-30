@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-WRONG-TRAIN",
+  "style_lock": "2D minimalist stickman cinema, rounded charcoal-black outlines (#14161D, 7-9px at 1080w), soft pastel watercolor paper-grain environments, ZERO mouths, ZERO lip-sync, expressive dot eyes and subtle brows only.",
+  "characters": [
+    {
+      "character_id": "CHR-01",
+      "name": "HIM",
+      "role": "Protagonist — hopeful passenger who delays stepping off until he realizes the ribbon tying him to the train is only perforated paper.",
+      "appears_in_scenes": ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18"],
+      "visual_profile": {
+        "silhouette_and_scale": "Tall slender 2D stick figure (1.06x height of HER), slightly broader rounded shoulders, gentle forward-leaning posture when hopeful, curved inward under sunk cost (Shots 12-13), calm upright posture after tearing ticket (Shots 16-18).",
+        "face": "Circular head (r=36px at 1x) in crisp warm cream fill (#FBF9F6) with charcoal outline (#14161D). Minimal dark dot eyes + subtle expressive angled eyebrows ONLY. ZERO mouth.",
+        "immutable_accessory": "BLUE SCARF wrapping neck with 2 layered trailing spring-physics tails. Vibrant sky-blue (#3B82F6 / #60A5FA) in Shots 02-04 -> dusty muted blue (#7B96B4) in Shots 07-08 -> frayed slate-blue (#607B9C) with 2-3 loose trailing threads in Shots 01, 09-16 -> un-frayed vivid restored blue (#2563EB / #38BDF8) in sunrise Shots 17-18.",
+        "secondary_props": ["Rectangular vintage suitcase with brass tag '2 YEARS'", "White unspooling return-ticket ribbon ('FREE EXIT' -> 'RETURN: 1 STOP' -> 'RETURN: 12 STOPS' -> 'TEAR HERE')"],
+        "color_tokens": {
+          "outline": "#14161D",
+          "head_fill": "#FBF9F6",
+          "scarf_bright": "#3B82F6",
+          "scarf_highlight": "#60A5FA",
+          "scarf_faded": "#607B9C",
+          "scarf_sunrise": "#2563EB",
+          "bubble_fill": "#EEF6FF",
+          "bubble_border": "#3B82F6"
+        },
+        "communication_style": "Humanist rounded sans bubble (#EEF6FF fill, #3B82F6 border, left earnest tail); occasional hesitant '...' dots; italic boxless floating inner thoughts."
+      },
+      "foley_wardrobe_notes": "Soft knit scarf rustle, crisp paper ribbon crinkle/printer zzzt, vintage leather suitcase handle creak, steady gravel footsteps in sunrise finale."
+    },
+    {
+      "character_id": "CHR-02",
+      "name": "HER",
+      "role": "Deuteragonist — NOT a cartoon villain; a tired, quietly detached passenger who drifted away emotionally while remaining polite and gently regretful at departure.",
+      "appears_in_scenes": ["02","03","04","05","06","07","08","09","10","12","14","15"],
+      "visual_profile": {
+        "silhouette_and_scale": "Slightly shorter composed silhouette (0.94x height of HIM), neat A-line dress/skirt silhouette triangle cue at waist for instant 2-second visual differentiation from HIM, straight neat posture softening inward only when exhausted (Shot 12) or regretful (Shot 14).",
+        "face": "Circular head (r=33px at 1x) in soft porcelain-cream (#FFF9F7) with charcoal outline (#14161D). Soft curved eyes when smiling (Shot 03), calm flat lids when tired/closed (Shot 12), gentle tilted brows when regretful (Shot 14-15). ZERO mouth, ZERO smirks.",
+        "immutable_accessory": "RED BOW pinned cleanly atop hair crown (twin sculpted ribbon loops + center knot + 2 subtle trailing ribbons). Vivid ruby (#E14957) in Shots 02-04 -> softly muted rose-red (#B8535E) in Shots 08-15.",
+        "secondary_props": ["Small feather-light crossbody bag (loose at hip Shot 03 -> tucked onto lap Shot 08)", "Smartphone casting subtle cool rose/cyan glow", "Tiny neatly-folded palm-sized return ticket ('STOP 0 / FREE EXIT')"],
+        "color_tokens": {
+          "outline": "#14161D",
+          "head_fill": "#FFF9F7",
+          "bow_bright": "#E14957",
+          "bow_muted": "#B8535E",
+          "dress_hint": "#D96B78",
+          "bubble_fill": "#FFF1F2",
+          "bubble_border": "#D94857"
+        },
+        "communication_style": "Sleek editorial sans bubble (#FFF1F2 fill, #D94857 border, sharp minimal right tail); polite short replies after hesitant typing dots; final unsent draft inside translucent dashed compose bar that dissolves pixel-by-pixel upward."
+      },
+      "foley_wardrobe_notes": "Soft phone tap/buzz, wet palm glass wipe, gentle strap adjustment, two quiet fading concrete footsteps."
+    }
+  ]
+}

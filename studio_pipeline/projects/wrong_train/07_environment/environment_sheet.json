@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-WRONG-TRAIN",
+  "updated_at": "2026-12-27",
+  "style_reference": "00_orchestrator/global_style_guide.md",
+  "environments": [
+    {
+      "env_id": "ENV-01",
+      "name": "Morning Pastel Platform & Boarding Carriage (STOP 0)",
+      "appears_in_scenes": ["SH-02-01", "SH-03-01"],
+      "style_lock": "2D minimalist stickman cinema, clean rounded charcoal-black outlines (#14161D), soft tactile pastel watercolor/paper-grain background, gentle cream sunlight bloom, zero photorealism.",
+      "env_anchor": "ENV-01: pastel blush-pink commuter train exterior and sunlit interior carriage with rounded sliding doors, single compact shared bench seating two side by side, clean panoramic window reflecting soft cream sky (#FFF6E8), overhead DIN station board reading 'STOP 0 • NOW BOARDING', soft pale-pink platform horizon (#FBE4EC / #F4B8CC).",
+      "palette_tokens": {
+        "sky_and_wash": "#FBE4EC",
+        "accent_pink": "#F4B8CC",
+        "sunlight_cream": "#FFF6E8",
+        "outline": "#14161D",
+        "bench_fabric": "#EBC4D2",
+        "floor_tile": "#F3E4E8"
+      },
+      "lighting_key": "Warm morning softbox key from upper-left cream sunbeam (#FFF6E8); gentle low-contrast pastel fill, clear soft matching reflections in window glass.",
+      "depth_layers": {
+        "fg": "Minimal clean door-edge frame and subtle floating warm dust motes",
+        "mg": "Compact shared bench, CHR-01 & CHR-02 silhouettes, open doorway, tiny palm-sized pink ticket stubs",
+        "bg": "Pastel watercolor pink morning sky, soft distant curved station canopy, subtle horizontal horizon wash"
+      },
+      "acoustic_profile": {
+        "room_size": "open_platform_to_compact_carriage",
+        "reverb_feel": "short warm airy tail (~0.35s)",
+        "ambient_bed_hint": "Gentle bright morning air, subtle warm station hum, soft rhythmic rail click-clack once moving"
+      },
+      "figure_ground_note": "Pale blush/cream backdrop (#FBE4EC / #FFF6E8) keeps #14161D outlines, #3B82F6 blue scarf, and #E14957 ruby bow popping cleanly within 0.2s.",
+      "negative_prompt": "neon cyberpunk, dark gritty concrete, harsh black shadows, anime cel clutter, trademarked transit logos, legible ad posters, photorealistic steel"
+    },
+    {
+      "env_id": "ENV-02",
+      "name": "Cooling Local Carriage — Brass Rail & Fogged Glass (STOP 1 – STOP 2)",
+      "appears_in_scenes": ["SH-04-01", "SH-05-01", "SH-06-01", "SH-07-01", "SH-08-01"],
+      "style_lock": "2D minimalist stickman cinema, clean rounded charcoal-black outlines (#14161D), soft tactile watercolor/paper-grain background shifting cooler from dusty lavender-rose to muted slate-grey.",
+      "env_anchor": "ENV-02: same commuter train carriage architecture as ENV-01, featuring an embedded floor-level brass sliding rail strip beneath the shared bench (allows HER bench to unlock and slide half a tile right), recessed wall ticket printer slot beside HIM, large fog-condensation window pane reflecting a pale cyan vertical seam (#A8C7D6), sunlit mint courtyard visible outside open STOP 1 door.",
+      "palette_tokens": {
+        "stop1_lavender_rose": "#DFD5E2",
+        "stop1_muted_wall": "#C7BDCB",
+        "cyan_reflection_seam": "#A8C7D6",
+        "stop2_slate_cool": "#C2C6CE",
+        "brass_rail": "#B99A5B",
+        "courtyard_mint": "#CBE5D7",
+        "outline": "#14161D"
+      },
+      "lighting_key": "Gradually cooling soft overhead diffused light; pale cyan vertical sheen on window glass splitting character reflections cleanly in SH-05-01; condensation softness in SH-07-01/SH-08-01.",
+      "depth_layers": {
+        "fg": "Edge of frosted window frame / brass rail mechanism in low-angle SH-06-01",
+        "mg": "Sliding two-part bench, CHR-01 & CHR-02, receding wall ticket slot, fogged glass sketch '[ ☕ ? ]'",
+        "bg": "Pale mint trees at STOP 1 door -> overcast grey passing silhouettes outside STOP 2"
+      },
+      "acoustic_profile": {
+        "room_size": "enclosed_commuter_carriage",
+        "reverb_feel": "tight dampened cabin (~0.25s)",
+        "ambient_bed_hint": "Low gentle cabin air HVAC hum, soft steady rail pulse, muted overcast breeze through open door at STOP 1"
+      },
+      "figure_ground_note": "Mid-light desaturated lavender/slate interior preserves high silhouette readability for #14161D figures and subtle color drop of scarf/bow.",
+      "negative_prompt": "broken shattered glass, blood, storm lightning, gritty rust, ad billboards, gibberish text, photorealistic reflections"
+    },
+    {
+      "env_id": "ENV-03",
+      "name": "Stretched Express Carriage & Underground Transfer Tunnel (STOP 2 EXPRESS – STOP 12)",
+      "appears_in_scenes": ["SH-09-01", "SH-10-01", "SH-11-01", "SH-12-01", "SH-13-01"],
+      "style_lock": "2D minimalist stickman cinema, clean rounded charcoal-black outlines (#14161D), flat matte overcast slate watercolor-grain palette punctuated only by one warm emerald EXIT beacon.",
+      "env_anchor": "ENV-03: stretched wide-aisle version of the commuter carriage where floor physically widens to THREE empty tiles separating HIM's left bench and HER's right bench; overhead mechanical DIN split-flap board ('EXPRESS • NEXT: STOP 12' -> 'STOP 12 • LAST TRANSFER' -> 'NO RETURN') and fast route-dot strip (3•4•5•6•7•8•9•10•11); wall ticket slot spilling looping white return paper tape; underground slate-grey station tunnel outside open door flooded by a clean luminous emerald-green EXIT light strip.",
+      "palette_tokens": {
+        "carriage_slate": "#C2C6CE",
+        "tunnel_grey": "#9EA5B2",
+        "deep_tunnel_shadow": "#6E7685",
+        "emerald_exit_glow": "#34D399",
+        "emerald_exit_soft": "#A7F3D0",
+        "ticket_paper": "#F8FAFC",
+        "outline": "#14161D"
+      },
+      "lighting_key": "Flat cold overcast key (SH-09-01) plunging into flickering cool fluorescent tunnel overhead (SH-10-01); high-contrast warm emerald EXIT shaft slicing across dull slate floor right side until guillotined shut in SH-13-01.",
+      "depth_layers": {
+        "fg": "Curling white return-ticket ribbon arcs and hanging silver doorway handrail",
+        "mg": "3-tile empty aisle gap, left/right separated benches, suitcase with brass tag '2 YEARS', CHR-01 standing near green door vs CHR-02 small resting on far bench",
+        "bg": "Mechanical split-flap board, route-dot strip, recessed dark underground station tunnel wall"
+      },
+      "acoustic_profile": {
+        "room_size": "underground_concrete_tunnel_station",
+        "reverb_feel": "hollow metallic slap (~0.85s)",
+        "ambient_bed_hint": "Accelerating rhythmic steel rail clatter -> tunnel pressure whoosh -> faint fluorescent buzz + clean open-air exit breeze in SH-11-01"
+      },
+      "figure_ground_note": "Muted #C2C6CE/#9EA5B2 backdrop turns the bright emerald EXIT doorway and crisp white ticket ribbon into immediate visual magnets.",
+      "negative_prompt": "sci-fi spaceship corridor, red laser beams, zombie grime, graffiti clutter, unreadable tiny labels, 3D volumetric bloom blowout"
+    },
+    {
+      "env_id": "ENV-04",
+      "name": "Deep Indigo-Slate Terminus Platform (END OF LINE — Hook & Climax)",
+      "appears_in_scenes": ["SH-01-01", "SH-14-01", "SH-15-01", "SH-16-01"],
+      "style_lock": "2D minimalist stickman cinema, clean rounded charcoal-black outlines (#14161D), deep matte twilight indigo-slate watercolor wash, dramatic negative space, crisp cold overhead practical lamp.",
+      "env_anchor": "ENV-04: silent empty terminus platform bathed in deep twilight indigo-slate (#232836 / #161A24), wet matte platform floor reflecting a single harsh cold overhead lamp cone (#D8E2F0), open empty train doors glowing sterile pale white behind CHR-01, wall-mounted ticket slot showing an unchained dotted perforated seam stamped 'TEAR HERE', overhead split-flap board ('RETURN: NO TRAINS' in SH-01-01 hook; 'END OF LINE' in SH-14-01..SH-16-01). High clean negative space for white paper ribbon S-curve and split-frame climax.",
+      "palette_tokens": {
+        "indigo_sky": "#232836",
+        "deep_slate_shadow": "#161A24",
+        "cold_overhead_lamp": "#D8E2F0",
+        "sterile_door_white": "#EDF2F7",
+        "ticket_paper": "#F8FAFC",
+        "outline": "#14161D"
+      },
+      "lighting_key": "Top-down harsh cold practical pool (#D8E2F0) carving crisp figure readability against #161A24 void; subtle pale rose phone-screen bounce across HER bowed face in SH-15-01.",
+      "depth_layers": {
+        "fg": "S-curving white looping return ticket pile pooling around HIM's shoes (SH-01-01, SH-14-01, SH-16-01)",
+        "mg": "CHR-01 holding endless ribbon, CHR-02 holding tiny folded palm ticket, open train doorway & unchained perforated seam",
+        "bg": "Indigo-slate fog bank, hanging cold platform lamp, DIN split-flap board, vanishing dark rails"
+      },
+      "acoustic_profile": {
+        "room_size": "vast_empty_open_night_terminus",
+        "reverb_feel": "sparse cavernous stillness (~1.2s decay)",
+        "ambient_bed_hint": "Thin hollow night wind + barely audible room tone; drops to TRUE DEAD SILENCE during 00:39.1–00:40.6 and 00:42.8–00:43.4"
+      },
+      "figure_ground_note": "Dark indigo void makes crisp white paper ticket mound, pale cold lamp cone, and subtle sky-blue/coral character markers read instantly on mobile OLED screens.",
+      "negative_prompt": "crowds, police cars, neon rain streaks, chain locks, padlocks (MUST remain unchained!), photorealistic wet concrete glare, blood, horror fog monsters"
+    },
+    {
+      "env_id": "ENV-05",
+      "name": "Peach-Apricot Sunrise Footpath Beside Tracks (THE LONG WAY HOME)",
+      "appears_in_scenes": ["SH-17-01", "SH-18-01"],
+      "style_lock": "2D minimalist stickman cinema, clean rounded charcoal-black outlines (#14161D), radiant soft peach-apricot watercolor sunrise wash transitioning smoothly into clear morning sky, peaceful spacious minimalism.",
+      "env_anchor": "ENV-05: serene wide morning landscape where a narrow warm wooden footpath runs cleanly alongside quiet rail tracks receding toward the horizon; peach-apricot sunrise glow (#FFD9B8 / #F7B28E) warming gently upward into clear soft morning sky (#CFE8F8); receding dark-grey train shrinking to two tiny red tail lights behind HIM; small sunlit wooden trail marker pointing right reading 'HOME →'. Drifting warm morning dust motes.",
+      "palette_tokens": {
+        "sunrise_peach": "#FFD9B8",
+        "sunrise_apricot": "#F7B28E",
+        "morning_sky_blue": "#CFE8F8",
+        "wooden_footpath": "#C59F7E",
+        "rail_muted_steel": "#7C8594",
+        "tail_light_red": "#EF4444",
+        "outline": "#14161D"
+      },
+      "lighting_key": "Low warm golden-peach horizon backlight sweeping gently across footpath; bright airy soft sky fill restoring vibrant sky-blue scarf (#2563EB / #38BDF8).",
+      "depth_layers": {
+        "fg": "Minimalist sunlit path edge tufts and wooden trail marker 'HOME →' (SH-18-01)",
+        "mg": "CHR-01 walking calmly forward left-to-right carrying small suitcase, scarf fluttering vibrantly",
+        "bg": "Receding dark-grey empty train with two tiny red tail pinpoints, glowing peach-apricot horizon, expansive clear morning sky"
+      },
+      "acoustic_profile": {
+        "room_size": "wide_open_outdoor_morning",
+        "reverb_feel": "gentle natural open air (minimal slap)",
+        "ambient_bed_hint": "Light warm morning breeze, delicate distant birdsong, crisp dry gravel footsteps, single soft far-horizon train horn at 00:50.3"
+      },
+      "figure_ground_note": "Warm peach/apricot glow creates natural complementary contrast behind HIM's restored vivid sky-blue scarf (#2563EB / #38BDF8), delivering instant visual catharsis.",
+      "negative_prompt": "sunset storm clouds, lens flare washout, cityscape clutter, highway traffic, oversaturated orange neon, photorealistic grass blades"
+    }
+  ]
+}

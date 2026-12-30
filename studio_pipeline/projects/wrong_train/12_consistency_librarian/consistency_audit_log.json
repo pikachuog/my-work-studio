@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-WRONG-TRAIN",
+  "updated_at": "2026-12-27",
+  "checkpoints": [
+    {
+      "checkpoint_id": "CHK-01",
+      "stage": "02_character_design",
+      "status": "pass",
+      "reviewed_at": "2026-12-27",
+      "checks_performed": [
+        "Unique character_id locks verified for CHR-01 (HIM, blue scarf) and CHR-02 (HER, red bow).",
+        "Distinct silhouettes (1.06x vs 0.94x height), color tokens, movement language, and differentiated chat bubbles/typography verified.",
+        "Frozen style_lock, prompt_anchor, negative_prompt, and foley_wardrobe_notes populated; voice_profile locked NONE (zero VO/mouths).",
+        "Variant progression covers scarf fade/fray/restore (V1–V4) and bow mute/bag-to-lap progression (V1–V2).",
+        "Zero celebrity likenesses, trademarked logos, or villain caricature cues on HER."
+      ],
+      "issues_found_and_resolved": [],
+      "open_blockers": []
+    },
+    {
+      "checkpoint_id": "CHK-02",
+      "stage": "03_storyboard",
+      "status": "pass",
+      "reviewed_at": "2026-12-27",
+      "checks_performed": [
+        "Automated check (06_qa_reports/validate_wrong_train.py) passed: 0 errors, 0 warnings.",
+        "18 contiguous shots (00:00.0 -> 00:52.0), zero gaps, zero overlaps, 1:1 mirror between storyboard.json and shot_list.md.",
+        "All 18 shots inject verbatim CHR-01/CHR-02 style_lock + prompt_anchor + valid variant IDs + zero-mouth negative prompts.",
+        "All shots declare valid env_id (ENV-01..ENV-05), screen_direction, emotion_beat, safe_frame_notes, and valid sfx_ids.",
+        "Silent mode enforced: zero vo_ids anywhere; Shots 15 (4.6s) and 17 (4.2s) include justified pacing_reason."
+      ],
+      "issues_found_and_resolved": [
+        {
+          "issue_id": "CHK02-FIX-01",
+          "severity": "MINOR",
+          "owner": "storyboard_agent",
+          "routing": "PROMPT_FIX",
+          "finding": "16 shot prompts inserted '[VARIANT ...]' directly before the closing period of prompt_anchor, breaking strict substring equality check.",
+          "resolution": "Moved period before '[VARIANT ...]' across all 16 occurrences and re-validated via validate_wrong_train.py."
+        },
+        {
+          "issue_id": "CHK02-FIX-02",
+          "severity": "MAJOR",
+          "owner": "storyboard_agent",
+          "routing": "PROMPT_FIX",
+          "finding": "SH-12-01 abbreviated CHR-01 HIM description instead of injecting verbatim prompt_anchor.",
+          "resolution": "Replaced abbreviated phrase with exact frozen CHR-01 prompt_anchor + '[VARIANT CHR-01-V3: ...]'; re-validation passed 0 errors."
+        }
+      ],
+      "open_blockers": []
+    },
+    {
+      "checkpoint_id": "CHK-03",
+      "stage": "09_video_generation",
+      "status": "pending_render",
+      "reviewed_at": null,
+      "checks_performed": [],
+      "notes": "Cannot run until user approves local 2D animation keyframe previews and shot video clips are generated on disk.",
+      "open_blockers": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-FEATHERS-001",
+  "slug": "feathers_ai_vs_craft",
+  "title": "Feathers: AI vs. Human Craft",
+  "working_title": "The Hidden Cost of Letting AI Think for You",
+  "style_id": "VSL-02",
+  "skill_id": "flat-stickmen-in-3d",
+  "ref_dir": ".agents/skills/flat-stickmen-in-3d/refs",
+  "render_route": "threejs_deterministic_chromium",
+  "aspect_ratio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "target_duration_sec": 36.0,
+  "loop_seamless": true,
+  "tone": "Low, calm, deliberate, poetic dusk parable; zero lecturing tone; warm earned resolution",
+  "voice": {
+    "provider": "elevenlabs",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian - Deep, Resonant and Comforting",
+    "model_id": "eleven_multilingual_v2"
+  },
+  "captions": {
+    "style": "Montserrat ExtraBold white with dark outline, exact spoken lines, 3-5 words at a time, y=75% mobile safe zone, no box"
+  },
+  "scenes": [
+    { "scene_id": "SC-01", "start": 0.0, "end": 5.0, "duration": 5.0, "title": "The Shortcut Machine" },
+    { "scene_id": "SC-02", "start": 5.0, "end": 11.0, "duration": 6.0, "title": "Skipping Down the Path" },
+    { "scene_id": "SC-03", "start": 11.0, "end": 18.0, "duration": 7.0, "title": "The Feather Bridge Fails" },
+    { "scene_id": "SC-04", "start": 18.0, "end": 25.0, "duration": 7.0, "title": "Hands That Forgot How" },
+    { "scene_id": "SC-05", "start": 25.0, "end": 31.0, "duration": 6.0, "title": "Switching Off & Lifting Small" },
+    { "scene_id": "SC-06", "start": 31.0, "end": 36.0, "duration": 5.0, "title": "The Loop Hesitation" }
+  ]
+}

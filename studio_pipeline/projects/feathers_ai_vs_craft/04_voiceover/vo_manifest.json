@@ -1,0 +1,679 @@
+{
+  "project_id": "PRJ-FEATHERS-001",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian - Deep, Resonant and Comforting",
+  "model_id": "eleven_multilingual_v2",
+  "final_duration_s": 36.0,
+  "total_words": 60,
+  "overall_wpm": 100.0,
+  "master_vo_wav": "04_voiceover/feathers_vo_master.wav",
+  "clips": [
+    {
+      "clip_id": "VO-01A",
+      "scene": "SC-01",
+      "text": "Every shortcut you take",
+      "start": 0.25,
+      "end": 1.736,
+      "raw_dur": 1.486,
+      "final_dur": 1.486,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-01A.wav"
+    },
+    {
+      "clip_id": "VO-01B",
+      "scene": "SC-01",
+      "text": "quietly steals strength you'll need later.",
+      "start": 2.35,
+      "end": 4.626,
+      "raw_dur": 2.276,
+      "final_dur": 2.276,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-01B.wav"
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "text": "The hard message. The thoughtful gift. The thing you had to figure out.",
+      "start": 5.3,
+      "end": 9.34,
+      "raw_dur": 4.04,
+      "final_dur": 4.04,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-02.wav"
+    },
+    {
+      "clip_id": "VO-03A",
+      "scene": "SC-03",
+      "text": "Then life hands you a gap",
+      "start": 11.45,
+      "end": 12.983,
+      "raw_dur": 1.533,
+      "final_dur": 1.533,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-03A.wav"
+    },
+    {
+      "clip_id": "VO-03B",
+      "scene": "SC-03",
+      "text": "that nothing light can cross.",
+      "start": 14.55,
+      "end": 16.408,
+      "raw_dur": 1.858,
+      "final_dur": 1.858,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-03B.wav"
+    },
+    {
+      "clip_id": "VO-04A",
+      "scene": "SC-04",
+      "text": "And the hands that could've built it",
+      "start": 18.6,
+      "end": 20.504,
+      "raw_dur": 1.904,
+      "final_dur": 1.904,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-04A.wav"
+    },
+    {
+      "clip_id": "VO-04B",
+      "scene": "SC-04",
+      "text": "forgot how.",
+      "start": 22.35,
+      "end": 23.465,
+      "raw_dur": 1.115,
+      "final_dur": 1.115,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-04B.wav"
+    },
+    {
+      "clip_id": "VO-05A",
+      "scene": "SC-05",
+      "text": "Use the machine.",
+      "start": 25.55,
+      "end": 26.618,
+      "raw_dur": 1.068,
+      "final_dur": 1.068,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-05A.wav"
+    },
+    {
+      "clip_id": "VO-05B",
+      "scene": "SC-05",
+      "text": "Just don't let it carry everything.",
+      "start": 27.6,
+      "end": 29.55,
+      "raw_dur": 1.95,
+      "final_dur": 1.95,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-05B.wav"
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "text": "So before you skip the next one, remember...",
+      "start": 31.55,
+      "end": 33.826,
+      "raw_dur": 2.276,
+      "final_dur": 2.276,
+      "tempo": 1.0,
+      "wav": "audio_vo/VO-06.wav"
+    }
+  ],
+  "words": [
+    {
+      "clip_id": "VO-01A",
+      "scene": "SC-01",
+      "word": "Every",
+      "start": 0.25,
+      "end": 0.54
+    },
+    {
+      "clip_id": "VO-01A",
+      "scene": "SC-01",
+      "word": "shortcut",
+      "start": 0.598,
+      "end": 0.993
+    },
+    {
+      "clip_id": "VO-01A",
+      "scene": "SC-01",
+      "word": "you",
+      "start": 1.028,
+      "end": 1.109
+    },
+    {
+      "clip_id": "VO-01A",
+      "scene": "SC-01",
+      "word": "take",
+      "start": 1.167,
+      "end": 1.736
+    },
+    {
+      "clip_id": "VO-01B",
+      "scene": "SC-01",
+      "word": "quietly",
+      "start": 2.35,
+      "end": 2.93
+    },
+    {
+      "clip_id": "VO-01B",
+      "scene": "SC-01",
+      "word": "steals",
+      "start": 2.989,
+      "end": 3.302
+    },
+    {
+      "clip_id": "VO-01B",
+      "scene": "SC-01",
+      "word": "strength",
+      "start": 3.337,
+      "end": 3.627
+    },
+    {
+      "clip_id": "VO-01B",
+      "scene": "SC-01",
+      "word": "you'll",
+      "start": 3.65,
+      "end": 3.79
+    },
+    {
+      "clip_id": "VO-01B",
+      "scene": "SC-01",
+      "word": "need",
+      "start": 3.824,
+      "end": 3.964
+    },
+    {
+      "clip_id": "VO-01B",
+      "scene": "SC-01",
+      "word": "later.",
+      "start": 4.01,
+      "end": 4.626
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "The",
+      "start": 5.3,
+      "end": 5.463
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "hard",
+      "start": 5.521,
+      "end": 5.741
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "message.",
+      "start": 5.811,
+      "end": 6.194
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "The",
+      "start": 6.217,
+      "end": 6.298
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "thoughtful",
+      "start": 6.357,
+      "end": 6.751
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "gift.",
+      "start": 6.821,
+      "end": 7.297
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "The",
+      "start": 7.622,
+      "end": 7.75
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "thing",
+      "start": 7.808,
+      "end": 7.97
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "you",
+      "start": 8.005,
+      "end": 8.086
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "had",
+      "start": 8.156,
+      "end": 8.284
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "to",
+      "start": 8.319,
+      "end": 8.365
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "figure",
+      "start": 8.423,
+      "end": 8.713
+    },
+    {
+      "clip_id": "VO-02",
+      "scene": "SC-02",
+      "word": "out.",
+      "start": 8.76,
+      "end": 9.34
+    },
+    {
+      "clip_id": "VO-03A",
+      "scene": "SC-03",
+      "word": "Then",
+      "start": 11.45,
+      "end": 11.647
+    },
+    {
+      "clip_id": "VO-03A",
+      "scene": "SC-03",
+      "word": "life",
+      "start": 11.74,
+      "end": 11.949
+    },
+    {
+      "clip_id": "VO-03A",
+      "scene": "SC-03",
+      "word": "hands",
+      "start": 11.996,
+      "end": 12.205
+    },
+    {
+      "clip_id": "VO-03A",
+      "scene": "SC-03",
+      "word": "you",
+      "start": 12.228,
+      "end": 12.309
+    },
+    {
+      "clip_id": "VO-03A",
+      "scene": "SC-03",
+      "word": "a",
+      "start": 12.367,
+      "end": 12.39
+    },
+    {
+      "clip_id": "VO-03A",
+      "scene": "SC-03",
+      "word": "gap",
+      "start": 12.437,
+      "end": 12.983
+    },
+    {
+      "clip_id": "VO-03B",
+      "scene": "SC-03",
+      "word": "that",
+      "start": 14.55,
+      "end": 14.782
+    },
+    {
+      "clip_id": "VO-03B",
+      "scene": "SC-03",
+      "word": "nothing",
+      "start": 14.875,
+      "end": 15.212
+    },
+    {
+      "clip_id": "VO-03B",
+      "scene": "SC-03",
+      "word": "light",
+      "start": 15.281,
+      "end": 15.467
+    },
+    {
+      "clip_id": "VO-03B",
+      "scene": "SC-03",
+      "word": "can",
+      "start": 15.502,
+      "end": 15.618
+    },
+    {
+      "clip_id": "VO-03B",
+      "scene": "SC-03",
+      "word": "cross.",
+      "start": 15.676,
+      "end": 16.408
+    },
+    {
+      "clip_id": "VO-04A",
+      "scene": "SC-04",
+      "word": "And",
+      "start": 18.6,
+      "end": 18.763
+    },
+    {
+      "clip_id": "VO-04A",
+      "scene": "SC-04",
+      "word": "the",
+      "start": 18.809,
+      "end": 18.89
+    },
+    {
+      "clip_id": "VO-04A",
+      "scene": "SC-04",
+      "word": "hands",
+      "start": 18.96,
+      "end": 19.273
+    },
+    {
+      "clip_id": "VO-04A",
+      "scene": "SC-04",
+      "word": "that",
+      "start": 19.308,
+      "end": 19.436
+    },
+    {
+      "clip_id": "VO-04A",
+      "scene": "SC-04",
+      "word": "could've",
+      "start": 19.482,
+      "end": 19.796
+    },
+    {
+      "clip_id": "VO-04A",
+      "scene": "SC-04",
+      "word": "built",
+      "start": 19.819,
+      "end": 20.063
+    },
+    {
+      "clip_id": "VO-04A",
+      "scene": "SC-04",
+      "word": "it",
+      "start": 20.121,
+      "end": 20.504
+    },
+    {
+      "clip_id": "VO-04B",
+      "scene": "SC-04",
+      "word": "forgot",
+      "start": 22.35,
+      "end": 22.78
+    },
+    {
+      "clip_id": "VO-04B",
+      "scene": "SC-04",
+      "word": "how.",
+      "start": 22.838,
+      "end": 23.465
+    },
+    {
+      "clip_id": "VO-05A",
+      "scene": "SC-05",
+      "word": "Use",
+      "start": 25.55,
+      "end": 25.771
+    },
+    {
+      "clip_id": "VO-05A",
+      "scene": "SC-05",
+      "word": "the",
+      "start": 25.805,
+      "end": 25.875
+    },
+    {
+      "clip_id": "VO-05A",
+      "scene": "SC-05",
+      "word": "machine.",
+      "start": 25.91,
+      "end": 26.618
+    },
+    {
+      "clip_id": "VO-05B",
+      "scene": "SC-05",
+      "word": "Just",
+      "start": 27.6,
+      "end": 27.89
+    },
+    {
+      "clip_id": "VO-05B",
+      "scene": "SC-05",
+      "word": "don't",
+      "start": 27.948,
+      "end": 28.204
+    },
+    {
+      "clip_id": "VO-05B",
+      "scene": "SC-05",
+      "word": "let",
+      "start": 28.25,
+      "end": 28.378
+    },
+    {
+      "clip_id": "VO-05B",
+      "scene": "SC-05",
+      "word": "it",
+      "start": 28.413,
+      "end": 28.471
+    },
+    {
+      "clip_id": "VO-05B",
+      "scene": "SC-05",
+      "word": "carry",
+      "start": 28.517,
+      "end": 28.749
+    },
+    {
+      "clip_id": "VO-05B",
+      "scene": "SC-05",
+      "word": "everything.",
+      "start": 28.807,
+      "end": 29.55
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "word": "So",
+      "start": 31.55,
+      "end": 31.724
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "word": "before",
+      "start": 31.782,
+      "end": 32.061
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "word": "you",
+      "start": 32.096,
+      "end": 32.165
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "word": "skip",
+      "start": 32.212,
+      "end": 32.421
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "word": "the",
+      "start": 32.479,
+      "end": 32.548
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "word": "next",
+      "start": 32.583,
+      "end": 32.769
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "word": "one,",
+      "start": 32.827,
+      "end": 32.99
+    },
+    {
+      "clip_id": "VO-06",
+      "scene": "SC-06",
+      "word": "remember...",
+      "start": 33.024,
+      "end": 33.826
+    }
+  ],
+  "captions": [
+    {
+      "scene": "SC-01",
+      "clip_id": "VO-01A",
+      "text": "Every shortcut you take",
+      "start": 0.25,
+      "end": 1.876
+    },
+    {
+      "scene": "SC-01",
+      "clip_id": "VO-01B",
+      "text": "quietly steals strength",
+      "start": 2.35,
+      "end": 3.56
+    },
+    {
+      "scene": "SC-01",
+      "clip_id": "VO-01B",
+      "text": "you'll need later.",
+      "start": 3.59,
+      "end": 4.766
+    },
+    {
+      "scene": "SC-02",
+      "clip_id": "VO-02",
+      "text": "The hard message.",
+      "start": 5.3,
+      "end": 6.127
+    },
+    {
+      "scene": "SC-02",
+      "clip_id": "VO-02",
+      "text": "The thoughtful gift.",
+      "start": 6.157,
+      "end": 7.437
+    },
+    {
+      "scene": "SC-02",
+      "clip_id": "VO-02",
+      "text": "The thing you had",
+      "start": 7.562,
+      "end": 8.229
+    },
+    {
+      "scene": "SC-02",
+      "clip_id": "VO-02",
+      "text": "to figure out.",
+      "start": 8.259,
+      "end": 9.48
+    },
+    {
+      "scene": "SC-03",
+      "clip_id": "VO-03A",
+      "text": "Then life hands",
+      "start": 11.45,
+      "end": 12.138
+    },
+    {
+      "scene": "SC-03",
+      "clip_id": "VO-03A",
+      "text": "you a gap",
+      "start": 12.168,
+      "end": 13.123
+    },
+    {
+      "scene": "SC-03",
+      "clip_id": "VO-03B",
+      "text": "that nothing light",
+      "start": 14.55,
+      "end": 15.412
+    },
+    {
+      "scene": "SC-03",
+      "clip_id": "VO-03B",
+      "text": "can cross.",
+      "start": 15.442,
+      "end": 16.548
+    },
+    {
+      "scene": "SC-04",
+      "clip_id": "VO-04A",
+      "text": "And the hands that",
+      "start": 18.6,
+      "end": 19.392
+    },
+    {
+      "scene": "SC-04",
+      "clip_id": "VO-04A",
+      "text": "could've built it",
+      "start": 19.422,
+      "end": 20.644
+    },
+    {
+      "scene": "SC-04",
+      "clip_id": "VO-04B",
+      "text": "forgot how.",
+      "start": 22.35,
+      "end": 23.605
+    },
+    {
+      "scene": "SC-05",
+      "clip_id": "VO-05A",
+      "text": "Use the machine.",
+      "start": 25.55,
+      "end": 26.758
+    },
+    {
+      "scene": "SC-05",
+      "clip_id": "VO-05B",
+      "text": "Just don't let it",
+      "start": 27.6,
+      "end": 28.427
+    },
+    {
+      "scene": "SC-05",
+      "clip_id": "VO-05B",
+      "text": "carry everything.",
+      "start": 28.457,
+      "end": 29.69
+    },
+    {
+      "scene": "SC-06",
+      "clip_id": "VO-06",
+      "text": "So before you skip",
+      "start": 31.55,
+      "end": 32.389
+    },
+    {
+      "scene": "SC-06",
+      "clip_id": "VO-06",
+      "text": "the next one, remember...",
+      "start": 32.419,
+      "end": 33.966
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "sfx_id": "SFX_01_BOX_LATCH",
+    "prompt": "Crisp metallic luxury jewelry box push button brass clasp click, close microphone dry foley, no music",
+    "clean_duration_sec": 0.842,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_01_BOX_LATCH.wav"
+  },
+  {
+    "sfx_id": "SFX_02_LID_OPEN",
+    "prompt": "Smooth luxury velvet-lined wooden watch box hinged lid opening slowly with subtle brass hinge glide, dry close foley, no music",
+    "clean_duration_sec": 2.714,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_02_LID_OPEN.wav"
+  },
+  {
+    "sfx_id": "SFX_03_WATCH_TICK_MACRO",
+    "prompt": "Crisp macro Swiss mechanical wristwatch ticking steadily at close range, clear metallic clicks, dry studio foley, no music",
+    "clean_duration_sec": 5.235,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_03_WATCH_TICK_MACRO.wav"
+  },
+  {
+    "sfx_id": "SFX_04_CRYSTAL_SHIMMER",
+    "prompt": "Subtle crystalline sapphire glass shimmer and soft airy optical swell, clean minimal sound design, no music",
+    "clean_duration_sec": 1.493,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_04_CRYSTAL_SHIMMER.wav"
+  },
+  {
+    "sfx_id": "SFX_05_EXPLODE_EXPAND",
+    "prompt": "Precision luxury watch mechanical parts separating cleanly in mid-air, crisp layered metallic micro clicks and smooth refined whoosh lift, dry sound design, no music",
+    "clean_duration_sec": 2.426,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_05_EXPLODE_EXPAND.wav"
+  },
+  {
+    "sfx_id": "SFX_06_ROTOR_SWING",
+    "prompt": "Heavy solid gold mechanical watch automatic rotor swinging on smooth precision ball bearings with delicate ratchet winding ticks, close-up foley, no music",
+    "clean_duration_sec": 4.0,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_06_ROTOR_SWING.wav"
+  },
+  {
+    "sfx_id": "SFX_07_MAINSPRING_WIND",
+    "prompt": "Tight coiled steel mechanical watch mainspring winding up under tension with crisp metallic ratchet clicks inside a brass barrel, macro foley, no music",
+    "clean_duration_sec": 3.3,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_07_MAINSPRING_WIND.wav"
+  },
+  {
+    "sfx_id": "SFX_08_GEAR_TRAIN_WHIR",
+    "prompt": "Delicate interlocking brass and steel watch gears spinning and meshing smoothly at macro close-up, fine clockwork whir, dry foley, no music",
+    "clean_duration_sec": 3.545,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_08_GEAR_TRAIN_WHIR.wav"
+  },
+  {
+    "sfx_id": "SFX_09_ESCAPEMENT_TICK",
+    "prompt": "Crisp Swiss mechanical watch lever escapement ticking precisely at four sharp metallic clicks per second, extreme macro studio foley, no music",
+    "clean_duration_sec": 4.461,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_09_ESCAPEMENT_TICK.wav"
+  },
+  {
+    "sfx_id": "SFX_10_REASSEMBLY_SNAP",
+    "prompt": "Precision watch mechanical parts cascading smoothly back together with crisp ascending metallic snaps finishing with a soft luxury thud on navy velvet cushion, dry foley, no music",
+    "clean_duration_sec": 2.231,
+    "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\sfx_clean\\SFX_10_REASSEMBLY_SNAP.wav"
+  }
+]

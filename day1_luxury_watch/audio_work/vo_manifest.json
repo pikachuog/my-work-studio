@@ -1,0 +1,177 @@
+{
+  "voice_name": "Liam",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "model_id": "eleven_multilingual_v2",
+  "total_words": 125,
+  "pause_windows_sec": [
+    {
+      "name": "DRAMATIC_CRYSTAL_HOLD",
+      "start": 9.3,
+      "end": 9.95
+    },
+    {
+      "name": "HEART_STOPS_BEAT",
+      "start": 34.5,
+      "end": 35.15
+    }
+  ],
+  "overlaps": [],
+  "segments": [
+    {
+      "vo_id": "VO-01",
+      "start_sec": 0.12,
+      "end_sec": 3.864,
+      "max_end_sec": 4.55,
+      "duration_sec": 3.744,
+      "atempo": 1.0,
+      "overflow_sec": -0.686,
+      "visual": "00s-04.6s: Closed luxury box -> hinged lid opens smoothly revealing watch",
+      "tagged_text": "[tone: upbeat_curious] This watch costs *more than a car* \u2014 with no battery, no chip, no charger.",
+      "tts_clean_text": "This watch costs more than a car, with no battery, no chip, no charger.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-01.wav"
+    },
+    {
+      "vo_id": "VO-02",
+      "start_sec": 4.7,
+      "end_sec": 9.195,
+      "max_end_sec": 9.25,
+      "duration_sec": 4.495,
+      "atempo": 1.0403,
+      "overflow_sec": -0.055,
+      "visual": "04.6s-09.3s: Camera glides into octagonal bezel, ticking hands & openworked dial",
+      "tagged_text": "[tone: brisk_curious] So how does it run for decades? Look past the crystal \u2014 and you'll find a tiny engine.",
+      "tts_clean_text": "So how does it run for decades? Look past the crystal, and you'll find a tiny engine.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-02.wav"
+    },
+    {
+      "vo_id": "VO-03",
+      "start_sec": 9.95,
+      "end_sec": 13.522,
+      "max_end_sec": 13.55,
+      "duration_sec": 3.572,
+      "atempo": 1.1088,
+      "overflow_sec": -0.028,
+      "visual": "10s-13s: Macro dive inside midnight-blue skeleton bridges, gears & pink rubies",
+      "tagged_text": "[tone: crisp_reveal] Inside, *zero* electricity. Just two hundred metal parts.",
+      "tts_clean_text": "Inside, zero electricity. Just two hundred metal parts.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-03.wav"
+    },
+    {
+      "vo_id": "VO-04",
+      "start_sec": 13.65,
+      "end_sec": 14.61,
+      "max_end_sec": 15.1,
+      "duration_sec": 0.96,
+      "atempo": 1.0,
+      "overflow_sec": -0.49,
+      "visual": "13s-15s: Watch lifts & explodes into diagonal-vertical arc above box",
+      "tagged_text": "[tone: punchy] Watch them separate.",
+      "tts_clean_text": "Watch them separate.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-04.wav"
+    },
+    {
+      "vo_id": "VO-05",
+      "start_sec": 15.35,
+      "end_sec": 19.207,
+      "max_end_sec": 19.25,
+      "duration_sec": 3.857,
+      "atempo": 1.0,
+      "overflow_sec": -0.043,
+      "visual": "15.5s-19.5s: Sculpted champagne-gold half-moon automatic rotor swinging",
+      "tagged_text": "[tone: explanatory_bright] Your wrist moves, and gravity swings this gold weight \u2014 a *rotor*.",
+      "tts_clean_text": "Your wrist moves, and gravity swings this gold weight, a rotor.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-05.wav"
+    },
+    {
+      "vo_id": "VO-06",
+      "start_sec": 19.45,
+      "end_sec": 22.711,
+      "max_end_sec": 22.75,
+      "duration_sec": 3.261,
+      "atempo": 1.0982,
+      "overflow_sec": -0.039,
+      "visual": "19.5s-22.9s: Toothed gold mainspring barrel & silver spiral coil winding",
+      "tagged_text": "[tone: playful_analogy] That winds a coiled steel spring inside \u2014 like a wind-up toy car.",
+      "tts_clean_text": "That winds a coiled steel spring inside, like a wind-up toy car.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-06.wav"
+    },
+    {
+      "vo_id": "VO-07",
+      "start_sec": 22.9,
+      "end_sec": 25.858,
+      "max_end_sec": 26.05,
+      "duration_sec": 2.958,
+      "atempo": 1.0,
+      "overflow_sec": -0.192,
+      "visual": "23s-26.4s: 6 interlocking gold & silver toothed gears meshing",
+      "tagged_text": "[tone: causal_but_so] Left alone, it'd spin like a blender \u2014 *so* these gears",
+      "tts_clean_text": "Left alone, it'd spin like a blender, so these gears",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-07.wav"
+    },
+    {
+      "vo_id": "VO-08",
+      "start_sec": 26.0,
+      "end_sec": 28.071,
+      "max_end_sec": 28.35,
+      "duration_sec": 2.071,
+      "atempo": 1.0,
+      "overflow_sec": -0.279,
+      "visual": "26.5s-28.6s: Silver club-tooth escape wheel & rocking anchor pallet fork",
+      "tagged_text": "[tone: decisive] feed that force into a locking *escapement*.",
+      "tts_clean_text": "feed that force into a locking escapement.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-08.wav"
+    },
+    {
+      "vo_id": "VO-09",
+      "start_sec": 28.45,
+      "end_sec": 31.97,
+      "max_end_sec": 32.0,
+      "duration_sec": 3.52,
+      "atempo": 1.1121,
+      "overflow_sec": -0.03,
+      "visual": "28.8s-32.1s: Macro on gold 4-spoke balance wheel vibrating 4 times/sec",
+      "tagged_text": "[tone: awe] This balance wheel rocks *four times a second*, slicing energy into time.",
+      "tts_clean_text": "This balance wheel rocks four times a second, slicing energy into time.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-09.wav"
+    },
+    {
+      "vo_id": "VO-10",
+      "start_sec": 32.08,
+      "end_sec": 35.16,
+      "max_end_sec": 35.18,
+      "duration_sec": 3.08,
+      "atempo": 1.1149,
+      "overflow_sec": -0.02,
+      "visual": "32.2s-34.8s: Full exploded hero pull-back above box (honest 3-day catch)",
+      "tagged_text": "[tone: wry_honest] The catch? Three days on your desk \u2014 and its heart stops.",
+      "tts_clean_text": "The catch? Three days on your desk, and its heart stops.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-10.wav"
+    },
+    {
+      "vo_id": "VO-11",
+      "start_sec": 35.3,
+      "end_sec": 37.414,
+      "max_end_sec": 37.45,
+      "duration_sec": 2.114,
+      "atempo": 1.0404,
+      "overflow_sec": -0.036,
+      "visual": "35s-37.3s: Watch snaps cleanly back together onto navy velvet cushion",
+      "tagged_text": "[tone: energetic_lift] One flick of your wrist brings it right back.",
+      "tts_clean_text": "One flick of your wrist brings it right back.",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-11.wav"
+    },
+    {
+      "vo_id": "VO-12",
+      "start_sec": 37.46,
+      "end_sec": 39.727,
+      "max_end_sec": 39.75,
+      "duration_sec": 2.267,
+      "atempo": 1.0995,
+      "overflow_sec": -0.023,
+      "visual": "37.5s-40.0s: Final luxury 3/4 orbit around reassembled watch in open box",
+      "tagged_text": "[tone: wry_question] A computer on your wrist \u2014 or a machine running on *you*?",
+      "tts_clean_text": "A computer on your wrist, or a machine running on you?",
+      "wav_path": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\audio_work\\vo_master\\VO-12.wav"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-FEATHERS-001",
+  "style_lock": "VSL-02 (flat-stickmen-in-3d)",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 36.0,
+  "shots": [
+    {
+      "shot_id": "SH-01-01",
+      "scene_id": "SC-01",
+      "order": 1,
+      "start_sec": 0.0,
+      "end_sec": 5.0,
+      "duration_sec": 5.0,
+      "env_id": "ENV-01",
+      "character_ids": ["CHR-01", "PROP-01"],
+      "framing": "Medium shot, slow push-in (hero occupies ~38-46% frame width with dusk rocky-path & distant ridge context)",
+      "action": "Stickman drops heavy grey stone into glowing blue slot of sleek white wheeled box machine (t=1.2s clunk, t=1.6s whir, t=2.5s single white feather floats out with soft cyan-white sparkle). Stickman shifts from curious to delighted grin (^ ^ eyes).",
+      "lighting": "Warm dusk sunset horizon (#E88B5A) + deep purple zenith (#232A4A) + glowing cyan machine slot (#38B6FF)",
+      "loop_note": "Opening silhouette & camera corridor matches Scene 6 end frame for seamless loop."
+    },
+    {
+      "shot_id": "SH-02-01",
+      "scene_id": "SC-02",
+      "order": 2,
+      "start_sec": 5.0,
+      "end_sec": 11.0,
+      "duration_sec": 6.0,
+      "env_id": "ENV-01",
+      "character_ids": ["CHR-01", "PROP-01"],
+      "framing": "Side tracking shot moving right along the rocky dusk path",
+      "action": "Stickman skips joyfully down the path tossing 4 grey stones into the rolling white machine beside him at accelerating intervals (t=5.8s, 7.2s, 8.4s, 9.4s). Orange scarf streams back; a growing trail of crisp white feathers drifts behind them.",
+      "lighting": "Continuous warm dusk sky transitioning slightly deeper twilight toward t=11.0s."
+    },
+    {
+      "shot_id": "SH-03-01",
+      "scene_id": "SC-03",
+      "order": 3,
+      "start_sec": 11.0,
+      "end_sec": 18.0,
+      "duration_sec": 7.0,
+      "env_id": "ENV-02",
+      "character_ids": ["CHR-01", "PROP-01"],
+      "framing": "Wide shot at cliff edge showing vast misty gap and distant far plateau; sleek white machine sits quietly behind him",
+      "action": "t=11.0-14.2s: Stickman kneels at cliff rim carefully stacking a fragile cantilever bridge of white feathers out over the chasm. t=14.3-18.0s: Sudden sweeping wind gust (visible translucent wind ribbons + scarf whipping hard) scatters every feather away into the chasm! Stickman recoils in wide-eyed shock.",
+      "lighting": "Cooler empty twilight blue-violet; chasm haze below."
+    },
+    {
+      "shot_id": "SH-04-01",
+      "scene_id": "SC-04",
+      "order": 4,
+      "start_sec": 18.0,
+      "end_sec": 25.0,
+      "duration_sec": 7.0,
+      "env_id": "ENV-02",
+      "character_ids": ["CHR-01", "PROP-01"],
+      "framing": "Medium-tight on boulder -> slow emotional close-up pushing into trembling thin hands (t=21.2-25.0s)",
+      "action": "t=18.0-21.0s: Stickman grips large heavy grey boulder beside cliff edge and strains with gritted expression & sweat drop — stone scrapes slightly (2cm shudder) and refuses to lift. t=21.1-25.0s: He lets go, raises his thin black stick hands in front of his face; camera pushes close onto his visibly trembling hands as realization hits.",
+      "lighting": "Quiet cold twilight shadows; dim cyan rim from idle machine in background."
+    },
+    {
+      "shot_id": "SH-05-01",
+      "scene_id": "SC-05",
+      "order": 5,
+      "start_sec": 25.0,
+      "end_sec": 31.0,
+      "duration_sec": 6.0,
+      "env_id": "ENV-02",
+      "character_ids": ["CHR-01", "PROP-01"],
+      "framing": "Low angle hero shot looking slightly up against breaking warm golden clouds",
+      "action": "t=25.0-26.2s: Stickman reaches over and flips the toggle switch on the white machine — its cyan blue glow clicks OFF (dark slate). Warm golden sunlight breaks through the dusk clouds. t=26.3-31.0s: He bends, grips a smaller rough grey stone with visibly shaking arms, heaves it up with effortful determination, and sets it firmly at the cliff edge (t=29.6s solid thud + subtle dust puff).",
+      "lighting": "Golden-amber warm sunbeam (#FFD28A) breaking diagonally across the stickman and cliff rim."
+    },
+    {
+      "shot_id": "SH-06-01",
+      "scene_id": "SC-06",
+      "order": 6,
+      "start_sec": 31.0,
+      "end_sec": 36.0,
+      "duration_sec": 5.0,
+      "env_id": "ENV-01",
+      "character_ids": ["CHR-01", "PROP-01"],
+      "framing": "Centered medium shot returning cleanly to the Scene 1 rocky-path framing",
+      "action": "Stickman stands on the rocky dusk path facing a heavy grey stone on the ground with the sleek white machine beside him. From t=31.5-35.8s, the machine's blue slot slowly powers back up (0% -> 100% glow). Stickman's eyes shift slowly from the glowing blue machine to the heavy grey stone, hesitating right as the 36.0s frame aligns with Scene 1.",
+      "lighting": "Returns smoothly to exact Scene 1 dusk gradient (#232A4A -> #6D4B7A -> #E88B5A) for seamless loop."
+    }
+  ]
+}

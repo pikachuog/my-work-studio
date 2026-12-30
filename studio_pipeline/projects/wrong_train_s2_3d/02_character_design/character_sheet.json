@@ -1,0 +1,343 @@
+{
+  "schema_version": "3.0.0",
+  "project_id": "PRJ-WRONG-BUS-S2-3D",
+  "project_folder": "wrong_train_s2_3d",
+  "base_story_id": "PRJ-WRONG-BUS",
+  "style_id": "02-flat-stickmen-in-3d",
+  "style_lock": "02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library.",
+  "format_spec": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "runtime_target_sec": 59.71,
+    "word_count_exact": 203,
+    "audio_mode": "elevenlabs_vo_music_sfx",
+    "narrator_spec": "ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ) — warm, confident, slightly amused male narrator, close-mic, ~3.40 words/s (204 WPM), gaps <=180 ms, -14.0 LUFS, LRA 1.5-2.4, true peak -1.3 to -2.1 dBTP.",
+    "caption_spec": {
+      "font": "Montserrat ExtraBold (800)",
+      "color": "#FFFFFF",
+      "font_size_px": 74,
+      "cap_height_px": "52-54",
+      "stroke_px": 12,
+      "stroke_color": "#1B1517",
+      "stroke_joins": "round",
+      "drop_shadow": "0 4px 8px rgba(0,0,0,0.58)",
+      "center_y_pct": 70.3,
+      "center_y_px": 1350,
+      "box": "NONE",
+      "swap_mode": "hard_swap_no_animation_0_to_3_frames_early"
+    }
+  },
+  "billboard_construction": {
+    "plane_type": "flat_2d_stickman_billboard_in_ue5_style_3d_world",
+    "billboard_rotation_rule": "y_axis_camera_facing_with_real_3d_shadow_caster",
+    "proportion_anchor_unit": "H = character head diameter",
+    "exact_proportions": {
+      "head_width_in_H": 1.0,
+      "head_height_in_H": 0.95,
+      "head_to_torso_width_ratio": 1.25,
+      "torso_shape": "bullet_bean_widest_near_hips_flat_rounded_bottom",
+      "torso_width_in_H": 0.8,
+      "torso_height_in_H": 0.95,
+      "neck": "NONE",
+      "head_torso_overlap_pct": 10,
+      "legs_length_in_H": 1.3,
+      "arms_length_in_H": 0.7,
+      "total_height_approx_in_H": 3.1,
+      "outline_stroke_pct_of_H": 0.028,
+      "outline_hex": "#1B1517",
+      "limb_stroke_pct_of_H": 0.035,
+      "limb_style": "single_stroke_rubber_hose_round_caps_no_elbows",
+      "knee_bend_rule": "bend_only_for_walking_and_sitting",
+      "dot_hand_diameter_pct_of_H": 0.08,
+      "feet_style": "tiny_filled_ticks_or_ovals"
+    },
+    "head_fill_shading": {
+      "day_hex": "#F7F5F0",
+      "night_cream_hex": "#F7EDD4",
+      "lower_rim_gradient": "soft vertical gradient darkening 15% toward lavender-grey (#D4D0DC day / #D5C8B8 night) along bottom rim",
+      "strict_rules": ["never flat pure #FFFFFF", "never self-emissive or glowing"]
+    },
+    "face_placement": {
+      "eyes": "solid #1B1517 oval dot eyes (~6% H, spaced 25-33% H apart, slightly above vertical center)",
+      "brows": "short thick rounded #1B1517 strokes above eyes",
+      "mouth_anchor": "70% down from top of head (active 3-frame talking flaps strictly on quoted lines for CHR-02 and CHR-03)"
+    },
+    "animation_and_integration": {
+      "rig_fps": 30,
+      "expression_swap_rule": "Instant swap on trigger word, held 6-30 frames, changing at least every 1.5s while on camera.",
+      "talking_flap_frames": "3 frames per mouth-shape cycle strictly synced to ElevenLabs VO quoted spans (CHR-02 B3_CUE1_01 & B3_CUE2_02; CHR-03 B4_SKEPTIC_01).",
+      "blink_duration_frames": 2,
+      "blink_interval_sec": [2.0, 4.0],
+      "scene_lighting_integration": "Tinted dynamically by 3D scene light (warm sun day, blue-violet shadow, fluorescent cabin cool, emerald shelter bounce, navy night, golden amber street, peach sunrise) clamped >=70% readability brightness.",
+      "shadows_and_occlusion": "Cast real soft 3D shadow maps onto ribbed rubber bus floor, asphalt curbs, and moquette seat cushions; sit cleanly on 3D bus seats; occlude naturally behind yellow stanchions and acrylic partition; hold real 3D props anchored at dot hands.",
+      "scale_in_frame": {
+        "mcu_head_pct_frame_width": "35-45%",
+        "medium_head_pct_frame_width": "22-33%",
+        "wide_figure_pct_frame_height": "3-6%"
+      }
+    }
+  },
+  "characters": [
+    {
+      "character_id": "CHR-01",
+      "name": "HIM",
+      "role_label": "the passenger",
+      "role": "Protagonist ('the passenger' — per 02_SKILL.md single named role rule). Well-meaning commuter who boards at Stop Zero without checking the amber route LED, rides past Stop 1 (5 min/$2), Stop 2 (1 hr/$25), and Stop 3 (15 mi/last return bus), and begins the long walk home alone at sunrise.",
+      "archetype": "flat_2d_stickman_in_3d_pbr",
+      "appears_in_scenes": [
+        "B1_HOOK_01","B2_SETUP_01","B2_SETUP_02","B3_CUE1_01","B3_CUE1_02",
+        "B3_CUE2_01","B3_CUE2_02","B4_SKEPTIC_01","B5_NIGHT_01","B6_CONSEQ_01",
+        "B6_CONSEQ_02","B6_CONSEQ_03","B7_PIVOT_01","B8_MECH_01","B8_MECH_02",
+        "B8_MECH_03","B8_MECH_04","B9_PAYOFF_01","B9_PAYOFF_02"
+      ],
+      "scale_ratio": {
+        "relative_height_to_her": 1.05,
+        "head_width_in_H": 1.0,
+        "head_height_in_H": 0.95,
+        "torso_width_in_H": 0.8,
+        "torso_height_in_H": 0.95,
+        "head_overlap_pct": 10,
+        "legs_length_in_H": 1.3,
+        "arms_length_in_H": 0.7,
+        "limb_stroke_in_H": 0.035,
+        "outline_stroke_in_H": 0.028,
+        "dot_hand_diameter_in_H": 0.08
+      },
+      "visual_profile": {
+        "head_fill_day": "#F7F5F0",
+        "head_fill_night": "#F7EDD4",
+        "lower_rim_gradient_pct": 15,
+        "torso_and_jacket": {
+          "color_primary": "#25589E",
+          "color_secondary_trim": "#1E457C",
+          "texture": "Royal-blue matte woven jacket/knit cardigan texture (subtle twill crosshatch inside flat bullet torso shape).",
+          "interior_ink_details": "Notched jacket collar, knit placket seam, 3 crisp matte buttons, breast pocket stitch, and small transit pass tab drawn in #1B1517 line colour."
+        },
+        "hair_accessory": "Separate outlined flat messy dark-charcoal tuft (#2A2326, #1B1517 outline) perched subtly on crown.",
+        "immutable_accessory_scarf": {
+          "name": "Vivid Blue Textured Scarf",
+          "construction": "Flat outlined ribbed scarf wrap overlapping top edge of bullet torso + 2 layered spring-physics tails pinned to shoulder world space.",
+          "state_progression": {
+            "stop_0_boarding": { "base_hex": "#3B82F6", "highlight_hex": "#60A5FA", "fray_threads": 0 },
+            "stop_1_to_2_cooling": { "base_hex": "#7B96B4", "highlight_hex": "#97ADC6", "fray_threads": 0 },
+            "stop_3_to_terminus": { "base_hex": "#607B9C", "highlight_hex": "#7C93B0", "fray_threads": 3 },
+            "sunrise_restored": { "base_hex": "#2563EB", "highlight_hex": "#38BDF8", "fray_threads": 0 }
+          }
+        },
+        "expression_library": {
+          "blink_frames": 2,
+          "talking_mouth_flap_note": "Narrator-only off-screen VO carries CHR-01 beats (no quoted speech line for CHR-01 in S2 narration_lines.json); active 3-frame quoted mouth flaps belong exclusively to CHR-02 and CHR-03.",
+          "full_02_skill_expressions": [
+            "smug_half_lid",
+            "happy_caret_eyes (^ ^)",
+            "side_eye",
+            "eye_roll",
+            "ring_eyes_small_pupils (O O)",
+            "laugh_d_mouth_red_tongue",
+            "teeth_grid_grin",
+            "gritted_teeth_rectangle",
+            "angry_v_shout",
+            "blue_teardrop_sweat_drop_white_highlight",
+            "asleep_lines",
+            "squeeze_eyes (> <)",
+            "one_brow_smirk",
+            "wavy_worried_mouth",
+            "star_eyes",
+            "anger_vein",
+            "blush"
+          ],
+          "wrong_bus_featured_beats": [
+            "happy_caret_eyes (^ ^) + blush jogging onto STOP 0 bus without reading LED",
+            "side_eye + wavy_worried_mouth after Stop 1 dismissal ('You're too sensitive.')",
+            "squeeze_eyes (> <) carrying heavy shopping bags & declining friend dinner ping at Stop 2",
+            "blue_teardrop_sweat_drop_white_highlight gripping yellow stop-cord beside '2 YEARS' tag at Stop 3",
+            "ring_eyes_small_pupils (O O) alone on dark curb blinking at 'HER DIRECTION' & 'NO RETURN BUSES'",
+            "determined calm dot eyes turning back toward peach-apricot sunrise (HOME ↑)"
+          ]
+        },
+        "secondary_3d_props_held_at_dot_hand": [
+          "3D PBR everyday canvas shoulder bag with worn engraved brass tag clearly reading '2 YEARS'",
+          "3D folded cream plan/good-news card lifted at Stop 1",
+          "3D bulging kraft/canvas shopping bags carried at Stop 2",
+          "3D smartphone displaying dimmed friend ping ('Dinner tonight?')",
+          "3D contact interaction with overhead yellow pull-cord"
+        ],
+        "color_tokens": {
+          "outline": "#1B1517",
+          "head_day": "#F7F5F0",
+          "head_night": "#F7EDD4",
+          "jacket_royal_blue": "#25589E",
+          "jacket_shade": "#1E457C",
+          "scarf_bright": "#3B82F6",
+          "scarf_highlight": "#60A5FA",
+          "scarf_cooling": "#7B96B4",
+          "scarf_faded": "#607B9C",
+          "scarf_sunrise": "#2563EB",
+          "scarf_sunrise_highlight": "#38BDF8",
+          "hair_tuft": "#2A2326",
+          "shoulder_bag_brown": "#8B5A3C",
+          "brass_tag": "#B99A5B",
+          "sweat_drop_blue": "#5BB8FF",
+          "tongue_red": "#D94B57",
+          "blush_tint": "#F49EA7"
+        }
+      },
+      "prompt_anchor": "CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry",
+      "voice_profile": "Off-screen ElevenLabs Liam narrator carries CHR-01 beats (no spoken dialogue quote assigned to CHR-01 in S2 narration_lines.json).",
+      "foley_wardrobe_notes": "Fabric jacket rustle, knit scarf breeze flutter, kraft shopping bag crinkle, brass '2 YEARS' tag clink, yellow pull-cord click, gravel dawn footsteps."
+    },
+    {
+      "character_id": "CHR-02",
+      "name": "HER",
+      "role_label": "his girlfriend",
+      "role": "Deuteragonist ('his girlfriend' — per 02_SKILL.md single named role rule). Calmly self-absorbed and dismissive — NOT cartoonishly evil — simply riding straight to HER glowing destination street without looking back.",
+      "archetype": "flat_2d_stickman_in_3d_pbr",
+      "appears_in_scenes": [
+        "B2_SETUP_02","B3_CUE1_01","B3_CUE1_02","B3_CUE2_01","B3_CUE2_02","B6_CONSEQ_03"
+      ],
+      "scale_ratio": {
+        "relative_height_to_him": 0.95,
+        "head_width_in_H": 1.0,
+        "head_height_in_H": 0.95,
+        "torso_width_in_H": 0.8,
+        "torso_height_in_H": 0.95,
+        "head_overlap_pct": 10,
+        "legs_length_in_H": 1.3,
+        "arms_length_in_H": 0.7,
+        "limb_stroke_in_H": 0.035,
+        "outline_stroke_in_H": 0.028,
+        "dot_hand_diameter_in_H": 0.08
+      },
+      "visual_profile": {
+        "head_fill_day": "#F7F5F0",
+        "head_fill_night": "#F7EDD4",
+        "lower_rim_gradient_pct": 15,
+        "torso_and_dress": {
+          "color_primary": "#C84252",
+          "color_aline_accent": "#D96B78",
+          "texture": "Soft rose-red knit cardigan over A-line dress panel (#D96B78 skirt hem) respecting exact 0.8H x 0.95H bullet proportion.",
+          "interior_ink_details": "Rounded cardigan neckline, 4 inked buttons, stitched cuff hems, soft A-line pleat ticks, and delicate diagonal crossbody bag strap drawn in #1B1517 line colour."
+        },
+        "immutable_accessory_bow": {
+          "name": "Red Crown Bow",
+          "construction": "Separate flat outlined twin-loop ribbon bow with center knot and short tails pinned atop head crown (gentle 2-3f tilt lag on phone turns and curb step).",
+          "state_progression": {
+            "stop_0_to_stop_1": { "base_hex": "#E14957", "highlight_hex": "#F17480" },
+            "stop_2_to_stop_3": { "base_hex": "#B8535E", "highlight_hex": "#CE737D" },
+            "her_glowing_street_b6": { "base_hex": "#E14957", "highlight_hex": "#F17480" }
+          }
+        },
+        "expression_library": {
+          "blink_frames": 2,
+          "talking_mouth_flap_frames": "3",
+          "talking_mouth_shapes": ["closed_calm_line", "small_oval_casual", "open_e_dismiss", "round_o_shrug"],
+          "quoted_sync_beats_exact": [
+            { "segment_id": "B3_CUE1_01", "quote": "You're too sensitive.", "tone": "light amused phone laugh, casual dismissal (3f flap)" },
+            { "segment_id": "B3_CUE2_02", "quote": "I never asked you to.", "tone": "calm neutral shoulder shrug (3f flap)" }
+          ],
+          "villain_ban_lock": "EXPLICITLY EXCLUDED for HER: NO angry_v_shout, NO anger_vein, NO cackling evil eyes, NO cruel monster teeth_grid_grin, NO cartoonishly evil smirk.",
+          "approved_expressions": [
+            "happy_caret_eyes (^ ^) with soft blush (STOP 0 warm seat smile)",
+            "phone_amused_curved_eyes (scrolling phone, laughing lightly at Stop 1)",
+            "neutral_calm_dot_eyes (casual dismissive shrug at Stop 2)",
+            "side_eye_soft (turning toward glass / looking forward toward her destination)",
+            "bright_calm_forward_walk (stepping off effortlessly into golden amber street without looking back)"
+          ]
+        },
+        "secondary_3d_props_held_at_dot_hand": [
+          "3D textured taupe-rose crossbody bag hanging neatly along hip",
+          "3D smartphone glowing gently across her cream night face"
+        ],
+        "color_tokens": {
+          "outline": "#1B1517",
+          "head_day": "#F7F5F0",
+          "head_night": "#F7EDD4",
+          "cardigan_dress_base": "#C84252",
+          "aline_dress_accent": "#D96B78",
+          "bow_bright": "#E14957",
+          "bow_muted": "#B8535E",
+          "crossbody_bag": "#B5939B",
+          "blush_tint": "#F49EA7"
+        }
+      },
+      "prompt_anchor": "CHR-02 HER ('his girlfriend'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in rose-red knit cardigan dress (#C84252) with A-line skirt hem (#D96B78), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), red bow (#E14957 -> muted #B8535E), crossbody bag, calm casual 3f talking mouth flaps ONLY for B3_CUE1_01 ('You're too sensitive.') and B3_CUE2_02 ('I never asked you to.'), ZERO cartoonish evil villain expressions.",
+      "negative_prompt": "cackling villain smirk, angry monster eyebrows, anger vein, scowl, cruel fangs, 3D realistic human face, neck cylinder, sharp elbows, glowing white head, ink outline on background 3D bus geometry",
+      "voice_profile": "Active 3-frame calm/casual mouth flaps strictly synced to quoted lines in B3_CUE1_01 ('You're too sensitive.') and B3_CUE2_02 ('I never asked you to.') inside ElevenLabs Liam narration track.",
+      "foley_wardrobe_notes": "Soft knit cardigan rustle, gentle phone buzz & tap, calm curb-step flats walking away on warm golden pavement."
+    },
+    {
+      "character_id": "CHR-03",
+      "name": "COMMUTER",
+      "role_label": "a commuter",
+      "role": "Supporting skeptic ('a commuter' — per 02_SKILL.md single named role rule). Appears in Beat 4 (B4_SKEPTIC_01, 20.88-23.82s) leaning sideways across the bus aisle pointing urgently up at the overhead yellow pull-cord.",
+      "archetype": "flat_2d_stickman_in_3d_pbr",
+      "appears_in_scenes": ["B4_SKEPTIC_01"],
+      "scale_ratio": {
+        "relative_height_to_him": 1.02,
+        "head_width_in_H": 1.0,
+        "head_height_in_H": 0.95,
+        "torso_width_in_H": 0.8,
+        "torso_height_in_H": 0.95,
+        "head_overlap_pct": 10,
+        "legs_length_in_H": 1.3,
+        "arms_length_in_H": 0.7,
+        "limb_stroke_in_H": 0.035,
+        "outline_stroke_in_H": 0.028,
+        "dot_hand_diameter_in_H": 0.08
+      },
+      "visual_profile": {
+        "head_fill_day": "#F7F5F0",
+        "head_fill_night": "#F7EDD4",
+        "lower_rim_gradient_pct": 15,
+        "torso_and_vest": {
+          "color_primary": "#E8B820",
+          "color_secondary_trim": "#C49818",
+          "under_shirt_hex": "#3B4252",
+          "texture": "Matte mustard utility-vest canvas texture with subtle weave grain inside flat bullet-torso silhouette.",
+          "interior_ink_details": "V-neck zip line, twin front utility pocket flaps with buttons, horizontal reflective vest band pair, and small left-chest transit ID tab drawn in #1B1517 line colour."
+        },
+        "headwear_accessory": "Separate flat outlined mustard flat cap (#E8B820 crown, #C49818 curved brim, #1B1517 2.8% H outline) tilting subtly with 2-frame lag during emphatic whisper-shout.",
+        "expression_library": {
+          "blink_frames": 2,
+          "talking_mouth_flap_frames": "3",
+          "talking_mouth_shapes": ["angry_v_whisper_shout", "wide_d_e", "round_o_exclaim", "closed_compressed"],
+          "quoted_sync_beats_exact": [
+            { "segment_id": "B4_SKEPTIC_01", "quote": "Bro, pull the cord! That's your stop!", "tone": "urgent exasperated stage whisper pointing up at yellow stop-cord (3f flap)" }
+          ],
+          "featured_beat_expressions": [
+            "angry_v_shout (V brow + urgent 3f flap)",
+            "ring_eyes_small_pupils (O O) disbelief stare",
+            "comic_anger_tick_and_puff (2D symbol layer popping beside flat cap)"
+          ]
+        },
+        "secondary_3d_props_held_at_dot_hand": [
+          "Outstretched pointing dot hand aimed directly up at overhead yellow pull-cord",
+          "Fictional folded paper bus pass peeking from utility vest pocket"
+        ],
+        "color_tokens": {
+          "outline": "#1B1517",
+          "head_day": "#F7F5F0",
+          "head_night": "#F7EDD4",
+          "vest_mustard": "#E8B820",
+          "vest_shade": "#C49818",
+          "flat_cap": "#E8B820",
+          "under_shirt_slate": "#3B4252",
+          "mouth_interior_red": "#D94B57",
+          "anger_tick_red": "#E14957"
+        }
+      },
+      "prompt_anchor": "CHR-03 ('a commuter'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in mustard utility vest (#E8B820) over slate tee (#3B4252) with inked zipper/pockets/reflective bands, separate outlined mustard flat cap (#E8B820/#C49818), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), V brow and 3-frame talking mouth flap for B4_SKEPTIC_01 (\"Bro, pull the cord! That's your stop!\") pointing straight up at overhead yellow pull-cord.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, evil villain menace, trademarked logos, ink outlines on background 3D bus props",
+      "voice_profile": "Active 3-frame talking mouth-flap sync for Beat 4 ('B4_SKEPTIC_01'): \"Bro, pull the cord! That's your stop!\" inside ElevenLabs Liam narration track.",
+      "foley_wardrobe_notes": "Crisp canvas vest shuffle, snappy woodblock pop hit on hard cut, faint vinyl strap sway."
+    }
+  ],
+  "reference_pack_prompts": [
+    "Model sheet turnaround of CHR-01 ('the passenger') in 02-flat-stickmen-in-3d style: exact 1.0Wx0.95H head with 15% lavender-grey lower rim gradient (#F7F5F0), 0.8Hx0.95H bullet torso in royal-blue textured jacket #25589E, zero neck, 10% overlap, legs 1.3H, arms 0.7H, rubber-hose 3.5%H, outline 2.8%H (#1B1517), dot hands 8%H, vivid blue scarf #3B82F6, canvas bag with worn brass '2 YEARS' tag.",
+    "Model sheet turnaround of CHR-02 ('his girlfriend') in 02-flat-stickmen-in-3d style: rose-red cardigan dress #C84252 with A-line skirt #D96B78, red crown bow #E14957, crossbody bag, calm 3f talking mouth flaps for B3_CUE1_01/B3_CUE2_02, ZERO cartoonish evil villain expressions.",
+    "Model sheet turnaround of CHR-03 ('a commuter') in 02-flat-stickmen-in-3d style: mustard utility vest #E8B820 with zip/pockets/reflective bands, separate outlined mustard flat cap, V brow, 3f mouth flap shouting up at yellow pull-cord.",
+    "9:16 UE5-style 3D city-bus integration plate placing CHR-01, CHR-02, and CHR-03 inside ENV-02 PBR bus interior (moquette seats, ribbed floor grit, yellow stanchions, red STOP buttons, overhead yellow pull-cord, vinyl hand-straps, farebox, acrylic driver partition, strip ad cards, red emergency hammer) casting real soft shadows."
+  ]
+}

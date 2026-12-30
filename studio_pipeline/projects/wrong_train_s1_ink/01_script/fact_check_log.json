@@ -1,0 +1,62 @@
+{
+  "project_id": "PRJ-WRONG-BUS-S1-INK",
+  "project_folder": "wrong_train_s1_ink",
+  "style_lock": "01-ink-stickman",
+  "draft_version": "Production Lock (Pivot Rewrite: WRONG BUS)",
+  "title": "WRONG BUS — Series 1: Ink Stickman Silent Short",
+  "content_type": "Fictional allegorical relationship-awareness animated short film (100% silent visual storytelling, zero VO/speech/mouths)",
+  "runtime_seconds": 52.0,
+  "fps": 30,
+  "total_frames": 1560,
+  "shot_count": 18,
+  "verified_at": "2026-12-29",
+  "quantitative_factual_claims_present": false,
+  "voiceover_present": false,
+  "mouth_animation_present": false,
+  "audit_summary": "Full creative pivot from train/perforated-paper metaphor to literal WRONG BUS relationship-cue story illustrating the proverb 'The longer you spend on the wrong bus, the costlier the trip home.' Strictly silent (ZERO VO, ZERO mouths) with full 01-ink-stickman acting grammar across all 18 contiguous shots (1,560 frames = 52.0s exact). Contains ZERO unverified statistics, percentages, fake studies, clinical diagnoses, or banned AI clichés.",
+  "claims": [
+    {
+      "id": "FC-01",
+      "script_element": "Core proverb/thesis: 'The longer you spend on the wrong bus, the costlier the trip home.'",
+      "category": "METAPHOR",
+      "status": "ALLEGORICAL_OK",
+      "source_note": "Widely recognized proverb-style metaphor illustrating how staying longer in a misaligned relationship increases emotional, time, and effort costs to reset. Makes no empirical or statistical claim."
+    },
+    {
+      "id": "FC-02",
+      "script_element": "Shot 12 sunk-cost beat: worn brass tag '2 YEARS', hand releasing yellow stop-cord, and thought 'I've given too much to quit…'.",
+      "category": "PSYCHOLOGICAL_CONCEPT",
+      "status": "ESTABLISHED_CONCEPT",
+      "source_note": "Dramatizes the established sunk-cost effect (Arkes & Blumer, 1985): continuing investment due to prior unrecoverable time/effort already spent. Zero invented percentages or clinical claims."
+    },
+    {
+      "id": "FC-03",
+      "script_element": "Three escalating relationship cues: Shot 05 dismissal ('You're too sensitive.' / 'Not a big deal.'), Shot 07–08 one-sided effort/cancelled friend dinner ('I never asked you to.'), Shot 12–14 emotional distance & exiting at her own destination without looking back.",
+      "category": "BEHAVIORAL_CONCEPT",
+      "status": "ALLEGORICAL_OK",
+      "source_note": "Grounded, recognizable patterns of dismissal, asymmetry, and incompatible direction in fiction. Neither character is caricatured as a cackling villain or clinically diagnosed."
+    },
+    {
+      "id": "FC-04",
+      "script_element": "Diegetic bus stop & return-cost progression: STOP 0 (HOME: 0 MIN) -> STOP 1 (HOME: 5 MIN WALK • $2) -> STOP 2 (HOME: 1 HR WALK • $25) -> STOP 3 (LAST RETURN BUS • HOME: 15 MILES) -> TERMINUS (NO RETURN BUSES • ← HOME: 40 MILES) -> HOME ↑.",
+      "category": "FICTIONAL_DIEGETIC_MARKERS",
+      "status": "CONTINUITY_VERIFIED",
+      "source_note": "Strictly fictional bus signage representing monotonically increasing distance and cost to return home after ignoring earlier cues. Verified internally consistent across all 18 shots (f0–f1559)."
+    },
+    {
+      "id": "FC-05",
+      "script_element": "01-ink-stickman acting & character identity lock.",
+      "category": "STYLE_COMPLIANCE",
+      "status": "VERIFIED",
+      "source_note": "Preserves CHR-01 (blue scarf #3B82F6 -> #607B9C -> #2563EB, textured knit cardigan) and CHR-02 (red bow #E14957 -> #B8535E, textured rose A-line dress). Enforces eyes-first -> head -> shoulders, 2-frame blinks, contact pauses, independent secondary motion, and shallow DOF restricted strictly to close-ups (Shots 05, 07, 08, 12, 15, 16)."
+    },
+    {
+      "id": "FC-06",
+      "script_element": "Negative check: banned AI clichés, unverified stats, VO/mouth prohibition.",
+      "category": "NEGATIVE_CHECK",
+      "status": "VERIFIED",
+      "source_note": "Confirmed ZERO unverified statistics, survey percentages, clinical labels, banned AI filler ('In a world where', 'Let's dive in', 'Have you ever wondered', 'Buckle up', 'It's worth noting', 'At the end of the day'), voiceover tracks, or mouth rigs."
+    }
+  ],
+  "human_verification_flags": []
+}

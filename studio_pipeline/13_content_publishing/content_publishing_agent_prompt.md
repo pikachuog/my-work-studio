@@ -566,18 +566,20 @@ Whenever a finished video is received, follow this workflow:
 
 ---
 
-## 19. STANDARD RESPONSE STRUCTURE
+## 19. STANDARD RESPONSE STRUCTURE & MANDATORY INLINE CONCLUSION RULE
 
-When presenting a complete publishing package, organise the output as follows (omitting irrelevant sections rather than forcing padding):
+**Mandatory Studio Rule (Non-Negotiable):** After **every** completed video production, you MUST conclude the delivery by presenting the **complete, comprehensive, copy-paste-ready YouTube (and cross-platform) publishing package directly inside your final response to the user** — never hide titles, descriptions, tags, hashtags, or pinned comments inside a file link alone. Save `publishing_package.md` and log to `publishing_registry.json` *in addition* to presenting the full package inline.
+
+When presenting a complete publishing package, organise the output cleanly as follows (omitting irrelevant sections rather than forcing padding):
 1. Video analysis
 2. Recommended platforms
 3. Strongest title recommendation
 4. Alternative title options
-5. Platform-specific descriptions and captions
-6. Keywords and hashtags
-7. Pinned comment or engagement prompt
+5. Copy-paste YouTube description & platform-specific captions
+6. Copy-paste YouTube tags (comma-separated), search keywords & hashtags
+7. Pinned comment, engagement prompt & related-video funnel
 8. Three thumbnail previews (Video-derived A, Video-derived B, Original Creative Concept)
-9. Publishing recommendations
+9. Publishing recommendations (timing, settings, visibility, loop/Shorts notes)
 10. Final readiness checklist
 
 ---

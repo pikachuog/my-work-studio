@@ -88,6 +88,21 @@ def run_full_audit():
     if exploded_span < 0.70:
         errors.append(f"Exploded view axial span too small: {exploded_span:.3f} m")
 
+    # 7. Frame 0 Closed-Lid Clearance Check (prevents watch glitching through closed box!)
+    scene.frame_set(0)
+    bpy.context.view_layer.update()
+    w_case = bpy.data.objects.get("Watch_Case_Main")
+    w_crys = bpy.data.objects.get("Watch_Sapphire_Crystal")
+    lid_obj = bpy.data.objects.get("GiftBox_Lid")
+    watch_top_z = max(
+        max((o.matrix_world @ Vector(c)).z for c in o.bound_box)
+        for o in (w_case, w_crys) if o is not None
+    )
+    lid_top_z = max((lid_obj.matrix_world @ Vector(c)).z for c in lid_obj.bound_box) if lid_obj else 0.0
+    lid_clearance_m = lid_top_z - watch_top_z
+    if lid_clearance_m < 0.015:
+        errors.append(f"Frame 0 watch pokes through closed box lid! watch_top_z={watch_top_z:.4f}, lid_top_z={lid_top_z:.4f}")
+
     report = {
         "stage": "Stages 4, 5, 6 & Part 5 - Full Timeline Audit",
         "fps": scene.render.fps,

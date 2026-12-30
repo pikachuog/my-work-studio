@@ -1,0 +1,268 @@
+{
+  "schema_version": "3.0.0",
+  "project_id": "PRJ-WRONG-BUS-S1-INK",
+  "project_folder": "wrong_train_s1_ink",
+  "base_story_id": "PRJ-WRONG-BUS",
+  "style_id": "01-ink-stickman",
+  "style_lock": "01-ink-stickman upright 2D-in-3D billboard characters placed inside dimensional textured 3D Three.js city-bus and street sets. Crisp charcoal-ink outlines (#1B1517, 4.3% H limb stroke), warm off-white face fill (#F7F5F0), textured clothing fills with broad color shapes and subtle knit/paper grain, Bezier flexible limbs (root, bend control, endpoint), ZERO mouths (strict WRONG BUS silent-cinema override), eyes-first acting, 2-frame blinks, tactile contact pauses, independent secondary scarf/bow physics.",
+  "format_spec": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "frame_range": "f0-f1559 (1,560 frames)",
+    "runtime_target_sec": 52.0,
+    "audio_mode": "silent_vo_sfx_music",
+    "mouth_policy": "ZERO_MOUTHS_STRICT_OVERRIDE",
+    "mouth_policy_note": "WRONG BUS S1 enforces ZERO mouths and ZERO lip-sync; all performance comes from eyes-first gaze shifts, head turns, shoulder follow-through, 2-frame blinks, contact pauses, and independent scarf/bow physics."
+  },
+  "billboard_construction": {
+    "plane_type": "upright_transparent_canvas_billboard_in_3d_threejs",
+    "billboard_rotation_rule": "y_axis_only_vertical_camera_facing",
+    "depth_sorting": "alphaTest=0.05 with writeDepth=true so characters occlude cleanly behind yellow stanchion poles, moquette bus seatbacks, acrylic door partitions, shopping bags, and street shelter posts; soft contact shadow decal grounded directly beneath boots/flats.",
+    "lighting_response": "Receive subtle tinted scene ambient/directional multiply (never below 72% perceived brightness) across pastel morning, dusty lavender, overcast grey, dusk outskirts, cold sodium terminus, golden amber street, and peach-apricot sunrise.",
+    "proportion_anchor_unit": "H = character head diameter",
+    "shared_proportions": {
+      "head_diameter": "1.00 H",
+      "torso_width": "0.77 H",
+      "torso_height": "0.92 H",
+      "legs_length": "1.10 H",
+      "arms_length": "0.82 H",
+      "limb_stroke_pct_of_H": 0.043,
+      "outline_hex": "#1B1517",
+      "face_fill_hex": "#F7F5F0",
+      "limb_curve_model": "quadratic_or_cubic_bezier",
+      "limb_control_points": ["root_shoulder_or_hip", "bend_control_point", "endpoint_hand_or_foot"],
+      "world_space_prop_tracking": "3D prop meshes (shoulder bag with '2 YEARS' brass tag, folded good-news card, shopping bags, umbrella, warm coffee cup, smartphone, yellow stop-cord, red STOP button) anchor directly to converted world-space Bezier hand endpoints.",
+      "joint_behavior": "Shoulders and hips move naturally with breathing, diesel-bus bounce, torso lean, and walk stride; flexible Bezier limbs eliminate rigid mechanical elbows."
+    },
+    "acting_and_animation_rules": {
+      "eyes_first_rule": "Every shift initiates with eye-gaze target change (2-4 frames), followed by head turn/tilt (2-5 frames), then shoulders/torso follow (2-4 frames).",
+      "pause_at_contact": "Hold 4-24 frames cleanly at physical contacts: bus-step rubber landing, seated shoulder warmth, holding ignored card, thumb dismissing friend chat, outstretched coffee hover, fingertip near red STOP button, palm gripping yellow pull-cord, clutching worn '2 YEARS' brass tag, door-slam flinch, curb step, strap tighten.",
+      "interpolation": "Head tilt, body lean, breathing, and Bezier curve points interpolate smoothly; eye/brow expressions snap instantly on emotional beats.",
+      "blink_duration_frames": 2,
+      "blink_interval_sec": [2.2, 4.0],
+      "dissolve_grammar": "3-4 frame micro-dissolves on intimate reaction close-ups (Shots 05, 07, 08, 15, 16); crisp cuts on turns and pivots."
+    },
+    "typography_compatibility": {
+      "him_bubble": "Rounded humanist sans, sky-blue fill (#EEF6FF), border (#3B82F6), left earnest tail.",
+      "her_bubble": "Sleek editorial sans, blush-cream fill (#FFF1F2), thin coral border (#D94857), minimal right tail.",
+      "missed_friend_bubble": "Muted slate-grey fill (#F1F5F9), border (#64748B) — 'Dinner tonight?' dimmed/dismissed.",
+      "unsent_draft_bar": "Dashed translucent outline (#3B82F6 @ 60%) holding 'I just didn't want to start over.' 1.5s then dissolving pixel-by-pixel upward.",
+      "floating_thoughts": "Boxless italic script drifting softly beside HIM's head.",
+      "bus_and_street_signs": "Condensed bold display (DIN/Bahnschrift) on LED route headers, street placards, and highway arrows.",
+      "narrative_subtitles": "4 poetic lines total — Montserrat ExtraBold, pure white, crisp #1B1517 12px outer stroke + soft shadow, zero opaque box, mobile-safe y = 79-80%."
+    }
+  },
+  "characters": [
+    {
+      "character_id": "CHR-01",
+      "name": "HIM",
+      "role": "Protagonist — hopeful commuter who boards a city bus without checking its route LED simply because she is on it, ignores three grounded relationship warning cues, and walks back home alone at sunrise.",
+      "archetype": "ink_stickman_upright_billboard",
+      "appears_in_scenes": [
+        "SH-01-01","SH-02-01","SH-03-01","SH-04-01","SH-05-01","SH-06-01",
+        "SH-07-01","SH-08-01","SH-09-01","SH-10-01","SH-11-01","SH-12-01",
+        "SH-13-01","SH-14-01","SH-15-01","SH-16-01","SH-17-01","SH-18-01"
+      ],
+      "scale_ratio": {
+        "relative_height_to_her": 1.06,
+        "head_diameter_factor": 1.06,
+        "torso_width_in_H": 0.77,
+        "torso_height_in_H": 0.92,
+        "legs_length_in_H": 1.10,
+        "arms_length_in_H": 0.84,
+        "limb_stroke_in_H": 0.043,
+        "total_height_approx_in_H": 3.02
+      },
+      "visual_profile": {
+        "head_and_face": {
+          "shape": "Soft hand-inked circle (1.00 H wide x 0.98 H tall) in warm off-white #F7F5F0 with #1B1517 ink outline (4.3% H) and subtle 8% cool paper-tooth shading along lower curve.",
+          "eyes": "Crisp #1B1517 oval dot eyes (6.5% H tall, 28% H apart, slightly above center) with expressive curved/angled brows ONLY.",
+          "mouth": "NONE — strictly zero mouth stroke, zero lip-sync, zero talking flaps.",
+          "expression_states": [
+            "hopeful_arrival (curved smiling eye-arcs rushing onto STOP 0 steps)",
+            "warm_seated (relaxed soft dot eyes leaning subtly beside HER)",
+            "card_brushed_off (frozen wide-open dot eyes, slight downward brow dip)",
+            "quiet_hurt (soft lowered horizontal lids absorbing 'You're too sensitive.' / 'I never asked you to.')",
+            "hesitant_threshold (focused wide eyes hovering by red STOP button & yellow cord)",
+            "drained_hollow (tired low-lid arcs under harsh fluorescent outskirts & terminus lamp)",
+            "calm_dawn_resolve (clear steady eyes turning squarely left toward ← HOME: 40 MILES and sunrise)"
+          ]
+        },
+        "wardrobe_and_textures": {
+          "cardigan": "Textured slate-navy knit cardigan (#3D4B5E base, #2A3544 soft rib fold shade) featuring broad readable color shapes, crisp inked V-neck knit placket, ribbed cuffs, 3 matte buttons, subtle knit-weave paper grain (18% opacity).",
+          "under_shirt": "Muted warm ivory crewneck tee hint (#E9E4DC) seated neatly inside cardigan V-neck (zero bare neck gap).",
+          "trousers_and_boots": "Flexible Bezier dark charcoal-ink legs (#1B1517, 4.3% H stroke) ending in tiny rounded ink boot ovals grounded flush on rubber aisles and wet asphalt.",
+          "immutable_accessory_scarf": {
+            "name": "Textured Knit Blue Scarf",
+            "construction": "Chunky ribbed knit collar wrap + 2 independent spring-physics trailing tails rendered with knitted stripe texture and soft #1B1517 ink contour. Responds independently to bus A/C vent drafts, door breezes, diesel braking inertia, highway wind, and sunrise tailwind.",
+            "state_progression": {
+              "stop_0_boarding_shots_02_03": {
+                "base_hex": "#3B82F6",
+                "highlight_hex": "#60A5FA",
+                "fray_threads": 0,
+                "motion": "light buoyant happy flutter"
+              },
+              "stop_1_to_2_cooling_shots_04_07": {
+                "base_hex": "#7B96B4",
+                "highlight_hex": "#9AB1CA",
+                "fray_threads": 0,
+                "motion": "lower weighted drape beneath shopping-bag strap"
+              },
+              "stop_2_express_to_terminus_shots_01_08_16": {
+                "base_hex": "#607B9C",
+                "highlight_hex": "#7C93B0",
+                "fray_threads": 3,
+                "motion": "limp dampened hang with 2-3 loose frayed threads fluttering in door wind & A/C vent"
+              },
+              "sunrise_walk_home_shots_17_18": {
+                "base_hex": "#2563EB",
+                "highlight_hex": "#38BDF8",
+                "fray_threads": 0,
+                "motion": "smooth un-frayed graceful ribbon billowing warmly against peach-apricot sunrise"
+              }
+            }
+          }
+        },
+        "secondary_props": [
+          {
+            "prop_id": "PRP-HIM-01",
+            "name": "Everyday Canvas Shoulder Bag with Brass '2 YEARS' Tag",
+            "detail": "Weathered taupe-brown canvas messenger/shoulder bag (#8B5A3C strap & trim, #7B6A58 body) carrying a worn engraved brass tag clearly reading '2 YEARS' (Shots 01, 12, 16, 17, 18)."
+          },
+          {
+            "prop_id": "PRP-HIM-02",
+            "name": "Small Folded Good-News Card",
+            "detail": "Crisp cream folded note/photo card (#F7F5F0) lifted eagerly in Shot 04 and pulled quietly back to his lap in Shot 05."
+          },
+          {
+            "prop_id": "PRP-HIM-03",
+            "name": "Heavy Shopping Bags + Umbrella + Coffee Cup (Shots 07-08)",
+            "detail": "Two bulging kraft/canvas shopping bags straining Bezier arm arcs, hooked compact umbrella, and lidded paper coffee cup extended hopefully across seat edge."
+          },
+          {
+            "prop_id": "PRP-HIM-04",
+            "name": "Smartphone",
+            "detail": "Dark-slate phone slab displaying muted friend bubble 'Dinner tonight?' (Shot 07), red map alert 'NO RETURN BUSES', and dashed translucent unsent draft 'I just didn't want to start over.' (Shot 15)."
+          }
+        ],
+        "color_tokens": {
+          "outline": "#1B1517",
+          "head_fill": "#F7F5F0",
+          "knit_cardigan_base": "#3D4B5E",
+          "knit_cardigan_shade": "#2A3544",
+          "undershirt_ivory": "#E9E4DC",
+          "scarf_bright": "#3B82F6",
+          "scarf_highlight": "#60A5FA",
+          "scarf_cooling": "#7B96B4",
+          "scarf_faded": "#607B9C",
+          "scarf_sunrise": "#2563EB",
+          "scarf_sunrise_highlight": "#38BDF8",
+          "shoulder_bag_brown": "#8B5A3C",
+          "brass_tag": "#B99A5B",
+          "bubble_fill": "#EEF6FF",
+          "bubble_border": "#3B82F6"
+        },
+        "communication_style": "Humanist rounded sans bubble (#EEF6FF fill, #3B82F6 border, left earnest tail), dashed translucent unsent draft (Shot 15), boxless italic floating thoughts."
+      },
+      "prompt_anchor": "CHR-01 HIM, 01-ink-stickman upright 2D-in-3D billboard, crisp #1B1517 ink outline (4.3% H limb stroke), warm off-white circle face #F7F5F0, dot eyes and subtle brows only, ZERO mouth, torso 0.77 H wide in textured slate-navy knit cardigan (#3D4B5E) over ivory crewneck hint (#E9E4DC), legs 1.10 H Bezier curves, chunky textured knit blue scarf with dual independent spring tails (#3B82F6 bright / #7B96B4 cooling / #607B9C frayed with 3 loose threads / #2563EB sunrise restored), shoulder bag with worn brass '2 YEARS' tag.",
+      "negative_prompt": "mouth, lips, teeth, talking flap, photorealistic skin pores, anime eyes, muscular body, rigid straight elbows, villain smirk, neon outline glow, trademarked logos",
+      "voice_profile": "NONE — 100% silent visual storytelling (zero VO, zero spoken audio)",
+      "foley_wardrobe_notes": "Soft knit scarf rustle, cardigan sleeve brush, canvas bag strap creak, kraft shopping bag crinkle, paper coffee lid tap, crisp brass '2 YEARS' tag clink, steady dawn gravel/asphalt footsteps."
+    },
+    {
+      "character_id": "CHR-02",
+      "name": "HER",
+      "role": "Deuteragonist — NEVER a cartoon villain. Grounded, calmly self-absorbed commuter scrolling her phone and riding comfortably straight toward HER own destination without looking back.",
+      "archetype": "ink_stickman_upright_billboard",
+      "appears_in_scenes": [
+        "SH-02-01","SH-03-01","SH-04-01","SH-05-01","SH-06-01",
+        "SH-07-01","SH-08-01","SH-09-01","SH-12-01","SH-14-01"
+      ],
+      "scale_ratio": {
+        "relative_height_to_him": 0.94,
+        "head_diameter_factor": 1.00,
+        "torso_width_in_H": 0.77,
+        "torso_height_in_H": 0.95,
+        "legs_length_in_H": 1.10,
+        "arms_length_in_H": 0.80,
+        "limb_stroke_in_H": 0.043,
+        "total_height_approx_in_H": 3.00
+      },
+      "visual_profile": {
+        "head_and_face": {
+          "shape": "Soft hand-inked circle (1.00 H wide x 0.97 H tall) in warm off-white #F7F5F0 with #1B1517 ink outline (4.3% H) and subtle 8% warm paper-grain lower curve shade.",
+          "eyes": "Crisp #1B1517 oval dot eyes (6% H tall, 27% H apart), gentle curved eye-arcs when laughing at phone or greeting at STOP 0, calm neutral flat eyes when casually dismissing, bright forward-looking eyes stepping into her golden destination.",
+          "mouth": "NONE — strictly zero mouth stroke, zero evil smirk, zero sneer, zero lip-sync.",
+          "expression_states": [
+            "warm_wave (soft curved eye-arcs greeting HIM at STOP 0)",
+            "phone_laugh_distracted (warm eyes aimed down at phone mid-HIM's-card gesture, Shot 04)",
+            "casual_shrug_neutral (flat calm eyes tapping 'You're too sensitive.' / 'I never asked you to.')",
+            "distant_forward (head turned calmly forward far up aisle bathed in phone glow, Shot 12)",
+            "arrived_destination (bright calm posture stepping gracefully down onto glowing street without looking back, Shot 14)"
+          ]
+        },
+        "wardrobe_and_textures": {
+          "dress": "Textured rose **A-line dress** (#D96B78 base, #B9505E soft fold shadow, #C84252 subtle woven waist/collar trim) flared crisply at lower hem for immediate 2-second silhouette contrast against HIM's straight knit cardigan. Subtle woven linen/knit paper grain (18% opacity).",
+          "legs_and_flats": "Flexible Bezier #1B1517 ink legs (4.3% H stroke, 1.10 H length) with dainty oval ink flats.",
+          "immutable_accessory_bow": {
+            "name": "Independent Twin-Loop Red Bow",
+            "construction": "Separate transparent billboard sub-layer pinned atop head crown — moves independently with gentle 2-4 frame inertia lag/tilt relative to head turns and bus braking.",
+            "state_progression": {
+              "stop_0_to_stop_1_shots_02_05": {
+                "base_hex": "#E14957",
+                "highlight_hex": "#F17480",
+                "tilt_behavior": "perky lifted crown position"
+              },
+              "stop_2_to_outskirts_shots_06_12": {
+                "base_hex": "#B8535E",
+                "highlight_hex": "#CF7580",
+                "tilt_behavior": "softly settled calm profile angle facing phone"
+              },
+              "terminus_her_destination_shot_14": {
+                "base_hex": "#E14957",
+                "highlight_hex": "#F17480",
+                "tilt_behavior": "perks softly lively again under warm golden city lamps as she steps home"
+              }
+            }
+          }
+        },
+        "secondary_props": [
+          {
+            "prop_id": "PRP-HER-01",
+            "name": "Thin Crossbody Bag Strap",
+            "detail": "Minimal taupe-rose slim crossbody strap (#B5939B) resting cleanly across her rose A-line dress."
+          },
+          {
+            "prop_id": "PRP-HER-02",
+            "name": "Smartphone",
+            "detail": "Dark-slate phone slab casting warm social chat glow in Shots 04, 05, 07, 08, and 12."
+          }
+        ],
+        "color_tokens": {
+          "outline": "#1B1517",
+          "head_fill": "#F7F5F0",
+          "dress_aline_base": "#D96B78",
+          "dress_trim": "#C84252",
+          "dress_shade": "#B9505E",
+          "bow_bright": "#E14957",
+          "bow_muted": "#B8535E",
+          "crossbody_strap": "#B5939B",
+          "bubble_fill": "#FFF1F2",
+          "bubble_border": "#D94857"
+        },
+        "communication_style": "Sleek editorial sans bubble (#FFF1F2 fill, #D94857 border, minimal sharp right tail) — calm casual replies without venom."
+      },
+      "prompt_anchor": "CHR-02 HER, 01-ink-stickman upright 2D-in-3D billboard, crisp #1B1517 ink outline (4.3% H limb stroke), warm off-white circle face #F7F5F0, gentle dot eyes and calm brows only, ZERO mouth, ZERO cartoon villain sneer, torso 0.77 H base in textured rose A-line dress (#D96B78/#C84252) with thin crossbody strap (#B5939B), legs 1.10 H Bezier curves, independent twin-loop red bow sub-layer above crown (#E14957 bright / #B8535E muted).",
+      "negative_prompt": "mouth, smirk, sneer, cackling eyes, evil villain eyebrows, cartoon villain pose, talking flap, photorealistic skin, anime sparkle eyes, rigid straight elbows, neon pink wash, trademarked logos",
+      "voice_profile": "NONE — 100% silent visual storytelling (zero VO, zero spoken audio)",
+      "foley_wardrobe_notes": "Soft linen dress rustle, smartphone notification buzz and light screen taps, calm neat sidewalk footsteps stepping down curb into amber city street."
+    }
+  ],
+  "reference_pack_prompts": [
+    "Orthographic turnaround sheet (front, 3/4, side, back) of CHR-01 HIM in 01-ink-stickman style: upright 2D ink billboard on #F7F5F0 cream backdrop, #1B1517 4.3% H strokes, ZERO mouth, textured slate-navy knit cardigan #3D4B5E over ivory crewneck #E9E4DC, chunky knit blue scarf #3B82F6, shoulder bag with worn brass '2 YEARS' tag.",
+    "Orthographic turnaround sheet (front, 3/4, side, back) of CHR-02 HER in 01-ink-stickman style: upright 2D ink billboard, #1B1517 4.3% H strokes, ZERO mouth, textured rose A-line dress #D96B78 with thin crossbody strap #B5939B, independent twin-loop red bow #E14957.",
+    "Expression & scarf/bow arc sheet: HIM hopeful -> card brushed off -> heavy bags/coffee -> hand on yellow stop-cord -> frayed #607B9C (3 loose threads) -> sunrise restored #2563EB; HER warm wave -> phone laugh -> casual shrug -> calm step off under amber lights. ZERO mouths on every tile.",
+    "9:16 vertical safe-frame lighting test placing CHR-01 and CHR-02 inside ENV-02 textured city bus interior (yellow stanchions, moquette seats, red STOP button, overhead pull-cord, hanging hand-straps) and ENV-06 terminus split (golden amber street vs cold sodium curb)."
+  ]
+}

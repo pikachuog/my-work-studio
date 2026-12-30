@@ -1,0 +1,18 @@
+{
+  "project_id": "PRJ-WRONG-TRAIN",
+  "overall_status": "pass",
+  "gates": {
+    "gate_1_script": {"status": "pass", "owner": "script_agent", "notes": "Draft 3 redeveloped script (18 shots, 52.0s, 9 But->So pivots, zero wallet/clock clichés, humanized HER, TEAR HERE twist). fact_check_log.json verified."},
+    "gate_2_characters": {"status": "pass", "owner": "char_design_agent", "notes": "CHK-01 locked: HIM (blue scarf #3B82F6 -> frayed #607B9C -> sunrise #2563EB, humanist bubble) vs HER (red bow #E14957 -> #B8535E, editorial bubble + pixel-dissolve draft, A-line silhouette). Zero mouths."},
+    "gate_3_style_and_previews": {"status": "pass", "owner": "video_gen_agent", "notes": "Inspected wt_characters_sheet.png, wt_all_18_shots.png, and wt_motion_strips.png after fixing ISS-02 and ISS-03. All palettes, outlines, alphas, bubbles, icons, and text safe-zones crisp."},
+    "gate_4_scenes_validated": {"status": "pass", "owner": "consistency_agent", "notes": "All 18 contiguous shots visually audited: zero mouths, zero missing glyphs, zero clipping, blue scarf & red bow locked across every appearance, ISS-01 S14 stub vs coil contrast clear."},
+    "gate_5_assembled_animation": {"status": "pass", "owner": "editor_agent", "notes": "1,560 frames (52.000s @ 30fps) rendered cleanly via wt_render.py --render in 255.0s; zero black frames, zero decode errors."},
+    "gate_6_sound_and_sync": {"status": "pass", "owner": "sfx_agent", "notes": "48kHz stereo NO-VO cinema master verified both pre-mux WAV and post-mux AAC inside MP4: -14.1 LUFS, -1.44 dBFS peak, 0 clipped, LRA 10.8 LU, +0.975 L/R corr, -180.0 dBFS true dead silence at 39.15-40.55s & 42.85-43.33s, RRRIIIP at 43.40s. Full 52s MP3 auditioned via read_file."},
+    "gate_7_final_render": {"status": "pass", "owner": "qa_director_agent", "notes": "Verified wrong_train_final.mp4 (5.91 MB, 1080x1920, h264/avc1, yuv420p, bt709/tv, aac 48kHz stereo, 52.000s) and visually inspected wt_final_mp4_audit.png extracted directly from the encoded video."}
+  },
+  "issue_log": [
+    {"id":"ISS-01","stage":"gate_1_review","severity":"MINOR","desc":"Ensure HER's folded palm-sized ticket in S14 visibly reads 'FREE EXIT' / pink stub so viewers immediately contrast it with HIM's massive 'RETURN: 12 STOPS' coil.","status":"resolved","resolution":"Added crisp enlarged pink 'FREE EXIT / STOP 0' callout stub with leader line beside HER in S14, standing HIM inside foreground 'RETURN: 12 STOPS' coil."},
+    {"id":"ISS-02","stage":"gate_3_preview_audit","severity":"MAJOR","desc":"Pillow ImageDraw.Draw(rgba_img, 'RGBA') overwrote alpha pixels instead of compositing, making S15 draft bar and phone glows opaque solid stickers.","status":"resolved","resolution":"Switched translucent elements (phone glows, ground shadows, window sheen, floor grid, wet reflections, bubble shadows, S15 spotlight halos, draft bar, pixel mist) to explicit RGBA overlay alpha_composite()."},
+    {"id":"ISS-03","stage":"gate_3_preview_audit","severity":"MINOR","desc":"Seated hips hovered ~20px above bench cushion; ribbon tags occluded behind legs; S08 bubble overlapped '?'; HIM lacked bench in S14/S15.","status":"resolved","resolution":"Raised bench seat_y to gy-98 flush with hips; placed foreground ribbon tags unobstructed in S01/S06/S09/S14; lifted S08 bubble to y=595; made HIM stand in S14 and added bench+spotlight in S15."}
+  ]
+}

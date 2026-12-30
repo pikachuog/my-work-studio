@@ -1,0 +1,67 @@
+{
+  "project_id": "PRJ-WRONG-BUS-S2-3D",
+  "project_folder": "wrong_train_s2_3d",
+  "style_lock": "02-flat-stickmen-in-3d",
+  "draft_version": "Production Lock (Pivot Rewrite: WRONG BUS)",
+  "title": "WRONG BUS — Series 2: Flat Stickmen in 3D",
+  "content_type": "Fictional allegorical explainer short adapted to 02-flat-stickmen-in-3d 9-beat narrated format",
+  "runtime_target_seconds": 59.71,
+  "runtime_window_seconds": "59-61",
+  "fps": 30,
+  "word_count_spoken": 203,
+  "word_count_whitespace": 203,
+  "target_wps": 3.4,
+  "target_wpm": 204,
+  "pivot_start_percent": 62.1,
+  "loop_end_word": "home.",
+  "verified_at": "2026-12-29",
+  "quantitative_factual_claims_present": false,
+  "audit_summary": "Full creative pivot to literal WRONG BUS relationship-cue allegory delivering the saying 'The longer you spend on the wrong bus, the costlier the trip home.' Exact 203 words (~59.71s @ 3.40 w/s, centered inside the 195-210 word target so ElevenLabs Liam lands naturally inside 59-61s without rushing). Zero unverified stats, zero fake percentages, zero cartoon villainy, zero pronunciation traps, and zero banned AI clichés.",
+  "claims": [
+    {
+      "id": "FC-01",
+      "script_element": "Psychological mechanism: 'Sunk cost makes past miles look worth losing his peace.'",
+      "category": "PSYCHOLOGICAL_CONCEPT",
+      "status": "ESTABLISHED_CONCEPT",
+      "source_note": "Accurately summarizes the sunk-cost effect / escalation of commitment (Arkes & Blumer, 1985): people tend to continue an unrewarding path because prior unrecoverable time and effort have already been invested. Stated plainly with zero invented statistics or percentages."
+    },
+    {
+      "id": "FC-02",
+      "script_element": "Core proverb payoff: 'the longer you spend on the wrong bus, the costlier the trip home.'",
+      "category": "METAPHOR",
+      "status": "ALLEGORICAL_OK",
+      "source_note": "Widely recognized proverb illustrating compounding emotional, time, and effort costs when delaying an exit from a misaligned relationship. No empirical metric implied."
+    },
+    {
+      "id": "FC-03",
+      "script_element": "Relationship warning cues: Stop 1 dismissal ('You're too sensitive.'), Stop 2 one-sided effort & canceled friends ('I never asked you to.'), Stop 3 night outskirts & 2-year tag, Terminus stepping off without looking back.",
+      "category": "BEHAVIORAL_REPRESENTATION",
+      "status": "ALLEGORICAL_OK",
+      "source_note": "Grounded, recognizable human behaviors showing incompatibility and asymmetric investment. Framed empathetically without cartoonish villainization or clinical diagnoses."
+    },
+    {
+      "id": "FC-04",
+      "script_element": "Fictional bus & fare continuity: Stop 0 (0 min, route sign unchecked) -> Stop 1 (5 min / $2) -> Stop 2 (1 hr / $25) -> Stop 3 (15 miles, last return bus) -> Terminus (no return buses / 40 miles home).",
+      "category": "FICTIONAL_DIEGETIC_MARKERS",
+      "status": "CONTINUITY_VERIFIED",
+      "source_note": "Monotonically escalating fictional route distance and return fare markers checked for internal consistency with Project A (PRJ-WRONG-BUS-S1-INK)."
+    },
+    {
+      "id": "FC-05",
+      "script_element": "02-flat-stickmen-in-3d 9-beat formula, pacing & loop audit.",
+      "category": "STYLE_COMPLIANCE",
+      "status": "VERIFIED",
+      "source_note": "Confirmed all 9 beats in order: B1 paradox hook (13w), B2 'You see,' setup (20w), B3 'So...' escalating cues (38w), B4 skeptic quote (10w), B5 'So one night' Stop 3 turning moment (18w, 23.82s), B6 consequence + counter (27w), B7 pivot (13w, 62.1% mark), B8 literal 3D mechanism (41w), B9 concrete loopable payoff ending on 'home.' (23w). Total = 203 words (~59.71s @ 3.40 w/s)."
+    },
+    {
+      "id": "FC-06",
+      "script_element": "Negative factual check, banned-cliché audit, and pronunciation trap audit.",
+      "category": "NEGATIVE_CHECK",
+      "status": "VERIFIED",
+      "source_note": "Confirmed ZERO unverified statistics, percentages, fake studies, banned AI filler, or ambiguous homograph traps (removed 'tear')."
+    }
+  ],
+  "human_verification_flags": [
+    "After ElevenLabs Liam TTS synthesis, verify actual rendered audio duration lands inside 59.0-61.0s (adjust speaking rate slightly if needed)."
+  ]
+}

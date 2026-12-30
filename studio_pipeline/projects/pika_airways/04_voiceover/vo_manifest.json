@@ -1,0 +1,932 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-PIKA-AIRWAYS",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian - Deep, Resonant and Comforting",
+  "model_id": "eleven_multilingual_v2",
+  "sample_rate_hz": 48000,
+  "bit_depth": 24,
+  "channels": 1,
+  "entries": [
+    {
+      "vo_id": "VO-B1",
+      "window_start": 0.12,
+      "window_end": 7.04,
+      "target_duration_sec": 6.92,
+      "actual_duration_sec": 6.827,
+      "duration_delta_sec": -0.093,
+      "estimated_wpm": 167.0,
+      "tagged_text": "[tone: crisp_hook] In 1954, two brand-new jetliners literally tore apart in mid-air... [pause: 0.15s] all because their windows had *four sharp corners*.",
+      "tts_clean_text": "In nineteen fifty-four, two brand-new jetliners literally tore apart in mid-air... all because their windows had four sharp corners.",
+      "file_path": "04_voiceover/audio_vo/VO-B1.wav",
+      "words": [
+        {
+          "word": "In",
+          "start": 0.0,
+          "end": 0.104
+        },
+        {
+          "word": "nineteen",
+          "start": 0.151,
+          "end": 0.418
+        },
+        {
+          "word": "fifty-four,",
+          "start": 0.453,
+          "end": 1.022
+        },
+        {
+          "word": "two",
+          "start": 1.149,
+          "end": 1.312
+        },
+        {
+          "word": "brand-new",
+          "start": 1.37,
+          "end": 1.753
+        },
+        {
+          "word": "jetliners",
+          "start": 1.811,
+          "end": 2.299
+        },
+        {
+          "word": "literally",
+          "start": 2.485,
+          "end": 2.891
+        },
+        {
+          "word": "tore",
+          "start": 2.937,
+          "end": 3.123
+        },
+        {
+          "word": "apart",
+          "start": 3.146,
+          "end": 3.355
+        },
+        {
+          "word": "in",
+          "start": 3.39,
+          "end": 3.437
+        },
+        {
+          "word": "mid-air...",
+          "start": 3.471,
+          "end": 3.971
+        },
+        {
+          "word": "all",
+          "start": 4.354,
+          "end": 4.563
+        },
+        {
+          "word": "because",
+          "start": 4.609,
+          "end": 4.911
+        },
+        {
+          "word": "their",
+          "start": 4.946,
+          "end": 5.085
+        },
+        {
+          "word": "windows",
+          "start": 5.132,
+          "end": 5.422
+        },
+        {
+          "word": "had",
+          "start": 5.468,
+          "end": 5.584
+        },
+        {
+          "word": "four",
+          "start": 5.666,
+          "end": 5.851
+        },
+        {
+          "word": "sharp",
+          "start": 5.898,
+          "end": 6.107
+        },
+        {
+          "word": "corners.",
+          "start": 6.165,
+          "end": 6.827
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "vo_id": "VO-B2",
+      "window_start": 7.34,
+      "window_end": 16.09,
+      "target_duration_sec": 8.75,
+      "actual_duration_sec": 8.963,
+      "duration_delta_sec": 0.213,
+      "estimated_wpm": 194.1,
+      "tagged_text": "[tone: curious_build] When a plane climbs to 36,000 feet, outside air gets way too thin to breathe. So the cabin pumps full of air... inflating like a *giant soda can*.",
+      "tts_clean_text": "When a plane climbs to thirty-six thousand feet, outside air gets way too thin to breathe. So the cabin pumps full of air... inflating like a giant soda can.",
+      "file_path": "04_voiceover/audio_vo/VO-B2.wav",
+      "words": [
+        {
+          "word": "When",
+          "start": 0.0,
+          "end": 0.197
+        },
+        {
+          "word": "a",
+          "start": 0.232,
+          "end": 0.255
+        },
+        {
+          "word": "plane",
+          "start": 0.302,
+          "end": 0.534
+        },
+        {
+          "word": "climbs",
+          "start": 0.569,
+          "end": 0.882
+        },
+        {
+          "word": "to",
+          "start": 0.929,
+          "end": 0.987
+        },
+        {
+          "word": "thirty-six",
+          "start": 1.045,
+          "end": 1.474
+        },
+        {
+          "word": "thousand",
+          "start": 1.521,
+          "end": 1.834
+        },
+        {
+          "word": "feet,",
+          "start": 1.881,
+          "end": 2.229
+        },
+        {
+          "word": "outside",
+          "start": 2.473,
+          "end": 2.868
+        },
+        {
+          "word": "air",
+          "start": 2.902,
+          "end": 3.042
+        },
+        {
+          "word": "gets",
+          "start": 3.088,
+          "end": 3.251
+        },
+        {
+          "word": "way",
+          "start": 3.332,
+          "end": 3.553
+        },
+        {
+          "word": "too",
+          "start": 3.599,
+          "end": 3.704
+        },
+        {
+          "word": "thin",
+          "start": 3.75,
+          "end": 3.901
+        },
+        {
+          "word": "to",
+          "start": 3.947,
+          "end": 3.994
+        },
+        {
+          "word": "breathe.",
+          "start": 4.04,
+          "end": 4.435
+        },
+        {
+          "word": "So",
+          "start": 4.818,
+          "end": 4.946
+        },
+        {
+          "word": "the",
+          "start": 4.992,
+          "end": 5.062
+        },
+        {
+          "word": "cabin",
+          "start": 5.108,
+          "end": 5.433
+        },
+        {
+          "word": "pumps",
+          "start": 5.492,
+          "end": 5.735
+        },
+        {
+          "word": "full",
+          "start": 5.805,
+          "end": 6.002
+        },
+        {
+          "word": "of",
+          "start": 6.049,
+          "end": 6.107
+        },
+        {
+          "word": "air...",
+          "start": 6.165,
+          "end": 6.548
+        },
+        {
+          "word": "inflating",
+          "start": 6.838,
+          "end": 7.419
+        },
+        {
+          "word": "like",
+          "start": 7.465,
+          "end": 7.616
+        },
+        {
+          "word": "a",
+          "start": 7.639,
+          "end": 7.674
+        },
+        {
+          "word": "giant",
+          "start": 7.744,
+          "end": 8.022
+        },
+        {
+          "word": "soda",
+          "start": 8.081,
+          "end": 8.324
+        },
+        {
+          "word": "can.",
+          "start": 8.371,
+          "end": 8.963
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "vo_id": "VO-B3",
+      "window_start": 16.31,
+      "window_end": 28.67,
+      "target_duration_sec": 12.36,
+      "actual_duration_sec": 12.632,
+      "duration_delta_sec": 0.272,
+      "estimated_wpm": 185.2,
+      "tagged_text": "[tone: clear_explainer] Now all that outward pressure flows through the metal skin. On a smooth wall, it spreads out evenly. [tone: tension_shift] But hit a sharp 90-degree corner... the force has nowhere to go. It piles up at the tip... *more than double*.",
+      "tts_clean_text": "Now all that outward pressure flows through the metal skin. On a smooth wall, it spreads out evenly. But hit a sharp ninety-degree corner... the force has nowhere to go. It piles up at the tip... more than double.",
+      "file_path": "04_voiceover/audio_vo/VO-B3.wav",
+      "words": [
+        {
+          "word": "Now",
+          "start": 0.0,
+          "end": 0.313
+        },
+        {
+          "word": "all",
+          "start": 0.418,
+          "end": 0.65
+        },
+        {
+          "word": "that",
+          "start": 0.708,
+          "end": 0.836
+        },
+        {
+          "word": "outward",
+          "start": 0.894,
+          "end": 1.231
+        },
+        {
+          "word": "pressure",
+          "start": 1.277,
+          "end": 1.625
+        },
+        {
+          "word": "flows",
+          "start": 1.66,
+          "end": 1.892
+        },
+        {
+          "word": "through",
+          "start": 1.927,
+          "end": 2.113
+        },
+        {
+          "word": "the",
+          "start": 2.136,
+          "end": 2.206
+        },
+        {
+          "word": "metal",
+          "start": 2.252,
+          "end": 2.438
+        },
+        {
+          "word": "skin.",
+          "start": 2.485,
+          "end": 2.914
+        },
+        {
+          "word": "On",
+          "start": 3.297,
+          "end": 3.448
+        },
+        {
+          "word": "a",
+          "start": 3.483,
+          "end": 3.506
+        },
+        {
+          "word": "smooth",
+          "start": 3.587,
+          "end": 3.889
+        },
+        {
+          "word": "wall,",
+          "start": 3.947,
+          "end": 4.423
+        },
+        {
+          "word": "it",
+          "start": 4.574,
+          "end": 4.69
+        },
+        {
+          "word": "spreads",
+          "start": 4.748,
+          "end": 5.085
+        },
+        {
+          "word": "out",
+          "start": 5.132,
+          "end": 5.283
+        },
+        {
+          "word": "evenly.",
+          "start": 5.352,
+          "end": 5.875
+        },
+        {
+          "word": "But",
+          "start": 6.211,
+          "end": 6.351
+        },
+        {
+          "word": "hit",
+          "start": 6.397,
+          "end": 6.513
+        },
+        {
+          "word": "a",
+          "start": 6.548,
+          "end": 6.571
+        },
+        {
+          "word": "sharp",
+          "start": 6.653,
+          "end": 6.896
+        },
+        {
+          "word": "ninety-degree",
+          "start": 7.001,
+          "end": 7.512
+        },
+        {
+          "word": "corner...",
+          "start": 7.558,
+          "end": 7.999
+        },
+        {
+          "word": "the",
+          "start": 8.44,
+          "end": 8.533
+        },
+        {
+          "word": "force",
+          "start": 8.603,
+          "end": 8.847
+        },
+        {
+          "word": "has",
+          "start": 8.882,
+          "end": 9.033
+        },
+        {
+          "word": "nowhere",
+          "start": 9.114,
+          "end": 9.392
+        },
+        {
+          "word": "to",
+          "start": 9.416,
+          "end": 9.462
+        },
+        {
+          "word": "go.",
+          "start": 9.509,
+          "end": 9.845
+        },
+        {
+          "word": "It",
+          "start": 10.124,
+          "end": 10.252
+        },
+        {
+          "word": "piles",
+          "start": 10.31,
+          "end": 10.67
+        },
+        {
+          "word": "up",
+          "start": 10.716,
+          "end": 10.786
+        },
+        {
+          "word": "at",
+          "start": 10.82,
+          "end": 10.879
+        },
+        {
+          "word": "the",
+          "start": 10.913,
+          "end": 10.983
+        },
+        {
+          "word": "tip...",
+          "start": 11.018,
+          "end": 11.436
+        },
+        {
+          "word": "more",
+          "start": 11.773,
+          "end": 11.923
+        },
+        {
+          "word": "than",
+          "start": 11.947,
+          "end": 12.063
+        },
+        {
+          "word": "double.",
+          "start": 12.109,
+          "end": 12.632
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "vo_id": "VO-B4",
+      "window_start": 28.89,
+      "window_end": 41.63,
+      "target_duration_sec": 12.74,
+      "actual_duration_sec": 10.17,
+      "duration_delta_sec": -2.57,
+      "estimated_wpm": 171.1,
+      "tagged_text": "[tone: measured_ominous] It doesn't snap on flight one. Like bending a paperclip, every takeoff inflates, every landing deflates. After a thousand cycles, a tiny crack forms... [pause: 0.12s] and *rips the roof open*.",
+      "tts_clean_text": "It doesn't snap on flight one. Like bending a paperclip, every takeoff inflates, every landing deflates. After a thousand cycles, a tiny crack forms... and rips the roof open.",
+      "file_path": "04_voiceover/audio_vo/VO-B4.wav",
+      "words": [
+        {
+          "word": "It",
+          "start": 0.0,
+          "end": 0.128
+        },
+        {
+          "word": "doesn't",
+          "start": 0.174,
+          "end": 0.441
+        },
+        {
+          "word": "snap",
+          "start": 0.476,
+          "end": 0.697
+        },
+        {
+          "word": "on",
+          "start": 0.743,
+          "end": 0.813
+        },
+        {
+          "word": "flight",
+          "start": 0.859,
+          "end": 1.115
+        },
+        {
+          "word": "one.",
+          "start": 1.173,
+          "end": 1.509
+        },
+        {
+          "word": "Like",
+          "start": 1.892,
+          "end": 2.067
+        },
+        {
+          "word": "bending",
+          "start": 2.101,
+          "end": 2.345
+        },
+        {
+          "word": "a",
+          "start": 2.392,
+          "end": 2.415
+        },
+        {
+          "word": "paperclip,",
+          "start": 2.461,
+          "end": 3.042
+        },
+        {
+          "word": "every",
+          "start": 3.146,
+          "end": 3.39
+        },
+        {
+          "word": "takeoff",
+          "start": 3.437,
+          "end": 3.796
+        },
+        {
+          "word": "inflates,",
+          "start": 3.855,
+          "end": 4.447
+        },
+        {
+          "word": "every",
+          "start": 4.563,
+          "end": 4.772
+        },
+        {
+          "word": "landing",
+          "start": 4.818,
+          "end": 5.085
+        },
+        {
+          "word": "deflates.",
+          "start": 5.143,
+          "end": 5.747
+        },
+        {
+          "word": "After",
+          "start": 6.13,
+          "end": 6.374
+        },
+        {
+          "word": "a",
+          "start": 6.42,
+          "end": 6.444
+        },
+        {
+          "word": "thousand",
+          "start": 6.502,
+          "end": 6.838
+        },
+        {
+          "word": "cycles,",
+          "start": 6.885,
+          "end": 7.349
+        },
+        {
+          "word": "a",
+          "start": 7.396,
+          "end": 7.454
+        },
+        {
+          "word": "tiny",
+          "start": 7.512,
+          "end": 7.732
+        },
+        {
+          "word": "crack",
+          "start": 7.779,
+          "end": 8.034
+        },
+        {
+          "word": "forms...",
+          "start": 8.104,
+          "end": 8.638
+        },
+        {
+          "word": "and",
+          "start": 8.928,
+          "end": 9.067
+        },
+        {
+          "word": "rips",
+          "start": 9.125,
+          "end": 9.311
+        },
+        {
+          "word": "the",
+          "start": 9.358,
+          "end": 9.427
+        },
+        {
+          "word": "roof",
+          "start": 9.462,
+          "end": 9.636
+        },
+        {
+          "word": "open.",
+          "start": 9.694,
+          "end": 10.17
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "vo_id": "VO-B5",
+      "window_start": 41.89,
+      "window_end": 51.35,
+      "target_duration_sec": 9.46,
+      "actual_duration_sec": 8.777,
+      "duration_delta_sec": -0.683,
+      "estimated_wpm": 170.9,
+      "tagged_text": "[tone: snappy_reset] Rewind. [tone: relieved_crisp] Round off those corners into an oval, and the math changes. No sharp point to trap the force. Pressure glides smoothly around the curve.",
+      "tts_clean_text": "Rewind. Round off those corners into an oval, and the math changes. No sharp point to trap the force. Pressure glides smoothly around the curve.",
+      "file_path": "04_voiceover/audio_vo/VO-B5.wav",
+      "words": [
+        {
+          "word": "Rewind.",
+          "start": 0.0,
+          "end": 0.731
+        },
+        {
+          "word": "Round",
+          "start": 1.115,
+          "end": 1.37
+        },
+        {
+          "word": "off",
+          "start": 1.416,
+          "end": 1.556
+        },
+        {
+          "word": "those",
+          "start": 1.602,
+          "end": 1.811
+        },
+        {
+          "word": "corners",
+          "start": 1.858,
+          "end": 2.206
+        },
+        {
+          "word": "into",
+          "start": 2.252,
+          "end": 2.403
+        },
+        {
+          "word": "an",
+          "start": 2.461,
+          "end": 2.519
+        },
+        {
+          "word": "oval,",
+          "start": 2.566,
+          "end": 2.949
+        },
+        {
+          "word": "and",
+          "start": 3.193,
+          "end": 3.332
+        },
+        {
+          "word": "the",
+          "start": 3.379,
+          "end": 3.448
+        },
+        {
+          "word": "math",
+          "start": 3.495,
+          "end": 3.692
+        },
+        {
+          "word": "changes.",
+          "start": 3.738,
+          "end": 4.296
+        },
+        {
+          "word": "No",
+          "start": 4.632,
+          "end": 4.772
+        },
+        {
+          "word": "sharp",
+          "start": 4.841,
+          "end": 5.062
+        },
+        {
+          "word": "point",
+          "start": 5.12,
+          "end": 5.317
+        },
+        {
+          "word": "to",
+          "start": 5.352,
+          "end": 5.41
+        },
+        {
+          "word": "trap",
+          "start": 5.457,
+          "end": 5.642
+        },
+        {
+          "word": "the",
+          "start": 5.689,
+          "end": 5.759
+        },
+        {
+          "word": "force.",
+          "start": 5.805,
+          "end": 6.258
+        },
+        {
+          "word": "Pressure",
+          "start": 6.641,
+          "end": 7.001
+        },
+        {
+          "word": "glides",
+          "start": 7.036,
+          "end": 7.338
+        },
+        {
+          "word": "smoothly",
+          "start": 7.384,
+          "end": 7.779
+        },
+        {
+          "word": "around",
+          "start": 7.825,
+          "end": 8.034
+        },
+        {
+          "word": "the",
+          "start": 8.057,
+          "end": 8.127
+        },
+        {
+          "word": "curve.",
+          "start": 8.162,
+          "end": 8.777
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "vo_id": "VO-B6",
+      "window_start": 51.57,
+      "window_end": 60.06,
+      "target_duration_sec": 8.49,
+      "actual_duration_sec": 8.731,
+      "duration_delta_sec": 0.241,
+      "estimated_wpm": 171.8,
+      "tagged_text": "[tone: confident_finale] Same reason airplane doors and cargo hatches have rounded corners. At 36,000 feet, a 90-degree angle isn't a design choice... it's a *weak point*.",
+      "tts_clean_text": "Same reason airplane doors and cargo hatches have rounded corners. At thirty-six thousand feet, a ninety-degree angle isn't a design choice... it's a weak point.",
+      "file_path": "04_voiceover/audio_vo/VO-B6.wav",
+      "words": [
+        {
+          "word": "Same",
+          "start": 0.0,
+          "end": 0.302
+        },
+        {
+          "word": "reason",
+          "start": 0.348,
+          "end": 0.639
+        },
+        {
+          "word": "airplane",
+          "start": 0.697,
+          "end": 1.091
+        },
+        {
+          "word": "doors",
+          "start": 1.126,
+          "end": 1.347
+        },
+        {
+          "word": "and",
+          "start": 1.382,
+          "end": 1.451
+        },
+        {
+          "word": "cargo",
+          "start": 1.509,
+          "end": 1.765
+        },
+        {
+          "word": "hatches",
+          "start": 1.823,
+          "end": 2.125
+        },
+        {
+          "word": "have",
+          "start": 2.159,
+          "end": 2.299
+        },
+        {
+          "word": "rounded",
+          "start": 2.345,
+          "end": 2.635
+        },
+        {
+          "word": "corners.",
+          "start": 2.682,
+          "end": 3.204
+        },
+        {
+          "word": "At",
+          "start": 3.657,
+          "end": 3.808
+        },
+        {
+          "word": "thirty-six",
+          "start": 3.855,
+          "end": 4.284
+        },
+        {
+          "word": "thousand",
+          "start": 4.331,
+          "end": 4.667
+        },
+        {
+          "word": "feet,",
+          "start": 4.725,
+          "end": 5.004
+        },
+        {
+          "word": "a",
+          "start": 5.039,
+          "end": 5.097
+        },
+        {
+          "word": "ninety-degree",
+          "start": 5.236,
+          "end": 5.84
+        },
+        {
+          "word": "angle",
+          "start": 5.886,
+          "end": 6.153
+        },
+        {
+          "word": "isn't",
+          "start": 6.223,
+          "end": 6.478
+        },
+        {
+          "word": "a",
+          "start": 6.525,
+          "end": 6.548
+        },
+        {
+          "word": "design",
+          "start": 6.594,
+          "end": 6.908
+        },
+        {
+          "word": "choice...",
+          "start": 6.954,
+          "end": 7.407
+        },
+        {
+          "word": "it's",
+          "start": 7.697,
+          "end": 7.86
+        },
+        {
+          "word": "a",
+          "start": 7.906,
+          "end": 7.93
+        },
+        {
+          "word": "weak",
+          "start": 7.988,
+          "end": 8.162
+        },
+        {
+          "word": "point.",
+          "start": 8.22,
+          "end": 8.731
+        }
+      ],
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-FEATHERS-001",
+  "style_lock": "VSL-02 (flat-stickmen-in-3d)",
+  "characters": [
+    {
+      "character_id": "CHR-01",
+      "name": "The Traveler (Stickman)",
+      "archetype": "Flat 2D black stickman rendered on an upright transparent plane inside a stylized PBR 3D world, casting real ground shadows",
+      "proportions": {
+        "head": "Round pure-ink silhouette (#121318) with crisp subtle warm rim highlight and expressive white/ink eyes & mouth decals",
+        "torso_and_limbs": "Clean flexible dark-ink stick torso & rubber-hose limbs with small dot hands that visibly tremble in Scene 4 and shake under weight in Scene 5",
+        "signature_prop": "Vibrant woven orange scarf (#F06820, shadow #B84210) wrapped at the neck with two trailing wind-reactive tails that billow in Scene 3's gust"
+      },
+      "expressions": [
+        "delighted_grin (SC-01 feather reveal)",
+        "carefree_skip_smile (SC-02 tossing stones)",
+        "focused_hopeful -> shocked_wide_eyes (SC-03 feather bridge swept away)",
+        "gritted_strain -> hollow_realization (SC-04 immobile boulder & trembling hands)",
+        "calm_resolve -> effortful_pride (SC-05 switching off machine & lifting small stone)",
+        "quiet_hesitation_side_glance (SC-06 looking machine -> stone)"
+      ],
+      "consistency_locks": {
+        "prompt_anchor": "Flat black 2D stickman with clean round head, expressive minimal eyes, vibrant orange scarf (#F06820) with two animated tails, casting grounded shadow in stylized 3D dusk world"
+      }
+    },
+    {
+      "character_id": "PROP-01",
+      "name": "The Shortcut Machine",
+      "archetype": "Sleek white rounded-box 3D autonomous cart on 4 smooth dark-rubber wheels with brushed aluminum trim, glowing cyan-blue top intake slot (#38B6FF emissive + point light), side feather dispenser chute, and red/amber physical toggle switch on its upper flank",
+      "states": [
+        "active_glow (#38B6FF pulsing cyan slot + soft wheel rotation)",
+        "powered_off (SC-05 toggle flipped down, slot dark matte #1B2430, indicator off)",
+        "reawakening (SC-06 blue glow slowly fading back up from 0% to 100%)"
+      ],
+      "consistency_locks": {
+        "prompt_anchor": "Sleek white matte-ceramic rounded box machine on four black wheels with glowing cyan-blue top slot (#38B6FF) and side toggle switch"
+      }
+    }
+  ]
+}

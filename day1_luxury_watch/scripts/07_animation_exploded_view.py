@@ -21,24 +21,24 @@ PROJECT_ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-# Exact approved Stage 3 exploded layer Z offsets (local watch axis)
+# Widened exploded layer Z offsets for clean unobstructed oblique macro gaps
 LAYER_Z_OFFSETS = {
-    "crystal":     0.44,
-    "hands":       0.34,
-    "bezel":       0.24,
-    "bridges":     0.14,
-    "gear_train":  0.04,
-    "mainspring": -0.06,
-    "escapement": -0.15,
-    "balance":    -0.15,
-    "case":       -0.26,
-    "bracelet":   -0.26,
-    "caseback":   -0.37,
-    "rotor":      -0.47,
+    "crystal":     0.50,
+    "hands":       0.39,
+    "bezel":       0.28,
+    "bridges":     0.17,
+    "gear_train":  0.06,
+    "mainspring": -0.05,
+    "escapement": -0.16,
+    "balance":    -0.16,
+    "case":       -0.28,
+    "bracelet":   -0.28,
+    "caseback":   -0.42,
+    "rotor":      -0.68,
 }
 
-# Approved Stage 3 exploded hover root transform
-EXPLODED_ROOT_LOC = (0.0, -0.06, 1.38)
+# Elevated exploded hover transform (clears open box lid at Z=1.30m cleanly for rear rotor shots!)
+EXPLODED_ROOT_LOC = (0.0, -0.32, 1.65)
 EXPLODED_ROOT_ROT = (math.radians(46.0), math.radians(-16.0), math.radians(-18.0))
 
 

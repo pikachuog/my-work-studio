@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "PRJ-WRONG-BUS-S2-3D",
+  "project_folder": "wrong_train_s2_3d",
+  "style_lock": "02-flat-stickmen-in-3d",
+  "story_pivot": "WRONG TRAIN -> WRONG BUS (2026-12-29)",
+  "auditor": "qa_director_agent",
+  "paired_consistency_auditor": "consistency_agent",
+  "reviewed_at": "2026-12-29T13:18:44Z",
+  "reference_guide": "02_SKILL.md (flat-stickmen-in-3d)",
+  "overall_status": "pass_with_notes",
+  "next_stage_unlocked": "Gates 1-4, CHK-01, and CHK-02 ALL PASSED. Gates 5-8 & CHK-03 remain 'pending' pending user approval of WRONG BUS storyboards for production.",
+  "summary_counts": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 3
+  },
+  "gates": {
+    "01_script": {
+      "gate_number": 1,
+      "owner_agent": "script_agent",
+      "result": "pass_with_notes",
+      "notes": ["S2-BUS-01 (MINOR): 'bow' homograph watch (/boʊ/ vs /baʊ/) for 04_voiceover.", "S2-BUS-02 (MINOR): B5_NIGHT_01 sentence 18w (ACCEPT_NOTE)."]
+    },
+    "02_character_design": {
+      "gate_number": 2,
+      "owner_agent": "char_design_agent",
+      "paired_checkpoint": "CHK-01",
+      "paired_checkpoint_result": "pass",
+      "result": "pass",
+      "reviewed_at": "2026-12-29T13:18:44Z",
+      "verified_checks": [
+        "0 legacy train/paper-ribbon/mailbox/TEAR HERE leaks verified programmatically across character_sheet.json.",
+        "All 3 characters registered cleanly: CHR-01 ('the passenger'), CHR-02 ('his girlfriend'), CHR-03 ('a commuter').",
+        "Exact 02_SKILL.md caption spec (Montserrat ExtraBold, y=70.3%) and proportions verified."
+      ],
+      "blockers": []
+    },
+    "07_environment": {
+      "gate_number": 3,
+      "owner_agent": "env_agent",
+      "result": "pass",
+      "reviewed_at": "2026-12-29T13:18:44Z",
+      "verified_checks": [
+        "0 legacy train/paper-ribbon/mailbox/TEAR HERE leaks verified programmatically across environment_sheet.json.",
+        "All 6 environments (ENV-01..ENV-06) carry concise 'env_anchor' strings and exceed 15+ props/set: ENV-01=18, ENV-02=20, ENV-03=17, ENV-04=17, ENV-05=19, ENV-06=16.",
+        "ENV-06 outdoor sunrise cleanly excludes interior grab-straps/ceiling wires."
+      ],
+      "blockers": []
+    },
+    "03_storyboard": {
+      "gate_number": 4,
+      "owner_agent": "storyboard_agent",
+      "paired_checkpoint": "CHK-02",
+      "paired_checkpoint_result": "pass",
+      "result": "pass",
+      "reviewed_at": "2026-12-29T13:18:44Z",
+      "verified_checks": [
+        "0 legacy leaks across storyboard.json & shot_list.md.",
+        "17/17 shots, 1,800/1,800 frames (60.000s @ 30 FPS exact), 0 gaps, 0 overlaps, 0 duration_sec errors.",
+        "100% verbatim CHR prompt_anchor injection (0 missing) & 100% verbatim ENV env_anchor injection (0 missing).",
+        "17/17 shots include transit_micro_details AND inject EVERY item verbatim inside generation_prompt.",
+        "17/17 shot_ids match shot_list.md 1:1; 19/19 narration_lines.json vo_ids mapped (0 missing, 0 orphaned).",
+        "Opening fly-through SH-01-01 = 9.733s (292f, inside 8-14s); moving camera = 1,572/1,800 = 87.33% (inside 85-88%); 14f day-to-night dissolve (SH-04-01); 3 hard cuts (SH-03-01, SH-05-01, SH-06-01); 12 default 4-8f dissolves; y=70.3% captions locked."
+      ],
+      "blockers": []
+    },
+    "04_voiceover": { "gate_number": 5, "owner_agent": "vo_agent", "result": "pending", "note": "Awaiting user storyboard approval." },
+    "08_music": { "gate_number": 6, "owner_agent": "music_agent", "result": "pending", "note": "Awaiting user storyboard approval." },
+    "05_sound_effects": { "gate_number": 7, "owner_agent": "sfx_agent", "result": "pending", "note": "Awaiting user storyboard approval." },
+    "09_video_generation": { "gate_number": 8, "owner_agent": "video_gen_agent", "paired_checkpoint": "CHK-03", "result": "pending", "note": "Awaiting user storyboard approval." }
+  },
+  "defects": [
+    { "defect_id": "S2-BUS-01", "severity": "MINOR", "stage": "04_voiceover", "owner_agent": "vo_agent", "file": "01_script/narration_lines.json", "location": "B2_SETUP_02 ('red bow') & B8_MECH_03 ('twenty five')", "finding": "Homograph watch for 'bow' (/boʊ/ vs /baʊ/); consider hyphenating 'twenty-five' in display captions.", "fix": "Verify during 04_voiceover Liam TTS synthesis." },
+    { "defect_id": "S2-BUS-02", "severity": "MINOR", "stage": "01_script", "owner_agent": "script_agent", "file": "01_script/script.md", "location": "B5_NIGHT_01 (18 words)", "finding": "2w above typical 8-16w guide.", "fix": "ACCEPT_NOTE." },
+    { "defect_id": "S2-BUS-03", "severity": "MINOR", "stage": "02_character_design", "owner_agent": "char_design_agent", "file": "02_character_design/character_sheet.json", "location": "characters[*].appears_in_scenes", "finding": "Uses Beat IDs (B1_HOOK_01..B9_PAYOFF_02) while storyboard uses Shot IDs (SH-01-01..SH-08-02); logically 1:1 equivalent (CHR-03 B4_SKEPTIC_01 <-> SH-03-01).", "fix": "ACCEPT_NOTE — turnaround PNGs still pending before CHK-03." }
+  ],
+  "visual_and_media_audit": {
+    "rendered_pngs_inspected": false,
+    "audio_ffprobe_verified": false,
+    "note": "Pre-production WRONG BUS Gates 1-4 audit only. No WRONG BUS renders exist yet."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "master_wav": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\feathers_remaster_v2\\08_music\\audio_music\\remaster_audio_master.wav",
+  "duration_s": 41.76,
+  "stereo_correlation": 0.9556,
+  "ebur128_summary": "    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         3.6 LU\n    Threshold: -34.3 LUFS\n    LRA low:   -15.8 LUFS\n    LRA high:  -12.2 LUFS\n\n  True peak:\n    Peak:       -1.4 dBFS\n[out#0/null @ 0000023cad0aa580] video:0KiB audio:7830KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:41.76 bitrate=N/A speed= 121x elapsed=0:00:00.34    "
+}

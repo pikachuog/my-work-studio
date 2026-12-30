@@ -391,7 +391,7 @@ def _create_faceted_link_bm(width, length, thickness):
     return bm
 
 
-def build_watch(watch_location=(0.0, -0.03, 0.45), watch_rotation_deg=(34.0, 0.0, 0.0)):
+def build_watch(watch_location=(0.0, -0.03, 0.40), watch_rotation_deg=(31.0, 0.0, 0.0)):
     """Build the precision Royal Oak watch sitting proud on the velvet cushion."""
     cfg = su.load_config()
     pal = cfg["palette_hex"]

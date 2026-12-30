@@ -90,19 +90,19 @@
     "window_winter_cool": "#D4E0E8"
   },
   "markers": [
-    {"frame": 0, "name": "F000_BOX_REVEAL", "shot": 1},
+    {"frame": 0, "name": "F000_PARADOX_HOOK", "shot": 1},
+    {"frame": 96, "name": "F096_HOW_IT_RUNS", "shot": 1},
     {"frame": 110, "name": "F110_LID_OPEN_COMPLETE", "shot": 1},
-    {"frame": 144, "name": "F144_HOOK_START", "shot": 2},
-    {"frame": 228, "name": "F228_LONG_PAUSE", "shot": 2},
-    {"frame": 252, "name": "F252_NO_BATTERY", "shot": 2},
+    {"frame": 228, "name": "F228_DRAMATIC_PAUSE", "shot": 2},
+    {"frame": 252, "name": "F252_OVER_200_PARTS", "shot": 2},
     {"frame": 312, "name": "F312_EXPLODE_START", "shot": 3},
     {"frame": 360, "name": "F360_ROTOR", "shot": 3},
-    {"frame": 456, "name": "F456_MAINSPRING", "shot": 3},
-    {"frame": 540, "name": "F540_GEARS", "shot": 3},
-    {"frame": 624, "name": "F624_ESCAPEMENT", "shot": 3},
-    {"frame": 672, "name": "F672_BALANCE_WHEEL", "shot": 3},
+    {"frame": 456, "name": "F456_MAINSPRING_ANALOGY", "shot": 3},
+    {"frame": 540, "name": "F540_GEARS_BLENDER", "shot": 3},
+    {"frame": 624, "name": "F624_ESCAPEMENT_CLAW", "shot": 3},
+    {"frame": 672, "name": "F672_BALANCE_AND_CATCH", "shot": 3},
     {"frame": 816, "name": "F816_REASSEMBLY", "shot": 4},
-    {"frame": 888, "name": "F888_OUTRO_ORBIT", "shot": 4}
+    {"frame": 888, "name": "F888_OUTRO_QUESTION", "shot": 4}
   ],
   "colab": {
     "target_blender_version": "4.5.18 LTS",

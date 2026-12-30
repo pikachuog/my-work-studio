@@ -1,0 +1,32 @@
+{
+  "project_id": "PRJ-WRONG-TRAIN",
+  "audio_mode": "silent_vo_sfx_music",
+  "mastering_target": {"lufs": -14.0, "true_peak_dbtp": -1.5, "sample_rate": 48000},
+  "zero_voiceover_verified": true,
+  "silence_windows": [
+    {"start": 39.1, "end": 40.6, "note": "TRUE DEAD SILENCE during HER unsent draft hold ('I got off a while ago.')"},
+    {"start": 42.8, "end": 43.38, "note": "Brief breath silence immediately before the crisp TEAR HERE paper rip"}
+  ],
+  "cues": [
+    {"asset_id":"SFX-01","shot_id":"S01","category":"sfx_hit","timestamp_start":0.30,"duration_ms":380,"desc":"Mechanical split-flap CLACK-CLACK ('RETURN: NO TRAINS')"},
+    {"asset_id":"SFX-02","shot_id":"S01","category":"ambient_bed","timestamp_start":0.00,"duration_ms":2800,"desc":"Hollow night station wind"},
+    {"asset_id":"SFX-03","shot_id":"S01","category":"sfx_hit","timestamp_start":2.00,"duration_ms":650,"desc":"Single deep muted heartbeat thump"},
+    {"asset_id":"SFX-04","shot_id":"S02","category":"transition","timestamp_start":2.80,"duration_ms":420,"desc":"Fast paper-rewind ZZIP into watercolor bloom"},
+    {"asset_id":"SFX-05","shot_id":"S02","category":"sfx_hit","timestamp_start":3.60,"duration_ms":1200,"desc":"Warm bright two-note station chime (recurring motif #1)"},
+    {"asset_id":"SFX-06","shot_id":"S03","category":"hud_ui","timestamp_start":5.70,"duration_ms":140,"desc":"Soft bubble pop (HIM) + warm pop (HER 6.7s)"},
+    {"asset_id":"SFX-07","shot_id":"S04","category":"foley","timestamp_start":8.60,"duration_ms":350,"desc":"Muted phone vibration buzz"},
+    {"asset_id":"SFX-08","shot_id":"S05","category":"hud_ui","timestamp_start":11.10,"duration_ms":160,"desc":"HIM send pop + faint key-ticks + HER send pop (12.4s) + frost-glass shimmer"},
+    {"asset_id":"SFX-09","shot_id":"S06","category":"foley","timestamp_start":14.00,"duration_ms":600,"desc":"Door seal pssh-CLUNK + brass rail click-slide (14.4s) + thermal printer zzzt (14.8s)"},
+    {"asset_id":"SFX-10","shot_id":"S07","category":"foley","timestamp_start":16.80,"duration_ms":480,"desc":"Wet fingertip squeak drawing coffee cup on cool glass"},
+    {"asset_id":"SFX-11","shot_id":"S08","category":"foley","timestamp_start":19.40,"duration_ms":520,"desc":"Soft palm wipe across condensation + distant detuned chime"},
+    {"asset_id":"SFX-12","shot_id":"S09","category":"sfx_hit","timestamp_start":21.90,"duration_ms":550,"desc":"Loud split-flap CLACK-FLIP ('EXPRESS • NEXT: STOP 12') + rapid printer zzzt + accelerating rail clack"},
+    {"asset_id":"SFX-13","shot_id":"S10","category":"transition","timestamp_start":24.60,"duration_ms":900,"desc":"Tunnel pressure whoosh + soft green open-door chime"},
+    {"asset_id":"SFX-14","shot_id":"S12","category":"sfx_hit","timestamp_start":30.40,"duration_ms":950,"desc":"Heavy muted heartbeat + paper tension creak"},
+    {"asset_id":"SFX-15","shot_id":"S13","category":"sfx_hit","timestamp_start":33.50,"duration_ms":520,"desc":"Heavy hydraulic door THUD + steel latch CLACK"},
+    {"asset_id":"SFX-16","shot_id":"S14","category":"transition","timestamp_start":35.00,"duration_ms":1600,"desc":"Long air-brake hiss dying into stillness"},
+    {"asset_id":"SFX-17","shot_id":"S15","category":"hud_ui","timestamp_start":37.80,"duration_ms":3600,"desc":"HIM pop -> key-ticks -> 1.5s DEAD SILENCE -> rapid backspace ticks -> phone lock click -> 2 fading footsteps"},
+    {"asset_id":"SFX-18","shot_id":"S16","category":"sfx_hit","timestamp_start":43.40,"duration_ms":480,"desc":"CLIMAX SIGNATURE HIT: hyper-crisp thick paper RRRIIIP!"},
+    {"asset_id":"SFX-19","shot_id":"S17","category":"ambient_bed","timestamp_start":45.00,"duration_ms":6800,"desc":"Sunlit gravel footsteps + soft morning wind + gentle birdsong"},
+    {"asset_id":"SFX-20","shot_id":"S18","category":"sfx_hit","timestamp_start":50.30,"duration_ms":1800,"desc":"Faint distant train horn echoing peacefully across horizon"}
+  ]
+}

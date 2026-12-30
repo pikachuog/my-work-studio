@@ -1,0 +1,63 @@
+{
+  "project_id": "PRJ-WRONG-TRAIN",
+  "draft_version": "Draft 3 (Redeveloped Production Lock)",
+  "title": "WRONG TRAIN — The longer you stay, the costlier the trip home.",
+  "content_type": "Fictional allegorical relationship-awareness animated short film (100% silent visual storytelling, zero VO/speech)",
+  "runtime_seconds": 52.0,
+  "shot_count": 18,
+  "verified_at": "2026-12-27",
+  "quantitative_factual_claims_present": false,
+  "audit_summary": "This script is an original fictional emotional allegory using a train journey as a visual metaphor for staying too long in an emotionally misaligned relationship. It contains ZERO invented statistics, percentages, dollar figures, clinical diagnoses, or empirical claims. All station labels (STOP 0, STOP 1, STOP 2, EXPRESS • NEXT: STOP 12, STOP 12 • LAST TRANSFER, END OF LINE) and the luggage duration tag ('2 YEARS') are fictional diegetic story markers verified strictly for internal continuity.",
+  "claims": [
+    {
+      "id": "FC-01",
+      "script_element": "Core theme/proverb: 'The longer you stay on the wrong train, the costlier the trip home.'",
+      "category": "METAPHOR",
+      "status": "ALLEGORICAL_OK",
+      "source_note": "Commonly recognized proverb-style metaphor describing emotional, time, and effort compounding when delaying an exit from a misaligned path. Implies no empirical metric or factual claim."
+    },
+    {
+      "id": "FC-02",
+      "script_element": "Shot 12 sunk-cost beat: brass tag '2 YEARS', tangled return-ticket ribbon, and floating thought 'I've come too far…' pulling HIM away from the open emerald EXIT.",
+      "category": "PSYCHOLOGICAL_CONCEPT",
+      "status": "ESTABLISHED_CONCEPT",
+      "source_note": "Dramatizes the well-established sunk-cost effect (Arkes & Blumer, 1985): continuing investment in a path because of prior unrecoverable time or effort already committed. Portrayed purely through visual behavior with zero clinical jargon or unverified statistics."
+    },
+    {
+      "id": "FC-03",
+      "script_element": "Shots 05, 08, 14, 15: HER delayed/clipped replies, accidental window-condensation wipe, bag moved onto lap, palm-sized ticket, 0.6s regretful shoulder drop, and pixel-dissolved unsent draft ('I got off a while ago.').",
+      "category": "BEHAVIORAL_CONCEPT",
+      "status": "ALLEGORICAL_OK",
+      "source_note": "Depicts recognizable human patterns of quiet emotional withdrawal, asymmetric investment, and gentle avoidance in fictional non-diagnostic form. Framed empathetically without portraying either character as a villain or attributing clinical labels."
+    },
+    {
+      "id": "FC-04",
+      "script_element": "Shot 16 liberation twist: unchained dotted perforation ('TEAR HERE') showing the ribbon tying HIM to the empty carriage was tearable paper rather than a permanent lock.",
+      "category": "METAPHOR",
+      "status": "ALLEGORICAL_OK",
+      "source_note": "Visual metaphor for perceived entrapment vs. agency when letting go of an unhealthy attachment. No empirical or psychological guarantee implied; fictional narrative device."
+    },
+    {
+      "id": "FC-05",
+      "script_element": "Diegetic transit continuity: STOP 0 (FREE EXIT) -> STOP 1 (RETURN: 1 STOP) -> STOP 2 -> EXPRESS • NEXT: STOP 12 (RETURN: 12 STOPS) -> STOP 12 (LAST TRANSFER) -> END OF LINE (NO RETURN) -> HOME →.",
+      "category": "FICTIONAL_DIEGETIC_MARKERS",
+      "status": "CONTINUITY_VERIFIED",
+      "source_note": "Strictly fictional transit signage representing escalating emotional distance and skipped exit opportunities. Confirmed internally consistent across all 18 contiguous shots totaling 52.0s."
+    },
+    {
+      "id": "FC-06",
+      "script_element": "Negative factual check & banned-cliché audit.",
+      "category": "NEGATIVE_CHECK",
+      "status": "VERIFIED",
+      "source_note": "Confirmed ZERO unverified statistics, survey percentages, financial numbers, dates, quoted experts, or banned AI clichés ('In a world where', 'Let's dive in', 'Have you ever wondered', 'Buckle up', 'It's worth noting', 'At the end of the day') appear in script.md."
+    },
+    {
+      "id": "FC-07",
+      "script_element": "Rights, originality & no-VO compliance audit.",
+      "category": "ORIGINALITY_AND_COMPLIANCE",
+      "status": "VERIFIED",
+      "source_note": "Original dramatic structure, scenes, dialogue bubbles, props, and visual beats created exclusively for PRJ-WRONG-TRAIN. Strictly zero voiceover, zero spoken dialogue, zero mouth movement cues."
+    }
+  ],
+  "human_verification_flags": []
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "PRJ-WRONG-BUS-S1-INK",
+  "project_folder": "wrong_train_s1_ink",
+  "style_lock": "01-ink-stickman",
+  "story_pivot": "WRONG TRAIN -> WRONG BUS (2026-12-29)",
+  "auditor": "qa_director_agent",
+  "paired_consistency_auditor": "consistency_agent",
+  "reviewed_at": "2026-12-29T13:18:44Z",
+  "reference_guide": "01_SKILL.md (ink-stickman)",
+  "overall_status": "pass_with_notes",
+  "next_stage_unlocked": "Gates 1-4, CHK-01, and CHK-02 ALL PASSED. Gates 5-8 & CHK-03 remain 'pending' pending user approval of WRONG BUS storyboards for production.",
+  "summary_counts": {
+    "CRITICAL": 0,
+    "MAJOR": 0,
+    "MINOR": 2
+  },
+  "gates": {
+    "01_script": {
+      "gate_number": 1,
+      "owner_agent": "script_agent",
+      "result": "pass_with_notes",
+      "notes": ["S1-BUS-01 (MINOR): Sec 4 table counts '←' arrow as word on Shots 01 & 16."]
+    },
+    "02_character_design": {
+      "gate_number": 2,
+      "owner_agent": "char_design_agent",
+      "paired_checkpoint": "CHK-01",
+      "paired_checkpoint_result": "pass",
+      "result": "pass",
+      "reviewed_at": "2026-12-29T13:18:44Z",
+      "verified_checks": [
+        "0 legacy train/paper-ribbon/mailbox/TEAR HERE leaks verified programmatically across character_sheet.json.",
+        "project_id PRJ-WRONG-BUS-S1-INK, style_id 01-ink-stickman, ZERO mouth strictly locked in both prompt_anchors.",
+        "CHR-01 (HIM) & CHR-02 (HER) appears_in_scenes match storyboard.json SH-xx-01 shot IDs 100% identically."
+      ],
+      "blockers": []
+    },
+    "07_environment": {
+      "gate_number": 3,
+      "owner_agent": "env_agent",
+      "result": "pass",
+      "reviewed_at": "2026-12-29T13:18:44Z",
+      "verified_checks": [
+        "0 legacy train/paper-ribbon/mailbox/TEAR HERE leaks verified programmatically across environment_sheet.json.",
+        "All 6 environments (ENV-01..ENV-06) carry concise 'env_anchor' strings + public_transit_overlooked_details_checklist (scratched acrylic shelter, laminated timetable, storm drain, crumpled receipt, sodium lamp pool, yellow curb, priority seats, air vents, graffiti accents)."
+      ],
+      "blockers": []
+    },
+    "03_storyboard": {
+      "gate_number": 4,
+      "owner_agent": "storyboard_agent",
+      "paired_checkpoint": "CHK-02",
+      "paired_checkpoint_result": "pass",
+      "result": "pass",
+      "reviewed_at": "2026-12-29T13:18:44Z",
+      "verified_checks": [
+        "0 legacy leaks across storyboard.json & shot_list.md.",
+        "18/18 shots, 1,560/1,560 frames (52.000s @ 30 FPS exact), 0 gaps, 0 overlaps, 0 duration_sec errors.",
+        "100% verbatim CHR prompt_anchor injection (0 missing) & 100% verbatim ENV env_anchor injection (0 missing).",
+        "18/18 shots include transit_micro_details AND inject EVERY item verbatim inside generation_prompt.",
+        "18/18 shot_ids match shot_list.md 1:1; 0 VO IDs (strict silent mode); 5 close-up 3-4f dissolves; 6 shallow-DOF close-ups."
+      ],
+      "blockers": []
+    },
+    "04_voiceover": { "gate_number": 5, "owner_agent": "vo_agent", "result": "pending", "note": "N/A — strict silent_vo_sfx_music mode." },
+    "08_music": { "gate_number": 6, "owner_agent": "music_agent", "result": "pending", "note": "Awaiting user storyboard approval." },
+    "05_sound_effects": { "gate_number": 7, "owner_agent": "sfx_agent", "result": "pending", "note": "Awaiting user storyboard approval." },
+    "09_video_generation": { "gate_number": 8, "owner_agent": "video_gen_agent", "paired_checkpoint": "CHK-03", "result": "pending", "note": "Awaiting user storyboard approval." }
+  },
+  "defects": [
+    { "defect_id": "S1-BUS-01", "severity": "MINOR", "stage": "01_script", "owner_agent": "script_agent", "file": "01_script/script.md", "location": "Sec 4 table Shots 01 & 16", "finding": "Counts '←' arrow symbol as a word (7 vs 6).", "fix": "ACCEPT_NOTE." },
+    { "defect_id": "S1-BUS-02", "severity": "MINOR", "stage": "02_character_design", "owner_agent": "char_design_agent", "file": "02_character_design/character_sheet.json", "location": "reference_pack_prompts", "finding": "Turnaround PNGs pending render prior to CHK-03; subtitle y≈79-80% mobile-safe check still required at preview QA.", "fix": "Render/check during Gate 8 production." }
+  ],
+  "visual_and_media_audit": {
+    "rendered_pngs_inspected": false,
+    "audio_ffprobe_verified": false,
+    "note": "Pre-production WRONG BUS Gates 1-4 audit only. No WRONG BUS renders exist yet."
+  }
+}

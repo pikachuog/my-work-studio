@@ -1,0 +1,213 @@
+{
+  "project_id": "PRJ-WRONG-BUS-S2-3D",
+  "project_folder": "wrong_train_s2_3d",
+  "style_lock": "02-flat-stickmen-in-3d",
+  "voice_recommendation": {
+    "provider": "elevenlabs",
+    "voice_name": "Liam",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_multilingual_v2",
+    "delivery_style": "warm, confident, slightly amused male narrator, close-mic, brisk natural cadence",
+    "target_words_per_second": 3.4,
+    "target_wpm": 204,
+    "target_duration_seconds": 59.71,
+    "max_inter_line_gap_ms": 180,
+    "loudness_target_lufs": -14.0,
+    "lra_target": "1.5-2.4",
+    "true_peak_dbtp": "-1.3 to -2.1"
+  },
+  "total_words": 203,
+  "pronunciation_notes": [],
+  "segments": [
+    {
+      "id": "B1_HOOK_01",
+      "beat": "1. Paradox Hook",
+      "text": "He ignored three open bus doors, then paid everything just to walk home.",
+      "word_count": 13,
+      "est_start_s": 0.0,
+      "est_end_s": 3.82,
+      "target_gap_after_ms": 80,
+      "visual_cue": "Low 28mm push past three closing bus doors onto passenger stranded alone at NO RETURN BUSES / HOME: 40 MILES."
+    },
+    {
+      "id": "B2_SETUP_01",
+      "beat": "2. 'You see,' + Setup",
+      "text": "You see, the passenger boards at Stop Zero without checking the route sign.",
+      "word_count": 13,
+      "est_start_s": 3.82,
+      "est_end_s": 7.65,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Daylight STOP 0 • HOME: 0 MIN curb; passenger jogs onto bus ignoring glowing ROUTE 9 • HER DIRECTION LED."
+    },
+    {
+      "id": "B2_SETUP_02",
+      "beat": "2. 'You see,' + Setup",
+      "text": "His girlfriend's inside in her red bow.",
+      "word_count": 7,
+      "est_start_s": 7.65,
+      "est_end_s": 9.71,
+      "target_gap_after_ms": 80,
+      "visual_cue": "Girlfriend in rose A-line dress and vivid red bow smiles ^ ^ inside bright window seat."
+    },
+    {
+      "id": "B3_CUE1_01",
+      "beat": "3. Escalating Cues (Stop 1)",
+      "text": "So at Stop One, she laughs off his plans: \"You're too sensitive.\"",
+      "word_count": 12,
+      "est_start_s": 9.71,
+      "est_end_s": 13.24,
+      "target_gap_after_ms": 60,
+      "visual_cue": "STOP 1 doors open; he lifts plan card, she laughs scrolling phone dismissing him (3f mouth flap)."
+    },
+    {
+      "id": "B3_CUE1_02",
+      "beat": "3. Escalating Cues (Stop 1)",
+      "text": "The sign says five minutes. He stays.",
+      "word_count": 7,
+      "est_start_s": 13.24,
+      "est_end_s": 15.29,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Outside sunny curb sign HOME: 5 MIN WALK • $2; passenger lowers hand and stays seated."
+    },
+    {
+      "id": "B3_CUE2_01",
+      "beat": "3. Escalating Cues (Stop 2)",
+      "text": "By Stop Two, he's carrying her bags and canceling friends.",
+      "word_count": 10,
+      "est_start_s": 15.29,
+      "est_end_s": 18.24,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Overcast STOP 2: cramped under both heavy shopping bags, declining friend 'Dinner tonight?' ping."
+    },
+    {
+      "id": "B3_CUE2_02",
+      "beat": "3. Escalating Cues (Stop 2)",
+      "text": "She shrugs, \"I never asked you to.\" One hour.",
+      "word_count": 9,
+      "est_start_s": 18.24,
+      "est_end_s": 20.88,
+      "target_gap_after_ms": 80,
+      "visual_cue": "Girlfriend shrugs neutrally; grey suburban stop sign outside reads HOME: 1 HR WALK • $25."
+    },
+    {
+      "id": "B4_SKEPTIC_01",
+      "beat": "4. Skeptic Quote",
+      "text": "A commuter whispers, \"Bro, pull the cord! That's your stop!\"",
+      "word_count": 10,
+      "est_start_s": 20.88,
+      "est_end_s": 23.82,
+      "target_gap_after_ms": 100,
+      "visual_cue": "Hard cut to commuter in mustard vest pointing straight up at yellow stop-cord (V brow, 3f mouth flap)."
+    },
+    {
+      "id": "B5_NIGHT_01",
+      "beat": "5. Turning Moment (Stop 3)",
+      "text": "So one night at Stop Three, his hand grabs the cord beside a worn tag reading two years.",
+      "word_count": 18,
+      "est_start_s": 23.82,
+      "est_end_s": 29.12,
+      "target_gap_after_ms": 80,
+      "visual_cue": "14f day-to-night dissolve into dark outskirts; LAST RETURN BUS • 15 MILES; hand grabs yellow cord beside 2 YEARS tag."
+    },
+    {
+      "id": "B6_CONSEQ_01",
+      "beat": "6. Consequence + Counter",
+      "text": "Yet he lets go.",
+      "word_count": 4,
+      "est_start_s": 29.12,
+      "est_end_s": 30.29,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Hand releases yellow stop-cord; heavy hydraulic bus doors slam shut."
+    },
+    {
+      "id": "B6_CONSEQ_02",
+      "beat": "6. Consequence + Counter",
+      "text": "The bus passes five minutes, one hour, fifteen miles straight to her glowing street.",
+      "word_count": 14,
+      "est_start_s": 30.29,
+      "est_end_s": 34.41,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Counter ticks 5 MIN -> 1 HR -> 15 MILES rushing toward warm golden city lamps built for her stop."
+    },
+    {
+      "id": "B6_CONSEQ_03",
+      "beat": "6. Consequence + Counter",
+      "text": "She steps off without looking back. No return buses.",
+      "word_count": 9,
+      "est_start_s": 34.41,
+      "est_end_s": 37.06,
+      "target_gap_after_ms": 110,
+      "visual_cue": "Girlfriend steps calmly into warm amber lights without turning back; cold signpost hits NO RETURN BUSES."
+    },
+    {
+      "id": "B7_PIVOT_01",
+      "beat": "7. Pivot (62.1% mark)",
+      "text": "But why does he stay on a bus going the wrong way? Well,",
+      "word_count": 13,
+      "est_start_s": 37.06,
+      "est_end_s": 40.88,
+      "target_gap_after_ms": 90,
+      "visual_cue": "Orbital push snapping to HER DIRECTION route LED then back down onto passenger blinking O O ring eyes."
+    },
+    {
+      "id": "B8_MECH_01",
+      "beat": "8. Literal 3D Mechanism",
+      "text": "that bus is headed straight for her stop, not his.",
+      "word_count": 10,
+      "est_start_s": 40.88,
+      "est_end_s": 43.82,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Elevated 3D road fork: bus steers clearly onto HER ROUTE diverging far away from HIS HOME arrow."
+    },
+    {
+      "id": "B8_MECH_02",
+      "beat": "8. Literal 3D Mechanism",
+      "text": "Every ignored cue pushes home miles farther out.",
+      "word_count": 8,
+      "est_start_s": 43.82,
+      "est_end_s": 46.18,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Each skipped stop physically slides highway mileposts farther apart: 5 MI -> 15 MI -> 40 MI."
+    },
+    {
+      "id": "B8_MECH_03",
+      "beat": "8. Literal 3D Mechanism",
+      "text": "The return meter flips from two dollars to twenty five, then dies dark.",
+      "word_count": 13,
+      "est_start_s": 46.18,
+      "est_end_s": 50.0,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Macro on dashboard fare meter flipping $2 -> $25 -> sparking completely dark (--)."
+    },
+    {
+      "id": "B8_MECH_04",
+      "beat": "8. Literal 3D Mechanism",
+      "text": "Sunk cost makes past miles look worth losing his peace.",
+      "word_count": 10,
+      "est_start_s": 50.0,
+      "est_end_s": 52.94,
+      "target_gap_after_ms": 80,
+      "visual_cue": "Worn 2 YEARS brass tag weighs heavily on his bag while his blue scarf fades muted slate-grey."
+    },
+    {
+      "id": "B9_PAYOFF_01",
+      "beat": "9. Concrete Loopable Payoff",
+      "text": "Alone at sunrise, he starts the long walk back.",
+      "word_count": 9,
+      "est_start_s": 52.94,
+      "est_end_s": 55.59,
+      "target_gap_after_ms": 60,
+      "visual_cue": "Dark road blooms peach-apricot sunrise; passenger walks steadily home as blue scarf restores vividly #2563EB."
+    },
+    {
+      "id": "B9_PAYOFF_02",
+      "beat": "9. Concrete Loopable Payoff",
+      "text": "Because the longer you spend on the wrong bus, the costlier the trip home.",
+      "word_count": 14,
+      "est_start_s": 55.59,
+      "est_end_s": 59.71,
+      "target_gap_after_ms": 0,
+      "visual_cue": "Hero moving wide past HOME ↑ marker looping cleanly past empty bus doorway to f0 on 'home.'."
+    }
+  ]
+}

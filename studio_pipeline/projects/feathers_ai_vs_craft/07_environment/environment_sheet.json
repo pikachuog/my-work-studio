@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-FEATHERS-001",
+  "style_lock": "VSL-02 (flat-stickmen-in-3d) — PBR stylized 3D world (no outlines on 3D geometry), warm dusk sky gradient + cool violet-blue shadows + atmospheric haze",
+  "environments": [
+    {
+      "env_id": "ENV-01",
+      "name": "Rocky Dusk Path",
+      "scenes": ["SC-01", "SC-02", "SC-06"],
+      "lighting": {
+        "sky_top": "#232A4A",
+        "sky_mid": "#6D4B7A",
+        "horizon": "#E88B5A",
+        "sun_key": "#FFBE88",
+        "ambient_shadow": "#3A446E",
+        "fog_color": "#6E557B",
+        "fog_density": 0.022
+      },
+      "dressing": "Winding gravel-and-slate rocky path with bevelled limestone boulders, dry mountain grass tufts, low wooden trail markers, distant layered mountain ridges, and subtle floating dusk dust motes"
+    },
+    {
+      "env_id": "ENV-02",
+      "name": "The Wide Cliff Gap",
+      "scenes": ["SC-03", "SC-04", "SC-05"],
+      "lighting": {
+        "sc03_sc04": "Cooler, emptier twilight blue-violet (#1B233E -> #4F4568 -> #C67A5C) with sweeping misty chasm fog below",
+        "sc05_breakthrough": "Warm golden-amber sunbeam (#FFD28A) breaks diagonally through parting dusk clouds, illuminating the stickman and the first small grey stone placed on the cliff rim"
+      },
+      "dressing": "Jagged stratified stone cliff ledge dropping into a deep misty abyss, distant opposite cliff plateau visible across the gap, heavy rough-hewn grey boulders beside the edge, smaller manageable stones, and animated wispy wind ribbons"
+    }
+  ]
+}

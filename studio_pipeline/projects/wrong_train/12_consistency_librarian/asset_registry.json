@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0.0",
+  "project_id": "PRJ-WRONG-TRAIN",
+  "updated_at": "2026-12-27",
+  "audio_mode": "silent_vo_sfx_music",
+  "style_lock": "2D minimalist stickman cinema (#14161D rounded outlines, pastel watercolor paper-grain evolution, ZERO VO, ZERO mouths)",
+  "documents": [
+    { "id": "DOC-00A", "path": "00_orchestrator/brief.md", "owner": "orchestrator_agent", "status": "approved" },
+    { "id": "DOC-00B", "path": "00_orchestrator/global_style_guide.md", "owner": "orchestrator_agent", "status": "approved" },
+    { "id": "DOC-00C", "path": "00_orchestrator/master_config.json", "owner": "orchestrator_agent", "status": "approved" },
+    { "id": "DOC-01A", "path": "01_script/script.md", "owner": "script_agent", "version": "Draft 3", "status": "approved" },
+    { "id": "DOC-01B", "path": "01_script/fact_check_log.json", "owner": "script_agent", "version": "Draft 3", "status": "approved" },
+    { "id": "DOC-02A", "path": "02_character_design/character_sheet.json", "owner": "char_design_agent", "status": "approved" },
+    { "id": "DOC-02B", "path": "02_character_design/ref_prompts.md", "owner": "char_design_agent", "status": "approved" },
+    { "id": "DOC-07A", "path": "07_environment/environment_sheet.json", "owner": "env_agent", "status": "approved" },
+    { "id": "DOC-07B", "path": "07_environment/env_ref_prompts.md", "owner": "env_agent", "status": "approved" },
+    { "id": "DOC-03A", "path": "03_storyboard/storyboard.json", "owner": "storyboard_agent", "status": "approved" },
+    { "id": "DOC-03B", "path": "03_storyboard/shot_list.md", "owner": "storyboard_agent", "status": "approved" },
+    { "id": "DOC-08A", "path": "08_music/music_cue_sheet.json", "owner": "music_agent", "status": "approved" },
+    { "id": "DOC-05A", "path": "05_sound_effects/sfx_cue_sheet.json", "owner": "sfx_agent", "status": "approved" },
+    { "id": "DOC-05B", "path": "05_sound_effects/sfx_cue_sheet.md", "owner": "sfx_agent", "status": "approved" }
+  ],
+  "characters": [
+    {
+      "character_id": "CHR-01",
+      "name": "HIM",
+      "signature_accessory": "Blue Scarf",
+      "variants": ["CHR-01-V1", "CHR-01-V2", "CHR-01-V3", "CHR-01-V4"],
+      "height_ratio": 1.06,
+      "color_arc_hex": ["#3B82F6", "#60A5FA", "#7B96B4", "#607B9C", "#2563EB", "#38BDF8"],
+      "bubble_hex": { "fill": "#EEF6FF", "border": "#3B82F6" },
+      "seed": null,
+      "reference_images": [],
+      "approved_by_qa": true
+    },
+    {
+      "character_id": "CHR-02",
+      "name": "HER",
+      "signature_accessory": "Red Bow",
+      "variants": ["CHR-02-V1", "CHR-02-V2"],
+      "height_ratio": 0.94,
+      "color_arc_hex": ["#E14957", "#B8535E"],
+      "bubble_hex": { "fill": "#FFF1F2", "border": "#D94857" },
+      "seed": null,
+      "reference_images": [],
+      "approved_by_qa": true
+    }
+  ],
+  "environments": [
+    { "env_id": "ENV-01", "name": "Morning Pastel Platform & Boarding Carriage (STOP 0)", "approved_by_qa": true },
+    { "env_id": "ENV-02", "name": "Cooling Local Carriage — Brass Rail & Fogged Glass (STOP 1 – STOP 2)", "approved_by_qa": true },
+    { "env_id": "ENV-03", "name": "Stretched Express Carriage & Underground Tunnel (STOP 2 EXPRESS – STOP 12)", "approved_by_qa": true },
+    { "env_id": "ENV-04", "name": "Deep Indigo-Slate Terminus Platform (END OF LINE)", "approved_by_qa": true },
+    { "env_id": "ENV-05", "name": "Peach-Apricot Sunrise Footpath (THE LONG WAY HOME)", "approved_by_qa": true }
+  ],
+  "audio_counts": {
+    "vo_assets": 0,
+    "music_cue_blocks": 7,
+    "ambient_beds": 5,
+    "sfx_and_foley_cues": 39,
+    "dead_silence_windows": 2
+  },
+  "rendered_media_status": {
+    "preview_keyframes": "not_yet_rendered",
+    "shot_video_clips": "not_yet_rendered",
+    "sfx_wav_stems": "not_yet_generated",
+    "music_wav_stem": "not_yet_generated",
+    "final_mp4": "not_yet_rendered"
+  }
+}

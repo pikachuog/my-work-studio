@@ -1,0 +1,15 @@
+{
+  "master_wav": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\final\\day1_watch_master_audio_48k_24bit.wav",
+  "final_mp4": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\day1_luxury_watch\\final\\day1_luxury_watch_1080x1920_FINAL_WITH_SOUND.mp4",
+  "final_mp4_size_mb": 35.94,
+  "integrated_lufs": -14.0,
+  "true_peak_dbtp": -1.5,
+  "lra_lu": 1.6,
+  "stereo_lr_correlation": 0.9999,
+  "sfx_transients_per_sec": 3.35,
+  "vo_first_word_sec": 0.12,
+  "vo_last_word_sec": 39.934,
+  "vo_overlaps": 0,
+  "unintended_silences_gt_0_5s": [],
+  "passed": true
+}

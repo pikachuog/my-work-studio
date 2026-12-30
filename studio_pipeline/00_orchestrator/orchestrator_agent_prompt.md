@@ -65,8 +65,10 @@ If any upstream file changes after downstream work exists:
 - Reset all downstream stages in `master_config.json` and `qa_log.json` to `pending`.
 - Re-run impacted consistency checkpoints (`CHK-01/02/03`) and re-approve each affected stage sequentially with `qa_director_agent`.
 
-## 6. Final Promotion (`/assets_final/`)
+## 6. Final Promotion (`/assets_final/`) & Mandatory Content Publishing Conclusion
 Only after **QA Director Final Release** passes across all stages may approved outputs be copied into `/assets_final/` and marked `ready_for_import: true` in `assets_final/manifest.json` for **CapCut**, **Remotion**, or **Three.js**.
+
+**Mandatory Final Delivery Handoff (`content_publishing_agent`):** No completed video production is considered finished until `content_publishing_agent` (`13_content_publishing/`) concludes the delivery by presenting the **complete, comprehensive, copy-paste-ready YouTube (and cross-platform) publishing package directly in the final response to the user** — including strongest title, alternative titles, full description, comma-separated YouTube tags, search keywords, hashtags, pinned comment, related-video funnel, platform-adapted captions, publishing timing/settings, readiness checklist, and all **3 thumbnail previews** (Video-Derived A, Video-Derived B, Original Creative Concept) — in addition to writing `13_content_publishing/publishing_package.md` and updating `publishing_registry.json`. Never summarize or hide the publishing package behind a file link alone.
 
 
 ---

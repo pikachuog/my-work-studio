@@ -1,0 +1,1084 @@
+{
+  "schema_version": "3.0.0",
+  "project_id": "PRJ-WRONG-BUS-S2-3D",
+  "project_folder": "wrong_train_s2_3d",
+  "base_story_id": "PRJ-WRONG-BUS",
+  "style_id": "02-flat-stickmen-in-3d",
+  "audio_mode": "elevenlabs_vo_music_sfx",
+  "script_ref": "01_script/script.md",
+  "narration_ref": "01_script/narration_lines.json",
+  "character_sheet_ref": "02_character_design/character_sheet.json",
+  "environment_sheet_ref": "07_environment/environment_sheet.json",
+  "fps": 30,
+  "aspect_ratio": "9:16",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "total_shots": 17,
+  "total_frames": 1800,
+  "target_duration_sec": 60.0,
+  "actual_duration_sec": 60.0,
+  "vo_est_duration_sec": 59.71,
+  "vo_frame_lock_note": "Locked to exact 1,800 frames (60.000s @ 30 FPS); +0.29s headroom vs narration_lines.json estimate (59.71s) lets final word 'home.' breathe crisply onto f1799 with zero outro/logo/CTA for seamless looping.",
+  "timeline_integrity": {
+    "contiguous_zero_gap": true,
+    "zero_overlap": true,
+    "opening_single_take_flythrough": {
+      "shot_id": "SH-01-01",
+      "duration_sec": 9.733,
+      "frames": 292,
+      "path": "3 closing bus doors -> wet curb terminus -> sunlit STOP 0 windshield past ROUTE 9 • HER DIRECTION LED, tap-card farebox, yellow line decal -> moquette-seat aisle to HER red bow"
+    },
+    "moving_frames_total": 1572,
+    "static_hold_frames_total": 228,
+    "moving_camera_pct": 87.33,
+    "dissolve_4_to_8f_joins": [
+      "SH-02-01",
+      "SH-02-02",
+      "SH-02-03",
+      "SH-02-04",
+      "SH-05-02",
+      "SH-05-03",
+      "SH-07-01",
+      "SH-07-02",
+      "SH-07-03",
+      "SH-07-04",
+      "SH-08-01",
+      "SH-08-02"
+    ],
+    "day_to_night_14f_dissolve": [
+      "SH-04-01"
+    ],
+    "hard_cuts_confrontation_or_reaction": [
+      "SH-03-01",
+      "SH-05-01",
+      "SH-06-01"
+    ],
+    "literal_3d_mechanism_shots": [
+      "SH-07-01",
+      "SH-07-02",
+      "SH-07-03",
+      "SH-07-04"
+    ],
+    "loop_ending_shot": "SH-08-02",
+    "mean_shot_duration_sec": 3.529,
+    "transit_micro_details_every_shot": true
+  },
+  "shots": [
+    {
+      "shot_id": "SH-01-01",
+      "scene_id": "SC-01",
+      "beat": "B1+B2 (Opening Fly-Through)",
+      "order": 1,
+      "start_frame": 0,
+      "end_frame": 291,
+      "duration_frames": 292,
+      "moving_frames": 292,
+      "static_hold_frames": 0,
+      "moving_pct": 100.0,
+      "start_sec": 0.0,
+      "end_sec": 9.733,
+      "duration_sec": 9.733,
+      "shot_type": "single_take_flythrough",
+      "camera_angle": "low_28mm_dynamic",
+      "camera_move": "continuous_3d_flythrough",
+      "camera_spec": "9.73s unbroken single-take 3D fly-through (ease-in/out, up to 38 px/f @ 720p): 3 closing accordion doors & wet curb terminus puddle (f0-f114) -> match-move to sunlit STOP 0 curb past shelter/trash bin (f115-f164) -> push straight through windshield past ROUTE 9 • HER DIRECTION LED, tap-card farebox & STAND BEHIND YELLOW LINE decal (f165-f229) -> low glide down ribbed moquette aisle to HER red bow (f230-f291)",
+      "lens_mm": 28,
+      "fov_deg": 45,
+      "dof_rule": "none (tack-sharp daylight skyline haze & dense 18+ transit props)",
+      "screen_direction": "forward_arc_left_to_right",
+      "environment_tag": "bus_doors_to_stop0_windshield_aisle_flythrough",
+      "emotion_beat": "paradox_hook_into_warm_setup",
+      "pacing_reason": "Mandatory 8-14s (9.73s) opening single-take 3D fly-through linking closing bus doors -> wet curb terminus -> sunlit STOP 0 windshield -> farebox/yellow line -> moquette aisle to HER red bow.",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (single_take_flythrough); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Cold night terminus (#161A24/#D8E2F0) match-shifting smoothly into warm morning sun (#FFF1DC, 40 deg), blue-violet shadows (#4B558A), sky #3F5FD0->#C9D6EE. Selective bloom on LEDs/lamps only.",
+      "safe_frame_notes": "VO captions fixed y=70.3% (1350px); key faces inside 22-35% width clear of top 12% and right 15%; bottom 20% unobstructed.",
+      "transit_micro_details": [
+        "three closing black rubber accordion bus doors with pneumatic push arms & yellow step nosing",
+        "wet cracked curb terminus puddles reflecting shrinking red taillights (#EF4444) & cold sodium lamp",
+        "scratched plexiglass STOP 0 shelter w/ laminated paper timetable, cylindrical route-map tube & cracked bench",
+        "dented dark-green street trash bin, storm drain grate & crumpled pale receipt beside yellow curb",
+        "glowing amber front dot-matrix LED 'ROUTE 9 • HER DIRECTION' & dual parked windshield wipers",
+        "front tap-card farebox, coin drop slot, clear acrylic driver safety partition & curved 'STAND BEHIND YELLOW LINE' floor decal",
+        "ribbed non-slip grey rubber aisle floor grit, geometric moquette seats w/ scuffed plastic shells, yellow stanchions w/ red STOP buttons & swaying vinyl hand-straps"
+      ],
+      "visual_description": "f0-f114: Low 28mm sweep past three closing rubber-sealed city-bus accordion doors onto CHR-01 stranded beside wet curb puddles reflecting red taillights (NO RETURN BUSES / ← HOME: 40 MILES). f115-f164: Match-move onto sunlit STOP 0 • HOME: 0 MIN curb past scratched shelter, route-map tube, dented bin & crumpled receipt as CHR-01 jogs aboard ignoring the high amber LED. f165-f229: Glides straight through the front windshield past glowing ROUTE 9 • HER DIRECTION LED, tap-card farebox, acrylic driver partition & yellow line decal. f230-f291: Sweeps low down the ribbed moquette-seat aisle under swaying vinyl hand-straps straight to CHR-02 smiling ^ ^ in her vivid red bow.",
+      "narration_sync": "[B1_HOOK_01] He ignored three open bus doors, then paid everything just to walk home. / [B2_SETUP_01] You see, the passenger boards at Stop Zero without checking the route sign. / [B2_SETUP_02] His girlfriend's inside in her red bow.",
+      "on_screen_text": "Signage: NO RETURN BUSES / ← HOME: 40 MILES | STOP 0 • HOME: 0 MIN | ROUTE 9 • HER DIRECTION | STAND BEHIND YELLOW LINE | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01",
+        "CHR-02"
+      ],
+      "env_ids": [
+        "ENV-05",
+        "ENV-01",
+        "ENV-02"
+      ],
+      "vo_ids": [
+        "B1_HOOK_01",
+        "B2_SETUP_01",
+        "B2_SETUP_02"
+      ],
+      "sfx_ids": [
+        "SFX-WHOOSH-F0-01",
+        "SFX-DOOR-SLAM-TRIPLE-01",
+        "SFX-BUS-HORN-01",
+        "SFX-CHIME-STOP0-01",
+        "MUS-PIZZICATO-BED-01"
+      ],
+      "transition_in": "hard_open_f0_vo",
+      "transition_out": "dissolve_6f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [CHR-02 VERBATIM]: CHR-02 HER ('his girlfriend'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in rose-red knit cardigan dress (#C84252) with A-line skirt hem (#D96B78), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), red bow (#E14957 -> muted #B8535E), crossbody bag, calm casual 3f talking mouth flaps ONLY for B3_CUE1_01 ('You're too sensitive.') and B3_CUE2_02 ('I never asked you to.'), ZERO cartoonish evil villain expressions. [ENV-05 VERBATIM]: ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf. [ENV-01 VERBATIM]: ENV-01: UE5-style PBR sunlit morning city-center bus stop (zero 3D ink outlines), bright city bus pulling to curb with glowing amber front LED 'ROUTE 9 • HER DIRECTION', black rubber accordion doors, yellow-nosed entry steps, farebox & clear acrylic driver partition visible inside, 'STOP 0 • HOME: 0 MIN' pole sign, cylindrical route-map tube, scratched plexiglass shelter with laminated paper timetable, cracked bench, crumpled receipt by yellow curb, storm drain grate, dented trash bin, street trees, blue-violet shadows under #FFF1DC sun, #3F5FD0->#C9D6EE skyline haze. [ENV-02 VERBATIM]: ENV-02: UE5-style PBR low-floor city-bus interior (zero 3D ink outlines), packed with overlooked public-transit details: ribbed non-slip grey rubber aisle floor with boot grit, 'STAND BEHIND YELLOW LINE' floor decal, geometric patterned moquette seats with scuffed plastic shells & wheel-well humps, yellow vertical stanchion poles with red STOP push-buttons, overhead yellow pull-cord, swaying vinyl hanging hand-straps, front tap-card farebox + coin slot + acrylic driver partition, glowing amber LED 'ROUTE 9 • HER DIRECTION', red ceiling 'STOP REQUESTED' lamp, overhead strip ad cards, 'PULL CORD TO EXIT' placard behind CHR-03, ceiling A/C vents & roof hatch, red emergency window-break hammer, priority-seating wheelchair placard, open rubber accordion doors revealing sunny green placard 'HOME: 5 MIN WALK • $2'. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: three closing black rubber accordion bus doors with pneumatic push arms & yellow step nosing; wet cracked curb terminus puddles reflecting shrinking red taillights (#EF4444) & cold sodium lamp; scratched plexiglass STOP 0 shelter w/ laminated paper timetable, cylindrical route-map tube & cracked bench; dented dark-green street trash bin, storm drain grate & crumpled pale receipt beside yellow curb; glowing amber front dot-matrix LED 'ROUTE 9 • HER DIRECTION' & dual parked windshield wipers; front tap-card farebox, coin drop slot, clear acrylic driver safety partition & curved 'STAND BEHIND YELLOW LINE' floor decal; ribbed non-slip grey rubber aisle floor grit, geometric moquette seats w/ scuffed plastic shells, yellow stanchions w/ red STOP buttons & swaying vinyl hand-straps. LIGHTING: Cold night terminus (#161A24/#D8E2F0) match-shifting smoothly into warm morning sun (#FFF1DC, 40 deg), blue-violet shadows (#4B558A), sky #3F5FD0->#C9D6EE. Selective bloom on LEDs/lamps only.. CAMERA/LENS: 28mm equiv (FOV 45 deg), low_28mm_dynamic, 9.73s unbroken single-take 3D fly-through (ease-in/out, up to 38 px/f @ 720p): 3 closing accordion doors & wet curb terminus puddle (f0-f114) -> match-move to sunlit STOP 0 curb past shelter/trash bin (f115-f164) -> push straight through windshield past ROUTE 9 • HER DIRECTION LED, tap-card farebox & STAND BEHIND YELLOW LINE decal (f165-f229) -> low glide down ribbed moquette aisle to HER red bow (f230-f291), DOF: none (tack-sharp daylight skyline haze & dense 18+ transit props). ACTION: f0-f114: Low 28mm sweep past three closing rubber-sealed city-bus accordion doors onto CHR-01 stranded beside wet curb puddles reflecting red taillights (NO RETURN BUSES / ← HOME: 40 MILES). f115-f164: Match-move onto sunlit STOP 0 • HOME: 0 MIN curb past scratched shelter, route-map tube, dented bin & crumpled receipt as CHR-01 jogs aboard ignoring the high amber LED. f165-f229: Glides straight through the front windshield past glowing ROUTE 9 • HER DIRECTION LED, tap-card farebox, acrylic driver partition & yellow line decal. f230-f291: Sweeps low down the ribbed moquette-seat aisle under swaying vinyl hand-straps straight to CHR-02 smiling ^ ^ in her vivid red bow.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, cackling villain smirk, angry monster eyebrows, anger vein, scowl, cruel fangs, 3D realistic human face, neck cylinder, sharp elbows, glowing white head, ink outline on background 3D bus geometry, ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze, ink outlines on 3D bus or buildings, real brand transit logos, gibberish ad text, gritty horror trash piles, dark shadows, ink outlines on 3D bus seats or poles, plush luxury tour-bus leather, vandalized smashed glass, real commercial trademarks, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-01-01.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-02-01",
+      "scene_id": "SC-02",
+      "beat": "B3a (Stop 1: Dismissal)",
+      "order": 2,
+      "start_frame": 292,
+      "end_frame": 397,
+      "duration_frames": 106,
+      "moving_frames": 90,
+      "static_hold_frames": 16,
+      "moving_pct": 84.9,
+      "start_sec": 9.733,
+      "end_sec": 13.267,
+      "duration_sec": 3.533,
+      "shot_type": "medium_closeup",
+      "camera_angle": "seat_height_low",
+      "camera_move": "arc_push_in",
+      "camera_spec": "0.3 deg/f subtle orbit + 0.3%/f push with 16f crisp hold on CHR-02 casual laugh & card drop",
+      "lens_mm": 35,
+      "fov_deg": 38,
+      "dof_rule": "mild_1_2px (far windows & passing storefronts softened)",
+      "screen_direction": "left_to_right_exchange",
+      "environment_tag": "stop1_bus_interior_cue1",
+      "emotion_beat": "casual_phone_dismissal",
+      "pacing_reason": "3.53s exact match to B3_CUE1_01 including CHR-02's 3-frame quoted mouth flap ('You're too sensitive.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (medium_closeup); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Warm morning window light bouncing off moquette seats; selective bloom on phone screen only.",
+      "safe_frame_notes": "MCU heads 35-45% width clear of top 12% and right 15%; caption fixed y=70.3%.",
+      "transit_micro_details": [
+        "geometric patterned moquette double seat with scuffed molded-plastic shell & steel leg",
+        "yellow vertical stanchion pole fitted with red STOP push-button & overhead yellow pull-cord",
+        "overhead curved transit strip ad cards (clean fictional civic notices) & ceiling A/C louver vents",
+        "red emergency window-break hammer clipped cleanly inside pillar bracket",
+        "faint lower-glass hand smudges & sliding upper window transom vent latch"
+      ],
+      "visual_description": "Inside STOP 1 bus. CHR-01 eagerly lifts a folded cream plan card; CHR-02 scrolls her glowing phone, laughing lightly with calm 3-frame mouth flap synced strictly to \"You're too sensitive.\" — zero cartoon evil sneer.",
+      "narration_sync": "[B3_CUE1_01] So at Stop One, she laughs off his plans: \"You're too sensitive.\"",
+      "on_screen_text": "Quoted Flap (CHR-02): \"You're too sensitive.\" | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01",
+        "CHR-02"
+      ],
+      "env_ids": [
+        "ENV-02"
+      ],
+      "vo_ids": [
+        "B3_CUE1_01"
+      ],
+      "sfx_ids": [
+        "SFX-PHONE-BUZZ-01",
+        "SFX-CARD-FLUTTER-01"
+      ],
+      "transition_in": "dissolve_6f",
+      "transition_out": "dissolve_4f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [CHR-02 VERBATIM]: CHR-02 HER ('his girlfriend'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in rose-red knit cardigan dress (#C84252) with A-line skirt hem (#D96B78), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), red bow (#E14957 -> muted #B8535E), crossbody bag, calm casual 3f talking mouth flaps ONLY for B3_CUE1_01 ('You're too sensitive.') and B3_CUE2_02 ('I never asked you to.'), ZERO cartoonish evil villain expressions. [ENV-02 VERBATIM]: ENV-02: UE5-style PBR low-floor city-bus interior (zero 3D ink outlines), packed with overlooked public-transit details: ribbed non-slip grey rubber aisle floor with boot grit, 'STAND BEHIND YELLOW LINE' floor decal, geometric patterned moquette seats with scuffed plastic shells & wheel-well humps, yellow vertical stanchion poles with red STOP push-buttons, overhead yellow pull-cord, swaying vinyl hanging hand-straps, front tap-card farebox + coin slot + acrylic driver partition, glowing amber LED 'ROUTE 9 • HER DIRECTION', red ceiling 'STOP REQUESTED' lamp, overhead strip ad cards, 'PULL CORD TO EXIT' placard behind CHR-03, ceiling A/C vents & roof hatch, red emergency window-break hammer, priority-seating wheelchair placard, open rubber accordion doors revealing sunny green placard 'HOME: 5 MIN WALK • $2'. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: geometric patterned moquette double seat with scuffed molded-plastic shell & steel leg; yellow vertical stanchion pole fitted with red STOP push-button & overhead yellow pull-cord; overhead curved transit strip ad cards (clean fictional civic notices) & ceiling A/C louver vents; red emergency window-break hammer clipped cleanly inside pillar bracket; faint lower-glass hand smudges & sliding upper window transom vent latch. LIGHTING: Warm morning window light bouncing off moquette seats; selective bloom on phone screen only.. CAMERA/LENS: 35mm equiv (FOV 38 deg), seat_height_low, 0.3 deg/f subtle orbit + 0.3%/f push with 16f crisp hold on CHR-02 casual laugh & card drop, DOF: mild_1_2px (far windows & passing storefronts softened). ACTION: Inside STOP 1 bus. CHR-01 eagerly lifts a folded cream plan card; CHR-02 scrolls her glowing phone, laughing lightly with calm 3-frame mouth flap synced strictly to \"You're too sensitive.\" — zero cartoon evil sneer.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, cackling villain smirk, angry monster eyebrows, anger vein, scowl, cruel fangs, 3D realistic human face, neck cylinder, sharp elbows, glowing white head, ink outline on background 3D bus geometry, ink outlines on 3D bus seats or poles, plush luxury tour-bus leather, vandalized smashed glass, real commercial trademarks, gibberish ad text, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-02-01.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-02-02",
+      "scene_id": "SC-02",
+      "beat": "B3b (Stop 1: 5 Min Sign)",
+      "order": 3,
+      "start_frame": 398,
+      "end_frame": 459,
+      "duration_frames": 62,
+      "moving_frames": 54,
+      "static_hold_frames": 8,
+      "moving_pct": 87.1,
+      "start_sec": 13.267,
+      "end_sec": 15.333,
+      "duration_sec": 2.067,
+      "shot_type": "medium_doorway",
+      "camera_angle": "low_angle_0_8m",
+      "camera_move": "slow_push_in",
+      "camera_spec": "0.35%/f push toward sunny open accordion door framing street sign (8f read hold)",
+      "lens_mm": 30,
+      "fov_deg": 42,
+      "dof_rule": "mild_1_2px (distant passing street softly blurred; street sign sharp)",
+      "screen_direction": "center_left_to_door",
+      "environment_tag": "stop1_sunny_curb_open_door",
+      "emotion_beat": "missed_easy_exit",
+      "pacing_reason": "2.07s exact match to B3_CUE1_02 ('The sign says five minutes. He stays.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (medium_doorway); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Crisp warm morning sun flooding door step against shaded cabin interior.",
+      "safe_frame_notes": "Street sign framed cleanly y=38%-52%; captions y=70.3% unobstructed.",
+      "transit_micro_details": [
+        "open black rubber accordion doors with hinged pneumatic arms & yellow step nosing",
+        "bright green municipal street placard 'HOME: 5 MIN WALK • $2' framed clearly outside",
+        "ribbed non-slip grey rubber floor with boot grit & priority-seating wheelchair decal",
+        "yellow vertical stanchion pole & red STOP button beside unlit 'STOP REQUESTED' box",
+        "swaying vinyl hanging hand-straps hanging overhead"
+      ],
+      "visual_description": "Sunny neighborhood curb framed straight through wide-open accordion doors showing HOME: 5 MIN WALK • $2. CHR-01 lowers his hand away from the yellow pole, gives a wavy worried mouth, and stays seated beside CHR-02.",
+      "narration_sync": "[B3_CUE1_02] The sign says five minutes. He stays.",
+      "on_screen_text": "Outside Sign: HOME: 5 MIN WALK • $2 | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01",
+        "CHR-02"
+      ],
+      "env_ids": [
+        "ENV-02"
+      ],
+      "vo_ids": [
+        "B3_CUE1_02"
+      ],
+      "sfx_ids": [
+        "SFX-DOOR-AIR-HISS-01"
+      ],
+      "transition_in": "dissolve_4f",
+      "transition_out": "dissolve_6f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [CHR-02 VERBATIM]: CHR-02 HER ('his girlfriend'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in rose-red knit cardigan dress (#C84252) with A-line skirt hem (#D96B78), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), red bow (#E14957 -> muted #B8535E), crossbody bag, calm casual 3f talking mouth flaps ONLY for B3_CUE1_01 ('You're too sensitive.') and B3_CUE2_02 ('I never asked you to.'), ZERO cartoonish evil villain expressions. [ENV-02 VERBATIM]: ENV-02: UE5-style PBR low-floor city-bus interior (zero 3D ink outlines), packed with overlooked public-transit details: ribbed non-slip grey rubber aisle floor with boot grit, 'STAND BEHIND YELLOW LINE' floor decal, geometric patterned moquette seats with scuffed plastic shells & wheel-well humps, yellow vertical stanchion poles with red STOP push-buttons, overhead yellow pull-cord, swaying vinyl hanging hand-straps, front tap-card farebox + coin slot + acrylic driver partition, glowing amber LED 'ROUTE 9 • HER DIRECTION', red ceiling 'STOP REQUESTED' lamp, overhead strip ad cards, 'PULL CORD TO EXIT' placard behind CHR-03, ceiling A/C vents & roof hatch, red emergency window-break hammer, priority-seating wheelchair placard, open rubber accordion doors revealing sunny green placard 'HOME: 5 MIN WALK • $2'. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: open black rubber accordion doors with hinged pneumatic arms & yellow step nosing; bright green municipal street placard 'HOME: 5 MIN WALK • $2' framed clearly outside; ribbed non-slip grey rubber floor with boot grit & priority-seating wheelchair decal; yellow vertical stanchion pole & red STOP button beside unlit 'STOP REQUESTED' box; swaying vinyl hanging hand-straps hanging overhead. LIGHTING: Crisp warm morning sun flooding door step against shaded cabin interior.. CAMERA/LENS: 30mm equiv (FOV 42 deg), low_angle_0_8m, 0.35%/f push toward sunny open accordion door framing street sign (8f read hold), DOF: mild_1_2px (distant passing street softly blurred; street sign sharp). ACTION: Sunny neighborhood curb framed straight through wide-open accordion doors showing HOME: 5 MIN WALK • $2. CHR-01 lowers his hand away from the yellow pole, gives a wavy worried mouth, and stays seated beside CHR-02.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, cackling villain smirk, angry monster eyebrows, anger vein, scowl, cruel fangs, 3D realistic human face, neck cylinder, sharp elbows, glowing white head, ink outline on background 3D bus geometry, ink outlines on 3D bus seats or poles, plush luxury tour-bus leather, vandalized smashed glass, real commercial trademarks, gibberish ad text, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-02-02.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-02-03",
+      "scene_id": "SC-02",
+      "beat": "B3c (Stop 2: Carrying Bags)",
+      "order": 4,
+      "start_frame": 460,
+      "end_frame": 547,
+      "duration_frames": 88,
+      "moving_frames": 70,
+      "static_hold_frames": 18,
+      "moving_pct": 79.5,
+      "start_sec": 15.333,
+      "end_sec": 18.267,
+      "duration_sec": 2.933,
+      "shot_type": "medium_closeup",
+      "camera_angle": "seat_height_low",
+      "camera_move": "lateral_dolly_right",
+      "camera_spec": "Smooth lateral drift tracking bulging bags & phone decline tap (18f expression hold)",
+      "lens_mm": 32,
+      "fov_deg": 41,
+      "dof_rule": "mild_1_2px (rain-streaked passing storefronts softly blurred)",
+      "screen_direction": "left_to_right",
+      "environment_tag": "stop2_overcast_bus_bags",
+      "emotion_beat": "one_sided_effort_strain",
+      "pacing_reason": "2.93s match to B3_CUE2_01 ('By Stop Two, he's carrying her bags and canceling friends.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (medium_closeup); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Flat overcast grey skylight (#C2C6CE) streaming through rain-streaked glass; blue scarf cools to #7B96B4.",
+      "safe_frame_notes": "Shopping bags & phone legible y=46%-62%; captions fixed y=70.3%.",
+      "transit_micro_details": [
+        "rain-streaked double-glazed bus windows with sliding transom vents & damp streaks",
+        "geometric moquette seats with scuffed plastic shells & ribbed grey floor grit",
+        "bulging kraft/canvas shopping bags crushing CHR-01's knees",
+        "yellow stanchions with red STOP buttons, overhead yellow pull-cord & vinyl hand-straps",
+        "overhead transit strip ad cards & ceiling A/C louver vents"
+      ],
+      "visual_description": "Overcast grey Stop 2 cabin. CHR-01 squints (> <) balancing two heavy bulging shopping bags while tapping Decline on his buzzing phone ('Dinner tonight?'). CHR-02 sits comfortably scrolling with empty hands.",
+      "narration_sync": "[B3_CUE2_01] By Stop Two, he's carrying her bags and canceling friends.",
+      "on_screen_text": "Phone Ping: \"Dinner tonight?\" -> Decline | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01",
+        "CHR-02"
+      ],
+      "env_ids": [
+        "ENV-03"
+      ],
+      "vo_ids": [
+        "B3_CUE2_01"
+      ],
+      "sfx_ids": [
+        "SFX-BAG-CRINKLE-01",
+        "SFX-PHONE-BUZZ-02"
+      ],
+      "transition_in": "dissolve_6f",
+      "transition_out": "dissolve_5f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [CHR-02 VERBATIM]: CHR-02 HER ('his girlfriend'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in rose-red knit cardigan dress (#C84252) with A-line skirt hem (#D96B78), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), red bow (#E14957 -> muted #B8535E), crossbody bag, calm casual 3f talking mouth flaps ONLY for B3_CUE1_01 ('You're too sensitive.') and B3_CUE2_02 ('I never asked you to.'), ZERO cartoonish evil villain expressions. [ENV-03 VERBATIM]: ENV-03: UE5-style PBR overcast grey suburban bus stop & cabin (#C2C6CE/#9EA5B2, zero 3D ink outlines), rain-streaked panoramic bus glass, bulging kraft shopping bags straining cabin aisle, dimmed phone ping 'Dinner tonight?', overhead fluorescent bus strips, yellow stanchion & red STOP buttons, open accordion doors framing scratched plexiglass suburban shelter with laminated paper timetable, cracked bench, route-map tube, dented trash bin, crumpled curb receipt, wet asphalt puddles, stark placard 'HOME: 1 HR WALK • $25'. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: rain-streaked double-glazed bus windows with sliding transom vents & damp streaks; geometric moquette seats with scuffed plastic shells & ribbed grey floor grit; bulging kraft/canvas shopping bags crushing CHR-01's knees; yellow stanchions with red STOP buttons, overhead yellow pull-cord & vinyl hand-straps; overhead transit strip ad cards & ceiling A/C louver vents. LIGHTING: Flat overcast grey skylight (#C2C6CE) streaming through rain-streaked glass; blue scarf cools to #7B96B4.. CAMERA/LENS: 32mm equiv (FOV 41 deg), seat_height_low, Smooth lateral drift tracking bulging bags & phone decline tap (18f expression hold), DOF: mild_1_2px (rain-streaked passing storefronts softly blurred). ACTION: Overcast grey Stop 2 cabin. CHR-01 squints (> <) balancing two heavy bulging shopping bags while tapping Decline on his buzzing phone ('Dinner tonight?'). CHR-02 sits comfortably scrolling with empty hands.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, cackling villain smirk, angry monster eyebrows, anger vein, scowl, cruel fangs, 3D realistic human face, neck cylinder, sharp elbows, glowing white head, ink outline on background 3D bus geometry, ink outlines on 3D geometry, thunderstorm lightning, heavy mud/sludge clutter, real retail brand logos on shopping bags, gibberish signs, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-02-03.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-02-04",
+      "scene_id": "SC-02",
+      "beat": "B3d (Stop 2: 1 Hr Sign)",
+      "order": 5,
+      "start_frame": 548,
+      "end_frame": 626,
+      "duration_frames": 79,
+      "moving_frames": 63,
+      "static_hold_frames": 16,
+      "moving_pct": 79.7,
+      "start_sec": 18.267,
+      "end_sec": 20.9,
+      "duration_sec": 2.633,
+      "shot_type": "medium_two_shot",
+      "camera_angle": "low_angle_0_8m",
+      "camera_move": "slow_pull_out",
+      "camera_spec": "0.3%/f pull revealing shrug + scratched grey shelter outside open doors (16f sign hold)",
+      "lens_mm": 28,
+      "fov_deg": 45,
+      "dof_rule": "mild_1_2px (far grey skyline soft; Stop 2 placard sharp)",
+      "screen_direction": "center_pullback",
+      "environment_tag": "stop2_suburban_shelter_open",
+      "emotion_beat": "cost_escalation_sting",
+      "pacing_reason": "2.63s match to B3_CUE2_02 including CHR-02's 3-frame calm mouth flap ('I never asked you to.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (medium_two_shot); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Flat cool indigo-grey overcast (#6D7991/#C2C6CE) maximizing stark '$25' jump.",
+      "safe_frame_notes": "HOME: 1 HR WALK • $25 placard clean right-center y=38%-52%; captions y=70.3%.",
+      "transit_micro_details": [
+        "open accordion bus doors framing scratched plexiglass suburban shelter w/ laminated paper timetable",
+        "cracked damp wooden shelter bench, cylindrical route-map tube & dented green trash bin",
+        "wet asphalt curb puddles reflecting grey sky & crumpled pale receipt by yellow curb",
+        "stark suburban placard 'HOME: 1 HR WALK • $25'",
+        "red emergency window hammer clipped to damp window pillar inside foreground"
+      ],
+      "visual_description": "CHR-02 gives a calm neutral shoulder shrug with 3-frame mouth flap synced strictly to \"I never asked you to.\" (zero cartoon villainy). Outside open doors, scratched grey suburban shelter displays HOME: 1 HR WALK • $25.",
+      "narration_sync": "[B3_CUE2_02] She shrugs, \"I never asked you to.\" One hour.",
+      "on_screen_text": "Quoted Flap (CHR-02): \"I never asked you to.\" | Outside Sign: HOME: 1 HR WALK • $25",
+      "character_ids": [
+        "CHR-01",
+        "CHR-02"
+      ],
+      "env_ids": [
+        "ENV-03"
+      ],
+      "vo_ids": [
+        "B3_CUE2_02"
+      ],
+      "sfx_ids": [
+        "SFX-BUBBLE-POP-COOL-01",
+        "SFX-HORN-OVERCAST-01"
+      ],
+      "transition_in": "dissolve_5f",
+      "transition_out": "hard_cut",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [CHR-02 VERBATIM]: CHR-02 HER ('his girlfriend'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in rose-red knit cardigan dress (#C84252) with A-line skirt hem (#D96B78), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), red bow (#E14957 -> muted #B8535E), crossbody bag, calm casual 3f talking mouth flaps ONLY for B3_CUE1_01 ('You're too sensitive.') and B3_CUE2_02 ('I never asked you to.'), ZERO cartoonish evil villain expressions. [ENV-03 VERBATIM]: ENV-03: UE5-style PBR overcast grey suburban bus stop & cabin (#C2C6CE/#9EA5B2, zero 3D ink outlines), rain-streaked panoramic bus glass, bulging kraft shopping bags straining cabin aisle, dimmed phone ping 'Dinner tonight?', overhead fluorescent bus strips, yellow stanchion & red STOP buttons, open accordion doors framing scratched plexiglass suburban shelter with laminated paper timetable, cracked bench, route-map tube, dented trash bin, crumpled curb receipt, wet asphalt puddles, stark placard 'HOME: 1 HR WALK • $25'. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: open accordion bus doors framing scratched plexiglass suburban shelter w/ laminated paper timetable; cracked damp wooden shelter bench, cylindrical route-map tube & dented green trash bin; wet asphalt curb puddles reflecting grey sky & crumpled pale receipt by yellow curb; stark suburban placard 'HOME: 1 HR WALK • $25'; red emergency window hammer clipped to damp window pillar inside foreground. LIGHTING: Flat cool indigo-grey overcast (#6D7991/#C2C6CE) maximizing stark '$25' jump.. CAMERA/LENS: 28mm equiv (FOV 45 deg), low_angle_0_8m, 0.3%/f pull revealing shrug + scratched grey shelter outside open doors (16f sign hold), DOF: mild_1_2px (far grey skyline soft; Stop 2 placard sharp). ACTION: CHR-02 gives a calm neutral shoulder shrug with 3-frame mouth flap synced strictly to \"I never asked you to.\" (zero cartoon villainy). Outside open doors, scratched grey suburban shelter displays HOME: 1 HR WALK • $25.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, cackling villain smirk, angry monster eyebrows, anger vein, scowl, cruel fangs, 3D realistic human face, neck cylinder, sharp elbows, glowing white head, ink outline on background 3D bus geometry, ink outlines on 3D geometry, thunderstorm lightning, heavy mud/sludge clutter, real retail brand logos on shopping bags, gibberish signs, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-02-04.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-03-01",
+      "scene_id": "SC-03",
+      "beat": "B4 (Skeptic Confrontation)",
+      "order": 6,
+      "start_frame": 627,
+      "end_frame": 714,
+      "duration_frames": 88,
+      "moving_frames": 68,
+      "static_hold_frames": 20,
+      "moving_pct": 77.3,
+      "start_sec": 20.9,
+      "end_sec": 23.833,
+      "duration_sec": 2.933,
+      "shot_type": "medium_low_reaction",
+      "camera_angle": "low_angle_0_7m",
+      "camera_move": "whip_push_in",
+      "camera_spec": "Punchy low push-in (0.5%/f) with crisp 20f reaction hold on whisper-shout peak",
+      "lens_mm": 24,
+      "fov_deg": 50,
+      "dof_rule": "none (crisp bus aisle, yellow pull-cord, and PULL CORD TO EXIT placard)",
+      "screen_direction": "toward_camera_pointing_up",
+      "environment_tag": "stop2_bus_aisle_commuter",
+      "emotion_beat": "comedic_urgent_confrontation",
+      "pacing_reason": "2.93s match to B4_SKEPTIC_01 ('Bro, pull the cord! That's your stop!'). Authorized HARD CUT #1 (confrontation).",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (medium_low_reaction); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Crisp cabin daylight mixed with selective bloom on fluorescent tubes & bright yellow cord.",
+      "safe_frame_notes": "Quoted line fixed y=70.3%; CHR-03 pointing arm & cord inside y=24%-62%.",
+      "transit_micro_details": [
+        "overhead looped yellow pull-cord strung along upper window eyelets directly above CHR-03's finger",
+        "overhead interior placard reading 'PULL CORD TO EXIT' framed squarely behind CHR-03",
+        "yellow vertical stanchion pole with red STOP button & swaying vinyl hanging hand-straps",
+        "red ceiling 'STOP REQUESTED' lamp box & ribbed overhead fluorescent strip",
+        "scuffed molded-plastic seatback shells, ribbed rubber aisle grit & transit strip ad cards"
+      ],
+      "visual_description": "Confrontation hard cut across aisle onto CHR-03 ('a commuter', mustard vest #E8B820 & flat cap) leaning hard sideways pointing straight up at the overhead yellow pull-cord beside PULL CORD TO EXIT placard (V brow, comic puff/anger-tick, 3-frame talking mouth flap). CHR-01 sits stunned beside him.",
+      "narration_sync": "[B4_SKEPTIC_01] A commuter whispers, \"Bro, pull the cord! That's your stop!\"",
+      "on_screen_text": "Placard: PULL CORD TO EXIT | Quoted Flap (CHR-03): \"Bro, pull the cord! That's your stop!\"",
+      "character_ids": [
+        "CHR-01",
+        "CHR-03"
+      ],
+      "env_ids": [
+        "ENV-02"
+      ],
+      "vo_ids": [
+        "B4_SKEPTIC_01"
+      ],
+      "sfx_ids": [
+        "SFX-WOODBLOCK-POP-01",
+        "SFX-ANGER-TICK-POP-01"
+      ],
+      "transition_in": "hard_cut",
+      "transition_out": "dissolve_14f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [CHR-03 VERBATIM]: CHR-03 ('a commuter'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in mustard utility vest (#E8B820) over slate tee (#3B4252) with inked zipper/pockets/reflective bands, separate outlined mustard flat cap (#E8B820/#C49818), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), V brow and 3-frame talking mouth flap for B4_SKEPTIC_01 (\"Bro, pull the cord! That's your stop!\") pointing straight up at overhead yellow pull-cord. [ENV-02 VERBATIM]: ENV-02: UE5-style PBR low-floor city-bus interior (zero 3D ink outlines), packed with overlooked public-transit details: ribbed non-slip grey rubber aisle floor with boot grit, 'STAND BEHIND YELLOW LINE' floor decal, geometric patterned moquette seats with scuffed plastic shells & wheel-well humps, yellow vertical stanchion poles with red STOP push-buttons, overhead yellow pull-cord, swaying vinyl hanging hand-straps, front tap-card farebox + coin slot + acrylic driver partition, glowing amber LED 'ROUTE 9 • HER DIRECTION', red ceiling 'STOP REQUESTED' lamp, overhead strip ad cards, 'PULL CORD TO EXIT' placard behind CHR-03, ceiling A/C vents & roof hatch, red emergency window-break hammer, priority-seating wheelchair placard, open rubber accordion doors revealing sunny green placard 'HOME: 5 MIN WALK • $2'. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: overhead looped yellow pull-cord strung along upper window eyelets directly above CHR-03's finger; overhead interior placard reading 'PULL CORD TO EXIT' framed squarely behind CHR-03; yellow vertical stanchion pole with red STOP button & swaying vinyl hanging hand-straps; red ceiling 'STOP REQUESTED' lamp box & ribbed overhead fluorescent strip; scuffed molded-plastic seatback shells, ribbed rubber aisle grit & transit strip ad cards. LIGHTING: Crisp cabin daylight mixed with selective bloom on fluorescent tubes & bright yellow cord.. CAMERA/LENS: 24mm equiv (FOV 50 deg), low_angle_0_7m, Punchy low push-in (0.5%/f) with crisp 20f reaction hold on whisper-shout peak, DOF: none (crisp bus aisle, yellow pull-cord, and PULL CORD TO EXIT placard). ACTION: Confrontation hard cut across aisle onto CHR-03 ('a commuter', mustard vest #E8B820 & flat cap) leaning hard sideways pointing straight up at the overhead yellow pull-cord beside PULL CORD TO EXIT placard (V brow, comic puff/anger-tick, 3-frame talking mouth flap). CHR-01 sits stunned beside him.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, evil villain menace, ink outlines on background 3D bus props, ink outlines on 3D bus seats or poles, plush luxury tour-bus leather, vandalized smashed glass, real commercial trademarks, gibberish ad text, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-03-01.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-04-01",
+      "scene_id": "SC-04",
+      "beat": "B5 (Day-to-Night Turning Moment)",
+      "order": 7,
+      "start_frame": 715,
+      "end_frame": 873,
+      "duration_frames": 159,
+      "moving_frames": 135,
+      "static_hold_frames": 24,
+      "moving_pct": 84.9,
+      "start_sec": 23.833,
+      "end_sec": 29.133,
+      "duration_sec": 5.3,
+      "shot_type": "medium_to_close_push",
+      "camera_angle": "low_angle_aisle",
+      "camera_move": "orbit_push_in",
+      "camera_spec": "14f moving day-to-night dissolve into continuous 0.3 deg/f orbit pushing onto hand gripping yellow cord beside brass 2 YEARS tag (24f tense hover hold)",
+      "lens_mm": 28,
+      "fov_deg": 45,
+      "dof_rule": "mild_1_2px (dark highway softly blurred outside open doors)",
+      "screen_direction": "left_to_right_reach",
+      "environment_tag": "stop3_night_outskirts_cord",
+      "emotion_beat": "tense_night_turning_point",
+      "pacing_reason": "5.30s exact match to 18-word B5_NIGHT_01 featuring MANDATORY 14-frame day-to-night dissolve.",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (medium_to_close_push); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Deep navy night sky (#252B41), selective bloom on fluorescent tubes & emerald beacon (#34D399); #F7EDD4 head readability >=70%.",
+      "safe_frame_notes": "Emerald beacon upper-right clear of 15% edge; cord & 2 YEARS tag cleanly framed y=36%-60%.",
+      "transit_micro_details": [
+        "glowing emerald shelter beacon 'LAST RETURN BUS • HOME: 15 MILES' slicing dark ribbed floor",
+        "overhead flickering fluorescent bus strips, red ceiling 'STOP REQUESTED' lamp & amber LED 'STOP 3 • OUTSKIRTS'",
+        "taut overhead yellow pull-cord gripped by CHR-01's trembling dot hand",
+        "worn engraved brass tag '2 YEARS' gleaming on shoulder bag right below yellow stanchion/STOP button",
+        "corrugated highway guardrail, cat's-eye reflectors, '15 MI' milepost, scratched plexiglass shelter & wet puddles reflecting green glow"
+      ],
+      "visual_description": "14-frame day-to-night dissolve plunges into navy highway outskirts (#252B41/#181E2C). Open rubber accordion doors flood the ribbed floor emerald from LAST RETURN BUS • HOME: 15 MILES. CHR-01's trembling dot hand grips the yellow pull-cord beside his worn brass 2 YEARS tag (blue sweat drop with white glint pops near temple; head cream #F7EDD4).",
+      "narration_sync": "[B5_NIGHT_01] So one night at Stop Three, his hand grabs the cord beside a worn tag reading two years.",
+      "on_screen_text": "Beacon: LAST RETURN BUS • HOME: 15 MILES | LED: STOP 3 • OUTSKIRTS | Brass Tag: 2 YEARS",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-04"
+      ],
+      "vo_ids": [
+        "B5_NIGHT_01"
+      ],
+      "sfx_ids": [
+        "SFX-NIGHT-WIND-WHOOSH-01",
+        "SFX-CORD-CREAK-01",
+        "SFX-BRASS-CLINK-01",
+        "MUS-PLUCK-SUSPEND-01"
+      ],
+      "transition_in": "dissolve_14f",
+      "transition_out": "hard_cut",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-04 VERBATIM]: ENV-04: UE5-style PBR dark navy outskirts highway bus stop (#252B41/#181E2C, zero 3D ink outlines), glowing fluorescent bus strip lamps, open rubber accordion doors sliced by luminous emerald shelter beacon 'LAST RETURN BUS • HOME: 15 MILES', trembling dot hand gripping overhead yellow pull-cord beside worn brass '2 YEARS' bag tag, corrugated concrete/steel highway guardrail, roadside cat's-eye reflectors, wet asphalt puddles reflecting green beacon & red taillights, dented trash bin, milepost '15 MI', red emergency hammer, scuffed moquette seats. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: glowing emerald shelter beacon 'LAST RETURN BUS • HOME: 15 MILES' slicing dark ribbed floor; overhead flickering fluorescent bus strips, red ceiling 'STOP REQUESTED' lamp & amber LED 'STOP 3 • OUTSKIRTS'; taut overhead yellow pull-cord gripped by CHR-01's trembling dot hand; worn engraved brass tag '2 YEARS' gleaming on shoulder bag right below yellow stanchion/STOP button; corrugated highway guardrail, cat's-eye reflectors, '15 MI' milepost, scratched plexiglass shelter & wet puddles reflecting green glow. LIGHTING: Deep navy night sky (#252B41), selective bloom on fluorescent tubes & emerald beacon (#34D399); #F7EDD4 head readability >=70%.. CAMERA/LENS: 28mm equiv (FOV 45 deg), low_angle_aisle, 14f moving day-to-night dissolve into continuous 0.3 deg/f orbit pushing onto hand gripping yellow cord beside brass 2 YEARS tag (24f tense hover hold), DOF: mild_1_2px (dark highway softly blurred outside open doors). ACTION: 14-frame day-to-night dissolve plunges into navy highway outskirts (#252B41/#181E2C). Open rubber accordion doors flood the ribbed floor emerald from LAST RETURN BUS • HOME: 15 MILES. CHR-01's trembling dot hand grips the yellow pull-cord beside his worn brass 2 YEARS tag (blue sweat drop with white glint pops near temple; head cream #F7EDD4).",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D highway, padlocks or chains on exit, horror creatures, siren strobes, overexposed bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-04-01.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-05-01",
+      "scene_id": "SC-05",
+      "beat": "B6a (Cord Release Reaction)",
+      "order": 8,
+      "start_frame": 874,
+      "end_frame": 909,
+      "duration_frames": 36,
+      "moving_frames": 26,
+      "static_hold_frames": 10,
+      "moving_pct": 72.2,
+      "start_sec": 29.133,
+      "end_sec": 30.333,
+      "duration_sec": 1.2,
+      "shot_type": "close_up_action",
+      "camera_angle": "low_angle_doorway",
+      "camera_move": "whip_tilt_down_lock",
+      "camera_spec": "Quick whip-tilt down (26f) tracking fingers letting go of cord into slammed door (10f impact lock)",
+      "lens_mm": 28,
+      "fov_deg": 45,
+      "dof_rule": "mild_1_2px (dark exterior blurred)",
+      "screen_direction": "downward_vertical_slam",
+      "environment_tag": "stop3_cord_release_door_slam",
+      "emotion_beat": "point_of_no_return_snap",
+      "pacing_reason": "1.20s snappy reaction cut matching B6_CONSEQ_01 ('Yet he lets go.'). Authorized HARD CUT #2 (reaction).",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (close_up_action); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Snap cut from emerald spill down into dim cool slate fluorescent cabin.",
+      "safe_frame_notes": "Cord + slammed door seal fill upper-middle frame above y=70.3% caption.",
+      "transit_micro_details": [
+        "overhead yellow pull-cord swinging loose empty past red emergency hammer bracket",
+        "black rubber accordion bus doors slamming shut via pneumatic arms",
+        "yellow step nosing snapping dark as emerald beacon disappears behind door seal",
+        "yellow stanchion pole & ignored red STOP button in foreground"
+      ],
+      "visual_description": "Reaction hard cut: CHR-01's black dot hand slips straight off the yellow stop-cord; heavy black rubber accordion doors slam violently shut, sealing out the emerald LAST RETURN BUS glow.",
+      "narration_sync": "[B6_CONSEQ_01] Yet he lets go.",
+      "on_screen_text": "Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-04"
+      ],
+      "vo_ids": [
+        "B6_CONSEQ_01"
+      ],
+      "sfx_ids": [
+        "SFX-DOOR-SLAM-THUD-01",
+        "SFX-CORD-SNAP-LOOSE-01"
+      ],
+      "transition_in": "hard_cut",
+      "transition_out": "dissolve_5f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-04 VERBATIM]: ENV-04: UE5-style PBR dark navy outskirts highway bus stop (#252B41/#181E2C, zero 3D ink outlines), glowing fluorescent bus strip lamps, open rubber accordion doors sliced by luminous emerald shelter beacon 'LAST RETURN BUS • HOME: 15 MILES', trembling dot hand gripping overhead yellow pull-cord beside worn brass '2 YEARS' bag tag, corrugated concrete/steel highway guardrail, roadside cat's-eye reflectors, wet asphalt puddles reflecting green beacon & red taillights, dented trash bin, milepost '15 MI', red emergency hammer, scuffed moquette seats. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: overhead yellow pull-cord swinging loose empty past red emergency hammer bracket; black rubber accordion bus doors slamming shut via pneumatic arms; yellow step nosing snapping dark as emerald beacon disappears behind door seal; yellow stanchion pole & ignored red STOP button in foreground. LIGHTING: Snap cut from emerald spill down into dim cool slate fluorescent cabin.. CAMERA/LENS: 28mm equiv (FOV 45 deg), low_angle_doorway, Quick whip-tilt down (26f) tracking fingers letting go of cord into slammed door (10f impact lock), DOF: mild_1_2px (dark exterior blurred). ACTION: Reaction hard cut: CHR-01's black dot hand slips straight off the yellow stop-cord; heavy black rubber accordion doors slam violently shut, sealing out the emerald LAST RETURN BUS glow.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D highway, padlocks or chains on exit, horror creatures, siren strobes, overexposed bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-05-01.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-05-02",
+      "scene_id": "SC-05",
+      "beat": "B6b (Distance Counter Rush)",
+      "order": 9,
+      "start_frame": 910,
+      "end_frame": 1032,
+      "duration_frames": 123,
+      "moving_frames": 103,
+      "static_hold_frames": 20,
+      "moving_pct": 83.7,
+      "start_sec": 30.333,
+      "end_sec": 34.433,
+      "duration_sec": 4.1,
+      "shot_type": "dynamic_wide_rush",
+      "camera_angle": "low_angle_aisle",
+      "camera_move": "fast_forward_dolly_rush",
+      "camera_spec": "High-energy low forward dolly rushing down dark aisle toward glowing amber city ahead (20f counter read settle)",
+      "lens_mm": 24,
+      "fov_deg": 50,
+      "dof_rule": "none (crisp streaking highway guardrail, LED counter & approaching golden glow)",
+      "screen_direction": "forward_rush_to_glow",
+      "environment_tag": "highway_rush_to_her_street",
+      "emotion_beat": "accelerating_cost_escalation",
+      "pacing_reason": "4.10s exact match to B6_CONSEQ_02 ticking 5 MIN -> 1 HR -> 15 MILES straight toward her glowing street.",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (dynamic_wide_rush); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Deep navy rear transitioning cleanly into blooming golden-amber horizon (#F5B041) through windshield.",
+      "safe_frame_notes": "Counter LED prominent y=18%-28%; windshield horizon center y=46%.",
+      "transit_micro_details": [
+        "amber front LED counter flashing rapid jumps: '5 MIN' -> '1 HR' -> '15 MILES'",
+        "ribbed rubber aisle floor streaking forward beneath swaying vinyl hand-straps",
+        "front tap-card farebox & acrylic driver partition glowing amber from approaching streetlamps",
+        "dark window reflections catching passing cat's-eye reflectors & steel highway guardrail",
+        "ceiling A/C louver vents & overhead transit strip ad cards"
+      ],
+      "visual_description": "Camera rushes fast forward down the ribbed aisle toward glowing golden city streetlamps rising through the windshield as the overhead amber counter clacks rapidly: 5 MIN → 1 HR → 15 MILES.",
+      "narration_sync": "[B6_CONSEQ_02] The bus passes five minutes, one hour, fifteen miles straight to her glowing street.",
+      "on_screen_text": "Counter LED: 5 MIN -> 1 HR -> 15 MILES | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-04",
+        "ENV-05"
+      ],
+      "vo_ids": [
+        "B6_CONSEQ_02"
+      ],
+      "sfx_ids": [
+        "SFX-COUNTER-CLACK-TRIPLE-01",
+        "SFX-DIESEL-ACCEL-01"
+      ],
+      "transition_in": "dissolve_5f",
+      "transition_out": "dissolve_6f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-04 VERBATIM]: ENV-04: UE5-style PBR dark navy outskirts highway bus stop (#252B41/#181E2C, zero 3D ink outlines), glowing fluorescent bus strip lamps, open rubber accordion doors sliced by luminous emerald shelter beacon 'LAST RETURN BUS • HOME: 15 MILES', trembling dot hand gripping overhead yellow pull-cord beside worn brass '2 YEARS' bag tag, corrugated concrete/steel highway guardrail, roadside cat's-eye reflectors, wet asphalt puddles reflecting green beacon & red taillights, dented trash bin, milepost '15 MI', red emergency hammer, scuffed moquette seats. [ENV-05 VERBATIM]: ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: amber front LED counter flashing rapid jumps: '5 MIN' -> '1 HR' -> '15 MILES'; ribbed rubber aisle floor streaking forward beneath swaying vinyl hand-straps; front tap-card farebox & acrylic driver partition glowing amber from approaching streetlamps; dark window reflections catching passing cat's-eye reflectors & steel highway guardrail; ceiling A/C louver vents & overhead transit strip ad cards. LIGHTING: Deep navy rear transitioning cleanly into blooming golden-amber horizon (#F5B041) through windshield.. CAMERA/LENS: 24mm equiv (FOV 50 deg), low_angle_aisle, High-energy low forward dolly rushing down dark aisle toward glowing amber city ahead (20f counter read settle), DOF: none (crisp streaking highway guardrail, LED counter & approaching golden glow). ACTION: Camera rushes fast forward down the ribbed aisle toward glowing golden city streetlamps rising through the windshield as the overhead amber counter clacks rapidly: 5 MIN → 1 HR → 15 MILES.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D highway, padlocks or chains on exit, horror creatures, siren strobes, overexposed bloom haze, ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-05-02.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-05-03",
+      "scene_id": "SC-05",
+      "beat": "B6c (She Steps Off / No Return)",
+      "order": 10,
+      "start_frame": 1033,
+      "end_frame": 1112,
+      "duration_frames": 80,
+      "moving_frames": 66,
+      "static_hold_frames": 14,
+      "moving_pct": 82.5,
+      "start_sec": 34.433,
+      "end_sec": 37.1,
+      "duration_sec": 2.667,
+      "shot_type": "wide_split_terminus",
+      "camera_angle": "low_angle_0_8m",
+      "camera_move": "lateral_pan_split",
+      "camera_spec": "Smooth lateral pan from HER warm sidewalk departure onto cold NO RETURN BUSES signpost (14f hold)",
+      "lens_mm": 28,
+      "fov_deg": 45,
+      "dof_rule": "none (sharp warm amber street vs cold sodium terminus contrast)",
+      "screen_direction": "left_to_right_to_cold_left",
+      "environment_tag": "terminus_split_amber_vs_cold",
+      "emotion_beat": "stark_quiet_abandonment",
+      "pacing_reason": "2.67s exact match to B6_CONSEQ_03 ('She steps off without looking back. No return buses.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (wide_split_terminus); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Warm golden-amber street (#F5B041) contrasted directly with bleak navy-sodium curb (#161A24/#D8E2F0).",
+      "safe_frame_notes": "NO RETURN BUSES clearly legible y=22%-34%; caption fixed y=70.3%.",
+      "transit_micro_details": [
+        "warm golden-amber streetlamps & boutique-lit awnings exclusively on HER destination street (#F5B041)",
+        "cold overhead sodium-white streetlamp (#D8E2F0) over cracked damp asphalt puddles on left curb",
+        "stark terminus signpost 'NO RETURN BUSES' & cylindrical route-map tube reading 'END OF LINE'",
+        "scratched plexiglass shelter with dark unlit timetable, cold slatted bench & dented trash bin",
+        "departing city bus rear end showing glowing red taillights (#EF4444)"
+      ],
+      "visual_description": "CHR-02 ('his girlfriend', rose dress & bright red bow) steps effortlessly down onto her glowing golden-amber city street and walks straight forward without looking back. Camera pans back to CHR-01 standing alone under the cold sodium lamp beneath NO RETURN BUSES.",
+      "narration_sync": "[B6_CONSEQ_03] She steps off without looking back. No return buses.",
+      "on_screen_text": "Signpost: NO RETURN BUSES | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01",
+        "CHR-02"
+      ],
+      "env_ids": [
+        "ENV-05"
+      ],
+      "vo_ids": [
+        "B6_CONSEQ_03"
+      ],
+      "sfx_ids": [
+        "SFX-FOOTSTEPS-FADE-01",
+        "SFX-DIESEL-PULLAWAY-01"
+      ],
+      "transition_in": "dissolve_6f",
+      "transition_out": "hard_cut",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [CHR-02 VERBATIM]: CHR-02 HER ('his girlfriend'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in rose-red knit cardigan dress (#C84252) with A-line skirt hem (#D96B78), rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), red bow (#E14957 -> muted #B8535E), crossbody bag, calm casual 3f talking mouth flaps ONLY for B3_CUE1_01 ('You're too sensitive.') and B3_CUE2_02 ('I never asked you to.'), ZERO cartoonish evil villain expressions. [ENV-05 VERBATIM]: ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: warm golden-amber streetlamps & boutique-lit awnings exclusively on HER destination street (#F5B041); cold overhead sodium-white streetlamp (#D8E2F0) over cracked damp asphalt puddles on left curb; stark terminus signpost 'NO RETURN BUSES' & cylindrical route-map tube reading 'END OF LINE'; scratched plexiglass shelter with dark unlit timetable, cold slatted bench & dented trash bin; departing city bus rear end showing glowing red taillights (#EF4444). LIGHTING: Warm golden-amber street (#F5B041) contrasted directly with bleak navy-sodium curb (#161A24/#D8E2F0).. CAMERA/LENS: 28mm equiv (FOV 45 deg), low_angle_0_8m, Smooth lateral pan from HER warm sidewalk departure onto cold NO RETURN BUSES signpost (14f hold), DOF: none (sharp warm amber street vs cold sodium terminus contrast). ACTION: CHR-02 ('his girlfriend', rose dress & bright red bow) steps effortlessly down onto her glowing golden-amber city street and walks straight forward without looking back. Camera pans back to CHR-01 standing alone under the cold sodium lamp beneath NO RETURN BUSES.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, cackling villain smirk, angry monster eyebrows, anger vein, scowl, cruel fangs, 3D realistic human face, neck cylinder, sharp elbows, glowing white head, ink outline on background 3D bus geometry, ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-05-03.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-06-01",
+      "scene_id": "SC-06",
+      "beat": "B7 (Pivot @ 62.1% Mark)",
+      "order": 11,
+      "start_frame": 1113,
+      "end_frame": 1227,
+      "duration_frames": 115,
+      "moving_frames": 97,
+      "static_hold_frames": 18,
+      "moving_pct": 84.3,
+      "start_sec": 37.1,
+      "end_sec": 40.933,
+      "duration_sec": 3.833,
+      "shot_type": "orbital_tilt_reaction",
+      "camera_angle": "low_angle_0_6m",
+      "camera_move": "orbital_tilt_up_and_down",
+      "camera_spec": "Low orbital curve snapping up to HER DIRECTION bus LED then dropping straight back onto CHR-01 blinking O O ring eyes (18f blink hold)",
+      "lens_mm": 26,
+      "fov_deg": 48,
+      "dof_rule": "none (sharp LED header, wet asphalt puddles, and CHR-01 silhouette)",
+      "screen_direction": "vertical_snap_loop",
+      "environment_tag": "terminus_pivot_led_and_curb",
+      "emotion_beat": "aha_question_pivot",
+      "pacing_reason": "3.83s exact match to B7_PIVOT_01 ('But why does he stay on a bus going the wrong way? Well,') at 62.1%. Authorized HARD CUT #3 (reaction).",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (orbital_tilt_reaction); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Selective emissive bloom on amber LED & sodium lamp; cream #F7EDD4 face >=70% legible.",
+      "safe_frame_notes": "HER DIRECTION LED center-high y=20%-30%; CHR-01 O O ring eyes center y=46%.",
+      "transit_micro_details": [
+        "departing bus amber LED clearly reading 'HER DIRECTION' catching selective emissive bloom",
+        "cracked damp asphalt curb puddles reflecting red taillights & sodium lamp glare",
+        "iron storm-drain grate, chipped faded yellow curb paint & crumpled pale receipt",
+        "dented dark-green trash bin & scratched plexiglass terminus shelter beside CHR-01"
+      ],
+      "visual_description": "Low orbital push snapping up past the departing bus windshield onto bold glowing amber LED: HER DIRECTION, then racking briskly back down to CHR-01 alone on the damp curb blinking wide O O ring eyes right before narrator says 'Well,'.",
+      "narration_sync": "[B7_PIVOT_01] But why does he stay on a bus going the wrong way? Well,",
+      "on_screen_text": "Bus LED: HER DIRECTION | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-05"
+      ],
+      "vo_ids": [
+        "B7_PIVOT_01"
+      ],
+      "sfx_ids": [
+        "SFX-PLUCK-STING-DROP-01",
+        "SFX-LED-HUM-01"
+      ],
+      "transition_in": "hard_cut",
+      "transition_out": "dissolve_4f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-05 VERBATIM]: ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: departing bus amber LED clearly reading 'HER DIRECTION' catching selective emissive bloom; cracked damp asphalt curb puddles reflecting red taillights & sodium lamp glare; iron storm-drain grate, chipped faded yellow curb paint & crumpled pale receipt; dented dark-green trash bin & scratched plexiglass terminus shelter beside CHR-01. LIGHTING: Selective emissive bloom on amber LED & sodium lamp; cream #F7EDD4 face >=70% legible.. CAMERA/LENS: 26mm equiv (FOV 48 deg), low_angle_0_6m, Low orbital curve snapping up to HER DIRECTION bus LED then dropping straight back onto CHR-01 blinking O O ring eyes (18f blink hold), DOF: none (sharp LED header, wet asphalt puddles, and CHR-01 silhouette). ACTION: Low orbital push snapping up past the departing bus windshield onto bold glowing amber LED: HER DIRECTION, then racking briskly back down to CHR-01 alone on the damp curb blinking wide O O ring eyes right before narrator says 'Well,'.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-06-01.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-07-01",
+      "scene_id": "SC-07",
+      "beat": "B8a (Literal 3D Mech: Highway Fork)",
+      "order": 12,
+      "start_frame": 1228,
+      "end_frame": 1315,
+      "duration_frames": 88,
+      "moving_frames": 78,
+      "static_hold_frames": 10,
+      "moving_pct": 88.6,
+      "start_sec": 40.933,
+      "end_sec": 43.867,
+      "duration_sec": 2.933,
+      "shot_type": "elevated_aerial_3d",
+      "camera_angle": "elevated_40deg",
+      "camera_move": "crane_sweep_fork",
+      "camera_spec": "Elevated crane gliding above literal 3D highway fork following bus onto HER ROUTE (10f read settle)",
+      "lens_mm": 24,
+      "fov_deg": 50,
+      "dof_rule": "none (tack-sharp highway overpass deck, gantry signs & diverging lanes)",
+      "screen_direction": "bottom_to_right_divergence",
+      "environment_tag": "elevated_highway_fork_3d",
+      "emotion_beat": "physical_route_reveal",
+      "pacing_reason": "2.93s literal 3D mechanism #1 matching B8_MECH_01 (zero flat 2D charts).",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (elevated_aerial_3d); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Warm golden city haze down HER ROUTE ramp vs cool dark indigo haze down HIS HOME road.",
+      "safe_frame_notes": "Gantry fork signs positioned cleanly y=24%-38%; bus crisp y=52%.",
+      "transit_micro_details": [
+        "overhead galvanized aluminum highway gantry signs splitting '← HIS HOME' vs 'HER ROUTE →'",
+        "concrete overpass fork deck with painted dashed lane markings & directional arrows",
+        "corrugated steel guardrails & glowing roadside cat's-eye reflectors tracing both diverging roads",
+        "city bus rooftop A/C units & emergency hatch visible steering firmly onto HER ROUTE"
+      ],
+      "visual_description": "Literal elevated 3D highway fork: the city bus steers straight onto the glowing right ramp signed HER ROUTE →, physically diverging miles away from the cold unlit left arrow signed ← HIS HOME.",
+      "narration_sync": "[B8_MECH_01] that bus is headed straight for her stop, not his.",
+      "on_screen_text": "Overhead Gantry: ← HIS HOME | HER ROUTE → | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-05"
+      ],
+      "vo_ids": [
+        "B8_MECH_01"
+      ],
+      "sfx_ids": [
+        "SFX-RELAY-CLACK-01",
+        "SFX-HWY-WHOOSH-01"
+      ],
+      "transition_in": "dissolve_4f",
+      "transition_out": "dissolve_4f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-05 VERBATIM]: ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: overhead galvanized aluminum highway gantry signs splitting '← HIS HOME' vs 'HER ROUTE →'; concrete overpass fork deck with painted dashed lane markings & directional arrows; corrugated steel guardrails & glowing roadside cat's-eye reflectors tracing both diverging roads; city bus rooftop A/C units & emergency hatch visible steering firmly onto HER ROUTE. LIGHTING: Warm golden city haze down HER ROUTE ramp vs cool dark indigo haze down HIS HOME road.. CAMERA/LENS: 24mm equiv (FOV 50 deg), elevated_40deg, Elevated crane gliding above literal 3D highway fork following bus onto HER ROUTE (10f read settle), DOF: none (tack-sharp highway overpass deck, gantry signs & diverging lanes). ACTION: Literal elevated 3D highway fork: the city bus steers straight onto the glowing right ramp signed HER ROUTE →, physically diverging miles away from the cold unlit left arrow signed ← HIS HOME.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-07-01.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-07-02",
+      "scene_id": "SC-07",
+      "beat": "B8b (Literal 3D Mech: Sliding Mileposts)",
+      "order": 13,
+      "start_frame": 1316,
+      "end_frame": 1386,
+      "duration_frames": 71,
+      "moving_frames": 63,
+      "static_hold_frames": 8,
+      "moving_pct": 88.7,
+      "start_sec": 43.867,
+      "end_sec": 46.233,
+      "duration_sec": 2.367,
+      "shot_type": "tracking_side_medium",
+      "camera_angle": "low_angle_0_7m",
+      "camera_move": "lateral_slide_track",
+      "camera_spec": "Low lateral track racing beside physically sliding roadside mileposts (8f stop hold)",
+      "lens_mm": 28,
+      "fov_deg": 45,
+      "dof_rule": "none (sharp reflective milepost numerals & highway shoulder)",
+      "screen_direction": "left_to_right_stretch",
+      "environment_tag": "sliding_mileposts_3d",
+      "emotion_beat": "compounding_distance_proof",
+      "pacing_reason": "2.37s literal 3D mechanism #2 matching B8_MECH_02 ('Every ignored cue pushes home miles farther out.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (tracking_side_medium); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Targeted sodium lamp highlights catching retro-reflective milepost paint.",
+      "safe_frame_notes": "Mileposts read left-to-right cleanly inside y=34%-58%; captions y=70.3%.",
+      "transit_micro_details": [
+        "reflective green roadside highway mileposts mechanically sliding farther down asphalt shoulder",
+        "weathered concrete shoulder curb, corrugated steel guardrail rivets & cat's-eye reflectors",
+        "passing red bus rear taillights reflecting brightly across damp asphalt",
+        "overhead sodium highway arch lamps casting rhythmic pools into navy horizon"
+      ],
+      "visual_description": "Each flashing warning-cue pulse physically slides reflective highway milepost markers visibly farther down the shoulder: 5 MI → 15 MI → 40 MI, stretching the road home across the 3D horizon.",
+      "narration_sync": "[B8_MECH_02] Every ignored cue pushes home miles farther out.",
+      "on_screen_text": "Mileposts: 5 MI -> 15 MI -> 40 MI | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-05"
+      ],
+      "vo_ids": [
+        "B8_MECH_02"
+      ],
+      "sfx_ids": [
+        "SFX-MILEPOST-SLIDE-01",
+        "SFX-CLACK-TRIPLE-02"
+      ],
+      "transition_in": "dissolve_4f",
+      "transition_out": "dissolve_4f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-05 VERBATIM]: ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: reflective green roadside highway mileposts mechanically sliding farther down asphalt shoulder; weathered concrete shoulder curb, corrugated steel guardrail rivets & cat's-eye reflectors; passing red bus rear taillights reflecting brightly across damp asphalt; overhead sodium highway arch lamps casting rhythmic pools into navy horizon. LIGHTING: Targeted sodium lamp highlights catching retro-reflective milepost paint.. CAMERA/LENS: 28mm equiv (FOV 45 deg), low_angle_0_7m, Low lateral track racing beside physically sliding roadside mileposts (8f stop hold), DOF: none (sharp reflective milepost numerals & highway shoulder). ACTION: Each flashing warning-cue pulse physically slides reflective highway milepost markers visibly farther down the shoulder: 5 MI → 15 MI → 40 MI, stretching the road home across the 3D horizon.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-07-02.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-07-03",
+      "scene_id": "SC-07",
+      "beat": "B8c (Literal 3D Mech: Dashboard Fare Meter)",
+      "order": 14,
+      "start_frame": 1387,
+      "end_frame": 1501,
+      "duration_frames": 115,
+      "moving_frames": 95,
+      "static_hold_frames": 20,
+      "moving_pct": 82.6,
+      "start_sec": 46.233,
+      "end_sec": 50.067,
+      "duration_sec": 3.833,
+      "shot_type": "macro_insert",
+      "camera_angle": "low_dashboard_macro",
+      "camera_move": "slow_macro_push_in",
+      "camera_spec": "Tight macro push (0.3%/f) onto dashboard digital fare meter sparking dark (20f dark '--' hold)",
+      "lens_mm": 50,
+      "fov_deg": 28,
+      "dof_rule": "strong_shallow_macro (meter digits & spark bursts razor-sharp; windshield/farebox blurred behind)",
+      "screen_direction": "center_push_in",
+      "environment_tag": "dashboard_fare_meter_macro",
+      "emotion_beat": "cost_overload_shortcircuit",
+      "pacing_reason": "3.83s literal 3D mechanism #3 matching B8_MECH_03 ('$2 -> $25 -> then dies dark.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (macro_insert); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Selective emissive bloom solely on amber/red meter digits collapsing sharply to cold dash darkness.",
+      "safe_frame_notes": "Meter numerals fill central readable 45% width y=38%-54%; clear of y=70.3%.",
+      "transit_micro_details": [
+        "glossy backlit dashboard return-fare meter housing bolted right beside tap-card farebox",
+        "front coin drop slot, fare receipt chute & smudged acrylic driver safety partition blurred behind",
+        "curved 'STAND BEHIND YELLOW LINE' floor edge faintly visible beneath macro frame",
+        "40+ crisp additive spark particles flashing out as glowing digits short-circuit dark ('--')"
+      ],
+      "visual_description": "Macro inside the front bus cab beside the tap-card farebox & acrylic partition. The glowing digital return-fare meter flips violently $2 → $25 → pops additive sparks and dies completely dark ('--').",
+      "narration_sync": "[B8_MECH_03] The return meter flips from two dollars to twenty five, then dies dark.",
+      "on_screen_text": "Fare Meter: $2 -> $25 -> -- | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-05"
+      ],
+      "vo_ids": [
+        "B8_MECH_03"
+      ],
+      "sfx_ids": [
+        "SFX-METER-TICK-UP-01",
+        "SFX-ELECTRIC-ZAP-OFF-01"
+      ],
+      "transition_in": "dissolve_4f",
+      "transition_out": "dissolve_5f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-05 VERBATIM]: ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: glossy backlit dashboard return-fare meter housing bolted right beside tap-card farebox; front coin drop slot, fare receipt chute & smudged acrylic driver safety partition blurred behind; curved 'STAND BEHIND YELLOW LINE' floor edge faintly visible beneath macro frame; 40+ crisp additive spark particles flashing out as glowing digits short-circuit dark ('--'). LIGHTING: Selective emissive bloom solely on amber/red meter digits collapsing sharply to cold dash darkness.. CAMERA/LENS: 50mm equiv (FOV 28 deg), low_dashboard_macro, Tight macro push (0.3%/f) onto dashboard digital fare meter sparking dark (20f dark '--' hold), DOF: strong_shallow_macro (meter digits & spark bursts razor-sharp; windshield/farebox blurred behind). ACTION: Macro inside the front bus cab beside the tap-card farebox & acrylic partition. The glowing digital return-fare meter flips violently $2 → $25 → pops additive sparks and dies completely dark ('--').",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-07-03.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-07-04",
+      "scene_id": "SC-07",
+      "beat": "B8d (Literal 3D Mech: Sunk Cost Weight)",
+      "order": 15,
+      "start_frame": 1502,
+      "end_frame": 1590,
+      "duration_frames": 89,
+      "moving_frames": 73,
+      "static_hold_frames": 16,
+      "moving_pct": 82.0,
+      "start_sec": 50.067,
+      "end_sec": 53.033,
+      "duration_sec": 2.967,
+      "shot_type": "medium_macro_link",
+      "camera_angle": "low_tilt_angle",
+      "camera_move": "orbit_tilt_settle",
+      "camera_spec": "0.3 deg/f subtle orbit revealing 3D balance weight tip as blue scarf drains slate-grey (16f hold)",
+      "lens_mm": 40,
+      "fov_deg": 35,
+      "dof_rule": "strong_shallow_macro (worn brass '2 YEARS' tag & dimming knit scarf sharp; dark terminus blurred)",
+      "screen_direction": "left_heavy_drop",
+      "environment_tag": "sunk_cost_2_years_scale_3d",
+      "emotion_beat": "emotional_cost_clarity",
+      "pacing_reason": "2.97s literal 3D mechanism #4 matching B8_MECH_04 ('Sunk cost makes past miles look worth losing his peace.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (medium_macro_link); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Cold sodium spotlight catching tarnished brass '2 YEARS' bevels & fading knit scarf threads.",
+      "safe_frame_notes": "Balance beam & 2 YEARS tag centered y=36%-56%; caption fixed y=70.3%.",
+      "transit_micro_details": [
+        "worn engraved brass tag '2 YEARS' physically weighing down CHR-01's shoulder bag / 3D balance scale beam",
+        "cold overhead sodium lamp specular glint touching tarnished brass bevel",
+        "scratched plexiglass terminus shelter & dark timetable blurred softly behind",
+        "damp asphalt curb puddle gleaming dimly at base edge"
+      ],
+      "visual_description": "Physical 3D balance visual beside the cold terminus curb: the heavy worn brass 2 YEARS tag tips one pan hard downward while CHR-01's vibrant blue scarf visibly desaturates into frayed muted slate-grey (#607B9C).",
+      "narration_sync": "[B8_MECH_04] Sunk cost makes past miles look worth losing his peace.",
+      "on_screen_text": "Brass Tag: 2 YEARS | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-05"
+      ],
+      "vo_ids": [
+        "B8_MECH_04"
+      ],
+      "sfx_ids": [
+        "SFX-HEARTBEAT-THUD-01",
+        "SFX-BRASS-THUD-01"
+      ],
+      "transition_in": "dissolve_5f",
+      "transition_out": "dissolve_6f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-05 VERBATIM]: ENV-05: UE5-style PBR night terminus split & elevated 3D highway mechanism world (#161A24/#252B41, zero 3D ink outlines). Warm golden-amber glowing streetlamps exclusively on HER destination street (#F5B041) contrasting bleak cold sodium-lit curb (#D8E2F0) with signpost 'NO RETURN BUSES' / '← HOME: 40 MILES' & cracked wet puddles reflecting red bus taillights. Beat 8 literal 3D set pieces: elevated highway road fork diverging 'HER ROUTE' vs 'HIS HOME', sliding roadside mileposts ('5 MI -> 15 MI -> 40 MI'), dashboard digital return-fare meter flipping '$2 -> $25 -> dark (--)', balance scale visual with worn '2 YEARS' brass tag vs dimming blue scarf. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: worn engraved brass tag '2 YEARS' physically weighing down CHR-01's shoulder bag / 3D balance scale beam; cold overhead sodium lamp specular glint touching tarnished brass bevel; scratched plexiglass terminus shelter & dark timetable blurred softly behind; damp asphalt curb puddle gleaming dimly at base edge. LIGHTING: Cold sodium spotlight catching tarnished brass '2 YEARS' bevels & fading knit scarf threads.. CAMERA/LENS: 40mm equiv (FOV 35 deg), low_tilt_angle, 0.3 deg/f subtle orbit revealing 3D balance weight tip as blue scarf drains slate-grey (16f hold), DOF: strong_shallow_macro (worn brass '2 YEARS' tag & dimming knit scarf sharp; dark terminus blurred). ACTION: Physical 3D balance visual beside the cold terminus curb: the heavy worn brass 2 YEARS tag tips one pan hard downward while CHR-01's vibrant blue scarf visibly desaturates into frayed muted slate-grey (#607B9C).",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D highway or buildings, padlocks or chains, flat 2D chart overlays (all mechanisms are literal 3D!), horror fog monsters, blinding bloom haze, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-07-04.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-08-01",
+      "scene_id": "SC-08",
+      "beat": "B9a (Alone at Sunrise Walk)",
+      "order": 16,
+      "start_frame": 1591,
+      "end_frame": 1671,
+      "duration_frames": 81,
+      "moving_frames": 71,
+      "static_hold_frames": 10,
+      "moving_pct": 87.7,
+      "start_sec": 53.033,
+      "end_sec": 55.733,
+      "duration_sec": 2.7,
+      "shot_type": "sweeping_wide",
+      "camera_angle": "elevated_wide",
+      "camera_move": "gentle_tracking_push",
+      "camera_spec": "Warm sweeping glide tracking CHR-01 stepping into peach-apricot sunrise (10f stride showcase)",
+      "lens_mm": 26,
+      "fov_deg": 48,
+      "dof_rule": "none (tack-sharp dawn road gravel, mile markers, and peach sky)",
+      "screen_direction": "left_to_right_sunrise",
+      "environment_tag": "sunrise_highway_shoulder",
+      "emotion_beat": "quiet_dawn_recovery",
+      "pacing_reason": "2.70s match to B9_PAYOFF_01 ('Alone at sunrise, he starts the long walk back.').",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (sweeping_wide); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Low warm peach-apricot backlight (#FFE2C2) + clear sky fill (#CFE8F8) casting long lavender-blue shadows (#636991).",
+      "safe_frame_notes": "CHR-01 centered cleanly inside lower-middle third; captions fixed y=70.3%.",
+      "transit_micro_details": [
+        "long sunlit gravel-and-asphalt roadside walking shoulder parallel to highway",
+        "weathered roadside mile marker posts passing steadily ('39 MI' -> '38 MI')",
+        "galvanized corrugated steel highway guardrail & cat's-eye reflectors catching peach rim light",
+        "small weathered roadside rest bench, dented green stop bin & drifting morning dust motes"
+      ],
+      "visual_description": "Dark road blooms into peach-apricot sunrise (#FFD9B8/#F7B28E -> #CFE8F8). Alone with his canvas shoulder bag, CHR-01 walks steadily home passing mileposts 39 MI → 38 MI as his scarf billows back vibrantly sky blue (#2563EB).",
+      "narration_sync": "[B9_PAYOFF_01] Alone at sunrise, he starts the long walk back.",
+      "on_screen_text": "Mile Markers: 39 MI -> 38 MI | Captions: y=70.3%",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-06"
+      ],
+      "vo_ids": [
+        "B9_PAYOFF_01"
+      ],
+      "sfx_ids": [
+        "SFX-GRAVEL-STEPS-01",
+        "AMB-MORNING-BIRDS-01",
+        "MUS-WARM-BUILD-01"
+      ],
+      "transition_in": "dissolve_6f",
+      "transition_out": "dissolve_5f",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-06 VERBATIM]: ENV-06: UE5-style PBR peach-apricot sunrise roadside footpath (#FFD9B8/#F7B28E -> #CFE8F8/#5F93D8, zero 3D ink outlines). Long straight gravel/asphalt walking shoulder parallel to highway guardrail & cat's-eye reflectors, weathered roadside mile markers ('39 MI', '38 MI'), sunlit signpost 'HOME ↑', receding empty city bus with closing accordion doorway & two glowing red taillights shrinking into morning haze as HIM walks forward scarf vivid #2563EB. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: long sunlit gravel-and-asphalt roadside walking shoulder parallel to highway; weathered roadside mile marker posts passing steadily ('39 MI' -> '38 MI'); galvanized corrugated steel highway guardrail & cat's-eye reflectors catching peach rim light; small weathered roadside rest bench, dented green stop bin & drifting morning dust motes. LIGHTING: Low warm peach-apricot backlight (#FFE2C2) + clear sky fill (#CFE8F8) casting long lavender-blue shadows (#636991).. CAMERA/LENS: 26mm equiv (FOV 48 deg), elevated_wide, Warm sweeping glide tracking CHR-01 stepping into peach-apricot sunrise (10f stride showcase), DOF: none (tack-sharp dawn road gravel, mile markers, and peach sky). ACTION: Dark road blooms into peach-apricot sunrise (#FFD9B8/#F7B28E -> #CFE8F8). Alone with his canvas shoulder bag, CHR-01 walks steadily home passing mileposts 39 MI → 38 MI as his scarf billows back vibrantly sky blue (#2563EB).",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D landscape, storm clouds, lens flare whiteout, traffic jam clutter, neon orange wash, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-08-01.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    },
+    {
+      "shot_id": "SH-08-02",
+      "scene_id": "SC-08",
+      "beat": "B9b (Hero Moving Wide Loop)",
+      "order": 17,
+      "start_frame": 1672,
+      "end_frame": 1799,
+      "duration_frames": 128,
+      "moving_frames": 128,
+      "static_hold_frames": 0,
+      "moving_pct": 100.0,
+      "start_sec": 55.733,
+      "end_sec": 60.0,
+      "duration_sec": 4.267,
+      "shot_type": "hero_moving_wide",
+      "camera_angle": "elevated_wide_arc",
+      "camera_move": "continuous_arc_loop_back",
+      "camera_spec": "100% moving hero arc sweeping past sunlit HOME ↑ marker & closing empty bus accordion doorway straight back into SH-01-01 f0 hook on exact final word 'home.'",
+      "lens_mm": 24,
+      "fov_deg": 50,
+      "dof_rule": "none (tack-sharp sunrise horizon, HOME ↑ marker, and empty closing bus door loop bridge)",
+      "screen_direction": "right_to_left_arc_into_f0_hook",
+      "environment_tag": "sunrise_footpath_loop_bridge",
+      "emotion_beat": "proverb_payoff_seamless_loop",
+      "pacing_reason": "4.27s exact match to B9_PAYOFF_02 ending directly on concrete noun 'home.' at f1799 with ZERO outro, ZERO logo, ZERO CTA for seamless replay into f0.",
+      "framing_notes": "9:16 vertical UE5-style 3D PBR city-bus world + flat 2D stickmen (hero_moving_wide); captions fixed at y=70.3% (1350px).",
+      "lighting_notes": "Warm peach-apricot sunrise (#FFD9B8/#F7B28E -> #CFE8F8) lighting vivid blue scarf (#2563EB) & glowing red taillights (#EF4444).",
+      "safe_frame_notes": "ZERO outro/logo/CTA. Final word 'home.' holds cleanly at y=70.3% right to f1799.",
+      "transit_micro_details": [
+        "sunlit painted roadside marker post reading 'HOME ↑'",
+        "receding empty city bus silhouette with closing black rubber accordion doorway & glowing red taillights",
+        "galvanized highway guardrail, cat's-eye reflectors & weathered dawn footpath gravel",
+        "warm golden-peach floating morning dust motes backlit by rising sun"
+      ],
+      "visual_description": "Hero moving wide: CHR-01 walks steadily toward the golden peach-apricot sunrise past HOME ↑ with vivid sky-blue scarf streaming in the breeze. Camera arcs smoothly past the receding empty bus's closing accordion doorway right across foreground frame edge on the exact word 'home.', seamlessly looping straight back into SH-01-01 f0.",
+      "narration_sync": "[B9_PAYOFF_02] Because the longer you spend on the wrong bus, the costlier the trip home.",
+      "on_screen_text": "Marker: HOME ↑ | Final Word Caption (y=70.3%): home.",
+      "character_ids": [
+        "CHR-01"
+      ],
+      "env_ids": [
+        "ENV-06"
+      ],
+      "vo_ids": [
+        "B9_PAYOFF_02"
+      ],
+      "sfx_ids": [
+        "MUS-CHORD-PEAK-CUT-01",
+        "SFX-WHOOSH-LOOP-BRIDGE-01"
+      ],
+      "transition_in": "dissolve_5f",
+      "transition_out": "seamless_loop_to_f0",
+      "generation_prompt": "STYLE_LOCK: 02-flat-stickmen-in-3d flat 2D stickman billboard actors inside a UE5-style textured PBR 3D Three.js city-bus and street world (ZERO ink outlines on 3D geometry). Proportions: head 1.0 W x 0.95 H with soft 15% lower-rim lavender-grey gradient (#F7F5F0 day / #F7EDD4 night), bullet/bean torso 0.8 H x 0.95 H (no neck, 10% head overlap), legs 1.3 H, arms 0.7 H, rubber-hose limbs 3.5% H, outline 2.8% H (#1B1517), filled dot hands 8% H. Fast ElevenLabs Liam VO narration (~203 words, 59.71s) WITH 3-frame talking mouth flaps on exact quoted lines + 2-frame blinks + full 02_SKILL.md expression library. [CHR-01 VERBATIM]: CHR-01 HIM ('the passenger'), 02-flat-stickmen-in-3d billboard, head 1.0W x 0.95H (#F7F5F0 day / #F7EDD4 night with 15% soft lower-rim lavender-grey gradient), bullet/bean torso 0.8H x 0.95H with zero neck and 10% head overlap in royal-blue textured jacket (#25589E) with inked collar/buttons/tab, rubber-hose limbs 3.5%H (legs 1.3H, arms 0.7H), dot hands 8%H, outline 2.8%H (#1B1517), vivid blue scarf (#3B82F6 -> frayed #607B9C -> sunrise restored #2563EB), canvas shoulder bag with worn brass '2 YEARS' tag, full 17-expression 02_SKILL library + 2f blink. [ENV-06 VERBATIM]: ENV-06: UE5-style PBR peach-apricot sunrise roadside footpath (#FFD9B8/#F7B28E -> #CFE8F8/#5F93D8, zero 3D ink outlines). Long straight gravel/asphalt walking shoulder parallel to highway guardrail & cat's-eye reflectors, weathered roadside mile markers ('39 MI', '38 MI'), sunlit signpost 'HOME ↑', receding empty city bus with closing accordion doorway & two glowing red taillights shrinking into morning haze as HIM walks forward scarf vivid #2563EB. CAPTIONS: Fixed Montserrat ExtraBold white outlined captions at y=70.3% (1350px). TRANSIT_MICRO_DETAILS: sunlit painted roadside marker post reading 'HOME ↑'; receding empty city bus silhouette with closing black rubber accordion doorway & glowing red taillights; galvanized highway guardrail, cat's-eye reflectors & weathered dawn footpath gravel; warm golden-peach floating morning dust motes backlit by rising sun. LIGHTING: Warm peach-apricot sunrise (#FFD9B8/#F7B28E -> #CFE8F8) lighting vivid blue scarf (#2563EB) & glowing red taillights (#EF4444).. CAMERA/LENS: 24mm equiv (FOV 50 deg), elevated_wide_arc, 100% moving hero arc sweeping past sunlit HOME ↑ marker & closing empty bus accordion doorway straight back into SH-01-01 f0 hook on exact final word 'home.', DOF: none (tack-sharp sunrise horizon, HOME ↑ marker, and empty closing bus door loop bridge). ACTION: Hero moving wide: CHR-01 walks steadily toward the golden peach-apricot sunrise past HOME ↑ with vivid sky-blue scarf streaming in the breeze. Camera arcs smoothly past the receding empty bus's closing accordion doorway right across foreground frame edge on the exact word 'home.', seamlessly looping straight back into SH-01-01 f0.",
+      "negative_prompt": "3D volumetric rounded human head, photoreal skin pores, visible neck column, thick elbow joints, pure flat white glowing head, trademarked logos, ink outlines on background 3D bus geometry, ink outlines on 3D landscape, storm clouds, lens flare whiteout, traffic jam clutter, neon orange wash, ink outlines on 3D bus geometry, flat 2D explainer charts, static slideshow freeze, outro logo card, CTA button, empty sterile bus interior",
+      "asset_ref": "09_video_generation/renders/SH-08-02.mp4",
+      "target_layer": "threejs_scene",
+      "status": "draft_ready_for_chk02_user_approval"
+    }
+  ]
+}

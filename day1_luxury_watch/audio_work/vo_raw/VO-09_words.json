@@ -1,0 +1,62 @@
+[
+  {
+    "word": "This",
+    "start": 0.0,
+    "end": 0.197
+  },
+  {
+    "word": "balance",
+    "start": 0.267,
+    "end": 0.592
+  },
+  {
+    "word": "wheel",
+    "start": 0.615,
+    "end": 0.813
+  },
+  {
+    "word": "rocks",
+    "start": 0.882,
+    "end": 1.115
+  },
+  {
+    "word": "four",
+    "start": 1.184,
+    "end": 1.393
+  },
+  {
+    "word": "times",
+    "start": 1.44,
+    "end": 1.683
+  },
+  {
+    "word": "a",
+    "start": 1.73,
+    "end": 1.753
+  },
+  {
+    "word": "second,",
+    "start": 1.811,
+    "end": 2.299
+  },
+  {
+    "word": "slicing",
+    "start": 2.601,
+    "end": 2.984
+  },
+  {
+    "word": "energy",
+    "start": 3.053,
+    "end": 3.355
+  },
+  {
+    "word": "into",
+    "start": 3.402,
+    "end": 3.541
+  },
+  {
+    "word": "time.",
+    "start": 3.599,
+    "end": 4.365
+  }
+]

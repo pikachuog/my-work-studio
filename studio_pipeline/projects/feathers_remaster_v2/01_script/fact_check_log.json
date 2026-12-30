@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "PRJ-FEATHERS-V2",
+  "note": "Original comedic modern parable about relying on AI shortcuts vs keeping human skills sharp; no statistics or identifiable real people depicted.",
+  "claims": [
+    {
+      "claim_id": "FC-001",
+      "claim": "Comedic allegory contrasting passive AI autopilot against active human practice ('use AI as assist, keep doing your own reps').",
+      "status": "verified",
+      "source": "Original studio parable remaster tailored to user feedback (relatable, fun, clear message)."
+    }
+  ]
+}

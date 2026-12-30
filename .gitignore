@@ -83,6 +83,9 @@ desktop.ini
 **/audio_sfx/
 **/audio_music/
 **/out/
+**/timeline_frames/
+**/sync_frames/
+**/sync_frames_exact/
 **/_chunk_*.mp4
 **/_raw_*.png
 **/_tmp*

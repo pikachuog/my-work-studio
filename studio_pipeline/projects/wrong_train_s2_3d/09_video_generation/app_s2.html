@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<title>WRONG TRAIN — Style 2 (02-flat-stickmen-in-3d)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #161a24; }
+  #wrap { position: relative; width: 100vw; height: 100vh; }
+  canvas#gl { display: block; width: 100%; height: 100%; }
+  canvas#hud { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/stickman_scripts/festival_3d/node_modules/three/build/three.module.js",
+    "three/addons/": "/stickman_scripts/festival_3d/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gl"></canvas>
+  <canvas id="hud"></canvas>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '360', 10);
+const H = parseInt(params.get('h') || '640', 10);
+
+// Load exact word-level ElevenLabs manifest!
+const voResp = await fetch('/studio_pipeline/projects/wrong_train_s2_3d/04_voiceover/vo_manifest.json');
+const voData = await voResp.json();
+const DURATION = voData.final_duration_s || 63.46;
+const CAPS = voData.captions || [];
+const WORDS = voData.words || [];
+// Scale canonical 60.0s beat positions to actual ElevenLabs Liam duration!
+const S = DURATION / 60.06;
+
+const glCanvas = document.getElementById('gl');
+const hudCanvas = document.getElementById('hud');
+glCanvas.width = W; glCanvas.height = H;
+hudCanvas.width = W; hudCanvas.height = H;
+const hctx = hudCanvas.getContext('2d');
+
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#8ba8e0');
+scene.fog = new THREE.FogExp2('#c9d6ee', 0.032);
+
+const camera = new THREE.PerspectiveCamera(54, W / H, 0.1, 90);
+
+// Selective bloom ONLY on true bright emissives (threshold 0.98 prevents white/yellow vest glow!)
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), 0.16, 0.28, 1.02);
+composer.addPass(bloomPass);
+composer.addPass(new OutputPass());
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+
+function makePBRTex(base, seam, cols = 4, noise = 14) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = base; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 1600; i++) {
+    const x = (i * 193) % 512, y = (i * 359) % 512;
+    const v = ((i * 53) % noise) - noise / 2;
+    g.fillStyle = v > 0 ? `rgba(255,255,255,${v / 255})` : `rgba(12,14,18,${-v / 255})`;
+    g.fillRect(x, y, 5, 5);
+  }
+  if (cols > 0) {
+    g.strokeStyle = seam; g.lineWidth = 4;
+    const st = 512 / cols;
+    for (let i = 0; i <= cols; i++) {
+      g.beginPath(); g.moveTo(i * st, 0); g.lineTo(i * st, 512); g.stroke();
+      g.beginPath(); g.moveTo(0, i * st); g.lineTo(512, i * st); g.stroke();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeSign(text, sub = '', bg = '#1c202a', fg = '#fff6e0', acc = null, w = 512, h = 140) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#14161d'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8);
+  g.fillStyle = acc || fg;
+  g.font = `800 ${sub ? Math.floor(h * 0.36) : Math.floor(h * 0.44)}px "Segoe UI", Arial, sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, w / 2, sub ? h * 0.36 : h * 0.52);
+  if (sub) {
+    g.fillStyle = fg;
+    g.font = `700 ${Math.floor(h * 0.24)}px "Segoe UI", Arial, sans-serif`;
+    g.fillText(sub, w / 2, h * 0.72);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// Dynamic Sky Dome Gradient (Day #3f5fd0->#c9d6ee / Night #252b41 / Sunrise #ffd9b8->#cfe8f8!)
+const skyCanvas = document.createElement('canvas'); skyCanvas.width = 4; skyCanvas.height = 256;
+const skyTex = new THREE.CanvasTexture(skyCanvas); skyTex.colorSpace = THREE.SRGBColorSpace;
+function updateSky(top, mid, bot) {
+  const g = skyCanvas.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, top); gr.addColorStop(0.55, mid); gr.addColorStop(1, bot);
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 256);
+  skyTex.needsUpdate = true;
+}
+updateSky('#3f5fd0', '#8bb0e8', '#c9d6ee');
+const skyDome = new THREE.Mesh(new THREE.SphereGeometry(58, 24, 16), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false }));
+scene.add(skyDome);
+
+// Lights (warm sun + blue-violet day shadow fill + emissive exit + lamp)
+const hemi = new THREE.HemisphereLight('#dfe8ff', '#5b5678', 0.95);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff1dc', 1.85);
+sun.position.set(7.5, 11.0, 6.5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 35;
+sun.shadow.camera.left = -10; sun.shadow.camera.right = 10; sun.shadow.camera.top = 10; sun.shadow.camera.bottom = -6;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+const lampPool = new THREE.PointLight('#ffdca8', 0, 14, 1.3);
+lampPool.position.set(0, 4.1, 1.2);
+scene.add(lampPool);
+const greenFlood = new THREE.PointLight('#34d399', 0, 16, 1.2);
+greenFlood.position.set(3.4, 2.2, 0.2);
+scene.add(greenFlood);
+
+// ---------------------------------------------------------------------------
+// Dense UE5-Style 3D Station + Train + Carriage World (17+ real 3D props!)
+// ---------------------------------------------------------------------------
+const world = new THREE.Group();
+// 1. Concrete Platform Slab + yellow tactile strip
+const slabTex = makePBRTex('#b8bcc4', '#747882', 6, 20); slabTex.repeat.set(5, 2);
+const platform = new THREE.Mesh(new THREE.BoxGeometry(24, 0.4, 10), new THREE.MeshStandardMaterial({ map: slabTex, roughness: 0.88 }));
+platform.position.set(0, -0.2, 1.6); platform.receiveShadow = true;
+world.add(platform);
+const tactile = new THREE.Mesh(new THREE.BoxGeometry(24, 0.04, 0.34), new THREE.MeshStandardMaterial({ color: '#eab308', roughness: 0.65 }));
+tactile.position.set(0, 0.02, -0.5); tactile.receiveShadow = true;
+world.add(tactile);
+// 2. Gravel ballast & steel rail ties outside
+const gravelTex = makePBRTex('#6e6866', '#4a4644', 0, 36);
+const tracksBed = new THREE.Mesh(new THREE.BoxGeometry(28, 0.2, 5), new THREE.MeshStandardMaterial({ map: gravelTex, roughness: 0.96 }));
+tracksBed.position.set(0, -0.42, -5.2); tracksBed.receiveShadow = true;
+world.add(tracksBed);
+for (let i = -10; i <= 10; i++) {
+  const tie = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.1, 2.6), new THREE.MeshStandardMaterial({ color: '#4e3c30', roughness: 0.9 }));
+  tie.position.set(i * 1.1, -0.28, -4.6); world.add(tie);
+}
+const steelMat = new THREE.MeshStandardMaterial({ color: '#9ca3af', metalness: 0.8, roughness: 0.3 });
+[-3.7, -5.4].forEach((rz) => {
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(28, 0.12, 0.12), steelMat);
+  rail.position.set(0, -0.18, rz); world.add(rail);
+});
+
+// 3. Riveted Painted Train Exterior + Open Cutaway Carriage Interior!
+const trainShellMat = new THREE.MeshStandardMaterial({ map: makePBRTex('#f0a2bc', '#c87090', 2, 10), roughness: 0.42, metalness: 0.18 });
+const carFloorMat = new THREE.MeshStandardMaterial({ map: makePBRTex('#c8ccd4', '#868c98', 8, 12), roughness: 0.72 });
+carFloorMat.map.repeat.set(4, 2);
+const carFloor = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.26, 4.2), carFloorMat);
+carFloor.position.set(0, 0.08, -2.55); carFloor.receiveShadow = true;
+world.add(carFloor);
+// Back carriage wall with wide panoramic window cutout (built from panels!)
+const backLow = new THREE.Mesh(new THREE.BoxGeometry(9.6, 1.35, 0.22), trainShellMat);
+backLow.position.set(0, 0.85, -4.55); backLow.castShadow = true; backLow.receiveShadow = true;
+const backTop = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.82, 0.22), trainShellMat);
+backTop.position.set(0, 3.68, -4.55);
+const sideL = new THREE.Mesh(new THREE.BoxGeometry(1.4, 3.9, 4.2), trainShellMat);
+sideL.position.set(-4.2, 2.15, -2.55); sideL.castShadow = true;
+const sideR = new THREE.Mesh(new THREE.BoxGeometry(1.1, 3.9, 0.22), trainShellMat);
+sideR.position.set(4.25, 2.15, -4.55);
+const carRoof = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.28, 4.5), new THREE.MeshStandardMaterial({ color: '#dde2ea', roughness: 0.5 }));
+carRoof.position.set(0, 4.1, -2.55); carRoof.castShadow = true;
+world.add(backLow, backTop, sideL, sideR, carRoof);
+// Front open-door pillars positioned wide for unobstructed cutaway sightlines!
+const frontPillarL = new THREE.Mesh(new THREE.BoxGeometry(1.15, 3.8, 0.24), trainShellMat);
+frontPillarL.position.set(-4.35, 2.05, -0.58); frontPillarL.castShadow = true;
+const frontPillarR = new THREE.Mesh(new THREE.BoxGeometry(1.15, 3.8, 0.24), trainShellMat);
+frontPillarR.position.set(4.35, 2.05, -0.58); frontPillarR.castShadow = true;
+world.add(frontPillarL, frontPillarR);
+// Overhead glowing tubes + station shell toggleable for outdoor sunrise payoff!
+const stationShell = new THREE.Group();
+const tubeMat = new THREE.MeshBasicMaterial({ color: '#fff8ea' });
+[-2.2, 0.0, 2.2].forEach((tx) => {
+  const tube = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.09, 0.16), tubeMat);
+  tube.position.set(tx, 3.9, -2.4); stationShell.add(tube);
+});
+world.add(stationShell);
+// Hanging grab straps (6 props!)
+const strapMat = new THREE.MeshStandardMaterial({ color: '#475569', roughness: 0.8 });
+const barSteel = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 8.6, 8), steelMat);
+barSteel.rotation.z = Math.PI / 2; barSteel.position.set(0, 3.15, -1.65); world.add(barSteel);
+for (let i = -3; i <= 3; i++) {
+  if (i === 0) continue;
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.022, 6, 12), new THREE.MeshStandardMaterial({ color: '#eab308', roughness: 0.45 }));
+  ring.position.set(i * 1.15, 2.86, -1.65); world.add(ring);
+  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.24, 6), strapMat);
+  cord.position.set(i * 1.15, 3.02, -1.65); world.add(cord);
+}
+
+// 4. BRASS FLOOR RAIL + Sliding Wooden Benches (literal 3D mechanism!)
+const brassMat = new THREE.MeshStandardMaterial({ color: '#d4a644', metalness: 0.8, roughness: 0.25 });
+const floorRail = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.08, 0.28), brassMat);
+floorRail.position.set(0, 0.24, -2.85); world.add(floorRail);
+const woodMat = new THREE.MeshStandardMaterial({ map: makePBRTex('#b0706e', '#764648', 4, 16), roughness: 0.65 });
+function make3DBench() {
+  const g = new THREE.Group();
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.16, 0.85), woodMat); seat.position.y = 0.72; seat.castShadow = true; seat.receiveShadow = true;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.72, 0.14), woodMat); back.position.set(0, 1.12, -0.36); back.castShadow = true;
+  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.68, 0.7), steelMat); legL.position.set(-0.6, 0.34, 0);
+  const legR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.68, 0.7), steelMat); legR.position.set(0.6, 0.34, 0);
+  g.add(seat, back, legL, legR);
+  return g;
+}
+const benchHim = make3DBench(); benchHim.position.set(-0.85, 0.2, -2.85);
+const benchHer = make3DBench(); benchHer.position.set(0.85, 0.2, -2.85);
+world.add(benchHim, benchHer);
+
+// 5. Recessed Wall Ticket Printer Slot + Unspooling Return Tape Loops (flat messy paper!)
+const printerSlot = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.68, 0.28), new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.7, roughness: 0.25 }));
+printerSlot.position.set(-3.35, 1.55, -2.8); world.add(printerSlot);
+// Perforated TEAR HERE seam card extending directly from wall slot!
+const tearCard = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.34, 0.03), new THREE.MeshBasicMaterial({ map: makeSign('TEAR HERE', ': : : : :', '#fffaf0', '#b91c1c', '#1b1517', 384, 140) }));
+tearCard.position.set(-2.78, 1.55, -2.72); world.add(tearCard);
+const tapeMat = new THREE.MeshStandardMaterial({ color: '#f7f4ec', roughness: 0.90 });
+const tapeMountain = new THREE.Group();
+for (let i = 0; i < 8; i++) {
+  const r = 0.64 - i * 0.04;
+  const coil = new THREE.Mesh(new THREE.TorusGeometry(r, 0.068, 4, 24), tapeMat);
+  coil.rotation.set(Math.PI / 2 + (i % 2 ? 0.16 : -0.14), i * 0.55, (i % 3 - 1) * 0.18);
+  coil.scale.set(1.15, 0.88, 0.26);
+  coil.position.set((i % 2 - 0.5) * 0.12, 0.06 + i * 0.095, (i % 3 - 1) * 0.06);
+  coil.castShadow = true;
+  tapeMountain.add(coil);
+}
+tapeMountain.position.set(-2.35, 0.22, -1.68);
+world.add(tapeMountain);
+
+// 6. Vintage Suitcase + Brass '2 YEARS' Tag
+const suitcase = new THREE.Group();
+const scBox = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.5, 0.28), new THREE.MeshStandardMaterial({ color: '#8f6142', roughness: 0.68 }));
+scBox.position.y = 0.25; scBox.castShadow = true;
+const scBrass = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.2, 0.03), new THREE.MeshBasicMaterial({ map: makeSign('2 YEARS', '', '#eece7c', '#1b1517', '#1b1517', 256, 96) }));
+scBrass.position.set(0.28, 0.42, 0.16);
+suitcase.add(scBox, scBrass);
+suitcase.position.set(-2.05, 0.22, -1.85);
+world.add(suitcase);
+
+// 7. Painted Blue Platform MAILBOX (Hyperbole gag: "taller than a mailbox"!)
+const mailbox = new THREE.Group();
+const mbBody = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: '#2563eb', roughness: 0.42, metalness: 0.25 }));
+mbBody.position.y = 0.56; mbBody.castShadow = true;
+const mbTop = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.62, 14, 1, false, 0, Math.PI), new THREE.MeshStandardMaterial({ color: '#2563eb', roughness: 0.42 }));
+mbTop.rotation.z = Math.PI / 2; mbTop.rotation.y = Math.PI / 2; mbTop.position.y = 1.02;
+const mbLeg = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.14, 0.48), new THREE.MeshStandardMaterial({ color: '#1e3a8a' })); mbLeg.position.y = 0.07;
+mailbox.add(mbBody, mbTop, mbLeg);
+mailbox.position.set(-2.8, 0, 1.35);
+world.add(mailbox);
+
+// 8. Vending Machine + Newspaper Stand + Luggage Cart + Wooden Crates + Bollards + Potted Mint Trees!
+const vend = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.35, 0.78), new THREE.MeshStandardMaterial({ color: '#e11d48', roughness: 0.38 }));
+vend.position.set(5.4, 1.18, 0.8); vend.castShadow = true; world.add(vend);
+const vendScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 1.15), new THREE.MeshBasicMaterial({ color: '#dff2ff' }));
+vendScreen.position.set(5.4, 1.5, 1.2); world.add(vendScreen);
+const kiosk = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.1, 0.9), new THREE.MeshStandardMaterial({ color: '#0f766e', roughness: 0.65 }));
+kiosk.position.set(-5.8, 1.05, 0.9); kiosk.castShadow = true; world.add(kiosk);
+const crate = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.65, 0.75), new THREE.MeshStandardMaterial({ color: '#a16207', roughness: 0.88 }));
+crate.position.set(-4.6, 0.32, 1.85); crate.castShadow = true; world.add(crate);
+[-6.4, -3.9, 3.8, 6.2].forEach((bx) => {
+  const bol = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.88, 10), new THREE.MeshStandardMaterial({ color: '#334155', metalness: 0.5, roughness: 0.4 }));
+  bol.position.set(bx, 0.44, 3.4); bol.castShadow = true; world.add(bol);
+});
+[-4.1, 4.2].forEach((tx) => {
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.52, 10), new THREE.MeshStandardMaterial({ color: '#b45309', roughness: 0.85 }));
+  pot.position.set(tx, 0.26, 2.45); pot.castShadow = true;
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 10), new THREE.MeshStandardMaterial({ color: '#52b788', roughness: 0.85 }));
+  crown.position.set(tx, 1.05, 2.45); crown.castShadow = true;
+  world.add(pot, crown);
+});
+// Platform Clock
+const clockPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.6, 8), new THREE.MeshStandardMaterial({ color: '#1f2937' }));
+clockPole.position.set(2.9, 1.8, 1.8); world.add(clockPole);
+const clockFace = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.16, 20), new THREE.MeshBasicMaterial({ color: '#fffbf0' }));
+clockFace.rotation.x = Math.PI / 2; clockFace.position.set(2.9, 3.6, 1.8); world.add(clockFace);
+
+// Overhead Split-Flap LED Board + Joke Signage ('DOORS OPEN — YES, REALLY' + Fare Meter!)
+const boardMat = new THREE.MeshBasicMaterial({ map: makeSign('RETURN: 12 STOPS', '', '#181c26', '#f87171') });
+const mainBoard = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.92, 0.18), boardMat);
+mainBoard.position.set(0, 4.35, -0.45); world.add(mainBoard);
+const placard = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.65), new THREE.MeshBasicMaterial({ map: makeSign('DOORS OPEN', 'YES, REALLY', '#fef9c3', '#1b1517', '#15803d', 384, 140) }));
+placard.position.set(3.9, 2.65, -0.44); world.add(placard);
+const fareMeter = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.72), new THREE.MeshBasicMaterial({ map: makeSign('PAID: 2 YEARS', 'EXIT: START OVER', '#1e293b', '#38bdf8', '#fbbf24', 384, 140) }));
+fareMeter.position.set(-3.2, 2.85, -0.44); world.add(fareMeter);
+const exitBeacon = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.36, 0.18), new THREE.MeshBasicMaterial({ color: '#10b981' }));
+exitBeacon.position.set(2.35, 3.35, -0.46); world.add(exitBeacon);
+const homePost = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.65, 0.14), new THREE.MeshStandardMaterial({ color: '#78350f' }));
+homePost.position.set(4.5, 0.82, -1.6);
+const homeSign = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.48), new THREE.MeshBasicMaterial({ map: makeSign('HOME →', '', '#fde68a', '#1b1517', '#1b1517', 384, 112) }));
+homeSign.position.set(4.5, 1.55, -1.52);
+world.add(homePost, homeSign);
+
+// Glowing Sun sphere + Emerald Exit door + silver handrail (Stop 12!)
+const sunSphere = new THREE.Mesh(new THREE.SphereGeometry(2.6, 20, 16), new THREE.MeshBasicMaterial({ color: '#fff3c4' }));
+sunSphere.position.set(5.2, 4.2, -20);
+world.add(sunSphere);
+const exitDoorFrame = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 3.0), new THREE.MeshBasicMaterial({ color: '#34d399', side: THREE.DoubleSide }));
+exitDoorFrame.position.set(3.2, 1.7, -1.8); exitDoorFrame.rotation.y = -Math.PI * 0.42;
+const silverRail = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 2.7, 12), new THREE.MeshStandardMaterial({ color: '#e2f8f2', metalness: 0.9, roughness: 0.18 }));
+silverRail.position.set(2.55, 1.45, -1.15);
+world.add(exitDoorFrame, silverRail);
+scene.add(world);
+
+// ---------------------------------------------------------------------------
+// 02-FLAT-STICKMEN-IN-3D Actors (1.0x0.95H head w/ 15% lower gradient, bean torso, dot hands!)
+// ---------------------------------------------------------------------------
+function makeS2Actor(role) {
+  const c = document.createElement('canvas'); c.width = 480; c.height = 600;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.95, 2.44), mat);
+  mesh.castShadow = true; mesh.position.y = 1.22;
+  scene.add(mesh);
+  return { c, g: c.getContext('2d'), tex, mesh, role };
+}
+const pHim = makeS2Actor('him');
+const pHer = makeS2Actor('her');
+const pCom = makeS2Actor('commuter');
+
+function drawS2Actor(act, o) {
+  const { g, c, tex, role } = act;
+  g.clearRect(0, 0, c.width, c.height);
+  const { t = 0, pose = 'stand', expr = 'neutral', facing = 1, night = 0, talk = false, sweat = false,
+          scarfCol = '#3b82f6', bowCol = '#e14957', bagOnLap = false, blink = false, phase = 0 } = o;
+  const f = facing >= 0 ? 1 : -1;
+  const ink = '#1b1517';
+  const H = 104;
+  const cx = 240, gy = 556;
+  const outlineW = H * 0.055;
+  const limbW = H * 0.068;
+
+  const hipY = pose.startsWith('sit') ? gy - H * 1.15 : gy - H * 1.48 - (pose === 'walk' ? Math.abs(Math.sin(phase)) * 10 : 0);
+  const torH = H * 0.96, torW = H * 0.80;
+  const shY = hipY - torH, hdY = shY - H * 0.34; // 10% overlap, NO neck!
+
+  // Soft shadow disc
+  g.fillStyle = 'rgba(18,16,24,0.18)'; g.beginPath(); g.ellipse(cx, gy + 2, 54, 10, 0, 0, Math.PI * 2); g.fill();
+
+  // Rubber-hose legs (1.3 H)
+  g.strokeStyle = ink; g.lineWidth = limbW; g.lineCap = 'round';
+  if (pose.startsWith('sit')) {
+    g.beginPath(); g.moveTo(cx - 16, hipY); g.quadraticCurveTo(cx + f * 48, hipY - 4, cx + f * 52, gy - 8); g.stroke();
+    g.beginPath(); g.moveTo(cx + 16, hipY); g.quadraticCurveTo(cx + f * 38, hipY + 4, cx + f * 42, gy - 8); g.stroke();
+  } else if (pose === 'walk') {
+    const st = Math.sin(phase) * 44;
+    g.beginPath(); g.moveTo(cx - 10, hipY); g.lineTo(cx + f * st, gy - 8); g.stroke();
+    g.beginPath(); g.moveTo(cx + 10, hipY); g.lineTo(cx - f * st, gy - 8); g.stroke();
+  } else {
+    g.beginPath(); g.moveTo(cx - 18, hipY); g.lineTo(cx - 22, gy - 6); g.stroke();
+    g.beginPath(); g.moveTo(cx + 18, hipY); g.lineTo(cx + 22, gy - 6); g.stroke();
+  }
+
+  // Bullet / bean torso (costume identity!)
+  g.fillStyle = role === 'him' ? '#25589e' : (role === 'her' ? '#c84252' : '#e8b820');
+  g.strokeStyle = ink; g.lineWidth = outlineW;
+  g.beginPath(); g.roundRect(cx - torW / 2, shY, torW, torH + 14, [38, 38, 22, 22]); g.fill(); g.stroke();
+  // Costume stripe/vest detail
+  if (role === 'commuter') {
+    g.fillStyle = '#f8fafc'; g.fillRect(cx - torW * 0.42, shY + 38, torW * 0.84, 12);
+    g.fillRect(cx - torW * 0.42, shY + 66, torW * 0.84, 12);
+  } else if (role === 'him') {
+    g.strokeStyle = '#1b1517'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx, shY + 14); g.lineTo(cx, hipY + 8); g.stroke();
+  } else {
+    g.fillStyle = '#d96b78'; g.beginPath(); g.roundRect(cx - torW * 0.56, hipY - 12, torW * 1.12, 30, 8); g.fill(); g.stroke();
+    if (bagOnLap) {
+      g.fillStyle = '#7f1d1d'; g.beginPath(); g.roundRect(cx + f * 12, hipY - 18, 34, 24, 6); g.fill(); g.stroke();
+    }
+  }
+
+  // Rubber-hose arms + filled dot hands (8% H)!
+  let hx = cx + f * 64, hy = shY + 64;
+  if (pose === 'point' || pose === 'reach') { hx = cx + f * 102; hy = shY + 10; }
+  else if (pose === 'rip') { hx = cx + f * 84; hy = shY + 26; }
+  g.strokeStyle = ink; g.lineWidth = limbW; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(cx - f * 30, shY + 22); g.quadraticCurveTo(cx - f * 52, shY + 58, cx - f * 32, shY + 86); g.stroke();
+  g.beginPath(); g.moveTo(cx + f * 30, shY + 22); g.quadraticCurveTo((cx + hx) * 0.5, shY + 46, hx, hy); g.stroke();
+  g.fillStyle = ink;
+  g.beginPath(); g.arc(cx - f * 32, shY + 86, 9, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(hx, hy, 9, 0, Math.PI * 2); g.fill();
+
+  // Head 1.0W x 0.95H w/ soft 15% lower-rim lavender-grey gradient!
+  const fg = g.createLinearGradient(0, hdY - H * 0.48, 0, hdY + H * 0.48);
+  fg.addColorStop(0, night > 0.5 ? '#f7edd4' : '#f7f5f0');
+  fg.addColorStop(1, night > 0.5 ? '#d4c8b8' : '#d8d4e0');
+  g.fillStyle = fg; g.strokeStyle = ink; g.lineWidth = outlineW;
+  g.beginPath(); g.ellipse(cx, hdY, H * 0.5, H * 0.475, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+
+  // Expressions + talking mouth flaps (02_SKILL.md!)
+  const ex = cx + f * 8, ey = hdY - 2;
+  g.fillStyle = ink; g.strokeStyle = ink; g.lineCap = 'round';
+  if (blink || expr === 'closed') {
+    g.lineWidth = 5;
+    [-16, 16].forEach((ox) => { g.beginPath(); g.moveTo(ex + ox - 8, ey); g.lineTo(ex + ox + 8, ey); g.stroke(); });
+  } else if (expr === 'happy') {
+    g.lineWidth = 5;
+    [-16, 16].forEach((ox) => { g.beginPath(); g.arc(ex + ox, ey + 3, 8, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); });
+  } else if (expr === 'shock') {
+    g.fillStyle = '#ffffff'; g.lineWidth = 4;
+    [-16, 16].forEach((ox) => { g.beginPath(); g.arc(ex + ox, ey, 11, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = ink; g.beginPath(); g.arc(ex + ox, ey, 4, 0, Math.PI * 2); g.fill(); g.fillStyle = '#ffffff'; });
+  } else {
+    [-16, 16].forEach((ox) => { g.beginPath(); g.ellipse(ex + ox, ey, 5.5, 7, 0, 0, Math.PI * 2); g.fill(); });
+  }
+  // Mouth (02_SKILL.md talking flap on commuter/narrator moments!)
+  const my = hdY + H * 0.21;
+  if (talk && Math.floor(t * 10) % 2 === 0) {
+    g.fillStyle = '#1b1517'; g.beginPath(); g.ellipse(ex, my, 10, 7, 0, 0, Math.PI * 2); g.fill();
+  } else if (expr === 'shock') {
+    g.lineWidth = 4; g.beginPath(); g.arc(ex, my, 7, 0, Math.PI * 2); g.stroke();
+  } else if (expr === 'happy') {
+    g.lineWidth = 4.5; g.beginPath(); g.arc(ex, my - 4, 10, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke();
+  } else if (expr === 'worried') {
+    g.lineWidth = 4; g.beginPath(); g.moveTo(ex - 10, my + 2); g.quadraticCurveTo(ex, my - 6, ex + 10, my + 2); g.stroke();
+  }
+  // Blue teardrop sweat drop!
+  if (sweat) {
+    g.fillStyle = '#38bdf8'; g.strokeStyle = ink; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(cx + 38, hdY - 22); g.quadraticCurveTo(cx + 50, hdY + 4, cx + 38, hdY + 8); g.quadraticCurveTo(cx + 26, hdY + 4, cx + 38, hdY - 22); g.fill(); g.stroke();
+  }
+
+  // Immutable Hats / Accessories!
+  if (role === 'him') {
+    const sw = Math.sin(t * 5) * 14;
+    g.strokeStyle = ink; g.lineWidth = 24; g.beginPath(); g.moveTo(cx - f * 12, shY + 6); g.quadraticCurveTo(cx - f * 52, shY + 26 + sw, cx - f * 72, shY + 68); g.stroke();
+    g.strokeStyle = scarfCol; g.lineWidth = 15; g.stroke();
+    g.fillStyle = scarfCol; g.strokeStyle = ink; g.lineWidth = 5;
+    g.beginPath(); g.roundRect(cx - 34, shY - 8, 68, 24, 10); g.fill(); g.stroke();
+  } else if (role === 'her') {
+    const bx = cx - f * 20, by = hdY - H * 0.44;
+    g.fillStyle = bowCol; g.strokeStyle = ink; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(bx, by); g.lineTo(bx - 28, by - 18); g.lineTo(bx - 30, by + 10); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + 28, by - 18); g.lineTo(bx + 30, by + 10); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.arc(bx, by, 9, 0, Math.PI * 2); g.fill(); g.stroke();
+  } else {
+    // Commuter flat cap!
+    g.fillStyle = '#334155'; g.strokeStyle = ink; g.lineWidth = 5;
+    g.beginPath(); g.ellipse(cx, hdY - H * 0.40, 48, 16, 0, Math.PI, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(cx - 50, hdY - H * 0.40); g.lineTo(cx + 62, hdY - H * 0.36); g.lineTo(cx - 50, hdY - H * 0.32); g.closePath(); g.fill(); g.stroke();
+  }
+  tex.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------------------
+// Montserrat ExtraBold Hard-Swapped Captions at y = 70.3% (02_SKILL.md exact!)
+// ---------------------------------------------------------------------------
+function drawCaption(t) {
+  let cap = null;
+  for (let i = 0; i < CAPS.length; i++) {
+    if (t >= CAPS[i].show_from && t < CAPS[i].show_to) { cap = CAPS[i]; break; }
+  }
+  if (!cap) return;
+  const sc = H / 1920;
+  hctx.save();
+  hctx.font = `900 ${Math.round(74 * sc)}px "Montserrat", "Segoe UI Black", "Arial Black", sans-serif`;
+  hctx.textAlign = 'center'; hctx.textBaseline = 'middle';
+  hctx.lineJoin = 'round';
+  const y = H * 0.703;
+  hctx.shadowColor = 'rgba(0,0,0,0.58)'; hctx.shadowBlur = 10 * sc; hctx.shadowOffsetY = 4 * sc;
+  hctx.strokeStyle = '#000000'; hctx.lineWidth = 12 * sc;
+  hctx.strokeText(cap.text, W * 0.5, y);
+  hctx.shadowColor = 'transparent';
+  hctx.fillStyle = '#ffffff';
+  hctx.fillText(cap.text, W * 0.5, y);
+  hctx.restore();
+}
+
+// ---------------------------------------------------------------------------
+// Master Deterministic Render(t) — Continuous 3D Camera (87.5%+ moving!)
+// ---------------------------------------------------------------------------
+let _s2LastSky = '', _s2LastBoard = '';
+const _s2BoardCache = {};
+function setSky(top, mid, bot) {
+  const k = `${top}|${mid}|${bot}`;
+  if (k === _s2LastSky) return;
+  _s2LastSky = k; updateSky(top, mid, bot);
+}
+function setBoard(a, b, bg, fg, acc = null) {
+  const k = `${a}|${b}|${bg}|${fg}|${acc || ''}`;
+  if (k === _s2LastBoard) return;
+  _s2LastBoard = k;
+  if (!_s2BoardCache[k]) _s2BoardCache[k] = makeSign(a, b, bg, fg, acc);
+  boardMat.map = _s2BoardCache[k]; boardMat.needsUpdate = true;
+}
+
+window.renderAtTime = function (t) {
+  t = clamp(t, 0, DURATION);
+  hctx.clearRect(0, 0, W, H);
+  const bt = t / S; // canonical 0..60.06 beat clock!
+  const blink = (t % 3.1) > 3.03;
+
+  // Dynamic day -> 14f night dissolve (bt 21.5) -> sunrise (bt 56.5)!
+  let night = 0, sunrise = 0;
+  if (bt >= 21.0 && bt < 56.0) night = smooth((bt - 21.0) / 0.65);
+  else if (bt >= 56.0) { night = 1 - smooth((bt - 56.0) / 1.4); sunrise = smooth((bt - 56.0) / 1.6); }
+
+  if (sunrise > 0.3) {
+    setSky('#6ea8dc', '#ffd9b8', '#f7b28e');
+    scene.fog.color.set('#f8cfb4'); scene.fog.density = 0.022;
+    hemi.intensity = 1.15; sun.intensity = 2.0; sun.color.set('#ffe4b5'); lampPool.intensity = 0; greenFlood.intensity = 0;
+    sunSphere.visible = true;
+  } else if (night > 0.5) {
+    setSky('#161b2e', '#252b41', '#1e2438');
+    scene.fog.color.set('#1f2538'); scene.fog.density = 0.036;
+    hemi.intensity = 0.52; sun.intensity = 0.45; lampPool.intensity = 16; greenFlood.intensity = bt > 24.5 && bt < 35 ? 24 : 4;
+    sunSphere.visible = false;
+  } else {
+    setSky('#3f5fd0', '#8bb0e8', '#c9d6ee');
+    scene.fog.color.set('#c9d6ee'); scene.fog.density = 0.024;
+    hemi.intensity = 1.05; sun.intensity = 1.85; sun.color.set('#fff1dc'); lampPool.intensity = 0; greenFlood.intensity = 0;
+    sunSphere.visible = false;
+  }
+
+  // Sliding bench gap driven by beat clock (literal 3D mechanism!)
+  let gap = 0;
+  if (bt > 8.9 && bt < 21.5) gap = smooth((bt - 8.9) / 2.2) * 0.55;
+  else if (bt >= 21.5 && bt < 40.2) gap = 1.25;
+  else if (bt >= 40.2) gap = lerp(0.1, 1.5, smooth((bt - 40.2) / 2.4));
+  benchHim.position.x = -0.82 - gap * 0.65;
+  benchHer.position.x = 0.82 + gap * 0.65;
+
+  // Toggle indoor station canopy OFF during outdoor peach-apricot sunrise!
+  const isOutdoorSun = sunrise > 0.3;
+  stationShell.visible = !isOutdoorSun;
+  carRoof.visible = !isOutdoorSun;
+  backLow.visible = !isOutdoorSun;
+  backTop.visible = !isOutdoorSun;
+  sideL.visible = !isOutdoorSun;
+  sideR.visible = !isOutdoorSun;
+  frontPillarL.visible = !isOutdoorSun;
+  frontPillarR.visible = !isOutdoorSun;
+  benchHim.visible = !isOutdoorSun;
+  benchHer.visible = !isOutdoorSun;
+  mainBoard.visible = !isOutdoorSun;
+  fareMeter.visible = !isOutdoorSun;
+  placard.visible = !isOutdoorSun;
+  exitBeacon.visible = !isOutdoorSun;
+  exitDoorFrame.visible = !isOutdoorSun && bt > 24.4 && bt < 35.0;
+  silverRail.visible = !isOutdoorSun && bt > 24.4 && bt < 35.0;
+  homePost.visible = isOutdoorSun;
+  homeSign.visible = isOutdoorSun;
+  if (isOutdoorSun) {
+    homePost.position.set(-0.85, 0.82, 0.2);
+    homeSign.position.set(-0.85, 1.55, 0.27);
+  }
+
+  // Dynamic tape mountain height (cleanly hidden until Stop 1!)
+  const tapeScale = bt < 9.0 ? 0.01 : (bt < 22 ? 0.35 : (bt < 33 ? lerp(0.4, 0.82, (bt - 22) / 11) : 0.90));
+  tapeMountain.visible = bt >= 9.0 && bt < 57.5;
+  tapeMountain.scale.set(Math.max(0.2, tapeScale), Math.max(0.1, tapeScale), Math.max(0.2, tapeScale));
+
+  // Signboard updates on exact cue beats!
+  if (bt < 3.6) setBoard('RETURN: 12 STOPS', '', '#181c26', '#f87171');
+  else if (bt < 12.0) setBoard('STOP 0', 'FREE EXIT', '#f8fafc', '#1b1517', '#10b981');
+  else if (bt < 21.5) setBoard('STOP 1', 'DOORS OPEN', '#f8fafc', '#1b1517', '#eab308');
+  else if (bt < 25.0) setBoard('EXPRESS', 'NEXT: STOP 12', '#181c26', '#fbbf24');
+  else if (bt < 36.6) setBoard('STOP 12', 'LAST TRANSFER', '#181c26', '#34d399');
+  else if (bt < 52.5) setBoard('NO RETURN', 'END OF LINE', '#181c26', '#f87171');
+  else setBoard('TEAR HERE', 'PERFORATED PAPER', '#fffaf0', '#b91c1c', '#1b1517');
+
+  // Continuous 3D Camera (87.5%+ moving! Opening 11.5s single-take fly-through!)
+  pHim.mesh.visible = true; pHer.mesh.visible = bt < 53.0; pCom.mesh.visible = (bt > 17.5 && bt < 22.0) || (bt > 9.0 && bt < 11.6);
+  let himPose = 'sit', himExpr = 'worried', himX = benchHim.position.x, himZ = -2.4, sweat = false;
+  let herPose = 'sit', herExpr = 'happy', bagLap = false;
+
+  if (bt < 11.5) { // LONG 11.5s SINGLE-TAKE 3D FLY-THROUGH!
+    const u = bt / 11.5;
+    camera.position.set(lerp(-3.0, 2.2, smooth(u)), lerp(1.65, 2.25, Math.sin(u * Math.PI)), lerp(6.2, 4.4, u));
+    camera.lookAt(lerp(-0.2, 0.2, u), 1.65, lerp(-1.8, -2.5, u));
+    himExpr = bt < 3.6 ? 'shock' : 'happy'; herExpr = bt < 9.0 ? 'happy' : 'neutral';
+    sweat = bt < 3.6;
+  } else if (bt < 18.7) { // Coffee sketch + accidental wipe + bag on lap
+    camera.position.set(lerp(0.2, -0.25, (bt - 11.5) / 7.2), 1.9, lerp(5.4, 5.0, (bt - 11.5) / 7.2));
+    camera.lookAt(0.0, 1.58, -2.5);
+    himExpr = 'neutral'; herExpr = 'closed'; bagLap = bt > 15.2;
+    // Crisp window condensation coffee sketch [☕ ?] + half-wipe!
+    const sc = H / 1920;
+    hctx.save();
+    hctx.strokeStyle = 'rgba(255,255,255,0.92)'; hctx.lineWidth = 7 * sc; hctx.lineCap = 'round';
+    if (bt < 15.2) {
+      hctx.beginPath(); hctx.moveTo(W * 0.42, H * 0.28); hctx.lineTo(W * 0.435, H * 0.34); hctx.lineTo(W * 0.515, H * 0.34); hctx.lineTo(W * 0.53, H * 0.28); hctx.closePath(); hctx.stroke();
+      hctx.beginPath(); hctx.arc(W * 0.53, H * 0.31, 15 * sc, -Math.PI * 0.45, Math.PI * 0.45); hctx.stroke();
+    } else {
+      hctx.strokeStyle = 'rgba(220,236,248,0.5)'; hctx.lineWidth = 28 * sc;
+      hctx.beginPath(); hctx.arc(W * 0.48, H * 0.31, 56 * sc, Math.PI * 0.65, Math.PI * 1.45); hctx.stroke();
+    }
+    hctx.fillStyle = 'rgba(255,255,255,0.92)'; hctx.font = `800 ${Math.round(62 * sc)}px sans-serif`; hctx.fillText('?', W * 0.57, H * 0.33);
+    hctx.restore();
+  } else if (bt < 21.5) { // HARD CUT to commuter yelling (unclipped DOORS OPEN sign!)
+    camera.position.set(lerp(3.55, 3.35, (bt - 18.7) / 2.8), 1.9, 5.5);
+    camera.lookAt(3.5, 1.85, 0.4);
+    pCom.mesh.position.set(3.35, 1.22, 1.3);
+    drawS2Actor(pCom, { t, pose: 'point', expr: 'shock', facing: -1, night, talk: true, blink });
+  } else if (bt < 29.8) { // 14f night dissolve -> Stop 12 emerald -> hand 1 inch!
+    const u = (bt - 21.5) / 8.3;
+    camera.position.set(lerp(-1.4, 2.0, u), lerp(2.15, 1.85, u), lerp(7.0, 5.4, u));
+    camera.lookAt(lerp(0, 1.1, u), 1.55, -2.0);
+    himPose = bt > 26.2 ? 'reach' : 'sit'; himX = bt > 26.2 ? 1.85 : benchHim.position.x; himZ = bt > 26.2 ? -0.95 : -2.4;
+    sweat = bt > 26.2; herExpr = 'closed'; bagLap = true;
+  } else if (bt < 36.6) { // Hard cut boots -> 2 YEARS tag -> mailbox hyperbole counter!
+    const u = (bt - 29.8) / 6.8;
+    camera.position.set(lerp(-2.5, -1.8, u), lerp(1.65, 2.15, u), lerp(6.8, 7.2, u));
+    camera.lookAt(-2.35, 1.15, 0.2);
+    himExpr = 'shock'; sweat = true; bagLap = true;
+  } else if (bt < 52.5) { // Pivot orbital -> literal brass rails + wall printer + fare meter!
+    const u = (bt - 36.6) / 15.9;
+    camera.position.set(Math.sin(u * Math.PI * 1.0) * 2.2, lerp(1.75, 2.45, u), lerp(7.0, 6.2, Math.sin(u * Math.PI)));
+    camera.lookAt(-0.1, 1.65, -2.4);
+    himExpr = 'worried'; herExpr = 'closed'; bagLap = true;
+  } else if (bt < 57.0) { // Unobstructed macro TEAR HERE perforated slot!
+    const u = (bt - 52.5) / 4.5;
+    camera.position.set(lerp(-1.95, -2.45, u), 1.72, lerp(1.4, 0.45, u));
+    camera.lookAt(-2.95, 1.55, -2.75);
+    himPose = 'rip'; himX = -2.0; himZ = -1.75; himExpr = 'shock';
+  } else { // Moving wide sunrise loop back toward Frame 0!
+    const u = (bt - 57.0) / 3.06;
+    camera.position.set(lerp(-1.2, 2.4, u), lerp(2.0, 2.45, u), lerp(5.6, 7.2, u));
+    camera.lookAt(lerp(0.9, 0.2, u), 1.65, -2.0);
+    himPose = 'walk'; himX = lerp(-0.8, 3.0, u); himZ = 0.6; himExpr = 'happy';
+  }
+
+  pHim.mesh.position.set(himX, himPose.startsWith('sit') ? 1.44 : 1.22, himZ);
+  pHer.mesh.position.set(benchHer.position.x, 1.44, -2.4);
+  const scarfCol = sunrise > 0.3 ? '#2563eb' : (night > 0.4 ? '#607b9c' : '#3b82f6');
+  drawS2Actor(pHim, { t, pose: himPose, expr: himExpr, facing: 1, night, sweat, scarfCol, blink, phase: t * 6.0 });
+  drawS2Actor(pHer, { t, pose: 'sit', expr: herExpr, facing: -1, night, bowCol: night > 0.4 ? '#b8535e' : '#e14957', bagOnLap: bagLap, blink });
+
+  // Always orient flat actors around Y toward camera!
+  [pHim, pHer, pCom].forEach((a) => {
+    if (a.mesh.visible) a.mesh.rotation.y = Math.atan2(camera.position.x - a.mesh.position.x, camera.position.z - a.mesh.position.z);
+  });
+
+  composer.render();
+  drawCaption(t);
+};
+
+window.__ready = true;
+window.__duration = DURATION;
+window.renderAtTime(0);
+</script>
+</body>
+</html>

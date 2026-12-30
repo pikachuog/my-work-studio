@@ -1,0 +1,57 @@
+[
+  {
+    "word": "Your",
+    "start": 0.0,
+    "end": 0.244
+  },
+  {
+    "word": "wrist",
+    "start": 0.302,
+    "end": 0.546
+  },
+  {
+    "word": "moves,",
+    "start": 0.615,
+    "end": 1.103
+  },
+  {
+    "word": "and",
+    "start": 1.207,
+    "end": 1.347
+  },
+  {
+    "word": "gravity",
+    "start": 1.416,
+    "end": 1.765
+  },
+  {
+    "word": "swings",
+    "start": 1.834,
+    "end": 2.183
+  },
+  {
+    "word": "this",
+    "start": 2.218,
+    "end": 2.357
+  },
+  {
+    "word": "gold",
+    "start": 2.426,
+    "end": 2.67
+  },
+  {
+    "word": "weight,",
+    "start": 2.728,
+    "end": 3.088
+  },
+  {
+    "word": "a",
+    "start": 3.39,
+    "end": 3.46
+  },
+  {
+    "word": "rotor.",
+    "start": 3.529,
+    "end": 4.598
+  }
+]

@@ -1,0 +1,752 @@
+[
+  {
+    "vo_id": "VO-01",
+    "word": "This",
+    "start": 0.12,
+    "end": 0.327
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "watch",
+    "start": 0.396,
+    "end": 0.652
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "costs",
+    "start": 0.698,
+    "end": 0.965
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "more",
+    "start": 1.023,
+    "end": 1.197
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "than",
+    "start": 1.221,
+    "end": 1.337
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "a",
+    "start": 1.371,
+    "end": 1.411
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "car,",
+    "start": 1.441,
+    "end": 1.778
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "with",
+    "start": 1.813,
+    "end": 1.975
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "no",
+    "start": 2.045,
+    "end": 2.161
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "battery,",
+    "start": 2.231,
+    "end": 2.614
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "no",
+    "start": 2.649,
+    "end": 2.765
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "chip,",
+    "start": 2.834,
+    "end": 3.159
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "no",
+    "start": 3.241,
+    "end": 3.357
+  },
+  {
+    "vo_id": "VO-01",
+    "word": "charger.",
+    "start": 3.426,
+    "end": 4.611
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "So",
+    "start": 4.7,
+    "end": 4.845
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "how",
+    "start": 4.901,
+    "end": 4.99
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "does",
+    "start": 5.012,
+    "end": 5.113
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "it",
+    "start": 5.158,
+    "end": 5.225
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "run",
+    "start": 5.258,
+    "end": 5.403
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "for",
+    "start": 5.458,
+    "end": 5.548
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "decades?",
+    "start": 5.604,
+    "end": 6.162
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "Look",
+    "start": 6.698,
+    "end": 6.876
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "past",
+    "start": 6.932,
+    "end": 7.167
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "the",
+    "start": 7.2,
+    "end": 7.267
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "crystal,",
+    "start": 7.312,
+    "end": 7.78
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "and",
+    "start": 7.914,
+    "end": 8.037
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "you'll",
+    "start": 8.07,
+    "end": 8.227
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "find",
+    "start": 8.261,
+    "end": 8.428
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "a",
+    "start": 8.472,
+    "end": 8.512
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "tiny",
+    "start": 8.55,
+    "end": 8.807
+  },
+  {
+    "vo_id": "VO-02",
+    "word": "engine.",
+    "start": 8.863,
+    "end": 9.522
+  },
+  {
+    "vo_id": "VO-03",
+    "word": "Inside,",
+    "start": 9.95,
+    "end": 10.536
+  },
+  {
+    "vo_id": "VO-03",
+    "word": "zero",
+    "start": 10.809,
+    "end": 11.133
+  },
+  {
+    "vo_id": "VO-03",
+    "word": "electricity.",
+    "start": 11.196,
+    "end": 11.835
+  },
+  {
+    "vo_id": "VO-03",
+    "word": "Just",
+    "start": 12.16,
+    "end": 12.358
+  },
+  {
+    "vo_id": "VO-03",
+    "word": "two",
+    "start": 12.39,
+    "end": 12.567
+  },
+  {
+    "vo_id": "VO-03",
+    "word": "hundred",
+    "start": 12.63,
+    "end": 12.861
+  },
+  {
+    "vo_id": "VO-03",
+    "word": "metal",
+    "start": 12.914,
+    "end": 13.08
+  },
+  {
+    "vo_id": "VO-03",
+    "word": "parts.",
+    "start": 13.123,
+    "end": 14.18
+  },
+  {
+    "vo_id": "VO-04",
+    "word": "Watch",
+    "start": 13.65,
+    "end": 13.926
+  },
+  {
+    "vo_id": "VO-04",
+    "word": "them",
+    "start": 13.973,
+    "end": 14.101
+  },
+  {
+    "vo_id": "VO-04",
+    "word": "separate.",
+    "start": 14.17,
+    "end": 15.378
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "Your",
+    "start": 15.35,
+    "end": 15.556
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "wrist",
+    "start": 15.614,
+    "end": 15.858
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "moves,",
+    "start": 15.927,
+    "end": 16.415
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "and",
+    "start": 16.519,
+    "end": 16.659
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "gravity",
+    "start": 16.728,
+    "end": 17.077
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "swings",
+    "start": 17.146,
+    "end": 17.495
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "this",
+    "start": 17.53,
+    "end": 17.669
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "gold",
+    "start": 17.738,
+    "end": 17.982
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "weight,",
+    "start": 18.04,
+    "end": 18.4
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "a",
+    "start": 18.702,
+    "end": 18.772
+  },
+  {
+    "vo_id": "VO-05",
+    "word": "rotor.",
+    "start": 18.841,
+    "end": 19.91
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "That",
+    "start": 19.45,
+    "end": 19.661
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "winds",
+    "start": 19.714,
+    "end": 19.925
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "a",
+    "start": 19.957,
+    "end": 19.997
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "coiled",
+    "start": 20.032,
+    "end": 20.349
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "steel",
+    "start": 20.402,
+    "end": 20.677
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "spring",
+    "start": 20.739,
+    "end": 20.993
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "inside,",
+    "start": 21.046,
+    "end": 21.544
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "like",
+    "start": 21.649,
+    "end": 21.787
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "a",
+    "start": 21.808,
+    "end": 21.848
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "wind-up",
+    "start": 21.903,
+    "end": 22.209
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "toy",
+    "start": 22.252,
+    "end": 22.399
+  },
+  {
+    "vo_id": "VO-06",
+    "word": "car.",
+    "start": 22.452,
+    "end": 23.383
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "Left",
+    "start": 22.9,
+    "end": 23.141
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "alone,",
+    "start": 23.188,
+    "end": 23.629
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "it'd",
+    "start": 23.826,
+    "end": 24.059
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "spin",
+    "start": 24.093,
+    "end": 24.314
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "like",
+    "start": 24.372,
+    "end": 24.511
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "a",
+    "start": 24.535,
+    "end": 24.575
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "blender,",
+    "start": 24.639,
+    "end": 25.069
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "so",
+    "start": 25.092,
+    "end": 25.196
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "these",
+    "start": 25.254,
+    "end": 25.429
+  },
+  {
+    "vo_id": "VO-07",
+    "word": "gears",
+    "start": 25.487,
+    "end": 25.858
+  },
+  {
+    "vo_id": "VO-08",
+    "word": "feed",
+    "start": 26.0,
+    "end": 26.267
+  },
+  {
+    "vo_id": "VO-08",
+    "word": "that",
+    "start": 26.313,
+    "end": 26.441
+  },
+  {
+    "vo_id": "VO-08",
+    "word": "force",
+    "start": 26.511,
+    "end": 26.813
+  },
+  {
+    "vo_id": "VO-08",
+    "word": "into",
+    "start": 26.848,
+    "end": 26.987
+  },
+  {
+    "vo_id": "VO-08",
+    "word": "a",
+    "start": 27.057,
+    "end": 27.097
+  },
+  {
+    "vo_id": "VO-08",
+    "word": "locking",
+    "start": 27.149,
+    "end": 27.474
+  },
+  {
+    "vo_id": "VO-08",
+    "word": "escapement.",
+    "start": 27.521,
+    "end": 28.601
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "This",
+    "start": 28.45,
+    "end": 28.612
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "balance",
+    "start": 28.675,
+    "end": 28.967
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "wheel",
+    "start": 28.988,
+    "end": 29.166
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "rocks",
+    "start": 29.228,
+    "end": 29.437
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "four",
+    "start": 29.499,
+    "end": 29.687
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "times",
+    "start": 29.73,
+    "end": 29.948
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "a",
+    "start": 29.99,
+    "end": 30.03
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "second,",
+    "start": 30.063,
+    "end": 30.502
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "slicing",
+    "start": 30.774,
+    "end": 31.118
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "energy",
+    "start": 31.18,
+    "end": 31.452
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "into",
+    "start": 31.494,
+    "end": 31.619
+  },
+  {
+    "vo_id": "VO-09",
+    "word": "time.",
+    "start": 31.671,
+    "end": 32.36
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "The",
+    "start": 32.08,
+    "end": 32.181
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "catch?",
+    "start": 32.222,
+    "end": 32.587
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "Three",
+    "start": 33.264,
+    "end": 33.503
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "days",
+    "start": 33.535,
+    "end": 33.722
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "on",
+    "start": 33.763,
+    "end": 33.826
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "your",
+    "start": 33.858,
+    "end": 33.941
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "desk,",
+    "start": 33.993,
+    "end": 34.242
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "and",
+    "start": 34.264,
+    "end": 34.337
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "its",
+    "start": 34.378,
+    "end": 34.472
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "heart",
+    "start": 34.524,
+    "end": 34.701
+  },
+  {
+    "vo_id": "VO-10",
+    "word": "stops.",
+    "start": 34.753,
+    "end": 35.493
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "One",
+    "start": 35.3,
+    "end": 35.579
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "flick",
+    "start": 35.658,
+    "end": 35.891
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "of",
+    "start": 35.936,
+    "end": 35.981
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "your",
+    "start": 36.026,
+    "end": 36.137
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "wrist",
+    "start": 36.181,
+    "end": 36.416
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "brings",
+    "start": 36.483,
+    "end": 36.728
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "it",
+    "start": 36.774,
+    "end": 36.829
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "right",
+    "start": 36.885,
+    "end": 37.086
+  },
+  {
+    "vo_id": "VO-11",
+    "word": "back.",
+    "start": 37.13,
+    "end": 37.8
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "A",
+    "start": 37.46,
+    "end": 37.537
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "computer",
+    "start": 37.6,
+    "end": 37.981
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "on",
+    "start": 38.033,
+    "end": 38.097
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "your",
+    "start": 38.139,
+    "end": 38.244
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "wrist,",
+    "start": 38.287,
+    "end": 38.509
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "or",
+    "start": 38.53,
+    "end": 38.604
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "a",
+    "start": 38.646,
+    "end": 38.686
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "machine",
+    "start": 38.709,
+    "end": 39.068
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "running",
+    "start": 39.11,
+    "end": 39.332
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "on",
+    "start": 39.385,
+    "end": 39.459
+  },
+  {
+    "vo_id": "VO-12",
+    "word": "you?",
+    "start": 39.512,
+    "end": 39.934
+  }
+]

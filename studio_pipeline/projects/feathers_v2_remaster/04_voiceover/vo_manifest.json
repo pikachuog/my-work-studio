@@ -1,0 +1,1295 @@
+{
+  "project_id": "PRJ-FEATHERS-V2",
+  "voice_id": "vh1xOwPrBYsoo22SZueX",
+  "voice_name": "Adam - Deep, Confident Broadcaster (Professional)",
+  "model_id": "eleven_multilingual_v2",
+  "final_duration_s": 40.52,
+  "total_words": 117,
+  "overall_wpm": 173.2,
+  "master_vo_wav": "04_voiceover/feathers_v2_vo_master.wav",
+  "beats": {
+    "B1_HOOK": {
+      "start": 0.12,
+      "end": 4.792
+    },
+    "B2_TEXT": {
+      "start": 4.792,
+      "end": 8.304
+    },
+    "B3_GIFT": {
+      "start": 8.304,
+      "end": 11.828
+    },
+    "B4_WORK": {
+      "start": 11.828,
+      "end": 16.433
+    },
+    "B5_CRASH": {
+      "start": 16.433,
+      "end": 19.798
+    },
+    "B6_SILENCE": {
+      "start": 19.798,
+      "end": 22.292
+    },
+    "B6_REALIZE": {
+      "start": 22.292,
+      "end": 24.898
+    },
+    "B7_PIVOT": {
+      "start": 24.898,
+      "end": 30.522
+    },
+    "B8_COMEBACK": {
+      "start": 30.522,
+      "end": 36.379
+    },
+    "B9_LOOP": {
+      "start": 36.379,
+      "end": 40.524
+    }
+  },
+  "clips": [
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "text": "Every time AI saves you five minutes, it quietly steals a muscle you'll need later.",
+      "start": 0.12,
+      "end": 4.652,
+      "pause_after": 0.14,
+      "dur": 4.532,
+      "wav": "audio_vo/VO-01.wav"
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "text": "Got an awkward text to answer? Let the bot write it.",
+      "start": 4.792,
+      "end": 8.184,
+      "pause_after": 0.12,
+      "dur": 3.392,
+      "wav": "audio_vo/VO-02.wav"
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "text": "Need a thoughtful gift? Ask AI in two seconds.",
+      "start": 8.304,
+      "end": 11.708,
+      "pause_after": 0.12,
+      "dur": 3.404,
+      "wav": "audio_vo/VO-03.wav"
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "text": "Tough problem at work? Dump the whole thing in the prompt box. Easy, right?",
+      "start": 11.828,
+      "end": 16.273,
+      "pause_after": 0.16,
+      "dur": 4.445,
+      "wav": "audio_vo/VO-04.wav"
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "text": "Until real life puts you in a room where the Wi-Fi goes dead.",
+      "start": 16.433,
+      "end": 19.618,
+      "pause_after": 0.18,
+      "dur": 3.185,
+      "wav": "audio_vo/VO-05.wav"
+    },
+    {
+      "clip_id": "VO-06A",
+      "beat": "B6_SILENCE",
+      "text": "They ask what YOU actually think...",
+      "start": 19.798,
+      "end": 21.672,
+      "pause_after": 0.62,
+      "dur": 1.874,
+      "wav": "audio_vo/VO-06A.wav"
+    },
+    {
+      "clip_id": "VO-06B",
+      "beat": "B6_REALIZE",
+      "text": "and your brain comes back completely empty.",
+      "start": 22.292,
+      "end": 24.618,
+      "pause_after": 0.28,
+      "dur": 2.326,
+      "wav": "audio_vo/VO-06B.wav"
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "text": "Look, AI isn't the enemy. Use the tool! Just don't let it do all the heavy lifting.",
+      "start": 24.898,
+      "end": 30.362,
+      "pause_after": 0.16,
+      "dur": 5.463,
+      "wav": "audio_vo/VO-07.wav"
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "text": "Write the rough draft first. Wrestle the hard problem yourself. Then let it sharpen your work.",
+      "start": 30.522,
+      "end": 36.199,
+      "pause_after": 0.18,
+      "dur": 5.677,
+      "wav": "audio_vo/VO-08.wav"
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "text": "Because convenience feels great today, right until you realize...",
+      "start": 36.379,
+      "end": 40.274,
+      "pause_after": 0.25,
+      "dur": 3.895,
+      "wav": "audio_vo/VO-09.wav"
+    }
+  ],
+  "words": [
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "Every",
+      "start": 0.12,
+      "end": 0.356
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "time",
+      "start": 0.389,
+      "end": 0.572
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "AI",
+      "start": 0.593,
+      "end": 0.797
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "saves",
+      "start": 0.851,
+      "end": 1.099
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "you",
+      "start": 1.13,
+      "end": 1.206
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "five",
+      "start": 1.27,
+      "end": 1.507
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "minutes,",
+      "start": 1.55,
+      "end": 2.044
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "it",
+      "start": 2.27,
+      "end": 2.389
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "quietly",
+      "start": 2.442,
+      "end": 2.829
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "steals",
+      "start": 2.872,
+      "end": 3.151
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "a",
+      "start": 3.194,
+      "end": 3.216
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "muscle",
+      "start": 3.259,
+      "end": 3.56
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "you'll",
+      "start": 3.592,
+      "end": 3.732
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "need",
+      "start": 3.775,
+      "end": 3.914
+    },
+    {
+      "clip_id": "VO-01",
+      "beat": "B1_HOOK",
+      "word": "later.",
+      "start": 3.979,
+      "end": 4.678
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "Got",
+      "start": 4.792,
+      "end": 5.007
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "an",
+      "start": 5.051,
+      "end": 5.093
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "awkward",
+      "start": 5.137,
+      "end": 5.448
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "text",
+      "start": 5.48,
+      "end": 5.76
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "to",
+      "start": 5.781,
+      "end": 5.846
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "answer?",
+      "start": 5.91,
+      "end": 6.383
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "Let",
+      "start": 6.942,
+      "end": 7.115
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "the",
+      "start": 7.147,
+      "end": 7.211
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "bot",
+      "start": 7.254,
+      "end": 7.469
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "write",
+      "start": 7.502,
+      "end": 7.738
+    },
+    {
+      "clip_id": "VO-02",
+      "beat": "B2_TEXT",
+      "word": "it.",
+      "start": 7.77,
+      "end": 8.232
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "Need",
+      "start": 8.304,
+      "end": 8.519
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "a",
+      "start": 8.551,
+      "end": 8.573
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "thoughtful",
+      "start": 8.616,
+      "end": 8.981
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "gift?",
+      "start": 9.035,
+      "end": 9.498
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "Ask",
+      "start": 9.971,
+      "end": 10.239
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "AI",
+      "start": 10.293,
+      "end": 10.55
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "in",
+      "start": 10.573,
+      "end": 10.637
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "two",
+      "start": 10.68,
+      "end": 10.83
+    },
+    {
+      "clip_id": "VO-03",
+      "beat": "B3_GIFT",
+      "word": "seconds.",
+      "start": 10.895,
+      "end": 11.744
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "Tough",
+      "start": 11.828,
+      "end": 12.086
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "problem",
+      "start": 12.129,
+      "end": 12.42
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "at",
+      "start": 12.473,
+      "end": 12.527
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "work?",
+      "start": 12.57,
+      "end": 13.032
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "Dump",
+      "start": 13.591,
+      "end": 13.806
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "the",
+      "start": 13.849,
+      "end": 13.913
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "whole",
+      "start": 13.946,
+      "end": 14.118
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "thing",
+      "start": 14.139,
+      "end": 14.279
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "in",
+      "start": 14.322,
+      "end": 14.365
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "the",
+      "start": 14.397,
+      "end": 14.461
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "prompt",
+      "start": 14.494,
+      "end": 14.763
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "box.",
+      "start": 14.795,
+      "end": 15.279
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "Easy,",
+      "start": 15.419,
+      "end": 15.708
+    },
+    {
+      "clip_id": "VO-04",
+      "beat": "B4_WORK",
+      "word": "right?",
+      "start": 15.752,
+      "end": 16.3
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "Until",
+      "start": 16.433,
+      "end": 16.754
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "real",
+      "start": 16.82,
+      "end": 16.986
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "life",
+      "start": 17.042,
+      "end": 17.263
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "puts",
+      "start": 17.307,
+      "end": 17.506
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "you",
+      "start": 17.539,
+      "end": 17.616
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "in",
+      "start": 17.661,
+      "end": 17.716
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "a",
+      "start": 17.749,
+      "end": 17.782
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "room",
+      "start": 17.827,
+      "end": 18.026
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "where",
+      "start": 18.059,
+      "end": 18.18
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "the",
+      "start": 18.203,
+      "end": 18.268
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "Wi-Fi",
+      "start": 18.313,
+      "end": 18.711
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "goes",
+      "start": 18.788,
+      "end": 18.999
+    },
+    {
+      "clip_id": "VO-05",
+      "beat": "B5_CRASH",
+      "word": "dead.",
+      "start": 19.065,
+      "end": 19.662
+    },
+    {
+      "clip_id": "VO-06A",
+      "beat": "B6_SILENCE",
+      "word": "They",
+      "start": 19.798,
+      "end": 20.021
+    },
+    {
+      "clip_id": "VO-06A",
+      "beat": "B6_SILENCE",
+      "word": "ask",
+      "start": 20.077,
+      "end": 20.255
+    },
+    {
+      "clip_id": "VO-06A",
+      "beat": "B6_SILENCE",
+      "word": "what",
+      "start": 20.3,
+      "end": 20.412
+    },
+    {
+      "clip_id": "VO-06A",
+      "beat": "B6_SILENCE",
+      "word": "YOU",
+      "start": 20.468,
+      "end": 20.546
+    },
+    {
+      "clip_id": "VO-06A",
+      "beat": "B6_SILENCE",
+      "word": "actually",
+      "start": 20.635,
+      "end": 20.981
+    },
+    {
+      "clip_id": "VO-06A",
+      "beat": "B6_SILENCE",
+      "word": "think...",
+      "start": 21.037,
+      "end": 21.718
+    },
+    {
+      "clip_id": "VO-06B",
+      "beat": "B6_REALIZE",
+      "word": "and",
+      "start": 22.292,
+      "end": 22.449
+    },
+    {
+      "clip_id": "VO-06B",
+      "beat": "B6_REALIZE",
+      "word": "your",
+      "start": 22.481,
+      "end": 22.582
+    },
+    {
+      "clip_id": "VO-06B",
+      "beat": "B6_REALIZE",
+      "word": "brain",
+      "start": 22.616,
+      "end": 22.828
+    },
+    {
+      "clip_id": "VO-06B",
+      "beat": "B6_REALIZE",
+      "word": "comes",
+      "start": 22.895,
+      "end": 23.107
+    },
+    {
+      "clip_id": "VO-06B",
+      "beat": "B6_REALIZE",
+      "word": "back",
+      "start": 23.174,
+      "end": 23.375
+    },
+    {
+      "clip_id": "VO-06B",
+      "beat": "B6_REALIZE",
+      "word": "completely",
+      "start": 23.43,
+      "end": 23.9
+    },
+    {
+      "clip_id": "VO-06B",
+      "beat": "B6_REALIZE",
+      "word": "empty.",
+      "start": 23.966,
+      "end": 24.658
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "Look,",
+      "start": 24.898,
+      "end": 25.194
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "AI",
+      "start": 25.216,
+      "end": 25.523
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "isn't",
+      "start": 25.566,
+      "end": 25.808
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "the",
+      "start": 25.84,
+      "end": 25.906
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "enemy.",
+      "start": 25.972,
+      "end": 26.476
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "Use",
+      "start": 26.958,
+      "end": 27.21
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "the",
+      "start": 27.253,
+      "end": 27.319
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "tool!",
+      "start": 27.374,
+      "end": 27.845
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "Just",
+      "start": 28.327,
+      "end": 28.524
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "don't",
+      "start": 28.557,
+      "end": 28.743
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "let",
+      "start": 28.776,
+      "end": 28.896
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "it",
+      "start": 28.929,
+      "end": 28.995
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "do",
+      "start": 29.028,
+      "end": 29.104
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "all",
+      "start": 29.17,
+      "end": 29.279
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "the",
+      "start": 29.323,
+      "end": 29.389
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "heavy",
+      "start": 29.433,
+      "end": 29.63
+    },
+    {
+      "clip_id": "VO-07",
+      "beat": "B7_PIVOT",
+      "word": "lifting.",
+      "start": 29.696,
+      "end": 30.375
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "Write",
+      "start": 30.522,
+      "end": 30.814
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "the",
+      "start": 30.847,
+      "end": 30.912
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "rough",
+      "start": 30.955,
+      "end": 31.151
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "draft",
+      "start": 31.205,
+      "end": 31.52
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "first.",
+      "start": 31.595,
+      "end": 32.117
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "Wrestle",
+      "start": 32.767,
+      "end": 33.125
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "the",
+      "start": 33.158,
+      "end": 33.224
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "hard",
+      "start": 33.267,
+      "end": 33.44
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "problem",
+      "start": 33.495,
+      "end": 33.82
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "yourself.",
+      "start": 33.874,
+      "end": 34.493
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "Then",
+      "start": 34.688,
+      "end": 34.862
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "let",
+      "start": 34.916,
+      "end": 35.036
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "it",
+      "start": 35.079,
+      "end": 35.144
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "sharpen",
+      "start": 35.177,
+      "end": 35.513
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "your",
+      "start": 35.556,
+      "end": 35.665
+    },
+    {
+      "clip_id": "VO-08",
+      "beat": "B8_COMEBACK",
+      "word": "work.",
+      "start": 35.709,
+      "end": 36.295
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "Because",
+      "start": 36.379,
+      "end": 36.713
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "convenience",
+      "start": 36.747,
+      "end": 37.25
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "feels",
+      "start": 37.283,
+      "end": 37.517
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "great",
+      "start": 37.573,
+      "end": 37.774
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "today,",
+      "start": 37.819,
+      "end": 38.31
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "right",
+      "start": 38.801,
+      "end": 38.969
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "until",
+      "start": 38.991,
+      "end": 39.214
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "you",
+      "start": 39.27,
+      "end": 39.337
+    },
+    {
+      "clip_id": "VO-09",
+      "beat": "B9_LOOP",
+      "word": "realize...",
+      "start": 39.404,
+      "end": 40.308
+    }
+  ],
+  "captions": [
+    {
+      "beat": "B1_HOOK",
+      "text": "Every time AI",
+      "start": 0.08,
+      "end": 0.791
+    },
+    {
+      "beat": "B1_HOOK",
+      "text": "saves you five",
+      "start": 0.811,
+      "end": 1.49
+    },
+    {
+      "beat": "B1_HOOK",
+      "text": "minutes, it",
+      "start": 1.51,
+      "end": 2.382
+    },
+    {
+      "beat": "B1_HOOK",
+      "text": "quietly steals a",
+      "start": 2.402,
+      "end": 3.199
+    },
+    {
+      "beat": "B1_HOOK",
+      "text": "muscle you'll",
+      "start": 3.219,
+      "end": 3.715
+    },
+    {
+      "beat": "B1_HOOK",
+      "text": "need later.",
+      "start": 3.735,
+      "end": 4.732
+    },
+    {
+      "beat": "B2_TEXT",
+      "text": "Got an awkward",
+      "start": 4.752,
+      "end": 5.42
+    },
+    {
+      "beat": "B2_TEXT",
+      "text": "text to answer?",
+      "start": 5.44,
+      "end": 6.463
+    },
+    {
+      "beat": "B2_TEXT",
+      "text": "Let the bot",
+      "start": 6.902,
+      "end": 7.442
+    },
+    {
+      "beat": "B2_TEXT",
+      "text": "write it.",
+      "start": 7.462,
+      "end": 8.244
+    },
+    {
+      "beat": "B3_GIFT",
+      "text": "Need a",
+      "start": 8.264,
+      "end": 8.556
+    },
+    {
+      "beat": "B3_GIFT",
+      "text": "thoughtful gift?",
+      "start": 8.576,
+      "end": 9.578
+    },
+    {
+      "beat": "B3_GIFT",
+      "text": "Ask AI in",
+      "start": 9.931,
+      "end": 10.62
+    },
+    {
+      "beat": "B3_GIFT",
+      "text": "two seconds.",
+      "start": 10.64,
+      "end": 11.768
+    },
+    {
+      "beat": "B4_WORK",
+      "text": "Tough problem at",
+      "start": 11.788,
+      "end": 12.51
+    },
+    {
+      "beat": "B4_WORK",
+      "text": "work?",
+      "start": 12.53,
+      "end": 13.112
+    },
+    {
+      "beat": "B4_WORK",
+      "text": "Dump the whole",
+      "start": 13.551,
+      "end": 14.079
+    },
+    {
+      "beat": "B4_WORK",
+      "text": "thing in the",
+      "start": 14.099,
+      "end": 14.434
+    },
+    {
+      "beat": "B4_WORK",
+      "text": "prompt box.",
+      "start": 14.454,
+      "end": 15.359
+    },
+    {
+      "beat": "B4_WORK",
+      "text": "Easy, right?",
+      "start": 15.379,
+      "end": 16.38
+    },
+    {
+      "beat": "B5_CRASH",
+      "text": "Until real life",
+      "start": 16.393,
+      "end": 17.247
+    },
+    {
+      "beat": "B5_CRASH",
+      "text": "puts you in",
+      "start": 17.267,
+      "end": 17.689
+    },
+    {
+      "beat": "B5_CRASH",
+      "text": "a room where",
+      "start": 17.709,
+      "end": 18.143
+    },
+    {
+      "beat": "B5_CRASH",
+      "text": "the Wi-Fi goes",
+      "start": 18.163,
+      "end": 19.005
+    },
+    {
+      "beat": "B5_CRASH",
+      "text": "dead.",
+      "start": 19.025,
+      "end": 19.742
+    },
+    {
+      "beat": "B6_SILENCE",
+      "text": "They ask what",
+      "start": 19.758,
+      "end": 20.408
+    },
+    {
+      "beat": "B6_SILENCE",
+      "text": "YOU actually",
+      "start": 20.428,
+      "end": 20.977
+    },
+    {
+      "beat": "B6_SILENCE",
+      "text": "think...",
+      "start": 20.997,
+      "end": 21.798
+    },
+    {
+      "beat": "B6_REALIZE",
+      "text": "and your brain",
+      "start": 22.252,
+      "end": 22.835
+    },
+    {
+      "beat": "B6_REALIZE",
+      "text": "comes back",
+      "start": 22.855,
+      "end": 23.37
+    },
+    {
+      "beat": "B6_REALIZE",
+      "text": "completely",
+      "start": 23.39,
+      "end": 23.906
+    },
+    {
+      "beat": "B6_REALIZE",
+      "text": "empty.",
+      "start": 23.926,
+      "end": 24.738
+    },
+    {
+      "beat": "B7_PIVOT",
+      "text": "Look, AI isn't",
+      "start": 24.858,
+      "end": 25.78
+    },
+    {
+      "beat": "B7_PIVOT",
+      "text": "the enemy.",
+      "start": 25.8,
+      "end": 26.556
+    },
+    {
+      "beat": "B7_PIVOT",
+      "text": "Use the tool!",
+      "start": 26.918,
+      "end": 27.925
+    },
+    {
+      "beat": "B7_PIVOT",
+      "text": "Just don't let",
+      "start": 28.287,
+      "end": 28.869
+    },
+    {
+      "beat": "B7_PIVOT",
+      "text": "it do all",
+      "start": 28.889,
+      "end": 29.263
+    },
+    {
+      "beat": "B7_PIVOT",
+      "text": "the heavy",
+      "start": 29.283,
+      "end": 29.636
+    },
+    {
+      "beat": "B7_PIVOT",
+      "text": "lifting.",
+      "start": 29.656,
+      "end": 30.455
+    },
+    {
+      "beat": "B8_COMEBACK",
+      "text": "Write the rough",
+      "start": 30.482,
+      "end": 31.145
+    },
+    {
+      "beat": "B8_COMEBACK",
+      "text": "draft first.",
+      "start": 31.165,
+      "end": 32.197
+    },
+    {
+      "beat": "B8_COMEBACK",
+      "text": "Wrestle the hard",
+      "start": 32.727,
+      "end": 33.435
+    },
+    {
+      "beat": "B8_COMEBACK",
+      "text": "problem",
+      "start": 33.455,
+      "end": 33.814
+    },
+    {
+      "beat": "B8_COMEBACK",
+      "text": "yourself.",
+      "start": 33.834,
+      "end": 34.573
+    },
+    {
+      "beat": "B8_COMEBACK",
+      "text": "Then let it",
+      "start": 34.648,
+      "end": 35.117
+    },
+    {
+      "beat": "B8_COMEBACK",
+      "text": "sharpen your",
+      "start": 35.137,
+      "end": 35.649
+    },
+    {
+      "beat": "B8_COMEBACK",
+      "text": "work.",
+      "start": 35.669,
+      "end": 36.319
+    },
+    {
+      "beat": "B9_LOOP",
+      "text": "Because",
+      "start": 36.339,
+      "end": 36.687
+    },
+    {
+      "beat": "B9_LOOP",
+      "text": "convenience",
+      "start": 36.707,
+      "end": 37.223
+    },
+    {
+      "beat": "B9_LOOP",
+      "text": "feels great",
+      "start": 37.243,
+      "end": 37.759
+    },
+    {
+      "beat": "B9_LOOP",
+      "text": "today, right",
+      "start": 37.779,
+      "end": 38.931
+    },
+    {
+      "beat": "B9_LOOP",
+      "text": "until you",
+      "start": 38.951,
+      "end": 39.344
+    },
+    {
+      "beat": "B9_LOOP",
+      "text": "realize...",
+      "start": 39.364,
+      "end": 40.388
+    }
+  ]
+}

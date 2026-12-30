@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.1.0",
+  "project_id": "PRJ-WRONG-BUS-S1-INK",
+  "project_folder": "wrong_train_s1_ink",
+  "style_lock": "01-ink-stickman",
+  "story_pivot": "WRONG TRAIN -> WRONG BUS (2026-12-29)",
+  "auditor": "consistency_agent",
+  "reviewed_at": "2026-12-29T13:18:44Z",
+  "reference_guide": "01_SKILL.md (ink-stickman)",
+  "checkpoints": {
+    "CHK-01": {
+      "checkpoint_name": "Post Character Design & Environment Lock (WRONG BUS)",
+      "verdict": "pass",
+      "reviewed_at": "2026-12-29T13:18:44Z",
+      "style_mixing_detected": false,
+      "legacy_leaks_detected": 0,
+      "verified_checks": {
+        "characters": "PASS — CHR-01 & CHR-02 exact 01_SKILL.md lock, ZERO mouths, exact shot ID match with storyboard.",
+        "environments": "PASS — ENV-01..ENV-06 all carry env_anchor strings + overlooked public-transit details checklist.",
+        "legacy_scan": "PASS — 0 train/paper-ribbon/mailbox/TEAR HERE hits across all 4 files."
+      }
+    },
+    "CHK-02": {
+      "checkpoint_name": "Post Storyboard Continuity Check (WRONG BUS)",
+      "verdict": "pass",
+      "reviewed_at": "2026-12-29T13:18:44Z",
+      "style_mixing_detected": false,
+      "legacy_leaks_detected": 0,
+      "verified_checks": {
+        "timeline_contiguity": "PASS — 18 shots, 1,560f (52.000s @ 30 FPS), 0 gaps.",
+        "verbatim_chr_anchors": "PASS — 0 missing.",
+        "verbatim_env_anchors": "PASS — 0 missing.",
+        "transit_micro_details_injection": "PASS — 18/18 shots inject all items verbatim into generation_prompt.",
+        "shot_list_parity": "PASS — 18/18 shot_ids match.",
+        "silent_lock": "PASS — 0 VO IDs, 0 mouths."
+      }
+    },
+    "CHK-03": { "checkpoint_name": "Post Video Generation Clip Audit (WRONG BUS)", "verdict": "pending", "note": "Awaiting user storyboard approval." }
+  }
+}

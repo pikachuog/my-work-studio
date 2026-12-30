@@ -119,14 +119,15 @@ def setup_cinematic_camera():
         # Pull back smoothly to showcase the full diagonal-vertical exploded arc
         (359, (0.95, -2.25, 1.52), tuple(p_exploded_ct + Vector((0.0, 0.0, -0.04))), 42.0),
 
-        # F360–F455: Glide around to frame the swinging Automatic Rotor
-        (380, (0.72, -1.25, 1.18), tuple(p_rotor), 50.0),
-        (430, (0.48, -0.98, 1.05), tuple(p_rotor), 54.0),
-        (455, (0.25, -1.10, 1.12), tuple(p_rotor), 52.0),
+        # F360–F455: Swing around the +X side (outside open lid) for an unobstructed hero view of the Automatic Rotor
+        (380, (1.06,  0.02, 0.96), tuple(p_rotor), 40.0),
+        (415, (1.06,  0.56, 0.82), tuple(p_rotor), 40.0),
+        (435, (1.00,  0.64, 0.80), tuple(p_rotor), 42.0),
+        (455, (1.02, -0.18, 1.04), tuple(p_rotor), 42.0),
 
-        # F456–F539: Glide to the coiled Mainspring Barrel
-        (480, (-0.36, -0.88, 1.38), tuple(p_mainspring), 58.0),
-        (525, (-0.24, -0.78, 1.44), tuple(p_mainspring), 60.0),
+        # F456–F539: Glide cleanly below the lifted bezel from the +X/-Y side for a macro reveal of the coiled Mainspring Barrel
+        (480, (0.46, -0.50, 1.28), tuple(p_mainspring), 60.0),
+        (525, (0.36, -0.54, 1.26), tuple(p_mainspring), 62.0),
 
         # F540–F623: Weave across the interlocking Gear Train
         (560, (0.28, -0.76, 1.50), tuple(p_gears), 60.0),

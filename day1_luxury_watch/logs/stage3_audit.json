@@ -1,0 +1,13 @@
+{
+  "stage": "Stage 3 - Cel-Shaded Materials, Ink Outlines & Christmas Lighting",
+  "view_transform": "Standard",
+  "freestyle_enabled": true,
+  "lights_count": 4,
+  "materials_count": 19,
+  "previews_rendered": [
+    "s3_01_master_34.png",
+    "s3_02_macro_dial.png",
+    "s3_03_exploded_silhouette.png"
+  ],
+  "passed": true
+}

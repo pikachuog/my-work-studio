@@ -30,14 +30,23 @@
 
 *(Full 144+ skill mapping: [animation-production-system/references/transferred-skills-catalog.md](./animation-production-system/references/transferred-skills-catalog.md) · Video Style Library `VSL-01`–`VSL-13` index: [studio_pipeline/00_orchestrator/video_style_library_index.json](./studio_pipeline/00_orchestrator/video_style_library_index.json). **Style Precedence:** Whenever a `VSL-*` or `L1`–`L6` style is locked in Stage 0, its format, WPM, PBR/outline, caption, and sound rules override the default `Crisp Toon-3D` preset below.)*
 
-## Recommended Production Route (Cloud / CPU Runners)
-> **Audit-On-The-Go Policy (Always Active):** Run self-QA and fix defects immediately after *each* step below before advancing — do not wait for Step 5 to catch script, VO, layout, clipping, label, or audio bugs.
+## Continuous Autonomous Auditing Protocol (Section 12A)
+Full canonical standard: [animation-production-system/references/continuous-autonomous-auditing.md](./animation-production-system/references/continuous-autonomous-auditing.md)
 
-1. **VO-First Lock:** Script + fact-check → audit hook (`≤0.2s`), `But → So` cadence, and factual accuracy → generate ElevenLabs voiceover with word timings (`elevenlabs_client.py`) → pace pitch-safely to `195–225 WPM` with FFmpeg `atempo` → audit WPM, dead air, and twist pauses immediately.
-2. **Design & Storyboard:** Lock palettes, `reduced_diorama_v2/v3` proportions (`30–50%` hero width), safe zones (`callout y=16–24%`, `caption y=79–81%`), and twist pauses (`0.3–0.6s`) → audit safe-zone collisions and style lock before coding scenes.
-3. **Deterministic Three.js Render (`Route A`):** Preview every shot as JPEG contact sheets (`--preview`), visually audit every tile for framing, clipping, z-fighting, glass-outline bugs, luminance (`140–170/255`), and caption/callout overlaps, fix and re-verify previews, then render via parallel headless Chromium workers (`ThreadingTCPServer` + `mjpeg` pipe → FFmpeg `H.264 avc1`, `bt709 / tv`, `CRF 16`).
-4. **5-Layer Sound Design:** Dry VO → peak-normalized trimmed SFX → low-pass-carved underscore (`<2.1 kHz`, ducked `-9 dB`, hard twist dropouts) → subtle ambience → UI micro-pops → **two-pass linear `loudnorm` (`-14.0 LUFS`, `≤ -1.0 dBTP`)** → audit loudness, clipping, and sync before muxing.
-5. **Final QA:** `ffprobe`, `ebur128`, `silencedetect`, `blackdetect`, `freezedetect`, luminance (`140–170/255`), stereo correlation, and final visual contact-sheet check before marking `pass`.
+> **FINAL RULE:** *Audit while working. Correct before proceeding. Verify before approving.*
+
+- **10-Step Audit Cycle (every major operation):** `PLAN → EXECUTE → INSPECT → VALIDATE → IDENTIFY → DIAGNOSE → CORRECT → RETEST → APPROVE → RECORD`.
+- **In-Flight Self-Audits:** Audit assets before multi-scene use (preview + 10 geometry/material/hierarchy checks), audit every scene at **beginning, middle, end, key mechanical actions, and transitions** (10 questions), validate animation/camera trajectories across multiple frames numerically and visually, verify actual audio durations/waveforms against the master timeline, and compare scenes side-by-side across all 12 consistency dimensions.
+- **Visual Regression Lock:** Preserve approved versions/reference renders; never overwrite an approved scene or asset with an unverified revision; run image-difference checks after fixes to catch missing objects, drift, artifacts, or flickering.
+- **4-Tier Error Priority:** Automatically resolve all **`CRITICAL`**, **`HIGH` (`MAJOR`)**, and **`MEDIUM`** defects (`LOW`/`MINOR` when practical without jeopardising approved work). Never allow a `CRITICAL` or `HIGH` defect into the final export.
+- **Independent Final Review & Report:** Pause creative changes, inspect the entire exported video start-to-end as an external senior reviewer (fix and re-watch after any edits), maintain the 8-column live audit log, and deliver the 5-point concise final Quality Report (inspected, discovered, auto-corrected, tests passed, remaining limitations).
+
+## Recommended Production Route (Cloud / CPU Runners)
+1. **VO-First Lock:** Script + fact-check → generate ElevenLabs voiceover with word timings (`elevenlabs_client.py`) → pace per locked style (`195–225 WPM` explainer default, or exact style WPM/master-clock rule for `VSL-*`). Inspect actual audio duration and waveform to lock the master timeline.
+2. **Design & Storyboard:** Lock palettes, proportions, safe zones, and twist pauses per active style (`VSL-*` / `L1`–`L6` / `Crisp Toon-3D`), inspecting adjacent `refs/` before storyboarding.
+3. **Deterministic Three.js Render (`Route A`):** Preview every shot as JPEG contact sheets (`--preview`) covering **start, mid, end, key actions, and transitions**, inspect visually, preserve approved baselines before editing revisions (diff against prior approved frames), fix any defect, then render via parallel headless Chromium workers (`ThreadingTCPServer` + `mjpeg` pipe → FFmpeg `H.264 avc1`, `bt709 / tv`, `CRF 16`).
+4. **5-Layer Sound Design:** Dry VO → peak-normalized trimmed SFX → style-matched underscore (e.g., low-pass carved & ducked under VO, with hard twist/silence dropouts) → subtle ambience → UI micro-pops → **two-pass linear `loudnorm` (`-14.0 LUFS`, `≤ -1.0 dBTP`)**.
+5. **Final QA & Independent Review:** Run `ffprobe`, `ebur128`, `silencedetect`, `blackdetect`, `freezedetect`, luminance, stereo correlation, and visual contact-sheet/regression checks; perform an independent end-to-end review of the exported MP4 (re-inspect after any fix); and deliver the live audit log plus the 5-point concise Quality Report before marking `pass`.
 
 ## Notes on Large Media Files
 Rendered `.mp4`, `.wav`, `.mp3`, `.zip`, `.glb`, `node_modules/`, and `.env` files are excluded from Git via `.gitignore` to keep the repository fast and secure. Back up approved final renders to Google Drive (`gdrive` plugin) if needed across devices.

@@ -42,7 +42,7 @@ def build_gift_box(watch_location=(0.0, -0.03, 0.45), watch_rotation_deg=(34.0, 
     box_root.location = (0.0, 0.0, 0.0)
     su.link_to_collection(box_root, col_box)
 
-    W, D, H_base, H_lid = 1.06, 0.98, 0.32, 0.20
+    W, D, H_base, H_lid = 1.06, 0.98, 0.32, 0.30
     wall = 0.075
 
     # ------------------------------------------------------------------
@@ -139,9 +139,9 @@ def build_gift_box(watch_location=(0.0, -0.03, 0.45), watch_rotation_deg=(34.0, 
     lid_obj = su.make_mesh_object("GiftBox_Lid", bm_lid, col_box, m_navy, parent=lid_pivot)
     su.set_smooth_with_bevel(lid_obj, 0.008, 2)
 
-    # Interior velvet lid liner
+    # Interior velvet lid liner (tucked flush under top cap for full watch headroom when closed)
     bm_lvelv = bmesh.new()
-    _add_box_part(bm_lvelv, (0, cy_lid, H_lid - 0.075), (W - wall * 2.1, D - wall * 2.1, 0.04))
+    _add_box_part(bm_lvelv, (0, cy_lid, H_lid - 0.072), (W - wall * 2.1, D - wall * 2.1, 0.024))
     su.make_mesh_object("GiftBox_Lid_Velvet", bm_lvelv, col_box, m_velvet, parent=lid_pivot)
 
     # Lid gold trim & interior brass hinges
@@ -452,10 +452,10 @@ def build_environment():
         bmesh.ops.create_cone(bm_cap, cap_ends=True, cap_tris=False, segments=12, radius1=brad * 0.25, radius2=brad * 0.22, depth=brad * 0.25, matrix=Matrix.Translation((0, 0, brad)))
         su.make_mesh_object(bname + "_Cap", bm_cap, col_env, m_gold, parent=obj_lb)
 
-    # Curled Champagne-Gold Satin Ribbons on tabletop (left & right foreground)
+    # Curled Champagne-Gold Satin Ribbons on tabletop (left & right foreground, clear of box front wall at Y=-0.49)
     for rname, start_pos, mirror_x in [
-        ("Env_Table_Ribbon_Left",  (-1.02, -0.62, 0.012),  1.0),
-        ("Env_Table_Ribbon_Right", ( 0.96, -0.58, 0.012), -1.0),
+        ("Env_Table_Ribbon_Left",  (-1.04, -0.86, 0.012),  1.0),
+        ("Env_Table_Ribbon_Right", ( 0.98, -0.84, 0.012), -1.0),
     ]:
         bm_r = bmesh.new()
         n_seg = 36
@@ -463,7 +463,7 @@ def build_environment():
         for i in range(n_seg + 1):
             t = i / n_seg
             x = start_pos[0] + mirror_x * (t * 0.72 + 0.14 * math.sin(t * 2.2 * math.pi))
-            y = start_pos[1] + 0.18 * math.cos(t * 2.0 * math.pi)
+            y = start_pos[1] + 0.12 * math.cos(t * 2.0 * math.pi)
             z = start_pos[2] + 0.055 * (0.5 + 0.5 * math.sin(t * 3.0 * math.pi))
             v0 = bm_r.verts.new((x, y - 0.036, z))
             v1 = bm_r.verts.new((x, y + 0.036, z + 0.008))

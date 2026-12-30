@@ -63,8 +63,19 @@ def apply_exploded_view_animation():
     orig_rot = tuple(reg["watch_root"]["rotation_euler"])
     orig_scl = tuple(reg["watch_root"]["scale"])
 
-    # Assembled hold (F0 -> F312)
-    for f in (0, 312):
+    # Closed-lid cradle (F0 -> F20): clears inner lid liner cleanly with zero clipping
+    closed_loc = (orig_loc[0], orig_loc[1], 0.42)
+    closed_rot = (math.radians(12.0), 0.0, 0.0)
+    for f in (0, 20):
+        watch_root.location = closed_loc
+        watch_root.rotation_euler = closed_rot
+        watch_root.scale = orig_scl
+        watch_root.keyframe_insert("location", frame=f)
+        watch_root.keyframe_insert("rotation_euler", frame=f)
+        watch_root.keyframe_insert("scale", frame=f)
+
+    # Proud open-box hold (F95 -> F312): exact registry pose matching ref_master_scene.png
+    for f in (95, 312):
         watch_root.location = orig_loc
         watch_root.rotation_euler = orig_rot
         watch_root.scale = orig_scl

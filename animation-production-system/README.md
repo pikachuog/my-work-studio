@@ -66,6 +66,7 @@ The orchestrator will automatically:
 | [technical-production-pipeline.md](./references/technical-production-pipeline.md) | Evidence-based reconstruction (Blender vs. AI Video vs. Hybrid vs. CapCut/Remotion/FFmpeg) |
 | [blender-assessment.md](./references/blender-assessment.md) | Essential / Recommended / Optional / Unnecessary classification of Blender features |
 | [studio-team-mapping.md](./references/studio-team-mapping.md) | Maps all 13 new skills onto the existing `studio_pipeline/` agents without duplication |
+| [continuous-autonomous-auditing.md](./references/continuous-autonomous-auditing.md) | Section 12A continuous autonomous auditing, 10-step cycle, regression testing, severity mapping & 5-point final report |
 
 ---
 

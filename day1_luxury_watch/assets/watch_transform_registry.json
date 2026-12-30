@@ -1,0 +1,1281 @@
+{
+  "watch_root": {
+    "location": [
+      0.0,
+      -0.029999999329447746,
+      0.44999998807907104
+    ],
+    "rotation_euler": [
+      0.593411922454834,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "parts": {
+    "Watch_Case_Main": {
+      "layer": "case",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bezel_Octagonal": {
+      "layer": "bezel",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bezel_Screws": {
+      "layer": "bezel",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Sapphire_Crystal": {
+      "layer": "crystal",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Crown": {
+      "layer": "case",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Caseback_Ring": {
+      "layer": "caseback",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Caseback_Screws": {
+      "layer": "caseback",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Caseback_Crystal": {
+      "layer": "caseback",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Chapter_Ring": {
+      "layer": "bezel",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Hour_Markers": {
+      "layer": "bezel",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_01": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.260653,
+        -0.040164
+      ],
+      "rotation_euler": [
+        -1.122476,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_01": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.26559,
+        -0.053434
+      ],
+      "rotation_euler": [
+        -1.299571,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_02": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.268516,
+        -0.068356
+      ],
+      "rotation_euler": [
+        -1.448787,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_02": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.26943,
+        -0.084667
+      ],
+      "rotation_euler": [
+        -1.576242,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_03": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.268332,
+        -0.102104
+      ],
+      "rotation_euler": [
+        -1.687792,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_03": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.265219,
+        -0.120404
+      ],
+      "rotation_euler": [
+        -1.788248,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_04": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.260093,
+        -0.139304
+      ],
+      "rotation_euler": [
+        -1.881363,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_04": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.252951,
+        -0.158539
+      ],
+      "rotation_euler": [
+        -1.970031,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_05": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.243794,
+        -0.177848
+      ],
+      "rotation_euler": [
+        -2.056492,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_05": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.23262,
+        -0.196966
+      ],
+      "rotation_euler": [
+        -2.14249,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_06": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.219429,
+        -0.215631
+      ],
+      "rotation_euler": [
+        -2.229374,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_06": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.20422,
+        -0.233579
+      ],
+      "rotation_euler": [
+        -2.318149,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_07": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.186992,
+        -0.250547
+      ],
+      "rotation_euler": [
+        -2.409491,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_07": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.167745,
+        -0.266271
+      ],
+      "rotation_euler": [
+        -2.503731,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_08": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.146477,
+        -0.28049
+      ],
+      "rotation_euler": [
+        -2.600832,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_08": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.123189,
+        -0.292938
+      ],
+      "rotation_euler": [
+        -2.700379,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_09": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.097878,
+        -0.303353
+      ],
+      "rotation_euler": [
+        -2.801586,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Top_09": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.070545,
+        -0.311472
+      ],
+      "rotation_euler": [
+        -2.903363,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Top_10": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.041189,
+        -0.317032
+      ],
+      "rotation_euler": [
+        -3.004418,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_LugStuds_Top": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.258779,
+        -0.036545
+      ],
+      "rotation_euler": [
+        -1.063202,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_01": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.260653,
+        -0.040164
+      ],
+      "rotation_euler": [
+        -2.019117,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_01": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.26559,
+        -0.053434
+      ],
+      "rotation_euler": [
+        -1.842022,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_02": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.268516,
+        -0.068356
+      ],
+      "rotation_euler": [
+        -1.692806,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_02": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.26943,
+        -0.084667
+      ],
+      "rotation_euler": [
+        -1.56535,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_03": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.268332,
+        -0.102104
+      ],
+      "rotation_euler": [
+        -1.453801,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_03": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.265219,
+        -0.120404
+      ],
+      "rotation_euler": [
+        -1.353345,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_04": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.260093,
+        -0.139304
+      ],
+      "rotation_euler": [
+        -1.26023,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_04": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.252951,
+        -0.158539
+      ],
+      "rotation_euler": [
+        -1.171562,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_05": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.243794,
+        -0.177848
+      ],
+      "rotation_euler": [
+        -1.085101,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_05": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.23262,
+        -0.196966
+      ],
+      "rotation_euler": [
+        -0.999103,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_06": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.219429,
+        -0.215631
+      ],
+      "rotation_euler": [
+        -0.912219,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_06": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.20422,
+        -0.233579
+      ],
+      "rotation_euler": [
+        -0.823444,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_07": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.186992,
+        -0.250547
+      ],
+      "rotation_euler": [
+        -0.732102,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_07": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.167745,
+        -0.266271
+      ],
+      "rotation_euler": [
+        -0.637862,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_08": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.146477,
+        -0.28049
+      ],
+      "rotation_euler": [
+        -0.54076,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_08": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.123189,
+        -0.292938
+      ],
+      "rotation_euler": [
+        -0.441214,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_09": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.097878,
+        -0.303353
+      ],
+      "rotation_euler": [
+        -0.340006,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Studs_Bot_09": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.070545,
+        -0.311472
+      ],
+      "rotation_euler": [
+        -0.23823,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Link_Bot_10": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.041189,
+        -0.317032
+      ],
+      "rotation_euler": [
+        -0.137174,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_LugStuds_Bot": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        -0.258779,
+        -0.036545
+      ],
+      "rotation_euler": [
+        -2.078391,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Bracelet_Clasp": {
+      "layer": "bracelet",
+      "location": [
+        0.0,
+        0.0,
+        -0.32
+      ],
+      "rotation_euler": [
+        3.141593,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Hand_Hour": {
+      "layer": "hands",
+      "location": [
+        0.0,
+        0.0,
+        0.031
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        1.012291
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Hand_Minute": {
+      "layer": "hands",
+      "location": [
+        0.0,
+        0.0,
+        0.035
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        -1.012291
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Hand_Second": {
+      "layer": "hands",
+      "location": [
+        0.0,
+        0.0,
+        0.039
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        2.617994
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Skeleton_Bridges": {
+      "layer": "bridges",
+      "location": [
+        0.0,
+        0.0,
+        0.016
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Balance_Bridge_Gold": {
+      "layer": "bridges",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Ruby_Jewels": {
+      "layer": "bridges",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Gear_Center": {
+      "layer": "gear_train",
+      "location": [
+        0.0,
+        0.0,
+        0.006
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Gear_Third": {
+      "layer": "gear_train",
+      "location": [
+        -0.06,
+        0.052,
+        0.005
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Gear_Fourth": {
+      "layer": "gear_train",
+      "location": [
+        0.056,
+        0.05,
+        0.005
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Gear_Intermediate": {
+      "layer": "gear_train",
+      "location": [
+        0.052,
+        -0.062,
+        0.004
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Gear_Winding_A": {
+      "layer": "gear_train",
+      "location": [
+        -0.012,
+        -0.074,
+        0.004
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Gear_Winding_B": {
+      "layer": "gear_train",
+      "location": [
+        0.086,
+        -0.008,
+        0.003
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Mainspring_Barrel": {
+      "layer": "mainspring",
+      "location": [
+        0.04,
+        0.05,
+        -0.006
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Mainspring_Coil": {
+      "layer": "mainspring",
+      "location": [
+        0.04,
+        0.05,
+        -0.006
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Escapement_Wheel": {
+      "layer": "escapement",
+      "location": [
+        0.022,
+        -0.056,
+        -0.008
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Escapement_Pallet": {
+      "layer": "escapement",
+      "location": [
+        0.066,
+        -0.056,
+        -0.008
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Balance_Wheel": {
+      "layer": "balance",
+      "location": [
+        -0.06,
+        -0.046,
+        -0.002
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Balance_Hairspring": {
+      "layer": "balance",
+      "location": [
+        -0.06,
+        -0.046,
+        0.0025
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Watch_Automatic_Rotor": {
+      "layer": "rotor",
+      "location": [
+        0.0,
+        0.0,
+        -0.022
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

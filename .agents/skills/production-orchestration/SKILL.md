@@ -13,6 +13,7 @@ you automatically activate the **entire reverse-engineered `Crisp Toon-3D Explai
 
 ## Mandatory Shared References
 - `animation-production-system/references/consolidated-style-bible.md`
+- `animation-production-system/references/continuous-autonomous-auditing.md`
 - `animation-production-system/references/studio-team-mapping.md`
 - `animation-production-system/templates/production-brief-template.md`
 - `animation-production-system/templates/final-quality-checklist.md`
@@ -35,3 +36,7 @@ you automatically activate the **entire reverse-engineered `Crisp Toon-3D Explai
    - On any `FAIL` verdict, pause downstream stages, route exact defect list to owner agent, reset downstream statuses if upstream timing/anchors change, and re-verify before advancing.
 5. **Continuous Improvement Protocol:**
    - If the user supplies new feedback or reference videos later, analyze them independently via `templates/video-analysis-template.md` and propose versioned updates (`v1.1.0`, etc.) to `consolidated-style-bible.md` without erasing validated Core Style DNA.
+6. **Continuous Autonomous Auditing & User Correction Minimisation (Section 12A):**
+   - Require every dispatched stage to run the 10-step audit cycle (`PLAN → EXECUTE → INSPECT → VALIDATE → IDENTIFY → DIAGNOSE → CORRECT → RETEST → APPROVE → RECORD`) from `references/continuous-autonomous-auditing.md`.
+   - Maintain a live 8-column production audit log, preserve approved baselines against regressions (never overwrite an approved scene/asset with an unverified revision), and auto-resolve all `CRITICAL`, `HIGH` (`MAJOR`), and `MEDIUM` defects (`LOW`/`MINOR` when practical) before handoff.
+   - Conclude every episode with an independent start-to-end final review (re-inspecting after any fix) and the 5-point concise Production Quality Report. Ask the user only for external decisions, unavailable authorisation, or genuinely ambiguous creative requirements.

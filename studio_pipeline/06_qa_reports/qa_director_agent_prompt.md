@@ -86,3 +86,27 @@ Reference catalog: `00_orchestrator/style_blueprints_index.json` (83 total refer
    - **L5:** PBR `ACESFilmicToneMapping` (`1.05`), soft `PCFSoftShadowMap` shadows, working `SpotLight` targets, zero foot sliding, locked hats (`×100` scale check), clean knuckle-bone prop grips, no floating/intersecting meshes, `25 fps`.
    - **L6:** Real rigged `.glb` humans (no boxy primitives), natural `aimBoneWorld()` limb poses (no inverted knees/clipping), realistic prop scale seated slightly `+Z` behind hand, `#E34644` shockwaves/`#FF5E3A` thermal glow, readable outlined lower-third captions, `30 fps`.
 4. **Rework Rule:** Any clear visual divergence, bone glitch, clipped label, or style drift triggers `FAIL` with specific timestamps and requires targeted rework + re-render before Gate approval.
+
+
+---
+
+## CONTINUOUS AUTONOMOUS AUDITING (SECTION 12A) SYNC
+Canonical reference: `animation-production-system/references/continuous-autonomous-auditing.md`
+
+**FINAL RULE:** *Audit while working. Correct before proceeding. Verify before approving.*
+
+1. **10-Step Audit Cycle:** Every major stage operation follows `PLAN → EXECUTE → INSPECT → VALIDATE → IDENTIFY → DIAGNOSE → CORRECT → RETEST → APPROVE → RECORD`.
+2. **Pre-Gate Audit Scope:** Verify live monitoring across all 14 operational areas plus:
+   - **Assets:** 10-point model/texture/hierarchy/scale check + visual preview before multi-scene integration.
+   - **Scenes:** 10 independent inspection questions using frames at **beginning, middle, end, key mechanical actions, and camera transitions**.
+   - **Animation & Camera:** Numerical + multi-frame visual validation across the full motion path (not just start/end).
+   - **Timeline & Narration:** Actual audio duration & waveform inspection (`ffprobe`/`silencedetect`/`ebur128`); adjust pacing/transitions intelligently to keep locked target duration.
+   - **Cross-Scene Consistency:** Side-by-side comparison across all 12 identity dimensions (hero subject/prop appearance & proportions, materials, lighting, environment, structural geometry, components, typography, HUD, camera language, smoothness, grading).
+   - **Visual Regression:** Preserve approved baselines (never overwrite an approved scene/asset with an unverified revision) and run image-difference checks after fixes.
+3. **Severity Mapping (`Section 12A` ↔ `qa_log.json`):**
+   - `CRITICAL` → `CRITICAL` (**`fail`** — blocks stage & release).
+   - `HIGH` → `MAJOR` (**`fail`** — blocks stage & release).
+   - `MEDIUM` → `MINOR` *(or `MAJOR` if affecting downstream stages)* — **auto-resolve before final export**.
+   - `LOW` → `MINOR` (**`pass_with_notes`**) — resolve when practical without jeopardising approved work.
+4. **Independent Final Review & User Correction Minimisation:** Pause creative changes, inspect the entire exported video start-to-end as an external senior reviewer (fix and re-watch after edits), and confirm all 5 pre-delivery conditions before handoff. Never offload routine QC to the user.
+5. **Live Audit Log & 5-Point Report:** Record `Production Stage`, `Operation Performed`, `Validation Performed`, `Defects Discovered`, `Root Cause`, `Correction Applied`, `Retest Result`, and `Approval Status`. At final release, emit the concise 5-point Quality Report: **(1) What was inspected, (2) What problems were discovered, (3) What was automatically corrected, (4) What tests passed, (5) Whether any limitations remain.** Never claim an audit passed unless actually performed.

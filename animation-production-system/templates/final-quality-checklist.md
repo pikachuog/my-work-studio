@@ -3,10 +3,10 @@
 **Project:** `PRJ-___` | **Reviewer:** `qa_director_agent` | **Date:** `____-__-__`  
 **Style Reference:** `references/consolidated-style-bible.md` (`v1.0.0`)
 
-## Verdict Scale
-- **`PASS`**: Zero `CRITICAL` / `MAJOR` blockers. Approved for `assets_final/`.
-- **`PASS_WITH_NOTES`**: Only `MINOR` polish notes. Approved.
-- **`FAIL`**: ≥1 `CRITICAL` or `MAJOR` blocker. **Release blocked — route back to owner.**
+## Verdict Scale (Harmonized with Section 12A)
+- **`PASS`**: Zero `CRITICAL`, `HIGH` (`MAJOR`), or `MEDIUM` defects remaining. Approved for `assets_final/`.
+- **`PASS_WITH_NOTES`**: Zero `CRITICAL`/`HIGH`/`MEDIUM` defects; only `LOW` (`MINOR`) polish notes remaining. Approved.
+- **`FAIL`**: ≥1 `CRITICAL` or `HIGH` (`MAJOR`) blocker (or unresolved `MEDIUM` at final export). **Release blocked — auto-resolve and retest, or route back to owner.**
 
 ## A. Visual & Style Fidelity
 - [ ] `CRIT` Dark ink outlines (`#0B0E12`–`#1C2026`) present & consistent weight across shots *(unless brief explicitly overrides)*
@@ -44,6 +44,25 @@
 - [ ] `CRIT` Zero black frames, dropped frames, silent end-padding, or missing media
 - [ ] `CRIT` Actual exported MP4 watched/spot-checked end-to-end before claiming completion!
 
+## F. Continuous Audit, Regression & Independent Final Review (Section 12A)
+*(Canonical guide: `references/continuous-autonomous-auditing.md`)*
+- [ ] `CRIT` Asset-level 10-point check + preview completed before multi-scene integration
+- [ ] `HIGH` Scene-level 10-question audit completed with frames at **beginning, middle, end, key mechanical actions, and transitions**
+- [ ] `HIGH` Animation & camera trajectories validated across multiple frames (numerical + visual checks; no clipping, jitter, broken pivots, or drift)
+- [ ] `HIGH` Timeline & narration checked against actual audio duration/waveform (locked target duration preserved)
+- [ ] `HIGH` Cross-scene consistency verified side-by-side across all 12 identity dimensions
+- [ ] `HIGH` Approved scene/asset baselines preserved (no unverified overwrites) & visual regression diffs run after fixes
+- [ ] `MED` All detected `CRITICAL`, `HIGH`, and `MEDIUM` defects automatically resolved and retested (`LOW` resolved where practical)
+- [ ] `CRIT` Independent end-to-end review performed with creative edits paused; corrected final export re-watched/re-verified
+- [ ] `CRIT` Live 8-column production audit log maintained and complete
+
 ---
 **Final Verdict:** `PASS` / `PASS_WITH_NOTES` / `FAIL`  
 **Blocking Issues & Owner Agent(s):**
+
+## Concise Production Quality Report (Section 12A-L)
+1. **What was inspected:** _[Stages, assets, scenes, frame ranges, audio/waveforms, export checks actually run]_
+2. **What problems were discovered:** _[Defects by `CRITICAL` / `HIGH` / `MEDIUM` / `LOW` + root causes, or None]_
+3. **What was automatically corrected:** _[Targeted fixes applied + regression check outcomes]_
+4. **What tests passed:** _[Automated checks + visual inspections passed]_
+5. **Whether any limitations remain:** _[Remaining `LOW` notes, environment limits, or unperformed checks]_

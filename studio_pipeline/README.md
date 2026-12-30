@@ -31,11 +31,12 @@ Script
 | 6 | `music_agent` | `08_music/` | `08_music/music_agent_prompt.md` |
 | 7 | `sfx_agent` | `05_sound_effects/` | `05_sound_effects/sfx_agent_prompt.md` (+ `sfx_agent_sop.md`) |
 | 8 | `video_gen_agent` | `09_video_generation/` | `09_video_generation/video_gen_agent_prompt.md` (`CHK-03`) |
-| 8b | `blender_agent` *(conditional)* | `09_video_generation/` | `09_video_generation/blender_agent_prompt.md` (+ `blender_kit/`, `CHK-03`) |
+| 8b / 3D Lead | `blender_agent` | `09_video_generation/` | `09_video_generation/blender_agent_prompt.md` (Core 3D Dept Lead — End-to-End 3D + Stage 8b, `CHK-03`) |
 | 9 | `lipsync_vfx_agent` | `10_lipsync_vfx_cleanup/` | `10_lipsync_vfx_cleanup/lipsync_vfx_agent_prompt.md` |
 | 10 | `editor_agent` | `11_editor_assembly/` | `11_editor_assembly/editor_agent_prompt.md` |
 | 11 | `qa_director_agent` | `06_qa_reports/` | `06_qa_reports/qa_director_agent_prompt.md` (+ `validate_pipeline.ps1`) |
 | Cross-cut | `consistency_agent` | `12_consistency_librarian/` | `12_consistency_librarian/consistency_agent_prompt.md` |
+| Cross-cut | `content_publishing_agent` | `13_content_publishing/` | `13_content_publishing/content_publishing_agent_prompt.md` (+ `publishing_registry.json`) |
 
 ## Shared ID Conventions
 
@@ -49,6 +50,7 @@ Script
 - **Music Cue:** `MUS-001`, `MUS-002`, ...
 - **SFX Cue:** `SFX-001`, `SFX-002`, ...
 - **Consistency Checkpoint:** `CHK-01` (post-Character), `CHK-02` (post-Storyboard), `CHK-03` (post-Video Gen)
+- **Publishing Package & Thumbnails:** `PUB-001`, `THM-001` (`content_publishing_agent`)
 
 ## Validation
 

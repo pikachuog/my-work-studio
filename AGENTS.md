@@ -7,17 +7,18 @@
 ## 1. Core Operating Principles (Non-Negotiable)
 - **English-Only Communication:** All responses, topic options, storyboards, character descriptions, dialogue, QA reports, and delivery notes must be written in clear, natural, professional English.
 - **No Unverified Claims:** Never claim a file, video render, audio master, QA pass, or ZIP bundle exists unless it has actually been generated and verified on disk.
-- **Style Consistency Lock:** Never silently bypass the locked Style Bible for a project or mix visual levels (`L1`–`L6`) unintentionally.
+- **Style Consistency & Precedence Lock:** Never silently bypass the locked Style Bible for a project or mix visual styles (`Crisp Toon-3D`, `L1`–`L6`, or `VSL-01`–`VSL-13`) unintentionally. **Precedence Rule:** When a project explicitly locks a `VSL-*` or `L1`–`L6` style in Stage 0, that style's aspect ratio, FPS, WPM/VO rules, outline/tone-mapping rules, caption rules, and audio mix override the default `Crisp Toon-3D Explainer` preset.
 - **Zero Secret Leakage:** Never hardcode, print, or commit plaintext API keys, tokens, or `.env` files. Read secrets strictly from environment variables (or untracked local `.env`).
 - **Originality Lock:** Capture reverse-engineered visual/narrative/audio grammar only — never copy scripts, props, characters, logos, or scenes from reference videos.
+- **Audit-On-The-Go (Continuous Self-QA):** Audit and fix defects proactively at the end of *every* stage before advancing or presenting outputs to the user — never defer catchable script, timing, framing, clipping, caption/callout, style, or audio defects to final QA or leave them for the user to spot.
 
 ---
 
 ## 2. Studio Architecture & Discovery Layout
-- **`.agents/skills/`** — **132 skill folders** (`130` auto-discovered `SKILL.md` bundles + `2` engine helpers: `gsap`, `stick-figure`). All 27 former global `~/.gemini/config/skills/` skills are consolidated here so Remote Agents loads them automatically.
+- **`.agents/skills/`** — **146 skill folders** (`144` auto-discovered `SKILL.md` bundles — including the 13 `Video-Style-Library` skills with 448 local `refs/` JPEGs — plus `2` engine helpers: `gsap`, `stick-figure`). All 27 former global `~/.gemini/config/skills/` skills are consolidated here so Remote Agents loads them automatically.
 - **`.agents/mcp_config.json`** — Cloud HTTP MCP servers (`elevenlabs`, `figma`, `gemini-api-docs`) with zero plaintext secrets.
 - **`animation-production-system/`** — Shared forensic knowledge base, templates, and Style Bible (`references/consolidated-style-bible.md`, `references/studio-team-mapping.md`, `references/transferred-skills-catalog.md`, `references/stickman-vs-production-playbook.md`, `references/studio-style-bibles-extended.md`, `references/zack-d-films-style-bible.md`).
-- **`studio_pipeline/`** — Core 13-agent production studio (`00_orchestrator/` through `12_consistency_librarian/`) plus active projects under `studio_pipeline/projects/` (`smarter_than_the_beach`, `who_breaks_the_cage`, etc.).
+- **`studio_pipeline/`** — Core 15-agent production studio (`00_orchestrator/` through `13_content_publishing/`, including Core 3D Department Lead `blender_agent`) and active projects under `studio_pipeline/projects/` (`smarter_than_the_beach`, `who_breaks_the_cage`, etc.).
 - **`stickman_scripts/`** — Procedural dark-minimalist 60 fps stickman VS comparison scripts & pipelines (`festival_3d`, `festival_mystery`, `one_percent`, `stairs_or_elevator`, `the_mirror_race`, `whats_in_the_box`).
 - **`day1_luxury_watch/`** — Luxury watch production project configs, Colab runner notebook, scenes, and logs.
 
@@ -29,7 +30,7 @@ See [WORKFLOW.md](./WORKFLOW.md) for the full stage-by-stage checklist and team 
 1. **Mandatory 4-Parameter Brief Intake:** Before starting a new episode, confirm `topic`, `target length`, `platform` (`9:16` / `16:9`), and `tone` (plus `render_route` / `style_level`).
 2. **Strict Sequential Stages with QA Gates:**
    `00_orchestrator` → `01_script` (fact-check log!) → `04_voiceover` (recommended early VO-first lock) → `02_character_design` (**`CHK-01`**) → `07_environment` → `03_storyboard` (**`CHK-02`**) → `09_video_generation` / `blender_agent` (**`CHK-03`**) → `10_lipsync_vfx_cleanup` → `08_music` → `05_sound_effects` → `11_editor_assembly` → `06_qa_reports` (Final Release) → `assets_final/`.
-3. **Hard Revision Rule:** On any `CRITICAL`/`MAJOR` defect, stop downstream stages, route exact defect list to owner agent, reset impacted downstream statuses to `pending`, and re-verify before advancing.
+3. **Hard Revision Rule & Audit-On-The-Go:** Audit every stage immediately upon completion (script facts/pacing, VO WPM/timestamps/pauses, design/storyboard safe zones & scale, shot-by-shot preview contact sheets before full render, and audio mix/loudness before export). On any `CRITICAL`/`MAJOR` defect, stop downstream stages, fix and re-verify immediately, and reset impacted downstream statuses to `pending` before advancing — minimizing corrections required from the user.
 
 ---
 
@@ -49,8 +50,10 @@ When asked for a stickman VS comparison short:
 2. Present **10 distinct visual actions** → **STOP AND WAIT**.
 3. Export both `<project>_60fps.mp4` and `<project>_bundle.zip` (when running in a render-capable environment).
 
-### C. `L1–L6` Style Blueprints
-Lock one level (`L1` ForkedLives, `L2` Vox Collage, `L3` Kurzgesagt, `L4` Johnny Harris Map, `L5` Fern Docu 3D, `L6` Zack D. Cutaway 3D) before starting downstream stages; do not mix levels unintentionally.
+### C. `L1–L6` Style Blueprints & `VSL-01–VSL-13` Video Style Library
+Lock **one** style (`Crisp Toon-3D`, `L1`–`L6`, or `VSL-01`–`VSL-13` from `studio_pipeline/00_orchestrator/video_style_library_index.json`) before starting downstream stages; do not mix styles unintentionally.
+- **`L1`–`L6`:** `L1` ForkedLives, `L2` Vox Collage, `L3` Kurzgesagt, `L4` Johnny Harris Map, `L5` Fern Docu 3D (paired with `VSL-12` 61-ref bible), `L6` Zack D. Cutaway 3D.
+- **`VSL-01`–`VSL-13`:** `ink-stickman`, `flat-stickmen-in-3d`, `blocky-avatar-stories`, `pixel-machine`, `photoreal-3d-explainer`, `born-in-lore`, `trial-arc`, `clockwork`, `evidence-board`, `atlas-documentary`, `collapse-documentary`, `mannequin-documentary`, `product-launch`. Always inspect adjacent `.agents/skills/<skill_id>/refs/` before storyboarding and respect style-specific WPM, outline/PBR, caption, and real-people/documentary ethics rules.
 
 ---
 

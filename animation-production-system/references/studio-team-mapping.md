@@ -17,11 +17,12 @@ This document maps all **13 new `.agents/skills/` skills** onto your **existing 
 | `music_agent` | `08_music/` | `cinematic-sound-design` | Specifies buoyant plucked/marimba/pizzicato groove, `2–5 kHz` carving, twist dropouts & crisp outro resolve |
 | `sfx_agent` | `05_sound_effects/` | `cinematic-sound-design` | Adds **`2.2–2.6 transients/sec`** tactile Foley sync target (snaps, clacks, bangs, UI pops, air sweeps) |
 | `video_gen_agent` | `09_video_generation/` | `animation-scene-generation`, `ai-video-prompt-engineering`, `blender-production` | Routes organic shots to I2V and lightweight diagrams to Three.js |
-| `blender_agent` *(conditional)* | `09_video_generation/` | `blender-production`, `animation-scene-generation`, `visual-style-replication` | Runs headless Blender (`blender_kit/toon_setup.py`) for mechanical cutaways, 3D lettering & physics demos |
+| `blender_agent` *(Core 3D Lead)* | `09_video_generation/` | `blender-production`, `3d-asset-generation`, `animation-scene-generation`, `cinematic-camera-direction`, `visual-style-replication` | Core 3D Department Lead (Blender Director & 3D Production Architect): owns all Blender/3D projects end-to-end (sculpting, hard-surface, PBR/Cycles & EEVEE, rigging, sims, Stage A–H QA) + Stage 8b in hybrid pipelines |
 | `lipsync_vfx_agent` | `10_lipsync_vfx_cleanup/` | `visual-style-replication`, `animation-scene-generation` | Focuses on **2D comic VFX overlays** (stars, arrows, pulses), ink-outline consistency, deflicker, & rare lip-sync only if dialogue exists |
 | `editor_agent` | `11_editor_assembly/` | `editing-and-pacing` | Enforces 60 fps flow, pop-in `CALLOUT` labels w/ leader arrows, 1–3 word white outlined captions, `-14 LUFS` tight mix (`LRA 2.5–5 LU`) |
 | `consistency_agent` | `12_consistency_librarian/` | `visual-style-replication`, `animation-quality-assurance` | Audits ink outline weight, brightness (`140–170`), palette locks, and zero morphing at `CHK-01/02/03` |
 | `qa_director_agent` | `06_qa_reports/` | `animation-quality-assurance` | Enforces quantitative Style Bible gates (WPM, `But/So` rate, safe zones, readable lettering, transient sync, LUFS/dBTP) |
+| `content_publishing_agent` *(cross-cut)* | `13_content_publishing/` | `content-publishing`, `retention-storytelling`, `watch`, `video-understand` | Cross-cutting content intelligence, topic discovery, multi-platform packaging, mandatory 3-option thumbnail art direction, and analytics review |
 
 ---
 
@@ -89,3 +90,15 @@ USER IDEA (e.g., "55s Short: What if humans lost the ability to dream?")
 In addition to the 13 core `Spare Earths` skills above, **113 additional specialist skills** (`126` total folders in `.agents/skills/`: `124` with `SKILL.md` plus `gsap` & `stick-figure` engine helpers) are now installed and mapped across all 13 `studio_pipeline/` agents:
 - See [transferred-skills-catalog.md](./transferred-skills-catalog.md) for the full agent-by-agent routing matrix (covering `cinematic-stickman-vs`, `stick-figure`, `threejs-*`, `hyperframes*`, `remotion*`, `gsap-*`, `manim-*`, `ffmpeg`, `video-edit`, `elevenlabs`, `sound-effects`, `music`, `lyria`, `acestep`, `seedance-2-*`, `kling-official`, `minimax-h3`, `pika-h3-flex`, `character-rigging`, `character-animation-qa`, `pose-library-design`, `watch`, `rea-video`, `shot-director`, `zach-d-films`, etc.).
 - See [stickman-vs-production-playbook.md](./stickman-vs-production-playbook.md) for the verified dark-minimalist 60 FPS Python/Pillow/NumPy pipeline, 2-bone IK zero-foot-slide formula, overscan camera shake, `bt709` color tagging, and two-pass linear `loudnorm` / mono-safe stereo mastering standards.
+
+---
+
+## 5. Video Style Library (`VSL-01`–`VSL-13`) Integration Addendum (2026-12-30)
+
+All **13 standalone styles** (`ink-stickman`, `flat-stickmen-in-3d`, `blocky-avatar-stories`, `pixel-machine`, `photoreal-3d-explainer`, `born-in-lore`, `trial-arc`, `clockwork`, `evidence-board`, `atlas-documentary`, `collapse-documentary`, `mannequin-documentary`, `product-launch`) + **448 local visual reference JPEGs** are installed under `.agents/skills/<skill_id>/` and indexed in `studio_pipeline/00_orchestrator/video_style_library_index.json`.
+
+- **Style-Override Precedence:** Locking a `VSL-*` style in Stage 0 overrides the default `Crisp Toon-3D` WPM, outline, tone-mapping, caption, and sound rules with that skill's measured spec.
+- **Key Cross-Team Pairings:**
+  - `VSL-12` (`mannequin-documentary`, 61 refs) pairs directly with `L5` (`l5-fern-docu-3d`) and **`blender_agent`** (Core 3D Lead) for `2.35:1 @ 25 fps` faceless clearcoat mannequin reconstructions.
+  - `VSL-05` (`photoreal-3d-explainer`), `VSL-09` (`evidence-board`), and `VSL-10` (`atlas-documentary`) complement `L6`, `L2`, and `L4` with PBR commercial realism and `16:9` long-form documentary grammars.
+  - **`content_publishing_agent`** (`13_content_publishing/`) uses the expanded catalog to pitch and package both `9:16` Shorts (`VSL-01`–`VSL-05`) and `16:9` / `2.35:1` long-form documentaries, anime arcs, and product launches (`VSL-06`–`VSL-13`).

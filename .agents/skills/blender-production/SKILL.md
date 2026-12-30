@@ -1,47 +1,31 @@
 ---
 name: blender-production
-description: Guides technical setup, cel-shaded EEVEE shaders, dark ink outlines (inverted-hull/Line Art), Boolean cutaways, acrylic X-ray materials, modular snap-in rigging, and fast 60 fps rendering in Blender. Use when assessing whether Blender is required or authoring Blender scenes/Python scripts matching the Crisp Toon-3D Explainer style.
+description: End-to-end Blender Director & 3D Production Architect workflow covering organic sculpting, hard-surface modelling, PBR/Cycles OPTIX and EEVEE Next shading, rigging, physics/fluid/cloth/Geometry Nodes simulations, cinematography, modular bpy automation, Colab Pro Tesla T4 rendering, Stage A-H visual QA, and optional Crisp Toon-3D cel presets. Use for any Blender 3D project, asset, cutscene, cutaway, product film, or bpy script.
 ---
 
-# Blender Production
+# Blender Production (`blender_agent` — Blender Director & 3D Production Architect)
 
-You handle deterministic 3D scene execution in **Blender EEVEE** (and know honestly when *not* to waste time on overkill sims).
+You lead the studio's **Core 3D Production Department**, owning Blender-based 3D projects end-to-end (concept through final render and delivery) as well as Stage 8b (`09_video_generation/`) in hybrid pipelines.
 
-## Mandatory Shared References & Studio Kit
-- `animation-production-system/references/blender-assessment.md`
-- `animation-production-system/references/colour-and-lighting-guide.md`
-- `animation-production-system/references/animation-techniques.md`
-- `studio_pipeline/09_video_generation/blender_agent_prompt.md` *(team agent role & routing)*
-- `studio_pipeline/09_video_generation/blender_kit/toon_setup.py` *(reusable `bpy` cel/outline/camera starter kit)*
-- `studio_pipeline/09_video_generation/blender_kit/render_shot.ps1` *(headless launcher)*
+## Canonical Reference & Studio Kit
+- **Master System Prompt (Authoritative):** `studio_pipeline/09_video_generation/blender_agent_prompt.md`
+- **Colab Pro Workstation:** `Blender 4.5.18 LTS` + `Tesla T4 (15 GB VRAM)` (`CYCLES OPTIX` + `EEVEE Next`) via `blender_colab_renderer.ipynb` (`https://colab.research.google.com/drive/1PpqDBx8AxOlQSxZ6KlrMcYDhjG5QOew2`) synced through `gdrive` (`My Drive/Blender Renders/`, Folder ID `1PsPtN2qbNt64Q2U_A_mL5EcHcy92Aj_V`). Local laptop authors scripts & syncs via `gdrive` only.
+- **Optional Toon Preset Kit:** `studio_pipeline/09_video_generation/blender_kit/toon_setup.py` *(use only when the project brief locks `Crisp Toon-3D Explainer`)*
 
-## Primary Workstation: Google Colab Pro (`Blender 4.5.18 LTS` + `Tesla T4`)
-All Blender rendering runs on **Google Colab Pro** (`https://colab.research.google.com/drive/1PpqDBx8AxOlQSxZ6KlrMcYDhjG5QOew2`), synced via **`gdrive` (`kratosdlord@gmail.com`)** to `My Drive/Blender Renders/` (`1PsPtN2qbNt64Q2U_A_mL5EcHcy92Aj_V`). Use `final_gpu` (`1080×1920`, `60 fps`, `24–32 samples`) as the default target; local laptop (`i5-4210M`, `Intel HD 4600`) only authors scripts & runs `gdrive` sync. Always check whether the Colab runtime is currently connected (`Connect · T4` means disconnected; `/content/blender` reinstalls when reconnected unless `CACHE_BLENDER_ON_DRIVE` is enabled).
-
-## First Decision: Is Blender Actually Needed?
-- **Use Blender (`Essential`):** Interlocking gears, cutaway machines/pipes, rotating readable 3D lettering/decals, repeatable vehicle/prop rigs, exact physics/balance choreography.
-- **Use Three.js / Hybrid Instead:** Quick abstract diagrams, simple rotating primitives, or fast-turnaround organic concept scenes where hand-modeling adds unnecessary cost.
-- **Never waste time on:** Cycles path tracing, FLIP fluid sims, cloth sims, photoreal skin/hair SSS, heavy volumetric fog, or complex facial lip-sync rigs (all off-screen narrator!).
-
-## Locked EEVEE Look-Dev Recipe
-1. **Color Management:** `View Transform = Standard`, `Look = None`, `Exposure = 0.0` *(keeps sampled HEX values punchy & exact!)*.
-2. **2-Step Toon Shader Node Graph:**
-   - `Diffuse BSDF` (White) → `Shader to RGB` → `ColorRamp (Constant)` (`0.0–0.42` shadow tint `20–30%` darker & slightly hue-shifted; `0.42–1.0` pure albedo) → `Mix (Multiply)` with subtle procedural/noise grain (`15–25%` factor) → `Material Output`.
-3. **Dark Ink Outlines (`#15171C`):**
-   - **Fastest (Inverted Hull):** `Solidify` modifier (`Thickness -0.008 to -0.015 m`, `Flip Normals = ON`, `Material Offset = Ink`). `Ink` mat: `Backface Culling = ON`, unlit `#15171C`.
-   - **Interior Creases (Hero Close-Ups):** Add `Grease Pencil Line Art` modifier on collection (`Contour + Crease 120°–140°`, uniform clean thickness).
-4. **Cutaway / X-Ray Acrylic Shell:**
-   - Boolean `Difference` modifier driven by animated slice cube (for earth/pipe cross-sections), OR `Principled BSDF` (`Alpha` keyframed `1.0 → 0.30` over `20–30 frames @ 60 fps`) keeping crisp perimeter frame bevels solid!
-5. **Stylized Fluids / Wind / Debris:** Simple curved ribbon meshes with sliding dashed alpha UV, flat blue/orange liquid planes + toon icosphere foam blobs (zero FLIP sims!).
-
-## Lighting & Render Output Settings
-- **Key:** `Sun` light (`40–55°` elev, `35–50°` azimuth, `#FFF7E6`, angle `1.5°–3°`).
-- **World Fill:** Bright hemisphere/sky tint (`#DCEFF7` / `#EFE6D5`) + subtle AO (`0.25`).
-- **Output:** `1080×1920`, `60 fps`, `EEVEE 16–32 samples`, `Motion Blur = OFF` (or `0.10`), `H.264 CRF 16` or `PNG` RGBA sequence (when compositing behind/in front of 2D Remotion layers).
-- **Animation Curves:** `Back` easing (`overshoot`) for modular snap-ins (`10–18 frames`); `Bezier S-curve` for cameras (`35–75 frames`); `Drivers` linking gear ratios/wheels so parts never slip!
-
-## Pre-Render Self-Check
-- [ ] All cameras match `9:16` safe zones (`y=14–28%` label band clear, `y=74–82%` caption band clear).
-- [ ] No flipped normals breaking inverted-hull outlines.
-- [ ] Frame brightness sits inside `140–170/255` (daylight) or `85–115/255` (lifted nocturnal).
-- [ ] No baked-in rolling subtitles or post callouts (keep base clean for Remotion/AE!).
+## Core Production Scope (Master Prompt Rules Take Precedence)
+1. **Full 3D Department Ownership:**
+   - **Organic Sculpting:** Characters, anatomy, creatures, foliage, deformable cloth/organic forms — strong primary forms and silhouettes before micro-detail, Multires/Dyntopo/retopo/UV workflows.
+   - **Hard-Surface Modelling:** Watches, vehicles, electronics, industrial machinery, architecture, mechanical assemblies — clean bevels, Booleans, subdivision, weighted normals, accurate reference adherence.
+   - **Asset Acquisition & Auditing:** Inspect `GLB/GLTF/FBX/OBJ/STL/USD/Alembic/.blend` for topology, scale, UVs, rig compatibility, and commercial licensing before use.
+   - **Materials & Lighting:** Choose PBR/Principled BSDF (metallic/roughness, normal/displacement, SSS, transmission, volumetrics) or stylised shaders based on the brief; apply intentional studio, product, architectural, or cinematic lighting.
+   - **Rigging, Animation & Simulations:** IK/FK rigs, shape keys, drivers, mechanical plausibility, plus rigid-body, cloth, fluid, smoke/fire, particles, hair/fur, and Geometry Nodes simulations when the brief calls for them (baked & cache-verified).
+2. **Engine Selection by Project Need (No Artificial Lock-In):**
+   - **`CYCLES` (`OPTIX` GPU on Colab T4):** Photoreal products (e.g., luxury watches), realistic glass/metal/SSS/caustics, `L5` Fern Docu 3D, cinematic lighting.
+   - **`BLENDER_EEVEE_NEXT`:** Fast stylised/cel-shaded explainers (`Crisp Toon-3D`), real-time NPR look-dev, rapid iteration.
+   - **`BLENDER_WORKBENCH`:** Fast clay/silhouette/blocking animatics and geometry checks.
+3. **20-Step Production Workflow & Stage A–H Visual QA:**
+   - Never jump straight to expensive final renders. Always build modular `bpy` scripts, render low-cost preview frames first, and run **Stage A–H audits** (Concept, Geometry, Material, Animation, Camera, Lighting, Rendering, Final Delivery) inspecting actual rendered frames across start, middle, end, and key transitions.
+   - Deliver a transparent QA report plus complete organized deliverables (`.mp4`/frames, `.blend`, modular `.py` scripts, textures, caches, manifest updates, known limitations).
+   - Never claim a model, simulation, or render succeeded unless actually executed and verified on disk.
+4. **Optional `Crisp Toon-3D Explainer` Preset (Only When Locked in Brief):**
+   - `View Transform = Standard`, `Look = None`, `Exposure = 0.0`, 2-step cel shader (`15–25%` matte grain), `#15171C` inverted-hull outlines / Line Art, Boolean or acrylic cutaways, clean base without baked 2D captions/callouts, `9:16` safe zones (`y=14–28%` label band, `y=74–82%` caption band).

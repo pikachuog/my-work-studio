@@ -61,6 +61,8 @@
     "orchestrator_status_script": "00_orchestrator/next_stage.ps1",
     "style_blueprints_dir": "00_orchestrator/level_1_to_6_blueprint",
     "style_blueprints_index": "00_orchestrator/style_blueprints_index.json",
+    "video_style_library_index": "00_orchestrator/video_style_library_index.json",
+    "video_style_library_start_here": "00_orchestrator/video_style_library_start_here.md",
     "script_agent_prompt": "01_script/script_agent_prompt.md",
     "script": "01_script/script.md",
     "fact_check_log": "01_script/fact_check_log.json",
@@ -105,6 +107,8 @@
     "qa_director_agent_prompt": "06_qa_reports/qa_director_agent_prompt.md",
     "qa_validator_script": "06_qa_reports/validate_pipeline.ps1",
     "qa_log": "06_qa_reports/qa_log.json",
+    "content_publishing_agent_prompt": "13_content_publishing/content_publishing_agent_prompt.md",
+    "publishing_registry": "13_content_publishing/publishing_registry.json",
     "assets_final": "assets_final"
   },
   "governance": {
@@ -179,7 +183,7 @@
     },
     "blender_agent": {
       "stage": "09_video_generation",
-      "gate": "Stage 8 (conditional: blender/hybrid)",
+      "gate": "Core 3D Lead (End-to-End 3D + Stage 8b)",
       "prompt": "09_video_generation/blender_agent_prompt.md",
       "consistency_checkpoint": "CHK-03"
     },
@@ -202,6 +206,11 @@
       "stage": "06_qa_reports",
       "gate": "Every Stage + Final",
       "prompt": "06_qa_reports/qa_director_agent_prompt.md"
+    },
+    "content_publishing_agent": {
+      "stage": "13_content_publishing",
+      "gate": "Cross-cutting (Any Stage)",
+      "prompt": "13_content_publishing/content_publishing_agent_prompt.md"
     }
   },
   "stage_status": {

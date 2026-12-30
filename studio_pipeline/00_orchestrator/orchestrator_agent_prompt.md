@@ -14,7 +14,7 @@ Before starting any new episode or modifying `00_orchestrator/project_brief.md`,
 3. **`platform`** (`9:16` / `16:9` / dual)
 4. **`tone`**
 
-Also confirm `assembly_target` (`capcut` / `remotion` / `threejs` / `blender` / `ffmpeg`) and **`render_route`** (`blender` / `threejs` / `ai_video` / `hybrid`) before final export. Route mechanical *"how it works"*, cutaways, exact 3D lettering, and physics demos to **`blender_agent`** (`09_video_generation/blender_agent_prompt.md`). **Never silently invent** missing brief parameters.
+Also confirm `assembly_target` (`capcut` / `remotion` / `threejs` / `blender` / `ffmpeg`) and **`render_route`** (`blender` / `threejs` / `ai_video` / `hybrid`) before final export. Route all full 3D / Blender productions (organic sculpting, hard-surface modelling, PBR/Cycles product films, mechanical *"how it works"*, cutaways, simulations, and hybrid 3D shots) to **`blender_agent`** (`09_video_generation/blender_agent_prompt.md`, Core 3D Department Lead). **Never silently invent** missing brief parameters.
 
 ## 2. Strict Stage-by-Stage Pipeline Order
 Follow this exact execution sequence—**never skip ahead**. **`qa_director_agent` must approve every stage before the next begins.**
@@ -46,11 +46,12 @@ Script
 | **6** | `music_agent` | `08_music/` | `music_cue_sheet.json`, `audio_music/` | — |
 | **7** | `sfx_agent` | `05_sound_effects/` | `sfx_cue_sheet.json`, `sfx_cue_sheet.md`, `asset_library_index.json`, `audio_sfx/` | — |
 | **8** | `video_gen_agent` | `09_video_generation/` | `video_gen_manifest.json`, `video_clips/` | **`CHK-03`** |
-| **8b** | `blender_agent` *(conditional)* | `09_video_generation/` | `blender_scenes/*.py`, `*.blend`, `video_clips/` *(when `render_route` is `blender` or `hybrid`)* | **`CHK-03`** |
+| **8b / 3D Lead** | `blender_agent` | `09_video_generation/` | Core 3D Department Lead (Blender Director & 3D Production Architect): owns all Blender/3D projects end-to-end (`blender_scenes/*.py`, `*.blend`, simulations, PBR/Cycles & EEVEE renders, `video_clips/`) + Stage 8b in hybrid pipelines | **`CHK-03`** |
 | **9** | `lipsync_vfx_agent` | `10_lipsync_vfx_cleanup/` | `cleanup_manifest.json`, `cleaned_clips/` | — |
 | **10** | `editor_agent` | `11_editor_assembly/` | `assembly_timeline.json`, `exports/` | — |
 | **11** | `qa_director_agent` | `06_qa_reports/` | Approves **every stage**, runs `validate_pipeline.ps1`, updates `qa_log.json`, Final Release | Audits all |
 | **Cross-cut** | `consistency_agent` | `12_consistency_librarian/` | `asset_registry.json`, `consistency_audit_log.json` | Owns `CHK-01/02/03` |
+| **Cross-cut** | `content_publishing_agent` | `13_content_publishing/` | Topic intelligence, ideation angles, multi-platform packaging, 3-option thumbnails, `publishing_registry.json` | Invocable at any stage |
 
 ## 4. Per-Stage Approval Lock
 Before invoking Stage `N+1`:
@@ -110,3 +111,30 @@ When starting any project, lock **one primary visual level** (`L1`–`L6`) in th
 | **L6** | `l6-zackd-cutaway-3d` | `L6_zack_d_skill/zackd_3d_engine.mjs` | `ZACKDFILMS_3D_BLUEPRINT.md` | 14 | `1080x1920` / `2160x3840` / `30 fps` | `26–39s` | What-if physics, soil/object cutaways, slow-mo impacts, macro tabletop sims |
 
 Routing rule: Record `style_level`, `skill_id`, and `ref_dir` in the project brief so every stage (`script_agent` through `qa_director_agent`) enforces the exact same blueprint. Note: L2 and L4 do not require `char_design_agent` unless archival character cutouts are explicitly requested.
+
+
+---
+
+## VIDEO STYLE LIBRARY (`VSL-01`–`VSL-13`) & STYLE-OVERRIDE PRECEDENCE SYNC
+Source catalog: `00_orchestrator/video_style_library_index.json` + `00_orchestrator/video_style_library_start_here.md` (**13 standalone skills** in `.agents/skills/` with **448 local reference JPEGs** in adjacent `refs/` folders).
+
+### Style-Override Precedence Rule (Non-Negotiable)
+When a project brief locks a **`VSL-01`–`VSL-13`** or **`L1`–`L6`** style in Stage 0, **that style's exact aspect ratio (`9:16` / `16:9` / `2.35:1`), FPS, WPM/VO rules, outline/tone-mapping rules, caption rules, and audio mix rules override the default `Crisp Toon-3D Explainer` preset**. Never apply ink outlines to outline-free PBR styles (`VSL-03`, `VSL-05`, `VSL-11`, `VSL-12`), never force `195–230 WPM` or time-stretch VO on slower/master-clock styles (`VSL-05`, `VSL-08`, `VSL-09`), and never burn narration captions onto no-caption styles (`VSL-07`, `VSL-09`, `VSL-12`).
+
+| ID | Skill ID | Format / FPS | Refs | Primary Use & Pairing |
+|---|---|---|---:|---|
+| **VSL-01** | `ink-stickman` | `9:16` / `30 fps` | 81 | Expressive ink-face 2D stickmen on upright planes inside textured 3D sets |
+| **VSL-02** | `flat-stickmen-in-3d` | `9:16` / `30 fps` | 21 | Costumed 2D stickmen in dense UE5-style PBR sets, 59–61s looping explainers |
+| **VSL-03** | `blocky-avatar-stories` | `9:16` / `30 fps` | 36 | Bevelled blocky toy avatars, knit micro-normals, faction feuds & twist comedy |
+| **VSL-04** | `pixel-machine` | `9:16` / `60 fps` | 28 | Three.js `270×480`→`4×` nearest-neighbor pixel-3D mechanical slow-mo dives |
+| **VSL-05** | `photoreal-3d-explainer` | `9:16` / `30 fps` | 45 | Commercial-realism PBR explainers (`AgX`, HDRI, DOF, `160 WPM`, complements `L6`) |
+| **VSL-06** | `born-in-lore` | `16:9` / `30 fps` | 52 | Graphic-novel adult portrait + chibi childhood flashback 2D storytelling |
+| **VSL-07** | `trial-arc` | `16:9` / `30 fps` | 43 | Long-form second-person anime challenge arcs (no narration captions) |
+| **VSL-08** | `clockwork` | `16:9` / `30 fps` | 12 | Second-person streak/record-counter life fables (`145–202 WPM`, callback ledger) |
+| **VSL-09** | `evidence-board` | `16:9` / `30 fps` | 25 | Continuous `7680×4320` teal felt board, red strings, sepia iris inserts (complements `L2`) |
+| **VSL-10** | `atlas-documentary` | `16:9` / `30 fps` | 11 | Long-form textured map, archival cutout & verified-chart documentaries (complements `L2`/`L4`) |
+| **VSL-11** | `collapse-documentary` | `16:9` / `30 fps` | 13 | Multi-medium business rise-and-fall documentaries (3D tableaus, grids, Didone chapters) |
+| **VSL-12** | `mannequin-documentary` | `2.35:1` / `25 fps` | 61 | Upgraded 61-ref faceless clearcoat mannequin documentary bible (pairs directly with `L5` & `blender_agent`) |
+| **VSL-13** | `product-launch` | `16:9` / `30 fps` | 20 | 20s kinetic typography + UI demo + wireframe-to-shaded 3D product morph (`120 BPM`) |
+
+Mandatory workflow gate: Before storyboarding any `VSL-*` project, `storyboard_agent`, `char_design_agent`, `env_agent`, and `blender_agent`/`video_gen_agent` MUST inspect representative stills inside `.agents/skills/<skill_id>/refs/`. Every documentary style (`VSL-05`, `VSL-09`, `VSL-10`, `VSL-11`, `VSL-12`) strictly enforces verified sources, zero fabricated quotes, and zero photoreal AI/CG depictions of identifiable real people.

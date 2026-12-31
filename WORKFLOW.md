@@ -1,6 +1,8 @@
 # My Work Studio — Reusable Workflow Reference (`WORKFLOW.md`)
 
 ## Quick Start Prompts (Android Remote Agents)
+- **Discover High-Potential Topics (`voia_agent` / VOIA):**
+  `"Run VOIA Mode A/B/C/D for [niche/channel/region]"` *(Real-time trends, emerging signals, evergreen winners, or next 7/30-day slate — scored /100 with verified sources & publishing windows.)*
 - **New `Crisp Toon-3D Explainer` Short:**
   `"Create a 55-second animated Short about [topic] in the Spare Earths Crisp Toon-3D style using the studio pipeline."`
 - **New `vs_comparison` Stickman Short:**
@@ -27,6 +29,7 @@
 | `consistency_agent` | `12_consistency_librarian/` | `visual-style-replication`, `animation-quality-assurance` |
 | `qa_director_agent` | `06_qa_reports/` | `animation-quality-assurance`, `character-animation-qa` |
 | `content_publishing_agent` *(cross-cut)* | `13_content_publishing/` | `content-publishing`, `retention-storytelling`, `watch`, `video-understand` |
+| `voia_agent` *(pre-prod / cross-cut)* | `14_viral_opportunity_intelligence/` | `viral-opportunity-intelligence` |
 
 *(Full 144+ skill mapping: [animation-production-system/references/transferred-skills-catalog.md](./animation-production-system/references/transferred-skills-catalog.md) · Video Style Library `VSL-01`–`VSL-13` index: [studio_pipeline/00_orchestrator/video_style_library_index.json](./studio_pipeline/00_orchestrator/video_style_library_index.json). **Style Precedence:** Whenever a `VSL-*` or `L1`–`L6` style is locked in Stage 0, its format, WPM, PBR/outline, caption, and sound rules override the default `Crisp Toon-3D` preset below.)*
 
@@ -43,8 +46,8 @@ Full canonical standard: [animation-production-system/references/continuous-auto
 
 ## Recommended Production Route (Cloud / CPU Runners)
 1. **VO-First Lock:** Script + fact-check → generate ElevenLabs voiceover with word timings (`elevenlabs_client.py`) → pace per locked style (`195–225 WPM` explainer default, or exact style WPM/master-clock rule for `VSL-*`). Inspect actual audio duration and waveform to lock the master timeline.
-2. **Design & Storyboard:** Lock palettes, proportions, safe zones, and twist pauses per active style (`VSL-*` / `L1`–`L6` / `Crisp Toon-3D`), inspecting adjacent `refs/` before storyboarding.
-3. **Deterministic Three.js Render (`Route A`):** Preview every shot as JPEG contact sheets (`--preview`) covering **start, mid, end, key actions, and transitions**, inspect visually, preserve approved baselines before editing revisions (diff against prior approved frames), fix any defect, then render via parallel headless Chromium workers (`ThreadingTCPServer` + `mjpeg` pipe → FFmpeg `H.264 avc1`, `bt709 / tv`, `CRF 16`).
+2. **Design & Storyboard (Mandatory Visual Preview Gate):** Lock palettes, proportions, safe zones, and twist pauses per active style (`VSL-*` / `L1`–`L6` / `Crisp Toon-3D`), inspecting adjacent `refs/` before storyboarding. **Always render and show the user visual storyboard frames/contact sheet before moving to video generation.**
+3. **10-Second Low-Quality Video Preview Gate → Full Deterministic Render:** Before running the full high-quality render or completing the work, **always render and preview a fast 10-second low-quality draft video** (alongside keyframe contact sheets covering start, mid, end, key actions, and transitions) for visual inspection and user sign-off. Only after approving the storyboard visuals and 10s draft preview, proceed to full-resolution rendering (`Route A` Chromium/FFmpeg `H.264 avc1`, `bt709 / tv`, `CRF 16`, or locked route).
 4. **5-Layer Sound Design:** Dry VO → peak-normalized trimmed SFX → style-matched underscore (e.g., low-pass carved & ducked under VO, with hard twist/silence dropouts) → subtle ambience → UI micro-pops → **two-pass linear `loudnorm` (`-14.0 LUFS`, `≤ -1.0 dBTP`)**.
 5. **Final QA & Independent Review:** Run `ffprobe`, `ebur128`, `silencedetect`, `blackdetect`, `freezedetect`, luminance, stereo correlation, and visual contact-sheet/regression checks; perform an independent end-to-end review of the exported MP4 (re-inspect after any fix); and deliver the live audit log plus the 5-point concise Quality Report before marking `pass`.
 6. **Mandatory Content Publishing Conclusion (`content_publishing_agent`):** After every completed production passes Final QA, **always conclude the final response directly in chat** with the complete, copy-paste-ready YouTube (and cross-platform) publishing package — strongest title + alternatives, full description, comma-separated YouTube tags & search keywords, hashtags, pinned comment, related-video funnel, platform captions, publishing recommendations, readiness checklist, and all **3 thumbnail previews** (Video-Derived A, Video-Derived B, Original Creative Concept) — in addition to saving `13_content_publishing/publishing_package.md` and logging to `publishing_registry.json`. Never end a completed video with only a file link.

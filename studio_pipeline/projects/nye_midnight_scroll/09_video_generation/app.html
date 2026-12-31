@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>nye_midnight_scroll — 3D Stickman Rooftop</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #060914;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  canvas { display: block; }
+  #overlay-card {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 15%;
+    pointer-events: none;
+    opacity: 0;
+  }
+  #overlay-card .headline {
+    color: #fff8e7;
+    font-size: 7.4vw;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0.6vw 3.5vw rgba(0,0,0,0.88), 0 0 2.8vw rgba(255,204,92,0.58);
+    padding: 2.0vw 4.8vw;
+    border-radius: 2.6vw;
+    background: linear-gradient(180deg, rgba(10,14,28,0.58), rgba(10,14,28,0.78));
+    border: 0.25vw solid rgba(255,215,130,0.42);
+  }
+  #phone-hud {
+    position: fixed;
+    top: 3.0%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    opacity: 0;
+    background: rgba(14, 6, 10, 0.94);
+    border: min(0.45vw, 0.35vh) solid #ff3048;
+    border-radius: min(2.2vw, 1.5vh);
+    padding: min(1.4vw, 0.9vh) min(3.6vw, 2.4vh);
+    color: #ff445c;
+    font-size: min(4.5vw, 3.0vh);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    box-shadow: 0 1vw 4.5vw rgba(0, 0, 0, 0.78), 0 0 3.8vw rgba(255, 40, 70, 0.65);
+  }
+</style>
+</head>
+<body>
+<div id="phone-hud">1% LOW BATTERY</div>
+<div id="overlay-card"><div class="headline">Be here for 2027.</div></div>
+<script type="module">
+import * as THREE from './three.module.js';
+import {
+  createStickman3D,
+  createPhoneProp,
+  createSparklerProp,
+  createCocoaMug,
+} from './stickman_3d.js';
+
+const params = new URLSearchParams(window.location.search);
+const W = parseInt(params.get('w') || '540', 10);
+const H = parseInt(params.get('h') || '960', 10);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.28;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1328);
+scene.fog = new THREE.FogExp2(0x0b1328, 0.015);
+
+const camera = new THREE.PerspectiveCamera(58, W / H, 0.1, 140);
+
+// ── Lighting (warm festive rooftop + cool moonlight rim + legible night fill) ──
+const hemiLight = new THREE.HemisphereLight(0x8bb4ff, 0x3b2c26, 0.95);
+scene.add(hemiLight);
+
+const moonLight = new THREE.DirectionalLight(0xaad0ff, 1.05);
+moonLight.position.set(-7, 11, -9);
+moonLight.castShadow = true;
+const shadowRes = W <= 600 ? 512 : 1024;
+moonLight.shadow.mapSize.set(shadowRes, shadowRes);
+moonLight.shadow.camera.near = 1;
+moonLight.shadow.camera.far = 30;
+moonLight.shadow.camera.left = -5;
+moonLight.shadow.camera.right = 5;
+moonLight.shadow.camera.top = 5;
+moonLight.shadow.camera.bottom = -5;
+moonLight.shadow.bias = -0.001;
+scene.add(moonLight);
+
+// Warm string-light pools over the balcony
+const stringLights = [
+  { pos: [-1.5, 2.55, -0.6], intensity: 2.8, dist: 7.5 },
+  { pos: [0.0, 2.5, -0.2], intensity: 3.1, dist: 8.0 },
+  { pos: [1.5, 2.55, -0.6], intensity: 2.8, dist: 7.5 },
+];
+for (const sl of stringLights) {
+  const pl = new THREE.PointLight(0xffb85c, sl.intensity, sl.dist, 1.35);
+  pl.position.set(...sl.pos);
+  scene.add(pl);
+}
+
+// Warm spill light from the apartment sliding glass door
+const aptSpillLight = new THREE.PointLight(0xff9d42, 3.4, 8.5, 1.4);
+aptSpillLight.position.set(0, 1.7, 3.55);
+scene.add(aptSpillLight);
+
+// Dynamic firework sky-flash light
+const fireworkFlashLight = new THREE.PointLight(0xffd266, 0.0, 45, 1.1);
+fireworkFlashLight.position.set(0, 8.5, -14);
+scene.add(fireworkFlashLight);
+
+// ── Night Sky Backdrop Dome + Stars ──
+const skyCanvas = document.createElement('canvas');
+skyCanvas.width = 64;
+skyCanvas.height = 256;
+const sctx = skyCanvas.getContext('2d');
+const sgrad = sctx.createLinearGradient(0, 0, 0, 256);
+sgrad.addColorStop(0.0, '#070d20');
+sgrad.addColorStop(0.55, '#122146');
+sgrad.addColorStop(0.85, '#1f2e57');
+sgrad.addColorStop(1.0, '#2c3254');
+sctx.fillStyle = sgrad;
+sctx.fillRect(0, 0, 64, 256);
+const skyTex = new THREE.CanvasTexture(skyCanvas);
+skyTex.colorSpace = THREE.SRGBColorSpace;
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(85, 24, 16),
+  new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false })
+);
+scene.add(skyDome);
+
+// Stars
+const starGeo = new THREE.BufferGeometry();
+const starPos = [];
+for (let i = 0; i < 240; i++) {
+  const th = ((i * 1.6180339) % 1) * Math.PI * 2;
+  const ph = 0.12 + ((i * 0.3719) % 0.42) * Math.PI;
+  const r = 68;
+  starPos.push(r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th));
+}
+starGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xe6f0ff, size: 0.35, fog: false })));
+
+// ── Rooftop Balcony Floor (Wooden Planks + Snow Drifts) ──
+function makeWoodDeckTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#5c3c28';
+  ctx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 16; i++) {
+    const y = i * 32;
+    ctx.fillStyle = i % 2 === 0 ? '#694630' : '#583926';
+    ctx.fillRect(0, y + 2, 512, 28);
+    ctx.fillStyle = '#2d1c12';
+    ctx.fillRect(0, y, 512, 3);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(3, 2);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const deckMat = new THREE.MeshStandardMaterial({
+  map: makeWoodDeckTexture(),
+  roughness: 0.78,
+  metalness: 0.05,
+});
+const deck = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.24, 5.6), deckMat);
+deck.position.set(0, -0.12, 0.65);
+deck.receiveShadow = true;
+scene.add(deck);
+
+// Snow mounds tucked near balcony edges & corners (kept clear of chair & walking paths!)
+const snowMat = new THREE.MeshStandardMaterial({
+  color: 0xeaf3ff,
+  roughness: 0.85,
+  metalness: 0.02,
+});
+const snowMounds = [
+  [-2.65, 0.04, -1.55, 0.85, 0.22, 0.55],
+  [2.55, 0.04, -1.55, 0.9, 0.24, 0.58],
+  [-2.75, 0.04, 0.4, 0.65, 0.18, 0.8],
+  [2.75, 0.04, 0.5, 0.65, 0.18, 0.8],
+  [-1.65, 0.02, -1.78, 0.6, 0.12, 0.25],
+  [1.65, 0.02, -1.78, 0.6, 0.12, 0.25],
+];
+for (const [x, y, z, sx, sy, sz] of snowMounds) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), snowMat);
+  m.position.set(x, y, z);
+  m.scale.set(sx, sy, sz);
+  m.receiveShadow = true;
+  scene.add(m);
+}
+
+// ── Balcony Railing (z = -1.95) ──
+const railWoodMat = new THREE.MeshStandardMaterial({ color: 0x4b3324, roughness: 0.68 });
+const railIronMat = new THREE.MeshStandardMaterial({ color: 0x222733, roughness: 0.45, metalness: 0.65 });
+
+const topRail = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.075, 0.11), railWoodMat);
+topRail.position.set(0, 1.04, -1.95);
+topRail.castShadow = true;
+topRail.receiveShadow = true;
+scene.add(topRail);
+
+// Thin snow cap on parts of the railing
+const railSnowL = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.028, 0.085), snowMat);
+railSnowL.position.set(-2.1, 1.088, -1.95);
+scene.add(railSnowL);
+const railSnowR = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.028, 0.085), snowMat);
+railSnowR.position.set(2.1, 1.088, -1.95);
+scene.add(railSnowR);
+
+const botRail = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.045, 0.06), railIronMat);
+botRail.position.set(0, 0.12, -1.95);
+scene.add(botRail);
+
+for (let x = -3.15; x <= 3.16; x += 0.35) {
+  const isPost = Math.abs(x % 1.05) < 0.06 || Math.abs(x) > 3.0;
+  const bal = new THREE.Mesh(
+    new THREE.BoxGeometry(isPost ? 0.07 : 0.024, 1.02, isPost ? 0.07 : 0.024),
+    isPost ? railWoodMat : railIronMat
+  );
+  bal.position.set(x, 0.51, -1.95);
+  bal.castShadow = true;
+  scene.add(bal);
+}
+// Side railings
+for (const sx of [-3.2, 3.2]) {
+  const sTop = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.075, 5.2), railWoodMat);
+  sTop.position.set(sx, 1.04, 0.65);
+  scene.add(sTop);
+  for (let z = -1.6; z <= 3.0; z += 0.5) {
+    const sb = new THREE.Mesh(new THREE.BoxGeometry(0.026, 1.02, 0.026), railIronMat);
+    sb.position.set(sx, 0.51, z);
+    scene.add(sb);
+  }
+}
+
+// ── Apartment Back Wall & Warm Sliding Glass Door (z = +3.25) ──
+const wallMat = new THREE.MeshStandardMaterial({ color: 0x353948, roughness: 0.85 });
+const leftWall = new THREE.Mesh(new THREE.BoxGeometry(2.1, 3.4, 0.25), wallMat);
+leftWall.position.set(-2.4, 1.7, 3.3);
+leftWall.receiveShadow = true;
+scene.add(leftWall);
+
+const rightWall = new THREE.Mesh(new THREE.BoxGeometry(2.1, 3.4, 0.25), wallMat);
+rightWall.position.set(2.4, 1.7, 3.3);
+rightWall.receiveShadow = true;
+scene.add(rightWall);
+
+const topHeader = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.0, 0.25), wallMat);
+topHeader.position.set(0, 2.88, 3.3);
+scene.add(topHeader);
+
+// Warm glowing apartment interior room behind the sliding door
+const interiorBack = new THREE.Mesh(
+  new THREE.PlaneGeometry(3.4, 2.6),
+  new THREE.MeshBasicMaterial({ color: 0xffb866 })
+);
+interiorBack.position.set(0, 1.25, 4.4);
+interiorBack.rotation.y = Math.PI;
+scene.add(interiorBack);
+
+const interiorFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(3.4, 1.4),
+  new THREE.MeshStandardMaterial({ color: 0x8a5b38, roughness: 0.7 })
+);
+interiorFloor.rotation.x = -Math.PI / 2;
+interiorFloor.position.set(0, 0.01, 3.85);
+scene.add(interiorFloor);
+
+// Sliding glass door panels
+const frameMat = new THREE.MeshStandardMaterial({ color: 0x1c202a, roughness: 0.4, metalness: 0.5 });
+const glassMat = new THREE.MeshStandardMaterial({
+  color: 0xffe4bd,
+  transparent: true,
+  opacity: 0.32,
+  roughness: 0.12,
+  metalness: 0.2,
+});
+function makeDoorPanel() {
+  const g = new THREE.Group();
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 2.22), glassMat);
+  g.add(pane);
+  const topF = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.07, 0.06), frameMat);
+  topF.position.y = 1.13;
+  g.add(topF);
+  const botF = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.07, 0.06), frameMat);
+  botF.position.y = -1.13;
+  g.add(botF);
+  const lF = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.32, 0.06), frameMat);
+  lF.position.x = -0.65;
+  g.add(lF);
+  const rF = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.32, 0.06), frameMat);
+  rF.position.x = 0.65;
+  g.add(rF);
+  return g;
+}
+const fixedDoor = makeDoorPanel();
+fixedDoor.position.set(-0.66, 1.18, 3.25);
+scene.add(fixedDoor);
+
+const slidingDoor = makeDoorPanel();
+slidingDoor.position.set(0.66, 1.18, 3.19);
+scene.add(slidingDoor);
+
+// ── Overhead Warm String Lights ──
+for (const sx of [-3.15, 3.15]) {
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 2.85, 8), railIronMat);
+  pole.position.set(sx, 1.425, -1.92);
+  scene.add(pole);
+}
+const bulbGeo = new THREE.SphereGeometry(0.048, 10, 8);
+const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffdf99 });
+const wireMat = new THREE.MeshBasicMaterial({ color: 0x161922 });
+
+function addStringLightSpan(p0, p1, sag = 0.34, count = 9) {
+  const pts = [];
+  for (let i = 0; i <= 20; i++) {
+    const u = i / 20;
+    const v = new THREE.Vector3().lerpVectors(p0, p1, u);
+    v.y -= Math.sin(u * Math.PI) * sag;
+    pts.push(v);
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.008, 6, false), wireMat);
+  scene.add(tube);
+  for (let i = 1; i < count; i++) {
+    const u = i / count;
+    const pos = curve.getPoint(u);
+    const bulb = new THREE.Mesh(bulbGeo, bulbMat);
+    bulb.position.set(pos.x, pos.y - 0.055, pos.z);
+    scene.add(bulb);
+  }
+}
+addStringLightSpan(new THREE.Vector3(-3.15, 2.82, -1.92), new THREE.Vector3(3.15, 2.82, -1.92), 0.38, 11);
+addStringLightSpan(new THREE.Vector3(-3.15, 2.82, -1.92), new THREE.Vector3(-2.6, 2.78, 3.15), 0.30, 8);
+addStringLightSpan(new THREE.Vector3(3.15, 2.82, -1.92), new THREE.Vector3(2.6, 2.78, 3.15), 0.30, 8);
+
+// ── Bistro Table & Two Chairs ──
+const tableGroup = new THREE.Group();
+tableGroup.position.set(0.0, 0.0, -0.35);
+scene.add(tableGroup);
+
+const tableTop = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.42, 0.42, 0.045, 24),
+  new THREE.MeshStandardMaterial({ color: 0x6f4b33, roughness: 0.55 })
+);
+tableTop.position.y = 0.72;
+tableTop.castShadow = true;
+tableTop.receiveShadow = true;
+tableGroup.add(tableTop);
+
+const tableStem = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.044, 0.70, 12), railIronMat);
+tableStem.position.y = 0.35;
+tableStem.castShadow = true;
+tableGroup.add(tableStem);
+
+const tableBase = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.035, 16), railIronMat);
+tableBase.position.y = 0.018;
+tableBase.receiveShadow = true;
+tableGroup.add(tableBase);
+
+function createChair() {
+  const g = new THREE.Group();
+  const seatMat = new THREE.MeshStandardMaterial({ color: 0x5c3e2b, roughness: 0.65 });
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.042, 0.40), seatMat);
+  seat.position.y = 0.42;
+  seat.castShadow = true;
+  seat.receiveShadow = true;
+  g.add(seat);
+
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.40, 0.042), seatMat);
+  back.position.set(0, 0.71, -0.18);
+  back.rotation.x = -0.12;
+  back.castShadow = true;
+  g.add(back);
+
+  for (const [lx, lz] of [[-0.18, -0.16], [0.18, -0.16], [-0.18, 0.16], [0.18, 0.16]]) {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.016, 0.42, 8), railIronMat);
+    leg.position.set(lx, 0.21, lz);
+    leg.castShadow = true;
+    g.add(leg);
+  }
+  return g;
+}
+
+const leftChair = createChair();
+leftChair.position.set(-0.68, 0.0, -0.25);
+leftChair.rotation.y = 0.45;
+scene.add(leftChair);
+
+const rightChair = createChair();
+rightChair.position.set(0.68, 0.0, -0.25);
+rightChair.rotation.y = -0.45;
+scene.add(rightChair);
+
+// Two steaming cocoa mugs on the bistro table
+const mugHero = createCocoaMug(0x3a527a);
+mugHero.position.set(-0.18, 0.742, -0.35);
+scene.add(mugHero);
+
+const mugFriend = createCocoaMug(0xc4633e);
+mugFriend.position.set(0.18, 0.742, -0.35);
+scene.add(mugFriend);
+
+// ── 3D City Skyline Across the River + Giant Skyscraper Billboard Clock ──
+const river = new THREE.Mesh(
+  new THREE.PlaneGeometry(120, 60),
+  new THREE.MeshStandardMaterial({ color: 0x091326, roughness: 0.18, metalness: 0.72 })
+);
+river.rotation.x = -Math.PI / 2;
+river.position.set(0, -11.5, -28);
+scene.add(river);
+
+function makeBuildingTexture(seed) {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#121a30';
+  ctx.fillRect(0, 0, 128, 256);
+  let s = seed * 9301 + 49297;
+  const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  for (let row = 0; row < 28; row++) {
+    for (let col = 0; col < 8; col++) {
+      if (rnd() > 0.38) {
+        ctx.fillStyle = rnd() > 0.3 ? '#ffe099' : '#9ad0ff';
+        ctx.fillRect(8 + col * 14, 6 + row * 9, 8, 5);
+      }
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const skylineBuildings = [
+  [-18, 18, -28, 3.6, 3.6], [-13.5, 22, -25, 3.2, 3.2], [-9.5, 16, -24, 3.0, 3.0],
+  [-6.2, 24, -27, 3.4, 3.4], [6.2, 23, -27, 3.4, 3.4], [9.8, 17, -24, 3.0, 3.0],
+  [13.8, 21, -25, 3.2, 3.2], [18.2, 18, -28, 3.6, 3.6],
+  [-15, 27, -34, 4.2, 4.0], [-9, 29, -35, 4.0, 4.0], [-4, 21, -33, 3.6, 3.6],
+  [4.5, 22, -33, 3.6, 3.6], [9.5, 28, -35, 4.0, 4.0], [15.5, 26, -34, 4.2, 4.0],
+];
+skylineBuildings.forEach(([bx, bh, bz, bw, bd], idx) => {
+  const btex = makeBuildingTexture(idx + 3);
+  const bmat = new THREE.MeshStandardMaterial({
+    map: btex,
+    emissive: 0xffffff,
+    emissiveMap: btex,
+    emissiveIntensity: 0.65,
+    roughness: 0.6,
+  });
+  const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), bmat);
+  m.position.set(bx, -11.5 + bh * 0.5, bz);
+  scene.add(m);
+});
+
+// Centerpiece Hero Skyscraper with Giant Glowing Billboard Clock
+const heroTowerTex = makeBuildingTexture(77);
+const heroTower = new THREE.Mesh(
+  new THREE.BoxGeometry(5.6, 28, 4.8),
+  new THREE.MeshStandardMaterial({
+    map: heroTowerTex,
+    emissive: 0xffffff,
+    emissiveMap: heroTowerTex,
+    emissiveIntensity: 0.45,
+    roughness: 0.5,
+  })
+);
+heroTower.position.set(0, 2.5, -24.5);
+scene.add(heroTower);
+
+const spire = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.06, 0.22, 4.2, 8),
+  new THREE.MeshStandardMaterial({ color: 0x3a4866, metalness: 0.8, roughness: 0.3 })
+);
+spire.position.set(0, 18.6, -24.5);
+scene.add(spire);
+
+// Billboard Clock Canvas
+const clockCanvas = document.createElement('canvas');
+clockCanvas.width = 512;
+clockCanvas.height = 256;
+const clockCtx = clockCanvas.getContext('2d');
+const clockTex = new THREE.CanvasTexture(clockCanvas);
+clockTex.colorSpace = THREE.SRGBColorSpace;
+let lastClockKey = '';
+
+function updateBillboardClock(text, subText, accentHex, glowAlpha = 1.0) {
+  const key = `${text}|${subText}|${accentHex}|${glowAlpha.toFixed(2)}`;
+  if (key === lastClockKey) return;
+  lastClockKey = key;
+  clockCtx.fillStyle = '#070b18';
+  clockCtx.fillRect(0, 0, 512, 256);
+
+  // Outer glowing border
+  clockCtx.strokeStyle = accentHex;
+  clockCtx.lineWidth = 10;
+  clockCtx.strokeRect(10, 10, 492, 236);
+
+  // Subtle top label
+  clockCtx.fillStyle = 'rgba(220, 238, 255, 0.82)';
+  clockCtx.font = 'bold 30px Segoe UI, Arial, sans-serif';
+  clockCtx.textAlign = 'center';
+  clockCtx.fillText(subText, 256, 56);
+
+  // Big bright clock / year digits
+  clockCtx.save();
+  clockCtx.shadowColor = accentHex;
+  clockCtx.shadowBlur = 28 * glowAlpha;
+  clockCtx.fillStyle = '#ffffff';
+  clockCtx.font = '900 132px Segoe UI, Arial, sans-serif';
+  clockCtx.fillText(text, 256, 198);
+  clockCtx.restore();
+
+  clockTex.needsUpdate = true;
+}
+
+const billboardFrame = new THREE.Mesh(
+  new THREE.BoxGeometry(6.8, 3.4, 0.25),
+  new THREE.MeshStandardMaterial({ color: 0x141a29, roughness: 0.4, metalness: 0.7 })
+);
+billboardFrame.position.set(0, 5.2, -21.95);
+scene.add(billboardFrame);
+
+const billboardScreen = new THREE.Mesh(
+  new THREE.PlaneGeometry(6.45, 3.1),
+  new THREE.MeshBasicMaterial({ map: clockTex, fog: false })
+);
+billboardScreen.position.set(0, 5.2, -21.8);
+scene.add(billboardScreen);
+
+// ── 3D Cast: Hero (Crimson Scarf) & Friend (Gold Scarf) ──
+const hero = createStickman3D({
+  bodyColor: 0xf4f2ee,
+  scarfColor: 0xd92638,
+  jointColor: 0xe2dfd8,
+  heightScale: 1.0,
+});
+scene.add(hero.root);
+
+const friend = createStickman3D({
+  bodyColor: 0xfff5e8,
+  scarfColor: 0xf2a71b,
+  jointColor: 0xede2d3,
+  heightScale: 0.96,
+});
+scene.add(friend.root);
+
+// Props: Hero's Smartphone + Two Sparklers
+const phoneProp = createPhoneProp();
+scene.add(phoneProp);
+
+const sparklerA = createSparklerProp();
+scene.add(sparklerA);
+const sparklerB = createSparklerProp();
+scene.add(sparklerB);
+
+// ── Deterministic 3D Firework Bursts (Multi-Wave 2027 Finale!) ──
+const FIREWORKS = [
+  // Distant test fireworks in S03
+  { t0: 14.2, dur: 2.8, pos: [-4.6, 8.2, -19.5], color: 0x4de8ff, radius: 2.4, count: 48 },
+  { t0: 16.8, dur: 2.8, pos: [4.8, 8.8, -20.5], color: 0xffd15c, radius: 2.6, count: 52 },
+  // Massive 11-wave 2027 finale bursts in S06
+  { t0: 34.0, dur: 3.8, pos: [-4.2, 9.2, -18.0], color: 0xffd64f, radius: 4.4, count: 78 },
+  { t0: 34.3, dur: 3.8, pos: [4.6, 9.8, -18.5], color: 0xff456b, radius: 4.6, count: 78 },
+  { t0: 34.9, dur: 4.0, pos: [0.0, 11.4, -19.0], color: 0x3de8ff, radius: 5.0, count: 88 },
+  { t0: 35.6, dur: 3.8, pos: [-6.5, 8.2, -18.5], color: 0xff7be5, radius: 4.1, count: 72 },
+  { t0: 36.2, dur: 3.8, pos: [6.0, 8.8, -18.0], color: 0xffd64f, radius: 4.3, count: 76 },
+  { t0: 36.9, dur: 4.0, pos: [-2.0, 10.6, -18.8], color: 0x62ff9e, radius: 4.6, count: 80 },
+  { t0: 37.6, dur: 3.8, pos: [2.8, 9.6, -18.2], color: 0xff5a6e, radius: 4.4, count: 78 },
+  { t0: 38.3, dur: 3.8, pos: [-4.8, 10.2, -18.5], color: 0xffcf40, radius: 4.5, count: 78 },
+  { t0: 38.9, dur: 3.8, pos: [4.2, 10.8, -18.8], color: 0x4de8ff, radius: 4.6, count: 80 },
+  { t0: 39.6, dur: 3.8, pos: [0.2, 9.4, -18.0], color: 0xffdf70, radius: 4.8, count: 84 },
+  { t0: 40.3, dur: 3.6, pos: [-2.8, 8.6, -18.4], color: 0xff62a8, radius: 4.2, count: 76 },
+];
+
+const fwMeshes = FIREWORKS.map((fw, idx) => {
+  const grp = new THREE.Group();
+  grp.position.set(...fw.pos);
+  const geo = new THREE.SphereGeometry(0.11, 6, 6);
+  const mat = new THREE.MeshBasicMaterial({ color: fw.color, transparent: true, opacity: 1.0, fog: false });
+  const parts = [];
+  for (let i = 0; i < fw.count; i++) {
+    // Fibonacci sphere distribution for lush symmetrical 3D firework bursts
+    const y = 1 - (i / (fw.count - 1)) * 2;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = i * 2.3999632 + idx;
+    const dir = new THREE.Vector3(Math.cos(theta) * r, y, Math.sin(theta) * r);
+    const speed = 0.72 + ((i * 7) % 10) * 0.04;
+    const m = new THREE.Mesh(geo, mat);
+    m.userData.dir = dir;
+    m.userData.speed = speed;
+    grp.add(m);
+    parts.push(m);
+  }
+  scene.add(grp);
+  return { fw, grp, mat, parts };
+});
+
+function updateFireworks(t) {
+  let maxFlash = 0;
+  let flashColor = 0xffd64f;
+  for (const item of fwMeshes) {
+    const dt = t - item.fw.t0;
+    if (dt < 0 || dt > item.fw.dur) {
+      item.grp.visible = false;
+      continue;
+    }
+    item.grp.visible = true;
+    const u = dt / item.fw.dur;
+    const ease = 1 - Math.pow(1 - Math.min(1, u * 1.4), 3);
+    const dist = ease * item.fw.radius;
+    const droop = u * u * 1.65;
+    item.mat.opacity = Math.max(0, 1 - Math.pow(u, 1.8));
+    if (u < 0.25) {
+      const f = (1 - u / 0.25) * 4.5;
+      if (f > maxFlash) {
+        maxFlash = f;
+        flashColor = item.fw.color;
+      }
+    }
+    for (const p of item.parts) {
+      p.position.copy(p.userData.dir).multiplyScalar(dist * p.userData.speed);
+      p.position.y -= droop;
+      const sc = (1 - u * 0.65) * 1.15;
+      p.scale.setScalar(Math.max(0.1, sc));
+    }
+  }
+  fireworkFlashLight.intensity = maxFlash;
+  fireworkFlashLight.color.setHex(flashColor);
+}
+
+// ── Deterministic Falling Snowflakes ──
+const SNOW_COUNT = 180;
+const snowSeeds = [];
+const snowPositions = new Float32Array(SNOW_COUNT * 3);
+for (let i = 0; i < SNOW_COUNT; i++) {
+  snowSeeds.push({
+    x: (((i * 73.13) % 1) - 0.5) * 11.0,
+    y0: ((i * 37.7) % 1) * 6.5,
+    z: (((i * 19.3) % 1) - 0.5) * 8.0 - 1.0,
+    vy: 0.45 + ((i * 13.7) % 1) * 0.45,
+    amp: 0.15 + ((i * 5.1) % 1) * 0.25,
+    ph: i * 1.3,
+  });
+}
+const snowGeo = new THREE.BufferGeometry();
+snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+const snowPoints = new THREE.Points(
+  snowGeo,
+  new THREE.PointsMaterial({ color: 0xffffff, size: 0.065, transparent: true, opacity: 0.78 })
+);
+scene.add(snowPoints);
+
+function updateSnow(t) {
+  const arr = snowGeo.attributes.position.array;
+  for (let i = 0; i < SNOW_COUNT; i++) {
+    const s = snowSeeds[i];
+    let y = (s.y0 - t * s.vy) % 6.5;
+    if (y < 0) y += 6.5;
+    arr[i * 3] = s.x + Math.sin(t * 1.4 + s.ph) * s.amp;
+    arr[i * 3 + 1] = y;
+    arr[i * 3 + 2] = s.z + Math.cos(t * 1.1 + s.ph) * s.amp * 0.6;
+  }
+  snowGeo.attributes.position.needsUpdate = true;
+}
+
+// ── 380 Tumbling, Fluttering 3D Multi-Colored Confetti Ribbons (S06 Celebration!) ──
+const CONFETTI_COUNT = 380;
+const confettiGeo = new THREE.PlaneGeometry(0.085, 0.048);
+const confettiMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, fog: false });
+const confettiMesh = new THREE.InstancedMesh(confettiGeo, confettiMat, CONFETTI_COUNT);
+confettiMesh.visible = false;
+scene.add(confettiMesh);
+
+const CONFETTI_PALETTE = [0xffd64f, 0xff3e66, 0x3ce8ff, 0x5effa0, 0xff70e5, 0xfff6db, 0xff9b38];
+const confettiSeeds = [];
+const _cColor = new THREE.Color();
+const _cDummy = new THREE.Object3D();
+
+for (let i = 0; i < CONFETTI_COUNT; i++) {
+  const s1 = ((i * 17.317) % 1);
+  const s2 = ((i * 41.731) % 1);
+  const s3 = ((i * 73.119) % 1);
+  const s4 = ((i * 29.537) % 1);
+  _cColor.setHex(CONFETTI_PALETTE[i % CONFETTI_PALETTE.length]);
+  confettiMesh.setColorAt(i, _cColor);
+  confettiSeeds.push({
+    x0: (s1 - 0.5) * 7.8,
+    y0: 3.4 + s2 * 7.2,
+    z0: -5.8 + s3 * 7.4,
+    vy: 0.72 + s4 * 0.85,
+    swirlAmp: 0.25 + s1 * 0.55,
+    swirlFreq: 1.6 + s2 * 2.4,
+    rxSpeed: 3.5 + s3 * 6.5,
+    rySpeed: 2.8 + s4 * 5.8,
+    rzSpeed: 2.2 + s1 * 4.5,
+    phase: i * 0.91,
+    scale: 0.8 + s2 * 0.95,
+  });
+}
+if (confettiMesh.instanceColor) confettiMesh.instanceColor.needsUpdate = true;
+
+function updateConfetti(t, startTime = 34.0) {
+  const dt = t - startTime;
+  if (dt < 0) {
+    confettiMesh.visible = false;
+    return;
+  }
+  confettiMesh.visible = true;
+  for (let i = 0; i < CONFETTI_COUNT; i++) {
+    const c = confettiSeeds[i];
+    // Continuous looping waterfall of celebratory confetti across rooftop & sky
+    const cycleH = 8.4;
+    let y = c.y0 - dt * c.vy;
+    y = ((y - 0.08) % cycleH + cycleH) % cycleH + 0.08;
+    const x = c.x0 + Math.sin(dt * c.swirlFreq + c.phase) * c.swirlAmp;
+    const z = c.z0 + Math.cos(dt * c.swirlFreq * 0.8 + c.phase) * c.swirlAmp * 0.65;
+    _cDummy.position.set(x, y, z);
+    _cDummy.rotation.set(
+      dt * c.rxSpeed + c.phase,
+      dt * c.rySpeed + c.phase * 0.7,
+      dt * c.rzSpeed
+    );
+    _cDummy.scale.setScalar(c.scale);
+    _cDummy.updateMatrix();
+    confettiMesh.setMatrixAt(i, _cDummy.matrix);
+  }
+  confettiMesh.instanceMatrix.needsUpdate = true;
+}
+
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function smoothstep(a, b, x) { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); }
+function easeInOutCubic(x) { const u = clamp01(x); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+function easeOutCubic(x) { const u = clamp01(x); return 1 - Math.pow(1 - u, 3); }
+function lerp(a, b, u) { return a + (b - a) * u; }
+
+function placePhoneInHeroHands(mode, t) {
+  hero.root.updateMatrixWorld(true);
+  const pL = new THREE.Vector3();
+  const pR = new THREE.Vector3();
+  hero.leftHandSocket.getWorldPosition(pL);
+  hero.rightHandSocket.getWorldPosition(pR);
+  phoneProp.position.lerpVectors(pL, pR, 0.5);
+  phoneProp.position.y += 0.03;
+  // Face the screen back toward Hero's eyes
+  const headPos = new THREE.Vector3();
+  hero.neck.getWorldPosition(headPos);
+  headPos.y += 0.14;
+  phoneProp.lookAt(headPos);
+  phoneProp.userData.updateScreen(mode, t);
+}
+
+function attachSparklerToHand(sp, handSocket, lit, t) {
+  handSocket.updateMatrixWorld(true);
+  const p = new THREE.Vector3();
+  handSocket.getWorldPosition(p);
+  sp.position.copy(p);
+  sp.rotation.set(0.22, 0, -0.15);
+  sp.userData.setLit(lit, t);
+}
+
+const overlayCard = document.getElementById('overlay-card');
+const phoneHud = document.getElementById('phone-hud');
+
+// ── Master Deterministic Timeline: window.renderFrame(t) ──
+window.renderFrame = function renderFrame(t) {
+  updateSnow(t);
+  updateFireworks(t);
+  updateConfetti(t, 34.0);
+
+  // Defaults
+  let doorOpen = 0.0;
+  let steamActive = true;
+  overlayCard.style.opacity = '0';
+  phoneHud.style.opacity = '0';
+  sparklerA.visible = false;
+  sparklerB.visible = false;
+  phoneProp.visible = true;
+
+  if (t < 6.0) {
+    // ── S01 (0.0–6.0s): Silky descending crane push onto balcony. Friend waves cleanly by railing; Hero walks out glued to phone & slumps into left chair ──
+    const e = easeInOutCubic(t / 6.0);
+    updateBillboardClock('23:55', 'DEC 31 · MIDNIGHT', '#4dc8ff', 1.0);
+    camera.position.set(lerp(0.62, 0.10, e), lerp(2.22, 1.78, e), lerp(2.98, 2.68, e));
+    camera.lookAt(0.0, lerp(1.24, 1.15, e), -1.25);
+
+    // Friend stands cleanly between table & railing (zero chair/railing clipping) waving at sky
+    friend.root.position.set(0.92, 0.0, -1.08);
+    friend.root.rotation.y = Math.PI - 0.32;
+    friend.setPose('wave_sky', t, { windOffset: 1.0 });
+
+    // Hero walks from apartment door (z=2.15) to left chair (-0.68, -0.25) and sits at t=3.2
+    if (t < 3.2) {
+      doorOpen = smoothstep(0.0, 0.8, t) * (1 - smoothstep(2.2, 3.2, t));
+      const w = easeInOutCubic(t / 3.2);
+      hero.root.position.set(lerp(0.25, -0.68, w), 0.0, lerp(2.15, -0.25, w));
+      hero.root.rotation.y = Math.PI + 0.45;
+      hero.setPose('walk_phone', t);
+    } else {
+      hero.root.position.set(-0.68, 0.0, -0.25);
+      hero.root.rotation.y = 0.45;
+      hero.setPose('sit_scroll', t);
+    }
+    placePhoneInHeroHands('feed', t);
+  } else if (t < 13.0) {
+    // ── S02 (6.0–13.0s): Silky orbital two-shot across table; both characters + 23:57 billboard fully framed! ──
+    const e = easeInOutCubic((t - 6.0) / 7.0);
+    updateBillboardClock('23:57', 'DEC 31 · MIDNIGHT', '#4dc8ff', 1.0);
+    const angle = lerp(0.26, -0.24, e);
+    camera.position.set(Math.sin(angle) * 2.45, lerp(1.60, 1.54, e), 2.58 + Math.cos(angle) * 0.34);
+    camera.lookAt(0.0, 1.18, -0.68);
+
+    hero.root.position.set(-0.68, 0.0, -0.25);
+    hero.root.rotation.y = 0.45;
+    const dismissing = t > 8.2 && t < 10.6;
+    hero.setPose('sit_scroll', t, { dismissWave: dismissing });
+    placePhoneInHeroHands('feed', t);
+
+    friend.root.position.set(0.68, 0.0, -0.25);
+    friend.root.rotation.y = -0.55;
+    if (t < 10.2) {
+      friend.setPose('sit_offer', t, { expr: t > 8.6 ? 'sad' : 'happy' });
+      sparklerA.visible = true;
+      attachSparklerToHand(sparklerA, friend.leftHandSocket, false, t);
+    } else {
+      friend.setPose('sit_sad', t);
+      sparklerA.visible = true;
+      sparklerA.position.set(0.45, 1.09, -1.94);
+      sparklerA.rotation.set(0, 0, Math.PI / 2);
+      sparklerA.userData.setLit(false, t);
+    }
+  } else if (t < 20.0) {
+    // ── S03 (13.0–20.0s): Smooth pull-back keeping 23:59 billboard 100% centered + Hero left + Friend walking quietly away on right! ──
+    const e = easeInOutCubic((t - 13.0) / 7.0);
+    updateBillboardClock('23:59', 'ALMOST MIDNIGHT', '#ffaa44', 1.0);
+    camera.position.set(lerp(-0.46, -0.28, e), lerp(1.68, 1.62, e), lerp(2.58, 2.92, e));
+    camera.lookAt(lerp(0.02, 0.06, e), 1.32, -1.25);
+
+    hero.root.position.set(-0.68, 0.0, -0.25);
+    hero.root.rotation.y = 0.45;
+    hero.setPose('sit_scroll', t);
+    placePhoneInHeroHands('feed', t);
+
+    // Sparkler resting unlit on railing
+    sparklerA.visible = true;
+    sparklerA.position.set(0.45, 1.09, -1.94);
+    sparklerA.rotation.set(0, 0, Math.PI / 2);
+    sparklerA.userData.setLit(false, t);
+
+    if (t < 14.8) {
+      friend.root.position.set(0.68, 0.0, -0.25);
+      friend.root.rotation.y = -0.55;
+      friend.setPose('sit_sad', t);
+    } else {
+      const w = easeInOutCubic((t - 14.8) / 4.8);
+      doorOpen = smoothstep(17.8, 19.5, t);
+      friend.root.position.set(lerp(0.68, 0.65, w), 0.0, lerp(-0.25, 3.0, w));
+      friend.root.rotation.y = 0.08;
+      friend.setPose('walk', t, { expr: 'sad' });
+    }
+  } else if (t < 25.5) {
+    // ── S04 (20.0–25.5s): SILENCE BEAT. Phone flashes RED 1% & dies; butter-smooth dolly-back reveals Hero + empty chair + cold cocoa ──
+    const e = easeInOutCubic((t - 20.0) / 5.5);
+    updateBillboardClock('23:59', 'ALMOST MIDNIGHT', '#ff6b6b', 0.85);
+    steamActive = false; // Cold cocoa!
+
+    camera.position.set(lerp(-0.08, 0.10, e), lerp(1.48, 1.66, e), lerp(2.10, 2.86, e));
+    camera.lookAt(lerp(-0.10, 0.04, e), 1.06, -0.38);
+
+    hero.root.position.set(-0.68, 0.0, -0.25);
+    hero.root.rotation.y = 0.45;
+    const lookPhase = smoothstep(22.0, 23.8, t) + smoothstep(24.0, 25.3, t);
+    hero.setPose('sit_shock', t, { lookRight: lookPhase });
+
+    const phoneMode = t < 22.0 ? 'low_battery' : 'dead';
+    placePhoneInHeroHands(phoneMode, t);
+    if (t < 22.0) {
+      phoneHud.style.opacity = '1';
+    }
+
+    // Friend is inside apartment (out of sight behind wall)
+    friend.root.position.set(0.65, 0.0, 3.85);
+    friend.root.rotation.y = Math.PI;
+    friend.setPose('stand', t, { expr: 'sad' });
+
+    // Unlit sparkler still waiting on railing
+    sparklerA.visible = true;
+    sparklerA.position.set(0.45, 1.09, -1.94);
+    sparklerA.rotation.set(0, 0, Math.PI / 2);
+    sparklerA.userData.setLit(false, t);
+  } else if (t < 34.0) {
+    // ── S05 (25.5–34.0s): Hero drops dead phone on chair, sprints cleanly around table to door, brings Friend back to railing during 03..02..01 ──
+    const e = easeInOutCubic((t - 25.5) / 8.5);
+    if (t < 30.2) {
+      updateBillboardClock('23:59', 'COUNTDOWN', '#ffbe44', 1.0);
+    } else if (t < 31.4) {
+      updateBillboardClock('03', 'GET READY', '#ffd24d', 1.2);
+    } else if (t < 32.7) {
+      updateBillboardClock('02', 'GET READY', '#ff9933', 1.2);
+    } else {
+      updateBillboardClock('01', 'ALMOST THERE!', '#ff4d6d', 1.3);
+    }
+
+    // Dead phone sits forgotten face-down on Hero's chair!
+    phoneProp.position.set(-0.68, 0.455, -0.25);
+    phoneProp.rotation.set(Math.PI / 2, 0.3, 0);
+    phoneProp.userData.updateScreen('dead', t);
+
+    // Smooth tracking sweep inside balcony showing both characters + 03/02/01 billboard
+    camera.position.set(lerp(-0.95, 0.25, e), lerp(1.62, 1.68, e), lerp(2.82, 2.65, e));
+    camera.lookAt(0.0, 1.48, -1.95);
+
+    if (t < 29.0) {
+      // Hero sprints cleanly around left of table toward sliding glass door
+      const s = easeInOutCubic((t - 25.5) / 3.3);
+      doorOpen = smoothstep(27.5, 29.0, t);
+      const hx = lerp(-0.68, 0.45, s) - Math.sin(s * Math.PI) * 0.65;
+      const hz = lerp(-0.1, 2.35, s);
+      hero.root.position.set(hx, 0.0, hz);
+      hero.root.rotation.y = 0.42;
+      hero.setPose('sprint', t);
+
+      friend.root.position.set(0.68, 0.0, 3.05);
+      friend.root.rotation.y = Math.PI;
+      friend.setPose('stand', t, { expr: 'shock' });
+    } else {
+      // Hero arcs cleanly left of table & Friend arcs cleanly right of table to converge at railing
+      const s = easeInOutCubic((t - 29.0) / 4.8);
+      doorOpen = 1.0 - smoothstep(31.5, 33.5, t) * 0.6;
+      const hx = lerp(0.15, -0.36, s) - Math.sin(s * Math.PI) * 0.88;
+      const hz = lerp(1.85, -1.36, s);
+      hero.root.position.set(hx, 0.0, hz);
+      hero.root.rotation.y = Math.PI - 0.15;
+      hero.setPose('sprint', t);
+
+      const fx = lerp(0.75, 0.36, s) + Math.sin(s * Math.PI) * 0.66;
+      const fz = lerp(2.15, -1.36, s);
+      friend.root.position.set(fx, 0.0, fz);
+      friend.root.rotation.y = Math.PI + 0.15;
+      friend.setPose('walk', t, { expr: 'happy' });
+
+      sparklerA.visible = true;
+      attachSparklerToHand(sparklerA, hero.rightHandSocket, t > 32.6, t);
+      sparklerB.visible = true;
+      attachSparklerToHand(sparklerB, friend.leftHandSocket, t > 32.6, t);
+    }
+  } else {
+    // ── S06 (34.0–42.0s): ULTRA-CELEBRATORY 2027 FINALE! 380 3D confetti ribbons + 11 firework waves + sparklers + rising crane push! ──
+    const e = easeInOutCubic((t - 34.0) / 8.0);
+    updateBillboardClock('2027', 'HAPPY NEW YEAR', '#ffd64f', 1.5);
+
+    // Dead phone sits forgotten on the left chair in foreground
+    phoneProp.position.set(-0.68, 0.455, -0.25);
+    phoneProp.rotation.set(Math.PI / 2, 0.3, 0);
+    phoneProp.userData.updateScreen('dead', t);
+
+    // Smooth cinematic crane push & tilt up into 2027 skyline, fireworks & swirling confetti
+    camera.position.set(lerp(0.12, -0.14, e), lerp(1.30, 1.52, e), lerp(2.58, 2.86, e));
+    camera.lookAt(0.0, lerp(2.18, 2.95, e), -8.5);
+
+    hero.root.position.set(-0.34, 0.0, -1.38);
+    hero.root.rotation.y = Math.PI + 0.12;
+    hero.setPose('railing_celebrate', t, { sparklerSide: 'R', phase: 0.0 });
+
+    friend.root.position.set(0.34, 0.0, -1.38);
+    friend.root.rotation.y = Math.PI - 0.12;
+    friend.setPose('railing_celebrate', t, { sparklerSide: 'L', phase: 1.4 });
+
+    sparklerA.visible = true;
+    attachSparklerToHand(sparklerA, hero.rightHandSocket, true, t);
+    sparklerB.visible = true;
+    attachSparklerToHand(sparklerB, friend.leftHandSocket, true, t);
+
+    if (t >= 38.2) {
+      overlayCard.style.opacity = String(smoothstep(38.2, 39.4, t));
+    }
+  }
+
+  // Apply sliding door offset & cocoa steam
+  slidingDoor.position.x = 0.66 - doorOpen * 1.15;
+  mugHero.userData.updateSteam(steamActive, t);
+  mugFriend.userData.updateSteam(steamActive, t + 0.4);
+
+  renderer.render(scene, camera);
+};
+
+// ── Bespoke 16:9 Editorial Minimalist Thumbnail Mode (Option 3: Creative Director's Concept) ──
+window.renderThumb3 = function renderThumb3() {
+  const t = 37.8;
+  updateSnow(t);
+  updateFireworks(t);
+  updateConfetti(t, 34.0);
+  updateBillboardClock('2027', 'HAPPY NEW YEAR', '#ffd64f', 1.5);
+
+  overlayCard.style.opacity = '0';
+  phoneHud.style.opacity = '0';
+
+  // Hide stickmen so the empty snowy chair + dead black phone alone in foreground creates a bold one-glance visual metaphor!
+  hero.root.visible = false;
+  friend.root.visible = false;
+  sparklerA.visible = false;
+  sparklerB.visible = false;
+
+  // Place dead black phone face-up cleanly visible on the open chair seat in lower-left foreground
+  phoneProp.visible = true;
+  phoneProp.scale.setScalar(1.45);
+  phoneProp.position.set(-0.62, 0.462, -0.18);
+  phoneProp.rotation.set(-Math.PI / 2, 0.0, 0.42);
+  phoneProp.userData.updateScreen('dead', t);
+
+  // Move bistro table slightly right so clean negative space frames the chair & skyline
+  tableGroup.position.x = 0.55;
+  mugHero.position.x = 0.37;
+  mugFriend.position.x = 0.73;
+  mugHero.userData.updateSteam(false, t);
+  mugFriend.userData.updateSteam(false, t);
+
+  // Clean 16:9 editorial composition: dead phone on empty wooden chair in lower-left foreground, glowing 2027 fireworks & confetti across skyline!
+  camera.fov = 52;
+  camera.updateProjectionMatrix();
+  camera.position.set(-0.22, 1.12, 1.18);
+  camera.lookAt(-0.22, 0.92, -2.6);
+
+  renderer.render(scene, camera);
+  // Restore defaults
+  phoneProp.scale.setScalar(1.0);
+  tableGroup.position.x = 0.0;
+  mugHero.position.x = -0.18;
+  mugFriend.position.x = 0.18;
+  hero.root.visible = true;
+  friend.root.visible = true;
+  camera.fov = 58;
+  camera.updateProjectionMatrix();
+};
+
+// Initial frame
+window.renderFrame(0.0);
+window.__READY__ = true;
+</script>
+</body>
+</html>

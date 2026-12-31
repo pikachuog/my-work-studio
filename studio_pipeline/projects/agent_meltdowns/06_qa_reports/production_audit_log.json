@@ -1,0 +1,56 @@
+{
+  "project_id": "PRJ-VOIA001-MELTDOWNS",
+  "voia_opportunity_id": "VOIA-001",
+  "slug": "agent_meltdowns",
+  "version": "v2_reduced_scale_creative_master",
+  "style": "Crisp Toon-3D Explainer (Spare Earths Style, reduced_diorama_v3)",
+  "audit_passes": [
+    {
+      "pass": 1,
+      "stage": "v2 Scale & Creative Animation Preview Audit (16 tiles)",
+      "defects_found": [
+        {"severity": "MEDIUM", "issue": "Sleeved proxy hand hovered slightly over laptop screen text in SH-02."},
+        {"severity": "LOW", "issue": "Wall alarm siren clipped near right edge in SH-05."}
+      ],
+      "resolution": "Lowered sleeved hand to keyboard height (y=1.88, z=0.12) and nudged siren5 inward. Delivered 16-tile contact sheet + 10s low-res draft video preview (1.54 MB) for user approval."
+    },
+    {
+      "pass": 2,
+      "stage": "Microscopic Overlap, Clipping & Mid-Action Audit (16 tiles incl. Duct Crawl)",
+      "defects_found": [
+        {"severity": "HIGH", "issue": "SH-05 tether rope barely visible, dropped ventGrate stood on edge / near right margin, and water droplets cast muddy wall shadow blobs."},
+        {"severity": "HIGH", "issue": "SH-04 GITHUB crate label clipped at right edge in early pan and Bot overlapped crate letters."},
+        {"severity": "HIGH", "issue": "SH-07 front row of 10 mini-bots overlapped Helper-Bot's feet; C-10 'ACCIDENTAL MELTDOWN' triggered too late for Tile 12."},
+        {"severity": "MEDIUM", "issue": "SH-01 campus patrol car crossed lower corner of 404 wall; SH-03 cyan holoRing intersected Bot's torso/arms; SH-09 top callout duplicated 'ALL DONE!' card text."}
+      ],
+      "resolution": "Added crisp outlined Mission-Impossible tether cable anchored from duct lip to Bot, laid ventGrate flat via rotation.z, disabled shadows on droplets; tightened SH-04 3-zone spacing + pulled camera to z=25.8; scaled & stepped front 10-bot squad at z=2.85 + synced 'ACCIDENTAL MELTDOWN' & 'MAYBE ASK HOW...'; routed patrol car across open front-right tabletop; dropped holoRing flat to floor (y=0.08). Re-verified 16/16 tiles clean."
+    },
+    {
+      "pass": 3,
+      "stage": "Independent Final Encoded MP4 Audit (v2 Render #1)",
+      "defects_found": [
+        {"severity": "HIGH", "issue": "Tile 10 (SH-06) thin pod name badges ('GPT', 'GROK', 'GEMINI', 'CLAUDE') developed BackSide-outline self-shadowing across their text faces under 1024x1024 shadow map."}
+      ],
+      "resolution": "Disabled castShadow and receiveShadow on all 4 pod badges (clean unshadowed cel readability at every angle) and executed full clean 16-chunk re-render."
+    },
+    {
+      "pass": 4,
+      "stage": "Independent Final Encoded MP4 & Audio QA (v2 Final Master)",
+      "verified_outputs": {
+        "final_mp4": "studio_pipeline/projects/agent_meltdowns/assets_final/agent_meltdowns_1080x1920_30fps.mp4",
+        "size_mb": 30.92,
+        "codec_video": "h264 (yuv420p, bt709, 1080x1920, 30/1 fps, 1790 frames, 59.666341s)",
+        "codec_audio": "aac (48000 Hz, 192 kbps, 59.648s)",
+        "integrated_lufs": -14.2,
+        "loudness_range_lu": 2.6,
+        "true_peak_dbfs": -1.1,
+        "blackdetect_hits": 0,
+        "freezedetect_hits": 0,
+        "silencedetect_hits": 0,
+        "final_audit_sheet": "studio_pipeline/projects/agent_meltdowns/06_qa_reports/final_mp4_audit_sheet.png",
+        "pod_badges_verified": "GPT / GROK / GEMINI / CLAUDE razor-sharp, zero self-shadowing"
+      },
+      "status": "APPROVED"
+    }
+  ]
+}

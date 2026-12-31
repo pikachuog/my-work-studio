@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Option 3 — Editorial Concept Thumbnail (1280x720)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 720px; overflow: hidden;
+    background: #0b1120;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  }
+  #wrap { position: relative; width: 1280px; height: 720px; }
+  canvas { display: block; width: 1280px; height: 720px; }
+  .label-left {
+    position: absolute; left: 68px; top: 56px;
+    color: rgba(203, 213, 225, 0.55);
+    font-size: 28px; font-weight: 800; letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .label-right {
+    position: absolute; right: 68px; top: 56px;
+    color: #fde047;
+    font-size: 28px; font-weight: 800; letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 18px rgba(245, 158, 11, 0.45);
+  }
+  .title-bottom {
+    position: absolute; left: 0; right: 0; bottom: 44px;
+    text-align: center;
+    color: #f8fafc;
+    font-size: 56px; font-weight: 900; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.72);
+  }
+  .title-bottom span { color: #fbbf24; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="label-left">JAN 1 · HYPE</div>
+  <div class="label-right">DEC 31 · 2027</div>
+  <div class="title-bottom">SMALL HABIT. <span>BIG YEAR.</span></div>
+</div>
+<script type="module">
+import * as THREE from '../09_video_generation/three.module.js';
+
+const W = 1280, H = 720;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+document.getElementById('wrap').insertBefore(renderer.domElement, document.getElementById('wrap').firstChild);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1020);
+scene.fog = new THREE.Fog(0x0b1020, 14, 30);
+
+const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 60);
+camera.position.set(0, 2.35, 9.6);
+camera.lookAt(0, 1.05, 0);
+
+// Subtle architectural split studio floor & back wall
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 20),
+  new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.62, metalness: 0.12 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const backWall = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 16),
+  new THREE.MeshStandardMaterial({ color: 0x131c31, roughness: 0.85, metalness: 0.05 })
+);
+backWall.position.set(0, 6, -3.2);
+backWall.receiveShadow = true;
+scene.add(backWall);
+
+// Thin vertical editorial center hairline divider
+const divider = new THREE.Mesh(
+  new THREE.BoxGeometry(0.025, 9.0, 0.025),
+  new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.6 })
+);
+divider.position.set(0, 3.5, -1.2);
+scene.add(divider);
+
+// === LIGHTING ===
+const ambient = new THREE.HemisphereLight(0x64748b, 0x0f172a, 0.45);
+scene.add(ambient);
+
+// Left cool dim dramatic overhead spot on abandoned barbell
+const leftSpot = new THREE.SpotLight(0x94a3b8, 16, 16, Math.PI / 5, 0.75, 1.5);
+leftSpot.position.set(-2.5, 5.5, 2.8);
+leftSpot.target.position.set(-2.3, 0.4, 0.2);
+leftSpot.castShadow = true;
+scene.add(leftSpot, leftSpot.target);
+
+// Right warm dramatic golden light + volumetric crown shadow on back wall
+const rightKey = new THREE.SpotLight(0xffd166, 38, 18, Math.PI / 4.2, 0.65, 1.2);
+rightKey.position.set(2.2, 4.8, 3.5);
+rightKey.target.position.set(2.2, 0.4, 0.0);
+rightKey.castShadow = true;
+scene.add(rightKey, rightKey.target);
+
+const cubeGlow = new THREE.PointLight(0xfbbf24, 5.5, 7.0);
+cubeGlow.position.set(2.25, 0.75, 0.6);
+scene.add(cubeGlow);
+
+// === LEFT: ABANDONED OVERSIZED CRIMSON BARBELL IN COOL SHADOW ===
+const barbell = new THREE.Group();
+const barMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.28 });
+const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 3.1, 16), barMat);
+shaft.rotation.z = Math.PI / 2;
+shaft.castShadow = true;
+barbell.add(shaft);
+const pColors = [0x991b1b, 0x1e293b, 0xb91c1c];
+for (const side of [-1, 1]) {
+  [0.95, 1.15, 1.32].forEach((px, i) => {
+    const r = 0.56 - i * 0.06;
+    const plate = new THREE.Mesh(
+      new THREE.CylinderGeometry(r, r, 0.13, 28),
+      new THREE.MeshStandardMaterial({ color: pColors[i], roughness: 0.45, metalness: 0.22 })
+    );
+    plate.rotation.z = Math.PI / 2;
+    plate.position.x = side * px;
+    plate.castShadow = true;
+    barbell.add(plate);
+  });
+}
+barbell.position.set(-2.35, 0.56, 0.35);
+barbell.rotation.y = 0.34;
+scene.add(barbell);
+
+// === RIGHT: ONE LUMINOUS GOLDEN CUBE + GIANT CROWN-LIKE GOLDEN SHADOW ON WALL ===
+const goldCube = new THREE.Mesh(
+  new THREE.BoxGeometry(0.68, 0.68, 0.68),
+  new THREE.MeshStandardMaterial({
+    color: 0xfde047,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 0.65,
+    roughness: 0.18,
+    metalness: 0.72,
+  })
+);
+goldCube.position.set(2.25, 0.34, 0.55);
+goldCube.rotation.y = -0.42;
+goldCube.castShadow = true;
+scene.add(goldCube);
+
+// Subtle golden floor pool beneath the cube
+const floorPool = new THREE.Mesh(
+  new THREE.CircleGeometry(1.45, 48),
+  new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.14 })
+);
+floorPool.rotation.x = -Math.PI / 2;
+floorPool.position.set(2.25, 0.008, 0.55);
+scene.add(floorPool);
+
+// Giant architectural crown-like golden light projection on the back wall behind the single cube!
+const crownCanvas = document.createElement('canvas');
+crownCanvas.width = 768;
+crownCanvas.height = 768;
+const cctx = crownCanvas.getContext('2d');
+const grad = cctx.createRadialGradient(384, 520, 40, 384, 420, 360);
+grad.addColorStop(0, 'rgba(253, 224, 71, 0.52)');
+grad.addColorStop(0.55, 'rgba(245, 158, 11, 0.20)');
+grad.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
+cctx.fillStyle = grad;
+cctx.fillRect(0, 0, 768, 768);
+// Crisp minimalist crown silhouette glow
+cctx.fillStyle = 'rgba(253, 224, 71, 0.42)';
+cctx.beginPath();
+cctx.moveTo(184, 540);
+cctx.lineTo(148, 280);
+cctx.lineTo(286, 390);
+cctx.lineTo(384, 210);
+cctx.lineTo(482, 390);
+cctx.lineTo(620, 280);
+cctx.lineTo(584, 540);
+cctx.closePath();
+cctx.fill();
+const crownTex = new THREE.CanvasTexture(crownCanvas);
+crownTex.colorSpace = THREE.SRGBColorSpace;
+const crownWall = new THREE.Mesh(
+  new THREE.PlaneGeometry(4.6, 4.6),
+  new THREE.MeshBasicMaterial({ map: crownTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+);
+crownWall.position.set(2.25, 2.35, -3.12);
+scene.add(crownWall);
+
+// Subtle falling 2027 golden confetti ribbons on the Right side only (minimalist restraint)
+const confGeo = new THREE.PlaneGeometry(0.12, 0.055);
+const confMat = new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide });
+const confInst = new THREE.InstancedMesh(confGeo, confMat, 64);
+const dummy = new THREE.Object3D();
+const goldShades = [new THREE.Color(0xfde047), new THREE.Color(0xf59e0b), new THREE.Color(0xfffbeb), new THREE.Color(0xfbbf24)];
+for (let i = 0; i < 64; i++) {
+  confInst.setColorAt(i, goldShades[i % goldShades.length]);
+  const s1 = Math.sin(i * 19.13) * 43758.54; const r1 = s1 - Math.floor(s1);
+  const s2 = Math.sin(i * 41.77) * 24634.63; const r2 = s2 - Math.floor(s2);
+  const s3 = Math.sin(i * 73.11) * 19384.23; const r3 = s3 - Math.floor(s3);
+  dummy.position.set(0.55 + r1 * 3.8, 0.65 + r2 * 3.8, -1.8 + r3 * 2.8);
+  dummy.rotation.set(r1 * 6.28, r2 * 6.28, r3 * 6.28);
+  dummy.scale.setScalar(0.75 + (i % 3) * 0.25);
+  dummy.updateMatrix();
+  confInst.setMatrixAt(i, dummy.matrix);
+}
+confInst.instanceColor.needsUpdate = true;
+confInst.instanceMatrix.needsUpdate = true;
+scene.add(confInst);
+
+renderer.render(scene, camera);
+window.__READY__ = true;
+</script>
+</body>
+</html>

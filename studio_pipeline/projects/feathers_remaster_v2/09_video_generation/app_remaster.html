@@ -227,15 +227,15 @@ const wallMeter = new THREE.Mesh(
     new THREE.MeshStandardMaterial({ map: meterTex, roughness: 0.35 }), new THREE.MeshStandardMaterial({ color: '#24304a' })
   ]
 );
-wallMeter.position.set(0.25, 3.72, -3.14); setDesk.add(wallMeter);
+wallMeter.position.set(0.15, 3.28, -3.14); setDesk.add(wallMeter);
 
-// Wall Calendar prop (pops into focus in SC-03!)
+// Wall Calendar prop (cleanly positioned inside frame during SC-03 only!)
 const calTex = makeSignTex('ESSAY DUE: 5 MIN', "MOM'S B-DAY TODAY!", '#fff8f0', '#e03838', '#d62828', '#1a2030');
 const wallCalendar = new THREE.Mesh(
   new THREE.BoxGeometry(1.75, 0.95, 0.08),
   new THREE.MeshStandardMaterial({ map: calTex, roughness: 0.5 })
 );
-wallCalendar.position.set(2.8, 3.65, -3.14); setDesk.add(wallCalendar);
+wallCalendar.position.set(1.18, 3.25, -3.12); wallCalendar.visible = false; setDesk.add(wallCalendar);
 
 // Wooden desk + legs + laptop + coffee mug + notepad
 const deskTop = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.18, 1.85), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.62 }));
@@ -308,18 +308,18 @@ offWall.position.set(0, 4.2, -3.5); offWall.receiveShadow = true; setOffice.add(
 // Giant flashing NO WI-FI / LIVE INTERVIEW wall screen!
 const noWifiTex = makeSignTex('LIVE INTERVIEW', 'NO WI-FI  •  OFFLINE', '#24141c', '#ff3b4d', '#ffffff', '#ff5263');
 const noWifiMat = new THREE.MeshStandardMaterial({ map: noWifiTex, emissive: new THREE.Color('#ff3044'), emissiveIntensity: 0.45, roughness: 0.3 });
-const noWifiScreen = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.35, 0.14), noWifiMat);
-noWifiScreen.position.set(0.0, 3.65, -3.22); setOffice.add(noWifiScreen);
+const noWifiScreen = new THREE.Mesh(new THREE.BoxGeometry(3.1, 1.25, 0.14), noWifiMat);
+noWifiScreen.position.set(0.05, 3.28, -3.22); setOffice.add(noWifiScreen);
 
-// Big executive mahogany interview desk
-const execDesk = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.05, 1.5), new THREE.MeshStandardMaterial({ map: makeWoodTex('#6e4730', '#4f301e'), roughness: 0.55 }));
-execDesk.position.set(1.15, 0.525, -0.3); execDesk.castShadow = true; execDesk.receiveShadow = true; setOffice.add(execDesk);
+// Big executive mahogany interview desk (sits in front of Interviewer!)
+const execDesk = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.05, 1.25), new THREE.MeshStandardMaterial({ map: makeWoodTex('#6e4730', '#4f301e'), roughness: 0.55 }));
+execDesk.position.set(0.95, 0.525, -0.35); execDesk.castShadow = true; execDesk.receiveShadow = true; setOffice.add(execDesk);
 
-// Office Trash Bin labeled TRASH (catches blown feathers in SC-05!)
+// Office Trash Bin labeled TRASH (clearly visible catching blown feathers in SC-05!)
 const trashBin = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.28, 0.72, 16), new THREE.MeshStandardMaterial({ color: '#3b4454', roughness: 0.55 }));
-trashBin.position.set(1.85, 0.36, 1.15); trashBin.castShadow = true; setOffice.add(trashBin);
-const trashLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.24), new THREE.MeshBasicMaterial({ map: makeSignTex('TRASH', '', '#242a36', '#ff6b6b', '#ffffff') }));
-trashLabel.position.set(1.85, 0.44, 1.50); setOffice.add(trashLabel);
+trashBin.position.set(1.05, 0.36, 1.25); trashBin.castShadow = true; setOffice.add(trashBin);
+const trashLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.26), new THREE.MeshBasicMaterial({ map: makeSignTex('TRASH', '', '#242a36', '#ff6b6b', '#ffffff') }));
+trashLabel.position.set(1.05, 0.44, 1.62); setOffice.add(trashLabel);
 
 // Spinning ceiling fan (blows feathers away in SC-05!)
 const fanPivot = new THREE.Group();
@@ -640,23 +640,23 @@ function drawBubble(x, y, title, body, bg, border, titleCol, bodyCol, scale = 1.
 function drawHUD(realT, t) {
   hctx.clearRect(0, 0, W, H);
 
-  // Story-synced crisp diegetic pop-up gag bubbles (top-safe zone y=18%-24%!)
+  // Story-synced crisp diegetic pop-up gag bubbles placed cleanly in upper safe band (y=11.5% — ZERO overlap with 3D wall meters/signs!)
   if (t >= 4.40 && t < 6.15) {
     const s = easeOutBack(clamp((t - 4.40) / 0.22));
-    drawBubble(W * 0.50, H * 0.20, 'NEW TEXT MESSAGE', '"WE NEED TO TALK."', '#fff4f5', '#e63946', '#e63946', '#181a24', s);
+    drawBubble(W * 0.50, H * 0.115, 'NEW TEXT MESSAGE', '"WE NEED TO TALK."', '#fff4f5', '#e63946', '#e63946', '#181a24', s);
   } else if (t >= 6.15 && t < 8.30) {
     const s = easeOutBack(clamp((t - 6.15) / 0.22));
-    drawBubble(W * 0.50, H * 0.20, 'AI AUTO-REPLY SENT', '"I VALUE OUR SYNERGY."', '#eef9ff', '#26a9e0', '#1d82b8', '#141a24', s);
+    drawBubble(W * 0.50, H * 0.115, 'AI AUTO-REPLY SENT', '"I VALUE OUR SYNERGY."', '#eef9ff', '#26a9e0', '#1d82b8', '#141a24', s);
   } else if (t >= 13.0 && t < 16.40) {
     const s = easeOutBack(clamp((t - 13.0) / 0.25));
     const pct = Math.max(1, Math.round(lerp(24, 1, smooth((t - 13.0) / 2.6))));
-    drawBubble(W * 0.50, H * 0.17, 'BRAIN STRENGTH', `${pct}% — NOODLE MODE!`, '#28141c', '#ff4255', '#ffd0d6', '#ff5266', s);
+    drawBubble(W * 0.50, H * 0.135, 'BRAIN STRENGTH', `${pct}% — NOODLE MODE!`, '#28141c', '#ff4255', '#ffd0d6', '#ff5266', s);
   } else if (t >= 17.8 && t < 21.8) {
     const s = easeOutBack(clamp((t - 17.8) / 0.22));
-    drawBubble(W * 0.52, H * 0.21, 'INTERVIEWER ASKS:', '"WHAT DO YOU THINK?"', '#ffffff', '#243554', '#3b5280', '#141824', s);
+    drawBubble(W * 0.50, H * 0.115, 'INTERVIEWER ASKS:', '"WHAT DO YOU THINK?"', '#ffffff', '#243554', '#3b5280', '#141824', s);
   } else if (t >= 27.55 && t < 31.8) {
     const s = easeOutBack(clamp((t - 27.55) / 0.22));
-    drawBubble(W * 0.50, H * 0.18, 'MODE SWITCHED', 'AUTOPILOT  →  ASSIST', '#ecfff4', '#2eb86e', '#1e8a50', '#14241c', s);
+    drawBubble(W * 0.50, H * 0.115, 'MODE SWITCHED', 'AUTOPILOT  →  ASSIST', '#ecfff4', '#2eb86e', '#1e8a50', '#14241c', s);
   }
 
   if (HIDE_CAPS) return;
@@ -709,6 +709,8 @@ window.renderAtTime = function renderAtTime(realT) {
 
   // Reset visibilities
   setDesk.visible = false; setStreet.visible = false; setOffice.visible = false;
+  wallCalendar.visible = false;
+  wallMeter.position.set(0.15, 3.28, -3.14);
   bossActor.mesh.visible = false;
   scooter.visible = false;
   aiBox.visible = true;
@@ -799,6 +801,9 @@ window.renderAtTime = function renderAtTime(realT) {
   else if (t < 12.8) {
     const lt = t - 8.4;
     setDesk.visible = true;
+    wallCalendar.visible = true;
+    wallMeter.position.set(-0.92, 3.28, -3.14);
+    wallCalendar.position.set(1.22, 3.26, -3.12);
     scene.background.set('#89c2f5'); scene.fog.color.set('#cde2f7');
 
     aiBox.position.set(1.18, 1.08, -0.25); aiBox.scale.setScalar(0.86); aiBox.rotation.set(0, -0.22, 0);
@@ -884,42 +889,42 @@ window.renderAtTime = function renderAtTime(realT) {
     noWifiMat.emissiveIntensity = 0.35 + 0.55 * (Math.sin(lt * 10) > 0 ? 1 : 0);
     fanPivot.rotation.y = lt * 11.0;
 
-    // Stern Interviewer behind mahogany desk on right
+    // Stern Interviewer seated/standing BEHIND the mahogany desk on right (desk naturally occludes his lower body!)
     bossActor.mesh.visible = true;
-    bossActor.mesh.position.set(1.25, 1.62, -0.55);
+    bossActor.mesh.position.set(0.95, 1.32, -1.12);
     drawVSL02Stickman(bossActor, {
       t: lt, facing: -1, isBoss: true, outfit: '#243554', expr: 'stern', armW: 19,
       lHand: [88, -245], rHand: [95, -242]
     });
 
-    // Panicked Hero on left holding handful of feathers -> fan blows them into TRASH at lt=3.8s!
-    heroActor.mesh.position.set(-1.12, 1.35, 0.25);
+    // Panicked Hero fully inside left-center frame holding feathers -> fan blows them into TRASH bin!
+    heroActor.mesh.position.set(-0.82, 1.35, 0.42);
     const blew = lt >= 3.85;
     drawVSL02Stickman(heroActor, {
-      t: lt, facing: 1, expr: 'panic', armW: 8.5, noodle: 0.85,
-      rHand: blew ? [115, -335] : [115, -255],
+      t: lt, facing: 1, expr: 'panic', armW: 8.5, noodle: 0.95,
+      rHand: blew ? [118, -335] : [115, -255],
       lHand: blew ? [-58, -325] : [85, -265]
     });
 
     for (let i = 0; i < 12; i++) {
       const f = feathers[i]; f.visible = true;
       if (!blew) {
-        f.position.set(-0.32 + (hash(i * 2.1) - 0.5) * 0.55, 1.35 + hash(i * 3.7) * 0.38, 0.35 + (hash(i * 4.9) - 0.5) * 0.3);
+        f.position.set(-0.12 + (hash(i * 2.1) - 0.5) * 0.52, 1.38 + hash(i * 3.7) * 0.36, 0.52 + (hash(i * 4.9) - 0.5) * 0.28);
         f.rotation.z = (hash(i * 6.1) - 0.5) * 0.8;
       } else {
         const bp = clamp((lt - 3.85 - i * 0.05) / 1.45);
         f.position.set(
-          lerp(-0.32, 1.85, easeOutCubic(bp)) + Math.sin(bp * 8 + i) * 0.2,
-          lerp(1.45, 0.65, bp) + Math.sin(bp * Math.PI) * (0.95 + hash(i * 7.1) * 0.6),
-          lerp(0.35, 1.15, bp)
+          lerp(-0.12, 1.05, easeOutCubic(bp)) + Math.sin(bp * 8 + i) * 0.2,
+          lerp(1.45, 0.65, bp) + Math.sin(bp * Math.PI) * (0.95 + hash(i * 7.1) * 0.55),
+          lerp(0.52, 1.25, bp)
         );
         f.rotation.set(bp * 5 + i, bp * 4, bp * 6);
       }
     }
 
     const cp = smooth(lt / 6.3);
-    camera.position.set(lerp(0.0, 0.25, cp), lerp(2.15, 2.02, cp), lerp(6.85, 6.25, cp));
-    camera.lookAt(0.15, 1.85, -0.3);
+    camera.position.set(lerp(0.05, 0.18, cp), lerp(2.10, 1.98, cp), lerp(7.05, 6.45, cp));
+    camera.lookAt(0.08, 1.78, -0.25);
   }
 
   // SCENE 6 (22.8 - 27.2s): Funny & painful realization — tries to lift "MY OWN IDEA", noodle arms fold like spaghetti!
@@ -928,29 +933,29 @@ window.renderAtTime = function renderAtTime(realT) {
     setOffice.visible = true;
     aiBox.visible = false;
     scene.background.set('#aeb8c8'); scene.fog.color.set('#bcc5d4');
-    sun.intensity = 1.35;
+    sun.intensity = 1.45;
     noWifiMat.emissiveIntensity = 0.25;
     fanPivot.rotation.y = lt * 3.0;
 
     blkIdea.visible = true;
     const straining = lt < 2.25;
-    const jiggle = straining ? Math.sin(lt * 40) * 0.015 : 0;
-    blkIdea.position.set(0.12 + jiggle, 0.34, 0.72);
+    const jiggle = straining ? Math.sin(lt * 40) * 0.018 : 0;
+    blkIdea.position.set(0.32 + jiggle, 0.34, 0.72);
 
-    heroActor.mesh.position.set(-0.78, 1.35, 0.68);
+    heroActor.mesh.position.set(-0.56, 1.35, 0.68);
     drawVSL02Stickman(heroActor, {
       t: lt, facing: 1,
-      crouch: straining ? 0.65 : 0.08,
-      lean: straining ? 0.45 : 0.0,
+      crouch: straining ? 0.62 : 0.06,
+      lean: straining ? 0.42 : 0.0,
       expr: straining ? 'strain' : 'panic',
-      armW: 8.0, noodle: 1.0,
-      rHand: straining ? [142, -165] : [88, -285],
-      lHand: straining ? [125, -172] : [-72, -280]
+      armW: 8.0, noodle: 1.45,
+      rHand: straining ? [142, -165] : [132, -265],
+      lHand: straining ? [125, -172] : [-122, -265]
     });
 
     const cp = smooth(lt / 4.4);
-    camera.position.set(lerp(-0.22, -0.58, cp), lerp(1.65, 1.92, cp), lerp(5.15, 3.85, cp));
-    camera.lookAt(lerp(-0.32, -0.68, cp), lerp(1.32, 1.72, cp), 0.65);
+    camera.position.set(lerp(-0.10, -0.42, cp), lerp(1.65, 1.85, cp), lerp(5.65, 4.55, cp));
+    camera.lookAt(lerp(-0.12, -0.48, cp), lerp(1.28, 1.58, cp), 0.68);
   }
 
   // SCENE 7 (27.2 - 33.4s): Warm golden breakthrough — flips AI switch to ASSIST, lifts "1 SMALL REP", pops tiny heroic bicep!
@@ -977,11 +982,11 @@ window.renderAtTime = function renderAtTime(realT) {
     const climbP = smooth(clamp((lt - 1.5) / 3.4));
     updateWallMeter(lerp(1, 52, climbP), climbP > 0.4 ? 'REBUILDING STRENGTH!' : 'ASSIST MODE ACTIVE');
 
-    // Lifting "1 SMALL REP" block overhead -> heroic bicep pop!
+    // Lifting "1 SMALL REP" block overhead with wide heroic arms gripping both sides!
     blkRep.visible = true;
     const liftP = smooth(clamp((lt - 1.35) / 2.2));
     const shake = (lt > 1.35 && lt < 3.65) ? Math.sin(lt * 38) * 0.02 : 0;
-    blkRep.position.set(0.62 + shake, lerp(1.36, 2.58, liftP), 0.15);
+    blkRep.position.set(0.55 + shake, lerp(1.36, 2.52, liftP), 0.28);
 
     heroActor.mesh.position.set(0.55, 1.35, 0.28);
     const bicepPop = easeOutBack(clamp((lt - 3.65) / 0.45));
@@ -992,12 +997,12 @@ window.renderAtTime = function renderAtTime(realT) {
       armW: lerp(9, 17, climbP),
       noodle: lt < 2.4 ? lerp(0.5, 0.0, liftP) : 0,
       bicep: bicepPop,
-      rHand: lt < 1.0 ? [125, -280] : [55, lerp(-215, -425, liftP)],
-      lHand: lt < 1.0 ? [-45, -255] : [-55, lerp(-215, -425, liftP)]
+      rHand: lt < 1.0 ? [125, -280] : [lerp(68, 96, liftP), lerp(-215, -455, liftP)],
+      lHand: lt < 1.0 ? [-45, -255] : [lerp(-68, -96, liftP), lerp(-215, -455, liftP)]
     });
 
     const cp = smooth(lt / 6.2);
-    camera.position.set(lerp(0.10, 0.25, cp), lerp(1.85, 2.08, cp), lerp(6.35, 5.75, cp));
+    camera.position.set(lerp(0.08, 0.22, cp), lerp(1.92, 2.12, cp), lerp(6.65, 6.05, cp));
     camera.lookAt(0.18, 2.02, -0.35);
   }
 

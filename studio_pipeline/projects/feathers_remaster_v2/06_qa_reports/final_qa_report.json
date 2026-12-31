@@ -1,0 +1,11 @@
+{
+  "final_mp4": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\feathers_remaster_v2\\assets_final\\ai_skips_leg_day_remaster_1080x1920_30fps.mp4",
+  "size_mb": 19.54,
+  "render_elapsed_sec": 878.2,
+  "console_errors": [],
+  "format_duration": "41.760000",
+  "blackdetect_hits": [],
+  "freezedetect_hits": [],
+  "ebur128_summary": "    Threshold: -24.2 LUFS\n\n  Loudness range:\n    LRA:         3.6 LU\n    Threshold: -34.3 LUFS\n    LRA low:   -15.8 LUFS\n    LRA high:  -12.2 LUFS\n\n  True peak:\n    Peak:       -1.2 dBFS\n[out#0/null @ 00000167f0267400] video:518KiB audio:7830KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe= 1250 fps=226 q=-0.0 Lsize=N/A time=00:00:41.76 bitrate=N/A speed=7.55x elapsed=0:00:05.52    ",
+  "final_contact_sheet": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\feathers_remaster_v2\\06_qa_reports\\final_mp4_contact_sheet_18tiles.jpg"
+}

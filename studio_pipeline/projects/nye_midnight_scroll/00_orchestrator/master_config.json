@@ -1,0 +1,19 @@
+{
+  "project_id": "nye_midnight_scroll",
+  "voia_opportunity_id": "VOIA-013-NYE",
+  "title": "11:55 PM — The Midnight Seat (New Year's Eve 3D Stickman)",
+  "platform": "9:16",
+  "resolution": [1080, 1920],
+  "preview_resolution": [540, 960],
+  "fps": 30,
+  "preview_fps": 20,
+  "target_duration_sec": 42.0,
+  "preview_duration_sec": 10.0,
+  "style_lock": "True 3D Stickmen (Three.js PBR/Toon Hybrid · Articulated 3D Cylindrical Limbs + Soft Shadows + Volumetric Fireworks)",
+  "audio_mode": "voiceless_sfx_music",
+  "gates": {
+    "visual_storyboard_approved": false,
+    "ten_sec_draft_preview_approved": false,
+    "full_render_completed": false
+  }
+}

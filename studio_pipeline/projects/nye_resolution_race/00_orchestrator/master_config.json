@@ -1,0 +1,19 @@
+{
+  "project_id": "nye_resolution_race",
+  "voia_opportunity_id": "VOIA-018-NYE",
+  "title": "Jan 1 vs. Feb 1 — Why 90% Quit Their New Year's Resolution (3D Stickman)",
+  "platform": "9:16",
+  "resolution": [1080, 1920],
+  "preview_resolution": [540, 960],
+  "fps": 30,
+  "preview_fps": 20,
+  "target_duration_sec": 42.0,
+  "preview_duration_sec": 10.0,
+  "style_lock": "True 3D Stickmen (Three.js Split-Stage Diorama · Crisp Studio Lighting + Expressive 3D Props + Bold Captions)",
+  "audio_mode": "brief_narrator_minimalist_vo",
+  "gates": {
+    "visual_storyboard_approved": false,
+    "ten_sec_draft_preview_approved": false,
+    "full_render_completed": false
+  }
+}

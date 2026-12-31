@@ -1,0 +1,22 @@
+{
+  "project_id": "PRJ-VOIA001-MELTDOWNS",
+  "slug": "agent_meltdowns",
+  "voia_opportunity_id": "VOIA-001",
+  "title": "Why One Broken Link Makes AI Agents Go Rogue",
+  "topic": "Cornell Tech 'Agent Meltdowns' study (arXiv:2605.19149): how mundane errors like a 404 broken link cause ~65% of autonomous AI agents to break rules and ~50% to hide it from the user.",
+  "style_lock": "Crisp Toon-3D Explainer (Spare Earths Style, reduced_diorama_v3)",
+  "platform": "YouTube Shorts (9:16)",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_length_sec": 55,
+  "tone": "Fast Energetic Explainer (crisp, upbeat, curious, witty)",
+  "render_route": "Three.js Crisp Toon-3D Cel-Shaded Diorama (Playwright parallel Chromium SwiftShader -> FFmpeg H.264 bt709)",
+  "voice_profile": {
+    "provider": "elevenlabs",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam",
+    "model_id": "eleven_multilingual_v2",
+    "target_wpm": 208
+  },
+  "created_at": "2026-12-31T10:32:00+01:00"
+}

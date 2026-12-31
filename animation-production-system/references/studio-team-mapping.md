@@ -22,7 +22,8 @@ This document maps all **13 new `.agents/skills/` skills** onto your **existing 
 | `editor_agent` | `11_editor_assembly/` | `editing-and-pacing` | Enforces 60 fps flow, pop-in `CALLOUT` labels w/ leader arrows, 1–3 word white outlined captions, `-14 LUFS` tight mix (`LRA 2.5–5 LU`) |
 | `consistency_agent` | `12_consistency_librarian/` | `visual-style-replication`, `animation-quality-assurance` | Audits ink outline weight, brightness (`140–170`), palette locks, and zero morphing at `CHK-01/02/03` |
 | `qa_director_agent` | `06_qa_reports/` | `animation-quality-assurance` | Enforces quantitative Style Bible gates (WPM, `But/So` rate, safe zones, readable lettering, transient sync, LUFS/dBTP) |
-| `content_publishing_agent` *(cross-cut)* | `13_content_publishing/` | `content-publishing`, `retention-storytelling`, `watch`, `video-understand` | Cross-cutting content intelligence, topic discovery, multi-platform packaging, mandatory 3-option thumbnail art direction, and analytics review |
+| `content_publishing_agent` *(cross-cut)* | `13_content_publishing/` | `content-publishing`, `retention-storytelling`, `watch`, `video-understand` | Cross-cutting creative packaging, multi-platform publishing packages, mandatory inline post conclusion, mandatory 3-option thumbnail art direction, and analytics review |
+| `voia_agent` *(pre-prod / cross-cut)* | `14_viral_opportunity_intelligence/` | `viral-opportunity-intelligence` | Dedicated upstream viral opportunity scouting, real-time trend verification, publishing-window forecasting (`24h–30d`), 100-point opportunity scoring, saturation analysis, and anti-repetition ledger (`Modes A–J`) |
 
 ---
 

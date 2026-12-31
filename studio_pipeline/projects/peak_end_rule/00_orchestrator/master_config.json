@@ -1,0 +1,30 @@
+{
+  "project_id": "peak_end_rule",
+  "voia_opportunity_id": "VOIA-018",
+  "title": "The Peak-End Rule: Why One Final Moment Rewrites an Entire Year",
+  "platform": "9:16",
+  "resolution": [1080, 1920],
+  "preview_resolution": [540, 960],
+  "fps": 60,
+  "preview_fps": 24,
+  "target_duration_sec": 42.0,
+  "preview_duration_sec": 10.0,
+  "style_lock": "Style 2 — Parallel-Timeline / Dark-Minimalist Stage (L1)",
+  "audio_mode": "brief_narrator_minimalist_vo",
+  "palette": {
+    "bg_top": "#12151C",
+    "bg_bottom": "#1C212C",
+    "hero_white": "#F4F6FA",
+    "tile_dim": "#363D4D",
+    "tile_active": "#7B87A1",
+    "peak_gold": "#F5B742",
+    "end_gold": "#FFD875",
+    "bad_end_red": "#E84A5F",
+    "caption_white": "#F7F8FA"
+  },
+  "gates": {
+    "visual_storyboard_approved": false,
+    "ten_sec_draft_preview_approved": false,
+    "full_render_completed": false
+  }
+}

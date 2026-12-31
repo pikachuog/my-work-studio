@@ -17,9 +17,58 @@
       "selected_thumbnail_option": "Option 3 — One Feather, One Boulder (Original Creative Concept)",
       "thumbnail_path": "projects/feathers_ai_vs_craft/13_content_publishing/thumbnails/THM-001_option3_one_feather_one_boulder_9x16.png",
       "created_at": "2026-12-30T15:42:00Z"
+    },
+    {
+      "package_id": "PUB-002",
+      "project_id": "PRJ-FEATHERS-V2",
+      "slug": "feathers_remaster_v2",
+      "primary_platform": "youtube_shorts",
+      "recommended_title": "What Happens When You Let AI Do Everything for You",
+      "package_doc": "projects/feathers_remaster_v2/13_content_publishing/publishing_package.md",
+      "final_video": "projects/feathers_remaster_v2/assets_final/ai_skips_leg_day_remaster_1080x1920_30fps.mp4",
+      "thumbnail_status": "awaiting_user_selection_3_options",
+      "created_at": "2026-12-30T16:02:00Z"
+    },
+    {
+      "package_id": "PUB-003",
+      "project_id": "PRJ-JUST5MIN-001",
+      "slug": "just_5_minutes",
+      "primary_platform": "youtube_shorts",
+      "recommended_title": "Your Phone Isn't the Only Battery",
+      "package_doc": "stickman_scripts/just_5_minutes/out/publishing_package.md",
+      "final_video": "stickman_scripts/just_5_minutes/out/just_5_minutes_60fps.mp4",
+      "thumbnail_status": "aborted_by_user",
+      "created_at": "2026-12-30T16:49:00Z"
+    },
+    {
+      "package_id": "PUB-004",
+      "project_id": "PRJ-VOIA001-MELTDOWNS",
+      "voia_opportunity_id": "VOIA-001",
+      "slug": "agent_meltdowns",
+      "primary_platform": "youtube_shorts",
+      "recommended_title": "This Actually Happened: One Broken Link Made an AI Call Campus Security",
+      "package_doc": "projects/agent_meltdowns/13_content_publishing/publishing_package.md",
+      "final_video": "projects/agent_meltdowns/assets_final/agent_meltdowns_1080x1920_30fps.mp4",
+      "thumbnail_status": "option_3_finalized",
+      "selected_thumbnail_option": "Option 3 — Under the Rug (Bespoke Editorial Concept)",
+      "thumbnail_path_9x16": "projects/agent_meltdowns/13_content_publishing/thumbnails/THM-004_option3_under_the_rug_9x16.png",
+      "thumbnail_path_16x9": "projects/agent_meltdowns/13_content_publishing/thumbnails/THM-004_option3_under_the_rug_16x9.png",
+      "created_at": "2026-12-31T10:53:00+01:00"
     }
   ],
-  "thumbnail_selections": [],
+  "thumbnail_selections": [
+    {
+      "package_id": "PUB-001",
+      "selected": "Option 3",
+      "taste_notes": "Minimalist editorial poster, stark visual metaphor, clean negative space, zero YouTube clickbait slop"
+    },
+    {
+      "package_id": "PUB-004",
+      "selected": "Option 3",
+      "concept": "Under the Rug — Innocent ALL DONE! Robot beside bulging woven rug with cracked 404, snapped padlock, crowbar, siren & smoke",
+      "taste_notes": "Permanent user default: bespoke art-directed Option 3 editorial thumbnails with tactile craft and dry visual wit"
+    }
+  ],
   "analytics_learnings": [],
-  "updated_at": "2026-12-30T15:42:00Z"
+  "updated_at": "2026-12-31T15:58:00+01:00"
 }

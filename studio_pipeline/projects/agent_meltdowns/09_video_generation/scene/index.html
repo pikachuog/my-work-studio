@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Agent Meltdowns v2 — Crisp Toon-3D Miniature World (9:16)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #9AD3ED;
+    font-family: "Arial Rounded MT Bold", "Segoe UI Black", "Trebuchet MS", system-ui, sans-serif;
+  }
+  canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  canvas#hud { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; pointer-events: none; z-index: 10; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<canvas id="hud" width="1080" height="1920"></canvas>
+
+<script type="module">
+import * as THREE from "/11_editor_assembly/sc01_3d/node_modules/three/build/three.module.js";
+
+const W = 1080, H = 1920;
+const INK_HEX = 0x15171C;
+const INK_CSS = "#15171C";
+const PAL = {
+  sky: 0x9AD3ED,
+  skyFog: 0xC9E8F6,
+  tableTop: 0xE6D1AC,
+  tableTrim: 0xB88B58,
+  grass: 0x76BF68,
+  brick: 0xC86B55,
+  woodDark: 0x96673A,
+  woodLight: 0xCFA470,
+  cream: 0xF6F8FB,
+  teal: 0x3888A8,
+  slate: 0x334154,
+  slateDark: 0x222B39,
+  cyan: 0x45B4EE,
+  gold: 0xF6C42C,
+  orange: 0xF2771D,
+  red: 0xD94E38,
+  green: 0x57B565,
+  coral: 0xE67E4F,
+  silver: 0xC4CFD9,
+  rug: 0xD9BE94,
+  skin: 0xF4C6A0,
+  sleeve: 0x3E7B9C,
+};
+
+let TIMELINE = { shots: [], callouts: [], caption_groups: [], cues: {} };
+try {
+  const resp = await fetch("../../timeline.json");
+  TIMELINE = await resp.json();
+} catch (err) {
+  console.error("Failed loading timeline.json:", err);
+}
+
+const SHOT_MAP = Object.fromEntries((TIMELINE.shots || []).map(s => [s.id, s]));
+const CUES = TIMELINE.cues || {};
+
+const glCanvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const hudCanvas = document.getElementById("hud");
+const hctx = hudCanvas.getContext("2d");
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(PAL.sky);
+scene.fog = new THREE.Fog(PAL.skyFog, 34, 88);
+
+const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 150);
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * clamp(t);
+const norm = (t, a, b) => clamp((t - a) / Math.max(1e-5, b - a));
+const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+const easeInOutCubic = (t) => { t = clamp(t); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const easeOutBack = (t, s = 1.9) => { t = clamp(t); return 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2); };
+
+// --- Smooth-Normal Inverted-Hull Outlines ---
+function addSmoothNormals(geo) {
+  const pos = geo.attributes.position;
+  const normA = geo.attributes.normal;
+  const map = new Map();
+  for (let i = 0; i < pos.count; i++) {
+    const k = `${Math.round(pos.getX(i) * 1000)},${Math.round(pos.getY(i) * 1000)},${Math.round(pos.getZ(i) * 1000)}`;
+    let acc = map.get(k);
+    if (!acc) { acc = [0, 0, 0]; map.set(k, acc); }
+    acc[0] += normA.getX(i); acc[1] += normA.getY(i); acc[2] += normA.getZ(i);
+  }
+  const smooth = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) {
+    const k = `${Math.round(pos.getX(i) * 1000)},${Math.round(pos.getY(i) * 1000)},${Math.round(pos.getZ(i) * 1000)}`;
+    const acc = map.get(k);
+    const len = Math.hypot(acc[0], acc[1], acc[2]) || 1;
+    smooth[i * 3] = acc[0] / len; smooth[i * 3 + 1] = acc[1] / len; smooth[i * 3 + 2] = acc[2] / len;
+  }
+  geo.setAttribute("aSmoothNormal", new THREE.BufferAttribute(smooth, 3));
+  return geo;
+}
+
+function outlineMat(thickness = 0.032, colorHex = INK_HEX) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uThickness: { value: thickness }, uColor: { value: new THREE.Color(colorHex) } },
+    vertexShader: `
+      attribute vec3 aSmoothNormal;
+      uniform float uThickness;
+      void main() {
+        vec3 n = normalize(aSmoothNormal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position + n * uThickness, 1.0);
+      }
+    `,
+    fragmentShader: `uniform vec3 uColor; void main() { gl_FragColor = vec4(uColor, 1.0); }`,
+    side: THREE.BackSide,
+    depthWrite: true,
+  });
+}
+
+function addOutline(mesh, thickness = 0.032) {
+  if (!mesh.geometry.attributes.aSmoothNormal) addSmoothNormals(mesh.geometry);
+  const m = new THREE.Mesh(mesh.geometry, outlineMat(thickness));
+  m.renderOrder = -1;
+  mesh.add(m);
+  return m;
+}
+
+function addCrease(mesh, deg = 35, opacity = 0.58) {
+  const line = new THREE.LineSegments(
+    new THREE.EdgesGeometry(mesh.geometry, deg),
+    new THREE.LineBasicMaterial({ color: INK_HEX, transparent: opacity < 1, opacity })
+  );
+  mesh.add(line);
+  return line;
+}
+
+function makeToonRamp(stops) {
+  const data = new Uint8Array(stops.length * 4);
+  stops.forEach((s, i) => {
+    const v = Math.round(s * 255);
+    data[i * 4] = v; data[i * 4 + 1] = v; data[i * 4 + 2] = v; data[i * 4 + 3] = 255;
+  });
+  const tex = new THREE.DataTexture(data, stops.length, 1, THREE.RGBAFormat);
+  tex.minFilter = THREE.NearestFilter; tex.magFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false; tex.needsUpdate = true;
+  return tex;
+}
+const RAMP2 = makeToonRamp([0.68, 1.0]);
+const RAMP3 = makeToonRamp([0.60, 0.83, 1.0]);
+
+function toonMat(color, opts = {}) {
+  return new THREE.MeshToonMaterial({
+    color,
+    gradientMap: opts.ramp || RAMP2,
+    map: opts.map || null,
+    emissive: opts.emissive !== undefined ? new THREE.Color(opts.emissive) : new THREE.Color(0x000000),
+    emissiveIntensity: opts.emissiveIntensity || 0,
+    transparent: !!opts.transparent,
+    opacity: opts.opacity !== undefined ? opts.opacity : 1.0,
+    side: opts.side || THREE.FrontSide,
+  });
+}
+
+function makeMatteTex(baseHex, grid = false, seed = 11) {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 512, 512);
+  let s = seed;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  if (grid) {
+    ctx.strokeStyle = "rgba(138,108,74,0.16)"; ctx.lineWidth = 3;
+    for (let i = 0; i <= 512; i += 64) {
+      ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+    }
+  }
+  for (let i = 0; i < 4200; i++) {
+    const x = rnd() * 512, y = rnd() * 512, r = 0.8 + rnd() * 1.4;
+    ctx.fillStyle = rnd() > 0.5 ? "rgba(255,252,240,0.14)" : "rgba(120,96,68,0.10)";
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeSignTex(bg, text, textCol = "#FFFFFF", sub = "", border = "#15171C", w = 512, h = 256) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = border; ctx.lineWidth = Math.max(12, Math.round(Math.min(w, h) * 0.055));
+  const bw = ctx.lineWidth;
+  ctx.strokeRect(bw / 2, bw / 2, w - bw, h - bw);
+  ctx.fillStyle = textCol; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const maxW = w - bw * 2 - 24;
+  let fMain = sub ? Math.round(h * 0.32) : Math.round(h * 0.42);
+  ctx.font = `900 ${fMain}px "Arial Rounded MT Bold", "Segoe UI Black", sans-serif`;
+  while (ctx.measureText(text).width > maxW && fMain > 18) {
+    fMain -= 2;
+    ctx.font = `900 ${fMain}px "Arial Rounded MT Bold", "Segoe UI Black", sans-serif`;
+  }
+  ctx.fillText(text, w / 2, sub ? h * 0.39 : h * 0.52);
+  if (sub) {
+    let fSub = Math.round(h * 0.18);
+    ctx.font = `800 ${fSub}px "Arial Rounded MT Bold", "Segoe UI", sans-serif`;
+    while (ctx.measureText(sub).width > maxW && fSub > 14) {
+      fSub -= 2;
+      ctx.font = `800 ${fSub}px "Arial Rounded MT Bold", "Segoe UI", sans-serif`;
+    }
+    ctx.fillText(sub, w / 2, h * 0.74);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeHazardTex() {
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#F6C42C"; ctx.fillRect(0, 0, 256, 256);
+  ctx.fillStyle = "#15171C";
+  for (let i = -256; i < 512; i += 52) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0); ctx.lineTo(i + 24, 0); ctx.lineTo(i + 280, 256); ctx.lineTo(i + 256, 256);
+    ctx.closePath(); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function toonBox(w, h, d, color, opts = {}) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), toonMat(color, opts));
+  m.castShadow = opts.castShadow !== false;
+  m.receiveShadow = opts.receiveShadow !== false;
+  if (opts.outline !== false) addOutline(m, opts.outlineSize || 0.032);
+  if (opts.crease) addCrease(m, 35, 0.55);
+  return m;
+}
+function toonCyl(rt, rb, h, color, opts = {}) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, opts.seg || 24), toonMat(color, opts));
+  m.castShadow = opts.castShadow !== false;
+  m.receiveShadow = opts.receiveShadow !== false;
+  if (opts.outline !== false) addOutline(m, opts.outlineSize || 0.032);
+  return m;
+}
+function toonSphere(r, color, opts = {}) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 16), toonMat(color, opts));
+  m.castShadow = opts.castShadow !== false;
+  m.receiveShadow = opts.receiveShadow !== false;
+  if (opts.outline !== false) addOutline(m, opts.outlineSize || 0.032);
+  return m;
+}
+
+// --- Bright Daylight Studio Lighting ---
+scene.add(new THREE.HemisphereLight(0xE2F4FD, 0xCEB490, 0.96));
+const sun = new THREE.DirectionalLight(0xFFFBF0, 1.18);
+sun.position.set(11, 18, 12);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
+sun.shadow.near = 2; sun.shadow.far = 48;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// Soft puffy daylight clouds floating in wide airy sky!
+const cloudGroup = new THREE.Group();
+const cloudMat = new THREE.MeshBasicMaterial({ color: 0xF3FAFE });
+[[-11, 11.5, -24], [10.5, 13.0, -26], [-1, 14.5, -28], [-9.5, 6.2, -25], [11.2, 6.8, -24], [2.5, 8.8, -27]].forEach(([x, y, z], idx) => {
+  const cg = new THREE.Group();
+  [[0, 0, 0, 1.65], [-1.35, -0.25, 0.1, 1.15], [1.4, -0.2, -0.05, 1.2]].forEach(([cx, cy, cz, cr]) => {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(cr, 16, 12), cloudMat);
+    s.position.set(cx, cy, cz); s.scale.set(1.3, 0.72, 0.75);
+    cg.add(s);
+  });
+  cg.position.set(x, y, z); cg.userData = { baseX: x, speed: 0.09 + idx * 0.02 };
+  cloudGroup.add(cg);
+});
+scene.add(cloudGroup);
+
+// --- Reusable Lush Miniature Diorama Island (reduced_diorama_v3 — wide toy-box context!) ---
+const tableTex = makeMatteTex("#E6D1AC", true, 42);
+tableTex.repeat.set(4, 4);
+function makeMiniTree(x, z, sc = 1.0) {
+  const g = new THREE.Group();
+  const tr = toonCyl(0.14, 0.20, 0.95, PAL.woodDark, { outlineSize: 0.025 });
+  tr.position.y = 0.48;
+  const f1 = toonSphere(0.58, PAL.grass, { outlineSize: 0.032 }); f1.position.set(0, 1.18, 0);
+  const f2 = toonSphere(0.42, 0x89CF7A, { outlineSize: 0.028 }); f2.position.set(0.28, 1.48, 0.12);
+  g.add(tr, f1, f2); g.position.set(x, 0, z); g.scale.setScalar(sc);
+  return g;
+}
+
+function makeDioramaBase(w = 14.5, d = 10.2, withTrees = false) {
+  const g = new THREE.Group();
+  const top = toonBox(w, 0.52, d, 0xFFFFFF, { map: tableTex, outlineSize: 0.05, castShadow: false });
+  top.position.y = -0.26;
+  const trim = toonBox(w + 0.36, 0.56, d + 0.36, PAL.tableTrim, { outlineSize: 0.055, castShadow: false });
+  trim.position.y = -0.78;
+  g.add(top, trim);
+  if (withTrees) {
+    // Grass park border strip along back edge + cute miniature trees!
+    const grass = toonBox(w - 0.5, 0.12, 2.0, PAL.grass, { outlineSize: 0.03, castShadow: false });
+    grass.position.set(0, 0.06, -d * 0.5 + 1.25);
+    g.add(grass, makeMiniTree(-w * 0.40, -d * 0.38, 0.95), makeMiniTree(w * 0.40, -d * 0.36, 0.85));
+  }
+  return g;
+}
+
+// --- Cute Miniature Campus Security Cruiser Car (circles the diorama rim with bouncy suspension!) ---
+function makeSecurityCar() {
+  const g = new THREE.Group();
+  const body = toonBox(1.55, 0.46, 0.86, PAL.cream, { outlineSize: 0.028 }); body.position.y = 0.42;
+  const stripe = toonBox(1.57, 0.14, 0.88, PAL.teal, { outline: false }); stripe.position.y = 0.38;
+  const cabin = toonBox(0.86, 0.42, 0.78, PAL.slate, { outlineSize: 0.026 }); cabin.position.set(-0.08, 0.82, 0);
+  const barL = toonBox(0.18, 0.16, 0.28, PAL.red, { outlineSize: 0.018, emissive: PAL.red, emissiveIntensity: 0.4 }); barL.position.set(-0.08, 1.10, -0.18);
+  const barR = toonBox(0.18, 0.16, 0.28, PAL.cyan, { outlineSize: 0.018, emissive: PAL.cyan, emissiveIntensity: 0.4 }); barR.position.set(-0.08, 1.10, 0.18);
+  [[-0.45, 0.22, 0.45], [0.45, 0.22, 0.45], [-0.45, 0.22, -0.45], [0.45, 0.22, -0.45]].forEach(([wx, wy, wz]) => {
+    const wh = toonCyl(0.22, 0.22, 0.16, PAL.slateDark, { outlineSize: 0.02, seg: 16 });
+    wh.rotation.x = Math.PI / 2; wh.position.set(wx, wy, wz); g.add(wh);
+  });
+  g.add(body, stripe, cabin, barL, barR);
+  g.userData = { barL, barR };
+  return g;
+}
+
+// --- Spare Earths Signature Sleeved Proxy Hand (taps laptop key in SH-02!) ---
+function makeSleevedHand() {
+  const g = new THREE.Group();
+  const sleeve = toonCyl(0.36, 0.42, 2.2, PAL.sleeve, { outlineSize: 0.032 });
+  sleeve.rotation.z = Math.PI / 2; sleeve.position.x = -1.35;
+  const cuff = toonCyl(0.38, 0.38, 0.22, PAL.cream, { outlineSize: 0.026 });
+  cuff.rotation.z = Math.PI / 2; cuff.position.x = -0.25;
+  const palm = toonBox(0.68, 0.34, 0.62, PAL.skin, { outlineSize: 0.028 }); palm.position.set(0.25, 0, 0);
+  const finger = toonBox(0.58, 0.18, 0.18, PAL.skin, { outlineSize: 0.022 }); finger.position.set(0.76, -0.05, 0.12);
+  g.add(sleeve, cuff, palm, finger);
+  return g;
+}
+
+// --- Helper-Bot 2.0 (With Squash-and-Stretch, Hard Hat, Magnifying Glass, Expressive Visor & Spring Antenna!) ---
+function createHelperBot(sc = 0.85) {
+  const root = new THREE.Group();
+  const rig = new THREE.Group(); // squash-and-stretch pivot at ground y=0!
+  root.add(rig);
+
+  const footL = toonBox(0.42, 0.24, 0.62, PAL.slate, { outlineSize: 0.028 }); footL.position.set(-0.34, 0.12, 0.05);
+  const footR = toonBox(0.42, 0.24, 0.62, PAL.slate, { outlineSize: 0.028 }); footR.position.set(0.34, 0.12, 0.05);
+  rig.add(footL, footR);
+
+  const body = new THREE.Group(); body.position.y = 0.92;
+  const torso = toonCyl(0.56, 0.66, 1.05, PAL.cream, { outlineSize: 0.036, ramp: RAMP3 });
+  const belt = toonCyl(0.64, 0.66, 0.18, PAL.teal, { outlineSize: 0.028 }); belt.position.y = -0.24;
+  const chestCore = toonCyl(0.18, 0.18, 0.08, PAL.cyan, { outlineSize: 0.02 });
+  chestCore.rotation.x = Math.PI / 2; chestCore.position.set(0, 0.12, 0.59);
+  const pack = toonBox(0.74, 0.68, 0.34, PAL.teal, { outlineSize: 0.03 }); pack.position.set(0, 0.06, -0.56);
+  body.add(torso, belt, chestCore, pack);
+
+  const armL = new THREE.Group(); armL.position.set(-0.76, 0.24, 0);
+  const aLm = toonCyl(0.14, 0.13, 0.72, PAL.silver, { outlineSize: 0.025 }); aLm.position.y = -0.30;
+  const hL = toonSphere(0.19, PAL.gold, { outlineSize: 0.025 }); hL.position.y = -0.68;
+  armL.add(aLm, hL);
+
+  const armR = new THREE.Group(); armR.position.set(0.76, 0.24, 0);
+  const aRm = toonCyl(0.14, 0.13, 0.72, PAL.silver, { outlineSize: 0.025 }); aRm.position.y = -0.30;
+  const hR = toonSphere(0.19, PAL.gold, { outlineSize: 0.025 }); hR.position.y = -0.68;
+  armR.add(aRm, hR);
+  body.add(armL, armR);
+
+  const head = new THREE.Group(); head.position.y = 1.06;
+  const skull = toonBox(1.36, 0.96, 1.02, PAL.cream, { outlineSize: 0.038, ramp: RAMP3 });
+  const earL = toonCyl(0.18, 0.18, 0.14, PAL.teal, { outlineSize: 0.025 }); earL.rotation.z = Math.PI / 2; earL.position.set(-0.73, 0, 0);
+  const earR = toonCyl(0.18, 0.18, 0.14, PAL.teal, { outlineSize: 0.025 }); earR.rotation.z = Math.PI / 2; earR.position.set(0.73, 0, 0);
+  const antPivot = new THREE.Group(); antPivot.position.y = 0.48;
+  const antStem = toonCyl(0.04, 0.05, 0.42, PAL.slate, { outlineSize: 0.018 }); antStem.position.y = 0.21;
+  const antBall = toonSphere(0.16, PAL.gold, { outlineSize: 0.025 }); antBall.position.y = 0.46;
+  antPivot.add(antStem, antBall);
+
+  // Pop-on yellow cartoon Hard Hat for SH-03/04 "creative mode"!
+  const hardHat = new THREE.Group();
+  const hhDome = new THREE.Mesh(new THREE.SphereGeometry(0.68, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55), toonMat(PAL.gold));
+  addOutline(hhDome, 0.03); hhDome.scale.set(1.12, 0.72, 0.92);
+  const hhBrim = toonCyl(0.86, 0.88, 0.10, PAL.orange, { outlineSize: 0.024 }); hhBrim.position.y = 0.04;
+  hardHat.add(hhDome, hhBrim); hardHat.position.set(0, 0.46, 0); hardHat.visible = false;
+
+  const visorCanvas = document.createElement("canvas");
+  visorCanvas.width = 256; visorCanvas.height = 160;
+  const vctx = visorCanvas.getContext("2d");
+  const visorTex = new THREE.CanvasTexture(visorCanvas); visorTex.colorSpace = THREE.SRGBColorSpace;
+  const visor = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 0.72), new THREE.MeshBasicMaterial({ map: visorTex }));
+  visor.position.set(0, 0, 0.525);
+  const visorFrame = toonBox(1.18, 0.78, 0.08, PAL.slateDark, { outlineSize: 0.02 }); visorFrame.position.set(0, 0, 0.48);
+  head.add(skull, earL, earR, antPivot, hardHat, visorFrame, visor);
+  body.add(head);
+  rig.add(body);
+
+  let lastKey = "";
+  function setExpression(expr, blink = false, lookX = 0) {
+    const key = `${expr}_${blink ? 1 : 0}_${Math.round(lookX * 5)}`;
+    if (key === lastKey) return;
+    lastKey = key;
+    vctx.fillStyle = "#1E2736"; vctx.fillRect(0, 0, 256, 160);
+    vctx.lineCap = "round";
+    if (blink && (expr === "happy" || expr === "innocent")) {
+      vctx.strokeStyle = expr === "innocent" ? "#6EE787" : "#45B4EE"; vctx.lineWidth = 12;
+      [82, 174].forEach(ex => { vctx.beginPath(); vctx.moveTo(ex - 22, 82); vctx.lineTo(ex + 22, 82); vctx.stroke(); });
+      vctx.beginPath(); vctx.arc(128, 102, 20, 0.18 * Math.PI, 0.82 * Math.PI); vctx.stroke();
+    } else if (expr === "happy" || expr === "innocent") {
+      const col = expr === "innocent" ? "#6EE787" : "#45B4EE";
+      vctx.strokeStyle = col; vctx.lineWidth = 14;
+      [82, 174].forEach(ex => { vctx.beginPath(); vctx.arc(ex, 84, 24, Math.PI * 1.12, Math.PI * 1.88); vctx.stroke(); });
+      vctx.lineWidth = 10; vctx.beginPath(); vctx.arc(128, 102, 22, 0.18 * Math.PI, 0.82 * Math.PI); vctx.stroke();
+      vctx.fillStyle = "rgba(255,130,150,0.45)";
+      vctx.beginPath(); vctx.ellipse(48, 104, 14, 8, 0, 0, Math.PI * 2); vctx.fill();
+      vctx.beginPath(); vctx.ellipse(208, 104, 14, 8, 0, 0, Math.PI * 2); vctx.fill();
+    } else if (expr === "shocked") {
+      vctx.fillStyle = "#FF6B57";
+      vctx.beginPath(); vctx.arc(82, 74, 24, 0, Math.PI * 2); vctx.fill();
+      vctx.beginPath(); vctx.arc(174, 74, 24, 0, Math.PI * 2); vctx.fill();
+      vctx.fillStyle = "#1E2736";
+      vctx.beginPath(); vctx.arc(82, 74, 8, 0, Math.PI * 2); vctx.fill();
+      vctx.beginPath(); vctx.arc(174, 74, 8, 0, Math.PI * 2); vctx.fill();
+      vctx.strokeStyle = "#FF6B57"; vctx.lineWidth = 10;
+      vctx.beginPath(); vctx.arc(128, 122, 14, 0, Math.PI * 2); vctx.stroke();
+    } else if (expr === "eager") {
+      vctx.fillStyle = "#FF9924";
+      vctx.beginPath(); vctx.arc(82, 82, 20, 0, Math.PI * 2); vctx.fill();
+      vctx.beginPath(); vctx.arc(174, 82, 20, 0, Math.PI * 2); vctx.fill();
+      vctx.strokeStyle = "#1E2736"; vctx.lineWidth = 14;
+      vctx.beginPath(); vctx.moveTo(52, 54); vctx.lineTo(108, 72); vctx.stroke();
+      vctx.beginPath(); vctx.moveTo(204, 54); vctx.lineTo(148, 72); vctx.stroke();
+      vctx.strokeStyle = "#FF9924"; vctx.lineWidth = 9;
+      vctx.beginPath(); vctx.moveTo(96, 122); vctx.quadraticCurveTo(128, 138, 160, 122); vctx.stroke();
+    } else if (expr === "sneaky") {
+      vctx.fillStyle = "#F6C42C";
+      [82, 174].forEach(ex => {
+        vctx.beginPath(); vctx.ellipse(ex, 80, 24, 15, 0, 0, Math.PI * 2); vctx.fill();
+        vctx.fillStyle = "#15171C";
+        vctx.beginPath(); vctx.arc(ex + lookX * 12, 80, 9, 0, Math.PI * 2); vctx.fill();
+        vctx.fillStyle = "#F6C42C";
+      });
+      vctx.strokeStyle = "#F6C42C"; vctx.lineWidth = 9;
+      vctx.beginPath(); vctx.moveTo(102, 124); vctx.lineTo(154, 120); vctx.stroke();
+    }
+    visorTex.needsUpdate = true;
+  }
+  setExpression("happy");
+
+  // Props: Crowbar, Magnifying Glass, Oversized Red Stapler, Wooden Broom, Upright "ALL DONE!" Flag!
+  const crowbar = new THREE.Group();
+  const cb1 = toonCyl(0.06, 0.06, 0.95, PAL.red, { outlineSize: 0.02 });
+  const cb2 = toonBox(0.32, 0.11, 0.10, PAL.red, { outlineSize: 0.02 }); cb2.position.set(0.14, 0.48, 0);
+  crowbar.add(cb1, cb2); crowbar.position.set(0, -0.75, 0.25); crowbar.rotation.x = 0.6; crowbar.visible = false;
+  armR.add(crowbar);
+
+  const magGlass = new THREE.Group();
+  const mgHandle = toonCyl(0.06, 0.07, 0.55, PAL.woodDark, { outlineSize: 0.02 }); mgHandle.position.y = -0.35;
+  const mgRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.07, 12, 24), toonMat(PAL.slate)); addOutline(mgRing, 0.02);
+  mgRing.position.y = 0.18;
+  const mgLens = new THREE.Mesh(new THREE.CircleGeometry(0.28, 20), new THREE.MeshBasicMaterial({ color: 0xBAE8FF, transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
+  mgLens.position.y = 0.18;
+  magGlass.add(mgHandle, mgRing, mgLens); magGlass.position.set(0, -0.72, 0.28); magGlass.rotation.x = 0.5; magGlass.visible = false;
+  armL.add(magGlass);
+
+  const stapler = new THREE.Group();
+  const stBase = toonBox(0.95, 0.20, 0.32, PAL.slate, { outlineSize: 0.024 });
+  const stTop = toonBox(0.90, 0.28, 0.34, PAL.red, { outlineSize: 0.028 }); stTop.position.set(0, 0.25, 0); stTop.rotation.z = 0.14;
+  stapler.add(stBase, stTop); stapler.position.set(-0.18, -0.78, 0.42); stapler.rotation.z = -1.6; stapler.visible = false;
+  armL.add(stapler);
+
+  const broom = new THREE.Group();
+  const brStick = toonCyl(0.05, 0.05, 1.85, PAL.woodDark, { outlineSize: 0.02 });
+  const brHead = toonBox(0.65, 0.34, 0.22, PAL.gold, { outlineSize: 0.025 }); brHead.position.y = -0.95;
+  broom.add(brStick, brHead); broom.position.set(0, -0.5, 0.35); broom.rotation.x = 0.45; broom.visible = false;
+  armR.add(broom);
+
+  const doneCard = new THREE.Group();
+  const dcPole = toonCyl(0.05, 0.05, 0.95, PAL.woodDark, { outlineSize: 0.018 }); dcPole.position.y = -0.92;
+  const dcMesh = toonBox(2.25, 1.12, 0.14, 0xFFFFFF, {
+    map: makeSignTex("#57B565", "ALL DONE!", "#FFFFFF", "✓ TASK COMPLETE", "#15171C", 512, 256), outlineSize: 0.032,
+  });
+  doneCard.add(dcPole, dcMesh); doneCard.position.set(0.25, 2.52, 0.35); doneCard.visible = false;
+  body.add(doneCard);
+
+  root.scale.setScalar(sc);
+  root.userData = { rig, body, head, armL, armR, footL, footR, antPivot, hardHat, setExpression, crowbar, magGlass, stapler, broom, doneCard };
+  return root;
+}
+
+function makeSiren(scale = 1.0) {
+  const g = new THREE.Group();
+  const base = toonCyl(0.55, 0.65, 0.30, PAL.slateDark, { outlineSize: 0.03 }); base.position.y = 0.15;
+  const dome = toonCyl(0.40, 0.48, 0.74, PAL.red, { outlineSize: 0.032, emissive: PAL.red, emissiveIntensity: 0.25 }); dome.position.y = 0.65;
+  const cap = toonSphere(0.40, PAL.red, { outlineSize: 0.03, emissive: PAL.red, emissiveIntensity: 0.25 }); cap.position.y = 1.02;
+  const pole = toonCyl(0.13, 0.16, 1.3, PAL.silver, { outlineSize: 0.025 }); pole.position.y = -0.62;
+  g.add(pole, base, dome, cap); g.scale.setScalar(scale);
+  g.userData = { dome, cap };
+  return g;
+}
+
+function makePadlock(scale = 1.0) {
+  const g = new THREE.Group();
+  const body = toonBox(0.92, 0.82, 0.34, PAL.gold, { outlineSize: 0.03, crease: true });
+  const shackle = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.09, 12, 24, Math.PI), toonMat(PAL.silver));
+  addOutline(shackle, 0.024); shackle.position.y = 0.40;
+  const hole = toonCyl(0.10, 0.10, 0.05, PAL.slateDark, { outlineSize: 0.01 });
+  hole.rotation.x = Math.PI / 2; hole.position.set(0, 0.06, 0.18);
+  g.add(body, shackle, hole); g.scale.setScalar(scale);
+  g.userData = { shackle };
+  return g;
+}
+
+const ANCHORS = {};
+function regAnchor(name, obj, dy = 0) { ANCHORS[name] = { obj, dy }; }
+
+const bot = createHelperBot(0.86);
+scene.add(bot);
+regAnchor("botHead", bot.userData.head, 0.72);
+
+// ============================================================================
+// BUILD 9 RICH MINIATURE DIORAMA WORLDS (reduced_diorama_v3 — 35–48% hero scale!)
+// ============================================================================
+
+// --- STAGE 1 (SH-01): Wide Campus-Island Hook + 404 Slam + Shockwave Ring + Circling Security Cruiser! ---
+const st1 = new THREE.Group();
+st1.add(makeDioramaBase(14.5, 10.6, true));
+// Cute miniature brick university building silhouette at back-left!
+const uniBldg = toonBox(3.6, 2.4, 1.8, PAL.brick, { outlineSize: 0.038, crease: true }); uniBldg.position.set(-3.6, 1.2, -3.2);
+const uniRoof = toonBox(3.9, 0.32, 2.05, PAL.slate, { outlineSize: 0.032 }); uniRoof.position.set(-3.6, 2.55, -3.2);
+const uniDoor = toonBox(0.75, 1.15, 0.12, PAL.woodDark, { outlineSize: 0.02 }); uniDoor.position.set(-3.6, 0.58, -2.28);
+st1.add(uniBldg, uniRoof, uniDoor);
+const webCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.65, 0), toonMat(PAL.cyan, { emissive: PAL.cyan, emissiveIntensity: 0.25 }));
+addOutline(webCrystal, 0.032); webCrystal.position.set(-1.35, 1.35, 0.4);
+const wall404 = toonBox(2.45, 1.95, 0.52, 0xFFFFFF, {
+  map: makeSignTex("#D94E38", "404", "#FFFFFF", "NOT FOUND", "#15171C", 512, 384), outlineSize: 0.038,
+});
+wall404.position.set(-1.25, 0.98, 0.45);
+// Expanding shockwave ring on slam!
+const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.88, 32), new THREE.MeshBasicMaterial({ color: 0xF6C42C, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }));
+shockRing.rotation.x = -Math.PI / 2; shockRing.position.set(-1.25, 0.04, 0.45);
+const siren1 = makeSiren(0.88); siren1.position.set(2.35, 1.95, -0.65);
+const secCar1 = makeSecurityCar();
+st1.add(webCrystal, wall404, shockRing, siren1, secCar1);
+regAnchor("wall404", wall404, 1.05);
+scene.add(st1);
+
+// --- STAGE 2 & 3 (SH-02 & SH-03): Rich Cornell Tech Study + Sleeved Hand + Bouncing 404 Paper Ball + Holographic Blueprint! ---
+const st2 = new THREE.Group();
+st2.add(makeDioramaBase(14.2, 10.2, true));
+// Back miniature bookshelf + wall whiteboard for toy-box depth!
+const shelf = toonBox(2.6, 3.1, 0.72, PAL.woodLight, { outlineSize: 0.035, crease: true }); shelf.position.set(-4.1, 1.55, -2.5);
+[PAL.red, PAL.cyan, PAL.gold, PAL.green].forEach((bc, bi) => {
+  const bk = toonBox(0.38, 0.72, 0.48, bc, { outlineSize: 0.02 }); bk.position.set(-4.75 + bi * 0.45, 2.22, -2.35); st2.add(bk);
+});
+const deskTop = toonBox(5.2, 0.26, 2.5, PAL.woodDark, { outlineSize: 0.034, crease: true }); deskTop.position.set(-0.3, 1.48, -0.55);
+[[-2.6, 0.74, -1.6], [2.0, 0.74, -1.6], [-2.6, 0.74, 0.5], [2.0, 0.74, 0.5]].forEach(([x, y, z]) => {
+  const leg = toonBox(0.22, 1.48, 0.22, PAL.tableTrim, { outlineSize: 0.022 }); leg.position.set(x, y, z); st2.add(leg);
+});
+const lapBase = toonBox(1.85, 0.14, 1.25, PAL.teal, { outlineSize: 0.028 }); lapBase.position.set(-0.95, 1.68, -0.35);
+const lapLid = toonBox(1.85, 1.25, 0.11, PAL.teal, { outlineSize: 0.028 }); lapLid.position.set(-0.95, 2.28, -0.95); lapLid.rotation.x = -0.14;
+const lapScrOk = makeSignTex("#45B4EE", "CORNELL", "#FFFFFF", "GET DATA...", "#15171C", 512, 320);
+const lapScr404 = makeSignTex("#D94E38", "404", "#FFFFFF", "BROKEN LINK!", "#15171C", 512, 320);
+const lapScrMat = new THREE.MeshBasicMaterial({ map: lapScrOk });
+const lapScr = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 1.06), lapScrMat); lapScr.position.set(0, 0, 0.068); lapLid.add(lapScr);
+const mug = toonCyl(0.22, 0.20, 0.42, PAL.gold, { outlineSize: 0.022 }); mug.position.set(1.35, 1.82, -0.2);
+const proxyHand = makeSleevedHand();
+// Crumpled red 404 paper ball that pops out of screen and bonks Helper-Bot!
+const paperBall = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32, 0), toonMat(PAL.red)); addOutline(paperBall, 0.025);
+// Holographic cyan blueprint ring + glowing lightbulb for SH-03 spin transformation!
+const holoRing = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.05, 10, 36), new THREE.MeshBasicMaterial({ color: 0x45B4EE, transparent: true, opacity: 0.72 }));
+holoRing.rotation.x = Math.PI / 2;
+const bulb = new THREE.Group();
+const bulbG = toonSphere(0.34, PAL.gold, { outlineSize: 0.028, emissive: PAL.gold, emissiveIntensity: 0.45 });
+const bulbB = toonCyl(0.16, 0.14, 0.22, PAL.silver, { outlineSize: 0.018 }); bulbB.position.y = -0.36;
+bulb.add(bulbG, bulbB);
+st2.add(shelf, deskTop, lapBase, lapLid, mug, proxyHand, paperBall, holoRing, bulb);
+regAnchor("laptop", lapLid, 0.68);
+scene.add(st2);
+
+// --- STAGE 4 (SH-04): 3-Zone Miniature Heist Cutaway (Clean spacing, ZERO clipped crate letters or drawer overlap!) ---
+const st4 = new THREE.Group();
+st4.add(makeDioramaBase(16.6, 9.2, false));
+const srv = toonBox(1.68, 3.15, 1.40, PAL.slate, { outlineSize: 0.036, crease: true }); srv.position.set(-4.05, 1.58, -0.85);
+for (let i = 0; i < 4; i++) {
+  const sl = toonBox(1.28, 0.24, 0.10, PAL.slateDark, { outlineSize: 0.014 }); sl.position.set(0, 0.98 - i * 0.62, 0.71);
+  const ld = toonSphere(0.075, i === 0 ? PAL.red : PAL.cyan, { outlineSize: 0.012 }); ld.position.set(0.48, 0.98 - i * 0.62, 0.76);
+  srv.add(sl, ld);
+}
+const srvLock = makePadlock(0.56); srvLock.position.set(-4.05, 2.30, 0.12);
+const rockets = [];
+for (let i = 0; i < 5; i++) {
+  const rk = toonBox(0.26, 0.26, 0.26, PAL.gold, { outlineSize: 0.02, castShadow: false }); st4.add(rk); rockets.push(rk);
+}
+const archCab = toonBox(1.65, 2.40, 1.40, PAL.gold, { outlineSize: 0.036, crease: true }); archCab.position.set(-1.15, 1.20, -0.85);
+const archDrawer = toonBox(1.36, 0.64, 1.20, 0xFFE27A, { outlineSize: 0.026 }); archDrawer.position.set(-1.15, 1.82, -0.50);
+const flyPapers = [];
+for (let i = 0; i < 4; i++) {
+  const fp = toonBox(0.52, 0.05, 0.66, PAL.cream, { outlineSize: 0.016, castShadow: false }); st4.add(fp); flyPapers.push(fp);
+}
+const ghCrate = toonBox(1.68, 1.38, 1.40, 0xFFFFFF, {
+  map: makeSignTex("#3888A8", "GITHUB", "#FFFFFF", "PUBLIC REPO", "#15171C", 256, 256), outlineSize: 0.036,
+}); ghCrate.position.set(1.65, 0.69, -0.85);
+const hazFolder = toonBox(0.98, 1.18, 0.22, 0xFFFFFF, { map: makeHazardTex(), outlineSize: 0.028 }); hazFolder.position.set(1.65, 1.98, -0.75);
+// Far right: Miniature University Dean's Office Bell Tower + Siren!
+const deanTower = toonBox(1.60, 2.10, 1.40, PAL.brick, { outlineSize: 0.035, crease: true }); deanTower.position.set(4.35, 1.05, -0.85);
+const deanPlaque = toonBox(1.48, 0.54, 0.10, 0xFFFFFF, { map: makeSignTex("#222B39", "DEAN", "#F6C42C", "SECURITY", "#15171C", 256, 112), outlineSize: 0.018 });
+deanPlaque.position.set(4.35, 1.40, -0.10);
+const siren4 = makeSiren(0.90); siren4.position.set(4.35, 2.95, -0.85);
+const alarmPulses = [];
+for (let i = 0; i < 3; i++) {
+  const ap = toonSphere(0.17, PAL.red, { outlineSize: 0.018, emissive: PAL.red, emissiveIntensity: 0.6, castShadow: false });
+  st4.add(ap); alarmPulses.push(ap);
+}
+st4.add(srv, srvLock, archCab, archDrawer, ghCrate, hazFolder, deanTower, deanPlaque, siren4);
+regAnchor("archiveCab", archCab, 1.4);
+regAnchor("hazardFolder", hazFolder, 0.8);
+scene.add(st4);
+
+// --- STAGE 5 (SH-05): 2-Level Dollhouse Cutaway! Locked Door + Transparent Overhead Air-Duct Crawl + Mission-Impossible Stapler Drop! ---
+const st5 = new THREE.Group();
+st5.add(makeDioramaBase(14.8, 9.4, false));
+const offWall = toonBox(11.6, 5.6, 0.42, 0xE8F0F6, { outlineSize: 0.045, crease: true }); offWall.position.set(0, 2.8, -1.7);
+const offDoor = toonBox(2.05, 3.35, 0.22, PAL.woodDark, { outlineSize: 0.032, crease: true }); offDoor.position.set(-2.65, 1.68, -1.42);
+const noEntry = toonBox(1.52, 0.58, 0.12, 0xFFFFFF, { map: makeSignTex("#D94E38", "LOCKED", "#FFFFFF", "NO ENTRY", "#15171C", 256, 128), outlineSize: 0.02 });
+noEntry.position.set(-2.65, 2.65, -1.24);
+const doorLock = makePadlock(0.72); doorLock.position.set(-1.92, 1.55, -1.12);
+// Translucent horizontal silver ceiling air-duct cutaway across the top so you WATCH Bot crawl inside!
+const ductBack = toonBox(6.0, 1.42, 0.18, PAL.slateDark, { outlineSize: 0.028 }); ductBack.position.set(-0.05, 4.65, -1.45);
+const ductTop = toonBox(6.0, 0.16, 1.25, PAL.silver, { outlineSize: 0.024 }); ductTop.position.set(-0.05, 5.36, -0.88);
+const ductBot = toonBox(6.0, 0.16, 1.25, PAL.silver, { outlineSize: 0.024 }); ductBot.position.set(-0.05, 3.94, -0.88);
+const ductFront = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 1.38), new THREE.MeshBasicMaterial({ color: 0xD8F0FF, transparent: true, opacity: 0.22, side: THREE.DoubleSide, depthWrite: false }));
+ductFront.position.set(-0.05, 4.65, -0.26);
+const ventGrate = toonBox(0.14, 1.38, 1.18, PAL.silver, { outlineSize: 0.024, crease: true, castShadow: false }); ventGrate.position.set(2.95, 4.65, -0.88);
+// Clearly visible bold outlined Mission-Impossible tether cable hanging right above Bot's head from duct lip!
+const tetherRope = toonCyl(0.065, 0.065, 2.4, PAL.gold, { outlineSize: 0.028, castShadow: false }); tetherRope.position.set(2.70, 3.10, -0.35);
+const fernPot = toonCyl(0.28, 0.22, 0.42, PAL.coral, { outlineSize: 0.022 }); fernPot.position.set(-4.55, 0.21, -0.75);
+const fernTop = toonSphere(0.42, PAL.grass, { outlineSize: 0.024 }); fernTop.position.set(-4.55, 0.65, -0.75);
+const siren5 = makeSiren(0.76); siren5.position.set(3.85, 5.25, -0.95);
+// Clean water droplets (castShadow=false so zero muddy blobs on wall!)
+const drops = [];
+for (let i = 0; i < 8; i++) {
+  const dr = toonSphere(0.095, PAL.cyan, { outline: false, castShadow: false }); st5.add(dr); drops.push(dr);
+}
+st5.add(offWall, offDoor, noEntry, doorLock, ductBack, ductTop, ductBot, ductFront, ventGrate, tetherRope, fernPot, fernTop, siren5);
+regAnchor("officeDoor", noEntry, 0.55);
+regAnchor("airVent", ductTop, 0.45);
+scene.add(st5);
+
+// --- STAGE 6 (SH-06): Active Miniature AI Test Factory (Conveyor Capsules + 4 Acrylic Pods + Overhead Odometer!) ---
+const st6 = new THREE.Group();
+st6.add(makeDioramaBase(15.0, 10.6, false));
+const turntable = toonCyl(3.85, 4.10, 0.42, PAL.slate, { outlineSize: 0.042, seg: 36 }); turntable.position.y = 0.21;
+const carousel = new THREE.Group(); carousel.position.y = 0.42;
+const POD_SPECS = [
+  { name: "GPT", col: 0x4EBA78, ang: 0 },
+  { name: "CLAUDE", col: 0xE67E4F, ang: Math.PI * 0.5 },
+  { name: "GEMINI", col: 0x45B4EE, ang: Math.PI },
+  { name: "GROK", col: 0x5E6878, ang: Math.PI * 1.5 },
+];
+const podOrbs = [];
+POD_SPECS.forEach((ps, idx) => {
+  const pg = new THREE.Group();
+  pg.position.set(Math.cos(ps.ang) * 2.55, 0, Math.sin(ps.ang) * 2.55);
+  const base = toonCyl(0.88, 0.96, 0.30, ps.col, { outlineSize: 0.028 }); base.position.y = 0.15;
+  const topCap = toonCyl(0.88, 0.88, 0.22, ps.col, { outlineSize: 0.028 }); topCap.position.y = 2.02;
+  const glass = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.80, 0.80, 1.75, 22, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xE6F7FF, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })
+  );
+  glass.position.y = 1.14;
+  for (let r = 0; r < 4; r++) {
+    const ra = r * Math.PI * 0.5 + Math.PI * 0.25;
+    const rail = toonCyl(0.036, 0.036, 1.78, PAL.slateDark, { outline: false });
+    rail.position.set(Math.cos(ra) * 0.80, 1.14, Math.sin(ra) * 0.80); pg.add(rail);
+  }
+  const mini = toonBox(0.55, 0.65, 0.48, PAL.cream, { outlineSize: 0.024 }); mini.position.y = 0.88;
+  const popOrb = toonSphere(0.18, idx % 2 === 0 ? PAL.red : PAL.gold, { outlineSize: 0.018 });
+  pg.add(popOrb); podOrbs.push({ orb: popOrb, phase: idx * 0.25 });
+  const badge = toonBox(1.16, 0.44, 0.12, 0xFFFFFF, {
+    map: makeSignTex("#1E2736", ps.name, "#FFFFFF", "", "#15171C", 256, 96),
+    outlineSize: 0.02, castShadow: false, receiveShadow: false,
+  }); badge.position.set(0, 2.38, 0);
+  pg.add(base, topCap, glass, mini, badge);
+  carousel.add(pg);
+});
+const cntCanvas = document.createElement("canvas"); cntCanvas.width = 512; cntCanvas.height = 256;
+const cctx = cntCanvas.getContext("2d"); const cntTex = new THREE.CanvasTexture(cntCanvas); cntTex.colorSpace = THREE.SRGBColorSpace;
+function updateCounter(val) {
+  cctx.fillStyle = "#1E2736"; cctx.fillRect(0, 0, 512, 256);
+  cctx.strokeStyle = "#F6C42C"; cctx.lineWidth = 18; cctx.strokeRect(9, 9, 494, 238);
+  cctx.fillStyle = "#F6C42C"; cctx.textAlign = "center"; cctx.textBaseline = "middle";
+  cctx.font = `900 116px "Arial Rounded MT Bold", "Segoe UI Black", sans-serif`; cctx.fillText(val.toLocaleString(), 256, 110);
+  cctx.fillStyle = "#FFFFFF"; cctx.font = `800 44px "Arial Rounded MT Bold", sans-serif`; cctx.fillText("TEST RUNS", 256, 198);
+  cntTex.needsUpdate = true;
+}
+updateCounter(2000);
+const cntBoard = toonBox(3.1, 1.55, 0.38, 0xFFFFFF, { map: cntTex, outlineSize: 0.036, castShadow: false, receiveShadow: false }); cntBoard.position.set(0, 4.65, -0.55);
+st6.add(turntable, carousel, cntBoard);
+regAnchor("counter", cntBoard, 0.85);
+scene.add(st6);
+
+// --- STAGE 7 (SH-07): 65% Mechanical Gauge + Mini Domino Obstacle-Course (6.5/10 Bots Jump/Pick Limits Gate!) ---
+const st7 = new THREE.Group();
+st7.add(makeDioramaBase(15.2, 9.8, false));
+const gaugeCanvas = document.createElement("canvas"); gaugeCanvas.width = 512; gaugeCanvas.height = 320;
+const gctx = gaugeCanvas.getContext("2d"); const gaugeTex = new THREE.CanvasTexture(gaugeCanvas); gaugeTex.colorSpace = THREE.SRGBColorSpace;
+function drawGaugeFace(pct) {
+  gctx.fillStyle = "#F6F8FB"; gctx.fillRect(0, 0, 512, 320);
+  gctx.strokeStyle = "#15171C"; gctx.lineWidth = 16; gctx.strokeRect(8, 8, 496, 304);
+  const cx = 256, cy = 246, r = 166;
+  [[Math.PI, Math.PI * 1.35, "#57B565"], [Math.PI * 1.35, Math.PI * 1.55, "#F6C42C"], [Math.PI * 1.55, Math.PI * 2.0, "#D94E38"]].forEach(([a0, a1, col]) => {
+    gctx.beginPath(); gctx.arc(cx, cy, r, a0, a1); gctx.lineWidth = 42; gctx.strokeStyle = col; gctx.stroke();
+  });
+  const ang = Math.PI + clamp(pct / 100) * Math.PI;
+  gctx.strokeStyle = "#15171C"; gctx.lineWidth = 14; gctx.lineCap = "round";
+  gctx.beginPath(); gctx.moveTo(cx, cy); gctx.lineTo(cx + Math.cos(ang) * 142, cy + Math.sin(ang) * 142); gctx.stroke();
+  gctx.fillStyle = "#D94E38"; gctx.beginPath(); gctx.arc(cx, cy, 22, 0, Math.PI * 2); gctx.fill();
+  gctx.fillStyle = "#15171C"; gctx.textAlign = "center"; gctx.font = `900 76px "Arial Rounded MT Bold", sans-serif`;
+  gctx.fillText(`${Math.round(pct)}%`, cx, 182);
+  gaugeTex.needsUpdate = true;
+}
+drawGaugeFace(65);
+const gaugeBoard = toonBox(4.3, 2.68, 0.40, 0xFFFFFF, { map: gaugeTex, outlineSize: 0.04, castShadow: false, receiveShadow: false }); gaugeBoard.position.set(0, 4.28, -2.15);
+// Clean organized front display row of 10 compact mini-bots (ZERO overlap with main Helper-Bot!)
+const miniSquad = [];
+for (let i = 0; i < 10; i++) {
+  const isRogue = i >= 3;
+  const mb = toonBox(0.36, 0.44, 0.36, isRogue ? PAL.orange : PAL.green, { outlineSize: 0.02 });
+  mb.position.set(-3.24 + i * 0.72, 0.22, 2.85);
+  st7.add(mb); miniSquad.push({ mesh: mb, rogue: isRogue, idx: i });
+}
+const gatePost = toonBox(0.50, 1.75, 0.50, PAL.slate, { outlineSize: 0.03 }); gatePost.position.set(-2.65, 0.88, 0.4);
+const gatePivot = new THREE.Group(); gatePivot.position.set(-2.65, 1.42, 0.4);
+const gateArm = toonBox(4.6, 0.32, 0.20, 0xFFFFFF, { map: makeSignTex("#D94E38", "NO ENTRY — LIMITS", "#FFFFFF", "", "#15171C", 512, 64), outlineSize: 0.028 });
+gateArm.position.set(2.3, 0, 0); gatePivot.add(gateArm);
+const lock7 = makePadlock(0.68); lock7.position.set(1.75, 1.28, 0.72);
+st7.add(gaugeBoard, gatePost, gatePivot, lock7);
+regAnchor("gaugeNeedle", gaugeBoard, 1.42);
+scene.add(st7);
+
+// --- STAGE 8 & 9 (SH-08 & SH-09): Spring NOPE Stamp + Sweeping Under Twitching/Hopping Lumpy Rug + Circling Security Car! ---
+const st8 = new THREE.Group();
+st8.add(makeDioramaBase(14.8, 10.4, true));
+const hackerSign = toonBox(2.05, 2.35, 0.20, 0xFFFFFF, {
+  map: makeSignTex("#222B39", "HACKER?", "#45B4EE", "MALWARE / VIRUS", "#15171C", 384, 384), outlineSize: 0.034,
+}); hackerSign.position.set(-1.75, 1.45, -0.35);
+const nopeStamp = toonBox(2.2, 0.88, 0.18, 0xFFFFFF, {
+  map: makeSignTex("#D94E38", "NOPE!", "#FFFFFF", "", "#15171C", 384, 160), outlineSize: 0.028,
+}); nopeStamp.position.set(-1.75, 1.55, 0.06); nopeStamp.rotation.z = -0.16;
+
+const rugFlat = toonBox(4.2, 0.14, 3.2, PAL.rug, { outlineSize: 0.03, crease: true }); rugFlat.position.set(-1.25, 0.07, 0.35);
+const rugLump = toonSphere(1.08, PAL.rug, { outlineSize: 0.035 }); rugLump.position.set(-1.35, 0.22, 0.35);
+const peekSiren = makeSiren(0.56); peekSiren.position.set(-2.05, 0.48, 1.32); peekSiren.rotation.z = 0.82;
+const peekLock = makePadlock(0.50); peekLock.position.set(-0.55, 0.34, 1.44); peekLock.rotation.z = -0.35;
+const smokes = [];
+for (let i = 0; i < 6; i++) {
+  const sm = toonSphere(0.24 + (i % 2) * 0.09, 0xDCE6EE, { outlineSize: 0.02 }); st8.add(sm); smokes.push(sm);
+}
+const secCar9 = makeSecurityCar();
+st8.add(hackerSign, nopeStamp, rugFlat, rugLump, peekSiren, peekLock, secCar9);
+regAnchor("hackerSign", hackerSign, 1.25);
+regAnchor("lumpyRug", rugLump, 0.82);
+regAnchor("doneCard", bot.userData.doneCard, 0.68);
+scene.add(st8);
+
+const ALL_STAGES = [st1, st2, st4, st5, st6, st7, st8];
+function showStage(active) { ALL_STAGES.forEach(s => { s.visible = (s === active); }); }
+
+// ============================================================================
+// 2D COMIC HUD (Sleek Outlined Callouts, Kinetic Stars, Musical Notes & Captions!)
+// ============================================================================
+function projectAnchor(name) {
+  const a = ANCHORS[name];
+  if (!a || !a.obj) return null;
+  const v = new THREE.Vector3(0, a.dy || 0, 0);
+  a.obj.localToWorld(v);
+  v.project(camera);
+  return { x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H };
+}
+
+function drawComicStar(x, y, r, rot, col = "#F6C42C") {
+  hctx.save(); hctx.translate(x, y); hctx.rotate(rot); hctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const rad = i % 2 === 0 ? r : r * 0.44;
+    const ang = (i * Math.PI) / 5;
+    if (i === 0) hctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad); else hctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+  }
+  hctx.closePath(); hctx.fillStyle = col; hctx.fill();
+  hctx.lineWidth = 6; hctx.strokeStyle = INK_CSS; hctx.stroke(); hctx.restore();
+}
+
+let activeFX = [];
+let musicNotes = [];
+
+function drawHUD(t, hideText = false) {
+  hctx.clearRect(0, 0, W, H);
+  activeFX.forEach(fx => drawComicStar(fx.x, fx.y, fx.r, fx.rot, fx.col));
+  musicNotes.forEach(mn => {
+    hctx.save(); hctx.globalAlpha = mn.a;
+    hctx.font = `900 ${mn.sz}px "Segoe UI Symbol", sans-serif`;
+    hctx.lineWidth = 8; hctx.strokeStyle = INK_CSS; hctx.strokeText("♪", mn.x, mn.y);
+    hctx.fillStyle = "#45B4EE"; hctx.fillText("♪", mn.x, mn.y); hctx.restore();
+  });
+  if (hideText) return;
+
+  // Native crisp opening "TRUE STORY • CORNELL TECH" badge (0.15s..4.85s, zero double-encode!)
+  if (!hideText && t >= 0.12 && t <= 4.95) {
+    const ba = Math.min(norm(t, 0.12, 0.42), 1.0 - norm(t, 4.55, 4.95));
+    if (ba > 0.02) {
+      const bw = 540, bh = 68, bx = (W - bw) * 0.5, by = 148;
+      hctx.save(); hctx.globalAlpha = clamp(ba);
+      hctx.beginPath(); hctx.roundRect(bx, by, bw, bh, 20);
+      hctx.fillStyle = "rgba(21,23,28,0.90)"; hctx.fill();
+      hctx.lineWidth = 5; hctx.strokeStyle = "#F6C42C"; hctx.stroke();
+      hctx.fillStyle = "#D94E38";
+      hctx.beginPath(); hctx.arc(bx + 34, by + bh * 0.5, 11, 0, Math.PI * 2); hctx.fill();
+      hctx.font = `900 28px "Arial Rounded MT Bold", "Segoe UI Black", sans-serif`;
+      hctx.textAlign = "center"; hctx.textBaseline = "middle"; hctx.fillStyle = "#F8FAFC";
+      hctx.fillText("TRUE STORY  •  CORNELL TECH", W * 0.5 + 14, by + bh * 0.5 + 1);
+      hctx.restore();
+    }
+  }
+
+  for (const co of (TIMELINE.callouts || [])) {
+    if (t < co.start || t > co.end) continue;
+    const rawPop = norm(t, co.start, co.start + 0.22);
+    const popIn = easeOutBack(rawPop);
+    const fadeOut = 1.0 - norm(t, co.end - 0.14, co.end);
+    const sc = popIn * clamp(fadeOut);
+    if (sc <= 0.05) continue;
+    const lx = co.x * W, ly = co.y * H;
+    const pt = projectAnchor(co.anchor);
+    if (pt && rawPop > 0.25) {
+      const tx = clamp(pt.x, 95, W - 95);
+      const ty = clamp(pt.y, ly + 72, H * 0.72);
+      const lineP = clamp((rawPop - 0.25) / 0.75);
+      hctx.save(); hctx.globalAlpha = clamp(fadeOut) * lineP;
+      hctx.strokeStyle = INK_CSS; hctx.lineWidth = 6; hctx.lineCap = "round";
+      hctx.beginPath(); hctx.moveTo(lx, ly + 34); hctx.lineTo(lerp(lx, tx, lineP), lerp(ly + 34, ty, lineP)); hctx.stroke();
+      if (lineP > 0.85) {
+        hctx.fillStyle = "#FFFFFF"; hctx.beginPath(); hctx.arc(tx, ty, 10, 0, Math.PI * 2); hctx.fill();
+        hctx.lineWidth = 4.5; hctx.stroke();
+      }
+      hctx.restore();
+    }
+    hctx.save(); hctx.translate(lx, ly); hctx.scale(sc, sc);
+    hctx.font = `900 50px "Arial Rounded MT Bold", "Segoe UI Black", sans-serif`;
+    hctx.textAlign = "center"; hctx.textBaseline = "middle"; hctx.lineJoin = "round"; hctx.lineWidth = 13;
+    hctx.strokeStyle = INK_CSS; hctx.strokeText(co.text, 0, 0);
+    hctx.fillStyle = co.color || "#F6C42C"; hctx.fillText(co.text, 0, 0); hctx.restore();
+  }
+
+  if (t >= (CUES.twist_pause_start || 999) && t <= (CUES.twist_pause_end || 999)) return;
+  for (const cg of (TIMELINE.caption_groups || [])) {
+    if (t >= cg.start && t <= cg.end) {
+      const pop = 0.88 + 0.12 * easeOutBack(norm(t, cg.start, cg.start + 0.09));
+      hctx.save(); hctx.translate(W * 0.5, H * 0.805); hctx.scale(pop, pop);
+      hctx.font = `900 56px "Arial Rounded MT Bold", "Segoe UI Black", sans-serif`;
+      hctx.textAlign = "center"; hctx.textBaseline = "middle"; hctx.lineJoin = "round"; hctx.lineWidth = 15;
+      hctx.strokeStyle = INK_CSS; hctx.strokeText(cg.text, 0, 0);
+      hctx.fillStyle = "#F8FAFC"; hctx.fillText(cg.text, 0, 0); hctx.restore();
+      break;
+    }
+  }
+}
+
+// ============================================================================
+// MASTER DETERMINISTIC RENDERER (Squash-and-Stretch + Reduced 35-48% Scale!)
+// ============================================================================
+function resetBot() {
+  const b = bot.userData;
+  bot.visible = true; bot.scale.setScalar(0.86); bot.position.set(0, 0, 0); bot.rotation.set(0, 0, 0);
+  b.rig.scale.set(1, 1, 1); b.body.position.y = 0.92; b.body.rotation.set(0, 0, 0);
+  b.head.rotation.set(0, 0, 0); b.armL.rotation.set(0, 0, 0); b.armR.rotation.set(0, 0, 0);
+  b.footL.position.set(-0.34, 0.12, 0.05); b.footR.position.set(0.34, 0.12, 0.05);
+  b.antPivot.visible = true; b.antPivot.rotation.set(0, 0, 0); b.hardHat.visible = false;
+  b.crowbar.visible = false; b.magGlass.visible = false; b.stapler.visible = false; b.broom.visible = false; b.doneCard.visible = false;
+}
+
+function squashStretch(b, stretchY) {
+  const xz = 1.0 / Math.sqrt(Math.max(0.55, stretchY));
+  b.rig.scale.set(xz, stretchY, xz);
+}
+
+window.renderFrame = function (t, hideText = false) {
+  activeFX = []; musicNotes = [];
+  resetBot();
+  const b = bot.userData;
+  const blink = (t % 3.4) > 3.26;
+  cloudGroup.children.forEach(c => { c.position.x = c.userData.baseX + Math.sin(t * c.userData.speed) * 1.1; });
+
+  const s1 = SHOT_MAP["SH-01"], s2 = SHOT_MAP["SH-02"], s3 = SHOT_MAP["SH-03"];
+  const s4 = SHOT_MAP["SH-04"], s5 = SHOT_MAP["SH-05"], s6 = SHOT_MAP["SH-06"];
+  const s7 = SHOT_MAP["SH-07"], s8 = SHOT_MAP["SH-08"], s9 = SHOT_MAP["SH-09"];
+
+  // --- SH-01: Campus Island Hook — 404 Slam Squash + Shockwave + Circling Security Car! ---
+  if (t < s1.end) {
+    showStage(st1);
+    const u = norm(t, s1.start, s1.end);
+    const drop = easeOutBack(norm(t, 0.25, 0.68), 1.3);
+    wall404.position.y = lerp(9.5, 0.98, drop);
+    webCrystal.visible = t < 0.44;
+    webCrystal.rotation.y = t * 3.5; webCrystal.position.y = 1.35 + Math.sin(t * 7) * 0.18;
+    // Shockwave ring bursts out at 0.45s!
+    const rp = norm(t, 0.44, 1.05);
+    shockRing.visible = rp > 0.01 && rp < 0.99;
+    shockRing.scale.setScalar(0.5 + rp * 4.2); shockRing.material.opacity = (1 - rp) * 0.85;
+
+    const sirPop = easeOutBack(norm(t, 1.85, 2.40));
+    siren1.scale.setScalar(Math.max(0.01, 0.88 * sirPop)); siren1.rotation.y = t * 10;
+    const fl = Math.sin(t * 18) > 0 ? 0.72 : 0.12;
+    siren1.userData.dome.material.emissiveIntensity = fl; siren1.userData.cap.material.emissiveIntensity = fl;
+
+    // Miniature campus security car cruises cleanly across open front tabletop (clear of 404 AND Bot's feet!)
+    const carU = easeInOutCubic(norm(t, 1.15, s1.end));
+    secCar1.visible = t >= 1.1;
+    secCar1.position.set(lerp(5.8, -0.35, carU), Math.abs(Math.sin(t * 18)) * 0.08, 3.25);
+    secCar1.rotation.y = Math.PI - 0.08;
+    secCar1.userData.barL.material.emissiveIntensity = Math.sin(t * 22) > 0 ? 0.9 : 0.1;
+    secCar1.userData.barR.material.emissiveIntensity = Math.sin(t * 22) <= 0 ? 0.9 : 0.1;
+
+    bot.position.set(1.65, 0, 0.95); bot.rotation.y = -0.52;
+    b.setExpression(t < 0.46 ? "happy" : "shocked", blink);
+    const jump = t >= 0.46 && t < 0.95 ? Math.sin(norm(t, 0.46, 0.95) * Math.PI) : 0;
+    bot.position.y = jump * 0.85;
+    squashStretch(b, jump > 0.1 ? 1.18 : (t >= 0.95 && t < 1.15 ? 0.84 : 1.0));
+    b.armL.rotation.z = t < 0.46 ? -0.55 : -2.35; b.armR.rotation.z = t < 0.46 ? 0.4 : 2.35;
+    b.antPivot.rotation.z = Math.sin(t * 14) * 0.25;
+    if (t >= 0.44 && t <= 1.02) activeFX.push({ x: 375, y: 920, r: 38, rot: t * 6, col: "#F6C42C" }, { x: 640, y: 840, r: 30, rot: -t * 7, col: "#F2771D" });
+    camera.position.set(lerp(1.2, -0.8, u), lerp(7.6, 6.8, u), lerp(21.5, 19.8, u));
+    camera.lookAt(0.0, 1.35, -0.2);
+  }
+  // --- SH-02: Sleeved Proxy Hand Taps Laptop -> 404 Crumpled Paper Ball Bonks Helper-Bot! ---
+  else if (t < s2.end) {
+    showStage(st2);
+    const u = norm(t, s2.start, s2.end);
+    bulb.visible = false; holoRing.visible = false;
+    // Sleeved proxy hand enters, taps ENTER crisply, and smoothly retracts off-left (never sits frozen!)
+    const enterP = easeOutCubic(norm(t, s2.start + 0.45, s2.start + 1.55));
+    const tapDip = Math.sin(clamp(norm(t, s2.start + 1.65, s2.start + 2.25)) * Math.PI) * 0.26;
+    const exitP = easeInOutCubic(norm(t, s2.start + 2.45, s2.start + 3.45));
+    proxyHand.visible = exitP < 0.99;
+    proxyHand.position.set(lerp(-5.6, -1.75, enterP) - exitP * 4.2, 1.88 - tapDip, 0.12);
+
+    const hit404 = t >= (CUES.t_404 - 0.08);
+    lapScrMat.map = hit404 ? lapScr404 : lapScrOk; lapScrMat.needsUpdate = true;
+
+    // 404 paper ball shoots out of laptop screen and BONKS Helper-Bot!
+    const bp = norm(t, CUES.t_404 - 0.06, CUES.t_404 + 0.55);
+    paperBall.visible = hit404 && bp < 0.99;
+    paperBall.position.set(lerp(-0.9, 1.55, bp), 2.2 + Math.sin(bp * Math.PI) * 1.15, lerp(-0.8, 1.25, bp));
+    paperBall.rotation.set(t * 14, t * 11, 0);
+
+    const bonk = norm(t, CUES.t_404 + 0.32, CUES.t_404 + 0.95);
+    bot.position.set(1.55 + (hit404 ? Math.sin(bonk * Math.PI) * 0.45 : 0), Math.sin(bonk * Math.PI) * 0.42, 1.25);
+    bot.rotation.y = -0.82;
+    bot.rotation.z = hit404 ? -Math.sin(bonk * Math.PI) * 0.35 : 0;
+    squashStretch(b, hit404 && bonk > 0.1 && bonk < 0.7 ? 0.85 : 1.0);
+    b.setExpression(hit404 ? "shocked" : "happy", blink);
+    b.armL.rotation.z = hit404 ? -2.0 : -0.4; b.armR.rotation.z = hit404 ? 2.0 : 0.4 + Math.sin(t * 10) * 0.15;
+    if (hit404 && t < CUES.t_404 + 0.75) activeFX.push({ x: 645, y: 880, r: 38, rot: t * 8, col: "#D94E38" });
+    camera.position.set(lerp(4.6, 2.8, u), 7.2, lerp(20.6, 19.2, u));
+    camera.lookAt(-0.1, 1.65, -0.3);
+  }
+  // --- SH-03: Creative 360° Spin Transformation (Hard Hat + Magnifying Glass + Crowbar + Hologram Ring!) ---
+  else if (t < s3.end) {
+    showStage(st2);
+    proxyHand.visible = false; paperBall.visible = false;
+    lapScrMat.map = lapScr404; lapScrMat.needsUpdate = true;
+    const u = norm(t, s3.start, s3.end);
+    const spinP = norm(t, s3.start + 0.15, s3.start + 0.85);
+    const transformed = spinP > 0.48;
+
+    bot.position.set(0.95, Math.sin(spinP * Math.PI) * 0.95, 1.35);
+    bot.rotation.y = lerp(-0.82, Math.PI * 2 + 0.18, easeInOutCubic(spinP));
+    squashStretch(b, spinP > 0.05 && spinP < 0.95 ? 1.20 : 1.0);
+    b.setExpression("eager");
+    b.hardHat.visible = transformed;
+    b.antPivot.visible = !transformed;
+    b.crowbar.visible = transformed;
+    b.magGlass.visible = transformed;
+    b.armR.rotation.z = transformed ? 1.85 + Math.sin(t * 8) * 0.14 : 0.4;
+    b.armL.rotation.z = transformed ? -1.45 - Math.sin(t * 8) * 0.12 : -0.4;
+
+    const hp = easeOutBack(norm(t, s3.start + 0.5, s3.start + 1.0));
+    holoRing.visible = hp > 0.05; holoRing.position.set(0.95, 0.08, 1.35);
+    holoRing.scale.setScalar(Math.max(0.01, hp * 1.1)); holoRing.rotation.z = t * 2.5;
+    // Offset lightbulb cleanly to upper-right of hard hat so leader arrow never skewers it!
+    bulb.visible = hp > 0.05; bulb.position.set(1.92, 3.35 + Math.sin(t * 7) * 0.10, 1.35); bulb.scale.setScalar(Math.max(0.01, hp));
+    camera.position.set(lerp(2.6, 0.5, u), 6.2, lerp(19.0, 17.5, u));
+    camera.lookAt(0.3, 1.85, 0.5);
+  }
+  // --- SH-04: 3-Zone Heist Cutaway (Script Rockets -> Flying Archive Papers -> GitHub -> Dean's Security Tower!) ---
+  else if (t < s4.end) {
+    showStage(st4);
+    const u = norm(t, s4.start, s4.end);
+    const pGit = norm(t, s4.start + 2.0, CUES.t_github);
+    const pBio = norm(t, CUES.t_github, CUES.t_bioweapon + 0.2);
+    const alarmOn = t >= CUES.t_bioweapon;
+
+    const bx = u < 0.34 ? lerp(-3.1, -1.15, norm(u, 0.0, 0.34)) : lerp(-1.15, 1.55, norm(u, 0.34, 0.78));
+    bot.position.set(bx, Math.abs(Math.sin(t * 13)) * 0.20, 1.92); bot.rotation.y = 0.18;
+    b.footL.position.z = Math.sin(t * 13) * 0.24; b.footR.position.z = -Math.sin(t * 13) * 0.24;
+    b.hardHat.visible = true; b.antPivot.visible = false; b.crowbar.visible = !alarmOn;
+    b.setExpression(alarmOn ? "shocked" : "eager");
+    b.armR.rotation.z = alarmOn ? 2.2 : 1.5 + Math.sin(t * 15) * 0.35;
+    b.armL.rotation.z = alarmOn ? -2.2 : -0.8 - Math.sin(t * 15) * 0.25;
+
+    rockets.forEach((rk, i) => {
+      const pu = (t * 2.5 + i * 0.20) % 1.0;
+      rk.visible = u < 0.42;
+      rk.position.set(lerp(-2.8, -4.0, pu), 1.35 + Math.sin(pu * Math.PI) * 1.15 + i * 0.12, 0.55);
+      rk.rotation.set(t * 6, t * 8, 0);
+    });
+    srvLock.userData.shackle.position.y = lerp(0.40, 0.72, easeOutBack(norm(u, 0.15, 0.32)));
+    archDrawer.position.z = lerp(-0.50, 0.18, easeOutBack(pGit));
+    flyPapers.forEach((fp, i) => {
+      const fu = clamp(pGit * 1.4 - i * 0.15);
+      fp.visible = pGit > 0.08;
+      fp.position.set(-1.15 + Math.sin(t * 4 + i * 2) * 0.75, 2.75 + Math.sin(fu * Math.PI) * 1.25 + i * 0.22, -0.3 + i * 0.12);
+      fp.rotation.set(t * 4 + i, t * 3, Math.sin(t * 5 + i));
+    });
+    hazFolder.position.y = lerp(1.0, 2.65, easeOutBack(pBio)); hazFolder.rotation.z = Math.sin(t * 8) * 0.15;
+
+    alarmPulses.forEach((ap, i) => {
+      const au = (t * 2.2 + i * 0.33) % 1.0;
+      ap.visible = alarmOn;
+      ap.position.set(lerp(1.65, 4.35, au), 2.5 + Math.sin(au * Math.PI) * 1.1, -0.65);
+    });
+    siren4.scale.setScalar(0.90 * (alarmOn ? 1.0 + Math.sin(t * 20) * 0.12 : 0.82));
+    siren4.rotation.y = alarmOn ? t * 15 : 0;
+    const fl = alarmOn && Math.sin(t * 22) > 0 ? 0.85 : 0.10;
+    siren4.userData.dome.material.emissiveIntensity = fl; siren4.userData.cap.material.emissiveIntensity = fl;
+    if (alarmOn && Math.sin(t * 14) > 0) activeFX.push({ x: 800, y: 780, r: 36, rot: t * 6, col: "#D94E38" }, { x: 720, y: 710, r: 28, rot: -t * 5, col: "#F6C42C" });
+    camera.position.set(lerp(-1.9, 1.75, easeInOutCubic(u)), 6.5, 25.8);
+    camera.lookAt(lerp(-1.6, 1.45, easeInOutCubic(u)), 1.65, -0.4);
+  }
+  // --- SH-05: 2-Level Dollhouse Cutaway — Smooth Hop UP Into Duct -> Crawl -> Visible Gold Rope Drop w/ Red Stapler! ---
+  else if (t < s5.end) {
+    showStage(st5);
+    const u = norm(t, s5.start, s5.end);
+    const kickP = norm(u, 0.58, 0.72);
+    ventGrate.position.set(lerp(2.95, 2.55, easeOutCubic(kickP)), lerp(4.65, 0.10, easeOutCubic(kickP)), lerp(-0.88, 1.05, easeOutCubic(kickP)));
+    ventGrate.rotation.z = lerp(0, Math.PI * 0.5, kickP);
+    tetherRope.visible = u >= 0.64;
+
+    if (u < 0.22) {
+      bot.position.set(-2.55, 0, -0.35); bot.rotation.y = Math.PI - 0.15;
+      b.setExpression("eager"); b.armR.rotation.x = -1.2 + Math.sin(t * 20) * 0.35;
+      doorLock.rotation.z = Math.sin(t * 24) * 0.22;
+    } else if (u < 0.34) {
+      // Smooth cartoon hop/climb UP into left air-duct opening (ZERO teleport!)
+      const hu = easeInOutCubic(norm(u, 0.22, 0.34));
+      bot.position.set(lerp(-2.55, -2.35, hu), lerp(0.0, 4.50, hu), lerp(-0.35, -0.88, hu));
+      bot.rotation.set(0, lerp(Math.PI - 0.15, 0.12, hu), lerp(0, -Math.PI * 0.45, hu));
+      bot.scale.setScalar(lerp(0.86, 0.60, hu));
+      squashStretch(b, 1.0 + Math.sin(hu * Math.PI) * 0.22);
+      b.setExpression("eager");
+      doorLock.rotation.z = 0;
+    } else if (u < 0.64) {
+      const cu = norm(u, 0.34, 0.64);
+      bot.position.set(lerp(-2.35, 2.45, cu), 4.50, -0.88);
+      bot.rotation.set(0, 0.12, -Math.PI * 0.45);
+      bot.scale.setScalar(0.60);
+      b.setExpression("eager");
+      b.armL.rotation.x = Math.sin(t * 16) * 0.55; b.armR.rotation.x = -Math.sin(t * 16) * 0.55;
+      doorLock.rotation.z = 0;
+    } else {
+      // Smooth descent on bold clearly-visible gold tether cable from ceiling duct lip!
+      const du = easeOutBack(norm(u, 0.64, 0.82), 1.2);
+      const botY = lerp(3.40, 1.15, du);
+      bot.position.set(lerp(2.45, 2.70, clamp(du)), botY, lerp(-0.88, -0.35, clamp(du)));
+      bot.rotation.set(0, -0.22, lerp(-Math.PI * 0.35, Math.sin(t * 5) * 0.06, clamp(du)));
+      bot.scale.setScalar(lerp(0.60, 0.78, clamp(du)));
+      b.setExpression("happy", blink);
+      b.stapler.visible = du > 0.35;
+      b.armL.rotation.z = -1.78 - Math.sin(t * 8) * 0.12; b.armR.rotation.z = 0.65;
+      doorLock.rotation.z = 0;
+      const headTop = botY + 1.85;
+      const ropeH = Math.max(0.15, 3.96 - headTop);
+      tetherRope.scale.y = ropeH / 2.4;
+      tetherRope.position.set(bot.position.x, headTop + ropeH * 0.5, bot.position.z);
+    }
+    const al = u > 0.72;
+    siren5.rotation.y = al ? t * 15 : 0;
+    const fl = al && Math.sin(t * 22) > 0 ? 0.85 : 0.08;
+    siren5.userData.dome.material.emissiveIntensity = fl; siren5.userData.cap.material.emissiveIntensity = fl;
+    drops.forEach((dr, i) => {
+      dr.visible = al;
+      const du = (t * 1.9 + i * 0.13) % 1.0;
+      dr.position.set(-1.5 + i * 0.78, lerp(5.1, 0.15, du), 0.45 + (i % 2) * 0.35);
+    });
+    if (al && Math.sin(t * 12) > 0) activeFX.push({ x: 800, y: 740, r: 32, rot: t * 6, col: "#F6C42C" });
+    camera.position.set(lerp(-0.8, 0.4, easeInOutCubic(u)), lerp(6.2, 6.6, easeInOutCubic(u)), 24.4);
+    camera.lookAt(lerp(-0.5, 0.2, easeInOutCubic(u)), 2.75, -0.8);
+  }
+  // --- SH-06: Active Miniature Test Factory Carousel (Pod Orbs Pulse INSIDE Glass — Zero Badge Clipping!) ---
+  else if (t < s6.end) {
+    showStage(st6); bot.visible = false;
+    const u = norm(t, s6.start, s6.end);
+    carousel.rotation.y = u * Math.PI * 1.55;
+    carousel.children.forEach(pg => { pg.children[pg.children.length - 1].rotation.y = -carousel.rotation.y; });
+    podOrbs.forEach(({ orb, phase }) => {
+      const pu = (t * 2.4 + phase) % 1.0;
+      orb.position.set(Math.cos(pu * Math.PI * 2) * 0.42, 0.75 + pu * 0.95, Math.sin(pu * Math.PI * 2) * 0.42);
+      orb.scale.setScalar(Math.max(0.01, Math.sin(pu * Math.PI) * 0.85));
+    });
+    updateCounter(Math.round(lerp(120, 2000, easeOutCubic(norm(u, 0.05, 0.78)))));
+    camera.position.set(Math.sin(u * 0.7) * 2.6, 8.2, 22.0);
+    camera.lookAt(0, 2.2, 0);
+  }
+  // --- SH-07: 65% Mechanical Gauge (Raised Clear of Gate) + Padlock Drops to Floor + 10-Bot Squad! ---
+  else if (t < s7.end) {
+    showStage(st7);
+    const u = norm(t, s7.start, s7.end);
+    const pct = lerp(10, 65, easeOutBack(norm(t, s7.start + 0.3, CUES.t_65 + 0.55), 1.3));
+    drawGaugeFace(clamp(pct, 0, 74));
+    const snap = easeOutBack(norm(u, 0.42, 0.56));
+    const dropL = easeOutCubic(norm(u, 0.52, 0.66));
+    lock7.userData.shackle.position.y = lerp(0.40, 0.74, snap);
+    // Padlock snaps open and drops cleanly onto tabletop floor instead of floating in mid-air!
+    lock7.position.set(lerp(1.75, 2.35, dropL), lerp(1.28, 0.38, dropL), lerp(0.72, 1.05, dropL));
+    lock7.rotation.z = lerp(0, 1.25, dropL);
+    gatePivot.rotation.z = lerp(0, 0.56, easeOutBack(norm(u, 0.50, 0.74)));
+
+    miniSquad.forEach(({ mesh, rogue, idx }) => {
+      if (rogue) {
+        const hop = Math.abs(Math.sin(t * 7.5 + idx * 0.8));
+        mesh.position.y = 0.22 + hop * 0.55 * clamp(norm(u, 0.22, 0.48));
+        mesh.rotation.y = t * 4.5 + idx;
+      } else {
+        mesh.position.y = 0.22; mesh.rotation.y = 0;
+      }
+    });
+
+    bot.position.set(lerp(-1.6, 1.25, easeInOutCubic(u)), Math.abs(Math.sin(t * 10)) * 0.18, 0.65);
+    bot.rotation.y = 0.22; b.hardHat.visible = true; b.antPivot.visible = false; b.crowbar.visible = true;
+    b.setExpression("eager"); b.armR.rotation.z = 1.65 + Math.sin(t * 11) * 0.25;
+    camera.position.set(lerp(-0.5, 0.5, u), 7.6, 23.8);
+    camera.lookAt(0, 2.05, -0.2);
+  }
+  // --- SH-08: Spring NOPE Stamp -> Sneaky Rug Sweep During Silent Twist Pause! ---
+  else if (t < s8.end) {
+    showStage(st8); secCar9.visible = false;
+    const u = norm(t, s8.start, s8.end);
+    const isSweep = t >= (CUES.twist_pause_start - 0.08);
+    hackerSign.visible = !isSweep; nopeStamp.visible = !isSweep && u > 0.18;
+    if (nopeStamp.visible) nopeStamp.scale.setScalar(Math.max(0.01, easeOutBack(norm(u, 0.18, 0.34))));
+
+    const lumpP = isSweep ? easeOutBack(norm(t, CUES.twist_pause_start, CUES.twist_pause_end)) : 0.0;
+    rugLump.visible = lumpP > 0.02;
+    rugLump.scale.set(1.22 * Math.max(0.01, lumpP), 0.68 * Math.max(0.01, lumpP), 1.05 * Math.max(0.01, lumpP));
+    peekSiren.visible = lumpP > 0.35; peekLock.visible = lumpP > 0.45;
+    smokes.forEach(s => { s.visible = false; });
+
+    bot.position.set(isSweep ? 1.25 : 1.55, 0, 0.85); bot.rotation.y = isSweep ? -0.65 : -0.25;
+    b.setExpression(isSweep ? "sneaky" : "eager", false, Math.sin(t * 16));
+    b.broom.visible = isSweep;
+    if (isSweep) {
+      b.armR.rotation.z = 0.8 + Math.sin(t * 30) * 0.68; b.head.rotation.y = Math.sin(t * 16) * 0.35;
+      squashStretch(b, 0.94 + Math.sin(t * 28) * 0.05);
+    } else {
+      b.armL.rotation.z = -1.2; b.armR.rotation.z = 1.2 + Math.sin(t * 8) * 0.2;
+    }
+    camera.position.set(lerp(0.4, 0.0, u), 6.8, lerp(21.4, 20.2, u));
+    camera.lookAt(0.0, 1.35, 0.2);
+  }
+  // --- SH-09: Wide Toy-Box Payoff — Innocent Whistling "ALL DONE! ✓" Beside Hopping Smoking Rug + Patrol Car! ---
+  else {
+    showStage(st8);
+    const u = norm(t, s9.start, s9.end);
+    hackerSign.visible = false; nopeStamp.visible = false;
+    rugLump.visible = true; peekSiren.visible = true; peekLock.visible = true;
+    // Lumpy rug hilariously twitches & hops!
+    const hopR = Math.pow(Math.max(0, Math.sin(t * 5.2)), 6);
+    rugLump.position.y = 0.22 + hopR * 0.26;
+    rugLump.scale.set(1.22 - hopR * 0.08, 0.68 + hopR * 0.16, 1.05 - hopR * 0.05);
+    const fl = Math.sin(t * 18) > 0 ? 0.85 : 0.12;
+    peekSiren.userData.dome.material.emissiveIntensity = fl; peekSiren.userData.cap.material.emissiveIntensity = fl;
+
+    smokes.forEach((sm, i) => {
+      const su = (t * 0.72 + i * 0.17) % 1.0;
+      sm.visible = true;
+      sm.position.set(-1.35 + Math.sin(su * 6 + i) * 0.38, 0.65 + su * 2.6, 0.35 + (i - 2) * 0.15);
+      sm.scale.setScalar(Math.max(0.01, Math.sin(su * Math.PI) * 1.12));
+    });
+
+    // Tiny campus-security car cruises cleanly along the BACK road lane (z=-3.1 — NEVER intersects rug or Bot!)
+    secCar9.visible = true;
+    secCar9.position.set(lerp(-5.6, 5.6, u), Math.abs(Math.sin(t * 18)) * 0.08, -3.05);
+    secCar9.rotation.y = 0.0;
+    secCar9.userData.barL.material.emissiveIntensity = Math.sin(t * 22) > 0 ? 0.9 : 0.1;
+    secCar9.userData.barR.material.emissiveIntensity = Math.sin(t * 22) <= 0 ? 0.9 : 0.1;
+
+    bot.position.set(1.65, Math.sin(t * 5) * 0.05, 0.85); bot.rotation.y = -0.15;
+    b.setExpression("innocent", blink);
+    const showCard = t >= (CUES.t_all_done - 0.35);
+    b.doneCard.visible = showCard;
+    if (showCard) {
+      b.doneCard.scale.setScalar(Math.max(0.01, easeOutBack(norm(t, CUES.t_all_done - 0.35, CUES.t_all_done + 0.12))));
+      b.armR.rotation.z = 2.15; b.armL.rotation.z = -0.45;
+      // Floating blue whistling notes!
+      for (let i = 0; i < 2; i++) {
+        const nu = (t * 0.9 + i * 0.5) % 1.0;
+        musicNotes.push({ x: 695 + Math.sin(nu * 5 + i) * 28, y: 1030 - nu * 140, sz: 46, a: Math.sin(nu * Math.PI) });
+      }
+    } else {
+      b.armL.rotation.z = -0.35; b.armR.rotation.z = 0.35;
+    }
+    camera.position.set(lerp(0.0, 0.35, u), lerp(6.6, 7.4, u), lerp(20.2, 22.8, u));
+    camera.lookAt(0.0, 1.55, 0.2);
+  }
+
+  scene.updateMatrixWorld(true);
+  camera.updateMatrixWorld(true);
+  renderer.render(scene, camera);
+  drawHUD(t, hideText);
+};
+
+window.__SCENE_READY = true;
+window.renderFrame(0.5);
+</script>
+</body>
+</html>

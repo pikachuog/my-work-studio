@@ -1,0 +1,46 @@
+{
+  "project_id": "CR2027-001",
+  "slug": "champagne_rocket_2027",
+  "voia_opportunity_id": "VOIA-027",
+  "title_working": "Why Popping Champagne Creates a Supersonic Rocket Shockwave (Happy New Year 2027)",
+  "created_at": "2026-12-31T22:10:00+01:00",
+  "style_lock": {
+    "preset": "Crisp Toon-3D Explainer (Spare Earths Style)",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps_final": 60,
+    "fps_draft_preview": 24,
+    "outline_hex": "#15171C",
+    "shading": "2-step / 3-step NearestFilter cel shading + 15-22% procedural matte micro-grain",
+    "color_management": "Standard / NoToneMapping (SRGBColorSpace)",
+    "camera_scale": "reduced_diorama_v3 (hero props 30-50% width with charming miniature diorama context)",
+    "daylight_luminance_target": "140-170/255 (finale lifted festive twilight 95-125/255 with bright golden/confetti pop)"
+  },
+  "creative_brief": {
+    "topic": "Supersonic Mach disk shockwaves and -130C adiabatic dry-ice cooling inside a popping New Year's champagne bottle",
+    "hook_structure": "Escalating 'If you [do X], you get [Y]' triad (soda can -> rocket engine -> expanding gas) connecting directly to popping a New Year's champagne bottle ('Somehow, you get all three')",
+    "finale_requirement": "Super celebratory HAPPY NEW YEAR 2027 payoff with massive layered 3D + 2D confetti explosion",
+    "target_length_sec": 48,
+    "platform": "YouTube Shorts / Reels / TikTok (9:16)",
+    "tone": "Playful, brisk, wonder-filled science explainer with warm New Year celebration payoff",
+    "render_route": "Three.js WebGL Crisp Toon-3D + 2D HUD Canvas via Playwright Chrome SwiftShader -> FFmpeg"
+  },
+  "voiceover_spec": {
+    "provider": "ElevenLabs",
+    "voice_name": "Liam",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model_id": "eleven_multilingual_v2",
+    "target_wpm": "195-225"
+  },
+  "qa_gates": {
+    "stage_0_brief": "PASS",
+    "stage_1_script": "IN_PROGRESS",
+    "stage_2_vo": "PENDING",
+    "stage_3_design_chk01": "PENDING",
+    "stage_4_storyboard_chk02_and_10s_preview": "PENDING",
+    "stage_5_full_render_chk03": "PENDING",
+    "stage_6_audio_master": "PENDING",
+    "stage_7_final_qa": "PENDING",
+    "stage_8_publishing_package": "PENDING"
+  }
+}

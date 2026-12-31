@@ -1,0 +1,132 @@
+[
+  {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.151
+  },
+  {
+    "word": "catch?",
+    "start": 0.197,
+    "end": 0.731
+  },
+  {
+    "word": "That",
+    "start": 1.335,
+    "end": 1.556
+  },
+  {
+    "word": "supersonic",
+    "start": 1.637,
+    "end": 2.252
+  },
+  {
+    "word": "shockwave",
+    "start": 2.299,
+    "end": 2.798
+  },
+  {
+    "word": "vanishes",
+    "start": 2.844,
+    "end": 3.309
+  },
+  {
+    "word": "in",
+    "start": 3.39,
+    "end": 3.495
+  },
+  {
+    "word": "under",
+    "start": 3.553,
+    "end": 3.715
+  },
+  {
+    "word": "a",
+    "start": 3.773,
+    "end": 3.796
+  },
+  {
+    "word": "millisecond,",
+    "start": 3.878,
+    "end": 4.458
+  },
+  {
+    "word": "far",
+    "start": 4.505,
+    "end": 4.702
+  },
+  {
+    "word": "too",
+    "start": 4.748,
+    "end": 4.853
+  },
+  {
+    "word": "fast",
+    "start": 4.911,
+    "end": 5.097
+  },
+  {
+    "word": "for",
+    "start": 5.132,
+    "end": 5.213
+  },
+  {
+    "word": "your",
+    "start": 5.248,
+    "end": 5.352
+  },
+  {
+    "word": "eyes.",
+    "start": 5.422,
+    "end": 5.863
+  },
+  {
+    "word": "All",
+    "start": 6.246,
+    "end": 6.455
+  },
+  {
+    "word": "you",
+    "start": 6.513,
+    "end": 6.583
+  },
+  {
+    "word": "get",
+    "start": 6.653,
+    "end": 6.769
+  },
+  {
+    "word": "is",
+    "start": 6.815,
+    "end": 6.885
+  },
+  {
+    "word": "the",
+    "start": 6.92,
+    "end": 6.989
+  },
+  {
+    "word": "pop,",
+    "start": 7.024,
+    "end": 7.465
+  },
+  {
+    "word": "and",
+    "start": 7.581,
+    "end": 7.721
+  },
+  {
+    "word": "a",
+    "start": 7.779,
+    "end": 7.802
+  },
+  {
+    "word": "tiny",
+    "start": 7.848,
+    "end": 8.127
+  },
+  {
+    "word": "cloud.",
+    "start": 8.185,
+    "end": 8.87
+  }
+]

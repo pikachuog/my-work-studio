@@ -1,0 +1,51 @@
+{
+  "project_id": "CR2027-001",
+  "slug": "champagne_rocket_2027",
+  "style": "Crisp Toon-3D Explainer",
+  "total_words": 177,
+  "target_wpm": 215,
+  "estimated_duration_sec": 49.5,
+  "causal_pivots": 7,
+  "pause_windows": [
+    {"id": "PAUSE-01", "after_vo": "VO-01", "duration_sec": 0.36, "purpose": "Twist silence before 'Somehow, you get all three.'"},
+    {"id": "PAUSE-02", "after_vo": "VO-05a", "duration_sec": 0.45, "purpose": "Midnight celebratory cork POP + confetti explosion before 'Happy New Year, twenty twenty-seven!'"}
+  ],
+  "vo_parts": [
+    {
+      "vo_id": "VO-01",
+      "beat": "Hook Triad (If you do X -> you get Y) -> Champagne Connection",
+      "tagged_text": "[tone: upbeat_curious] [pace: brisk] If you shake a soda can, you get a *sticky mess*. If you fire a rocket, you get *supersonic shockwaves*. If you expand gas fast enough, you get *freezing dry ice*. So what happens when you pop a New Year's champagne bottle?",
+      "tts_clean_text": "If you shake a soda can, you get a sticky mess. If you fire a rocket, you get supersonic shockwaves. If you expand gas fast enough, you get freezing dry ice. So what happens when you pop a New Year's champagne bottle?"
+    },
+    {
+      "vo_id": "VO-02",
+      "beat": "Reveal + Tire Pressure Analogy + Supersonic Mach Disk (Show-Then-Name)",
+      "tagged_text": "[tone: playful_reveal] Somehow, you get *all three*. Inside a room-temperature bottle, trapped carbon dioxide packs roughly *three times* the pressure of a car tire. But the instant the cork pops free, that gas blasts out faster than the speed of sound. So when it hits still air, it forms a flat shockwave above the neck. That's a *Mach disk*—the exact same shock diamond behind a rocket engine.",
+      "tts_clean_text": "Somehow, you get all three. Inside a room-temperature bottle, trapped carbon dioxide packs roughly three times the pressure of a car tire. But the instant the cork pops free, that gas blasts out faster than the speed of sound. So when it hits still air, it forms a flat shockwave above the neck. That's a Mach disk, the exact same shock diamond behind a rocket engine."
+    },
+    {
+      "vo_id": "VO-03",
+      "beat": "Adiabatic Cooling & Microscopic Dry Ice",
+      "tagged_text": "[tone: fascinated_crisp] But expanding that fast steals heat *instantly*. So for a split second, the plume plunges to *minus one hundred thirty degrees Celsius*—freezing microscopic dry ice right in your room.",
+      "tts_clean_text": "But expanding that fast steals heat instantly. So for a split second, the plume plunges to minus one hundred thirty degrees Celsius, freezing microscopic dry ice right in your room."
+    },
+    {
+      "vo_id": "VO-04",
+      "beat": "Honest Catch (<1ms Vanish)",
+      "tagged_text": "[tone: witty_honest] The catch? That supersonic shockwave vanishes in under a *millisecond*—far too fast for your eyes. All you get is the pop, and a tiny cloud.",
+      "tts_clean_text": "The catch? That supersonic shockwave vanishes in under a millisecond, far too fast for your eyes. All you get is the pop, and a tiny cloud."
+    },
+    {
+      "vo_id": "VO-05a",
+      "beat": "Warm New Year Rocket Build-Up",
+      "tagged_text": "[tone: warm_celebratory] So tonight, enjoy launching a pocket-sized rocket at midnight.",
+      "tts_clean_text": "So tonight, enjoy launching a pocket-sized rocket at midnight."
+    },
+    {
+      "vo_id": "VO-05b",
+      "beat": "Big Celebratory 2027 Payoff",
+      "tagged_text": "[tone: joyful_energetic] Happy New Year, twenty twenty-seven!",
+      "tts_clean_text": "Happy New Year, twenty twenty-seven!"
+    }
+  ]
+}

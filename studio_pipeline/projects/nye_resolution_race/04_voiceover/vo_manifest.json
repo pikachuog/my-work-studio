@@ -1,0 +1,52 @@
+[
+  {
+    "id": "vo_01",
+    "start": 0.3,
+    "duration": 3.344,
+    "end": 3.644,
+    "max_end": 5.8,
+    "fits": true,
+    "file": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\nye_resolution_race\\04_voiceover\\vo_01.mp3",
+    "text": "Every January first, two people start the exact same year."
+  },
+  {
+    "id": "vo_02",
+    "start": 6.1,
+    "duration": 5.712,
+    "end": 11.812,
+    "max_end": 12.9,
+    "fits": true,
+    "file": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\nye_resolution_race\\04_voiceover\\vo_02.mp3",
+    "text": "One tries to fix his entire life overnight. The other picks one habit so small it feels embarrassing."
+  },
+  {
+    "id": "vo_03",
+    "start": 13.2,
+    "duration": 8.359,
+    "end": 21.559,
+    "max_end": 20.9,
+    "fits": false,
+    "file": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\nye_resolution_race\\04_voiceover\\vo_03.mp3",
+    "text": "Then hits one exhausting rainy Tuesday. Giant plans shatter the second motivation dies. Tiny habits survive your worst day."
+  },
+  {
+    "id": "vo_05",
+    "start": 25.3,
+    "duration": 7.198,
+    "end": 32.498,
+    "max_end": 34.4,
+    "fits": true,
+    "file": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\nye_resolution_race\\04_voiceover\\vo_05.mp3",
+    "text": "By autumn, that boring little habit isn't small anymore. Consistency quietly laps intensity every single time."
+  },
+  {
+    "id": "vo_06",
+    "start": 34.7,
+    "duration": 4.598,
+    "end": 39.298,
+    "max_end": 41.8,
+    "fits": true,
+    "file": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\nye_resolution_race\\04_voiceover\\vo_06.mp3",
+    "text": "This New Year, skip the hype. Pick one habit you can keep on a bad day."
+  }
+]

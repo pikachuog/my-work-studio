@@ -1,0 +1,45 @@
+{
+  "project_id": "CR2027-001",
+  "verified_at": "2026-12-31T22:10:00+01:00",
+  "claims": [
+    {
+      "id": "FC-01",
+      "claim": "Room-temperature champagne bottle CO2 pressure is roughly three times a car tire",
+      "verified_value": "~6 to 7.5 bar (~87-109 psi) at ~20C vs standard passenger car tire ~2.2 bar (~32 psi) -> ~2.7x to 3.4x",
+      "status": "VERIFIED",
+      "sources": [
+        "TU Wien / University of Rennes Physics of Fluids (2023) - ~7.5 bar at 20C",
+        "AIP Physics of Fluids / Liger-Belair et al. (2019) - 20C headspace pressure"
+      ]
+    },
+    {
+      "id": "FC-02",
+      "claim": "Escaping CO2 gas blasts out faster than the speed of sound and forms a Mach disk (shock diamond)",
+      "verified_value": "Speed of sound in pure CO2 ~234 m/s; under-expanded supersonic jet forms a normal shock wave (Mach disk) directly above the bottleneck within the first millisecond, same physics as rocket exhaust shock diamonds",
+      "status": "VERIFIED",
+      "sources": [
+        "TU Wien press release (2023) - Supersonic shockwaves in popping champagne corks",
+        "Liger-Belair et al., Science Advances (2019) & Physics of Fluids (2023)"
+      ]
+    },
+    {
+      "id": "FC-03",
+      "claim": "Rapid adiabatic expansion drops localized plume temperature to around -130 degrees Celsius, nucleating microscopic dry-ice crystals",
+      "verified_value": "Adiabatic cooling reaches down to -130C locally in the supersonic CO2 jet, freezing CO2 into tiny dry-ice crystals and condensing ambient moisture into visible fog",
+      "status": "VERIFIED",
+      "sources": [
+        "TU Wien CFD study (2023) - localized plume drop to -130C",
+        "NIH/PMC & AIP Physics of Fluids - dry ice nucleation in champagne plume"
+      ]
+    },
+    {
+      "id": "FC-04",
+      "claim": "The Mach disk shockwave vanishes in under a millisecond",
+      "verified_value": "High-speed schlieren imaging & CFD show Mach disk formation, expansion, and dissipation within the first ~1 ms after cork release",
+      "status": "VERIFIED",
+      "sources": [
+        "TU Wien (2023) & University of Rennes / Science Advances (2019)"
+      ]
+    }
+  ]
+}

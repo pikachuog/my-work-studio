@@ -1,0 +1,2052 @@
+{
+  "project_id": "CR2027-001",
+  "voice_name": "Liam",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "total_duration_sec": 56.913,
+  "vo_parts": [
+    {
+      "vo_id": "VO-01",
+      "beat": "Hook Triad (If you do X -> you get Y) -> Champagne Connection",
+      "file": "04_voiceover/stems/VO-01.wav",
+      "duration_sec": 12.518,
+      "word_count": 42,
+      "wpm": 201.3,
+      "tempo_applied": 1.16,
+      "text": "If you shake a soda can, you get a sticky mess. If you fire a rocket, you get supersonic shockwaves. If you expand gas fast enough, you get freezing dry ice. So what happens when you pop a New Year's champagne bottle?",
+      "words": [
+        {
+          "word": "If",
+          "start": 0.0,
+          "end": 0.097
+        },
+        {
+          "word": "you",
+          "start": 0.127,
+          "end": 0.197
+        },
+        {
+          "word": "shake",
+          "start": 0.268,
+          "end": 0.468
+        },
+        {
+          "word": "a",
+          "start": 0.488,
+          "end": 0.518
+        },
+        {
+          "word": "soda",
+          "start": 0.557,
+          "end": 0.758
+        },
+        {
+          "word": "can,",
+          "start": 0.808,
+          "end": 1.158
+        },
+        {
+          "word": "you",
+          "start": 1.339,
+          "end": 1.408
+        },
+        {
+          "word": "get",
+          "start": 1.458,
+          "end": 1.549
+        },
+        {
+          "word": "a",
+          "start": 1.579,
+          "end": 1.609
+        },
+        {
+          "word": "sticky",
+          "start": 1.629,
+          "end": 1.869
+        },
+        {
+          "word": "mess.",
+          "start": 1.919,
+          "end": 2.329
+        },
+        {
+          "word": "If",
+          "start": 3.03,
+          "end": 3.14
+        },
+        {
+          "word": "you",
+          "start": 3.17,
+          "end": 3.24
+        },
+        {
+          "word": "fire",
+          "start": 3.31,
+          "end": 3.56
+        },
+        {
+          "word": "a",
+          "start": 3.59,
+          "end": 3.62
+        },
+        {
+          "word": "rocket,",
+          "start": 3.69,
+          "end": 4.141
+        },
+        {
+          "word": "you",
+          "start": 4.321,
+          "end": 4.401
+        },
+        {
+          "word": "get",
+          "start": 4.461,
+          "end": 4.561
+        },
+        {
+          "word": "supersonic",
+          "start": 4.601,
+          "end": 5.082
+        },
+        {
+          "word": "shockwaves.",
+          "start": 5.122,
+          "end": 5.702
+        },
+        {
+          "word": "If",
+          "start": 6.403,
+          "end": 6.513
+        },
+        {
+          "word": "you",
+          "start": 6.543,
+          "end": 6.613
+        },
+        {
+          "word": "expand",
+          "start": 6.673,
+          "end": 7.003
+        },
+        {
+          "word": "gas",
+          "start": 7.053,
+          "end": 7.253
+        },
+        {
+          "word": "fast",
+          "start": 7.314,
+          "end": 7.544
+        },
+        {
+          "word": "enough,",
+          "start": 7.584,
+          "end": 7.874
+        },
+        {
+          "word": "you",
+          "start": 8.024,
+          "end": 8.104
+        },
+        {
+          "word": "get",
+          "start": 8.164,
+          "end": 8.254
+        },
+        {
+          "word": "freezing",
+          "start": 8.304,
+          "end": 8.595
+        },
+        {
+          "word": "dry",
+          "start": 8.625,
+          "end": 8.795
+        },
+        {
+          "word": "ice.",
+          "start": 8.865,
+          "end": 9.245
+        },
+        {
+          "word": "So",
+          "start": 10.206,
+          "end": 10.336
+        },
+        {
+          "word": "what",
+          "start": 10.386,
+          "end": 10.496
+        },
+        {
+          "word": "happens",
+          "start": 10.537,
+          "end": 10.817
+        },
+        {
+          "word": "when",
+          "start": 10.846,
+          "end": 10.947
+        },
+        {
+          "word": "you",
+          "start": 10.976,
+          "end": 11.037
+        },
+        {
+          "word": "pop",
+          "start": 11.097,
+          "end": 11.277
+        },
+        {
+          "word": "a",
+          "start": 11.337,
+          "end": 11.367
+        },
+        {
+          "word": "New",
+          "start": 11.457,
+          "end": 11.557
+        },
+        {
+          "word": "Year's",
+          "start": 11.588,
+          "end": 11.768
+        },
+        {
+          "word": "champagne",
+          "start": 11.807,
+          "end": 12.207
+        },
+        {
+          "word": "bottle?",
+          "start": 12.238,
+          "end": 12.518
+        }
+      ],
+      "place_at": 0.04,
+      "end_at": 12.558
+    },
+    {
+      "vo_id": "VO-02",
+      "beat": "Reveal + Tire Pressure Analogy + Supersonic Mach Disk (Show-Then-Name)",
+      "file": "04_voiceover/stems/VO-02.wav",
+      "duration_sec": 19.48,
+      "word_count": 66,
+      "wpm": 203.3,
+      "tempo_applied": 1.16,
+      "text": "Somehow, you get all three. Inside a room-temperature bottle, trapped carbon dioxide packs roughly three times the pressure of a car tire. But the instant the cork pops free, that gas blasts out faster than the speed of sound. So when it hits still air, it forms a flat shockwave above the neck. That's a Mach disk, the exact same shock diamond behind a rocket engine.",
+      "words": [
+        {
+          "word": "Somehow,",
+          "start": 0.0,
+          "end": 0.421
+        },
+        {
+          "word": "you",
+          "start": 0.471,
+          "end": 0.541
+        },
+        {
+          "word": "get",
+          "start": 0.601,
+          "end": 0.701
+        },
+        {
+          "word": "all",
+          "start": 0.741,
+          "end": 0.831
+        },
+        {
+          "word": "three.",
+          "start": 0.881,
+          "end": 1.251
+        },
+        {
+          "word": "Inside",
+          "start": 1.581,
+          "end": 1.982
+        },
+        {
+          "word": "a",
+          "start": 2.002,
+          "end": 2.032
+        },
+        {
+          "word": "room-temperature",
+          "start": 2.062,
+          "end": 2.592
+        },
+        {
+          "word": "bottle,",
+          "start": 2.622,
+          "end": 3.033
+        },
+        {
+          "word": "trapped",
+          "start": 3.183,
+          "end": 3.483
+        },
+        {
+          "word": "carbon",
+          "start": 3.533,
+          "end": 3.773
+        },
+        {
+          "word": "dioxide",
+          "start": 3.813,
+          "end": 4.284
+        },
+        {
+          "word": "packs",
+          "start": 4.314,
+          "end": 4.534
+        },
+        {
+          "word": "roughly",
+          "start": 4.584,
+          "end": 4.834
+        },
+        {
+          "word": "three",
+          "start": 4.884,
+          "end": 5.054
+        },
+        {
+          "word": "times",
+          "start": 5.094,
+          "end": 5.295
+        },
+        {
+          "word": "the",
+          "start": 5.315,
+          "end": 5.375
+        },
+        {
+          "word": "pressure",
+          "start": 5.404,
+          "end": 5.645
+        },
+        {
+          "word": "of",
+          "start": 5.665,
+          "end": 5.705
+        },
+        {
+          "word": "a",
+          "start": 5.735,
+          "end": 5.765
+        },
+        {
+          "word": "car",
+          "start": 5.785,
+          "end": 5.915
+        },
+        {
+          "word": "tire.",
+          "start": 5.966,
+          "end": 6.366
+        },
+        {
+          "word": "But",
+          "start": 7.186,
+          "end": 7.316
+        },
+        {
+          "word": "the",
+          "start": 7.347,
+          "end": 7.416
+        },
+        {
+          "word": "instant",
+          "start": 7.497,
+          "end": 7.787
+        },
+        {
+          "word": "the",
+          "start": 7.807,
+          "end": 7.866
+        },
+        {
+          "word": "cork",
+          "start": 7.907,
+          "end": 8.097
+        },
+        {
+          "word": "pops",
+          "start": 8.157,
+          "end": 8.407
+        },
+        {
+          "word": "free,",
+          "start": 8.457,
+          "end": 8.867
+        },
+        {
+          "word": "that",
+          "start": 9.078,
+          "end": 9.228
+        },
+        {
+          "word": "gas",
+          "start": 9.278,
+          "end": 9.448
+        },
+        {
+          "word": "blasts",
+          "start": 9.528,
+          "end": 9.839
+        },
+        {
+          "word": "out",
+          "start": 9.868,
+          "end": 9.969
+        },
+        {
+          "word": "faster",
+          "start": 10.019,
+          "end": 10.289
+        },
+        {
+          "word": "than",
+          "start": 10.319,
+          "end": 10.409
+        },
+        {
+          "word": "the",
+          "start": 10.439,
+          "end": 10.499
+        },
+        {
+          "word": "speed",
+          "start": 10.519,
+          "end": 10.719
+        },
+        {
+          "word": "of",
+          "start": 10.749,
+          "end": 10.799
+        },
+        {
+          "word": "sound.",
+          "start": 10.849,
+          "end": 11.309
+        },
+        {
+          "word": "So",
+          "start": 12.27,
+          "end": 12.441
+        },
+        {
+          "word": "when",
+          "start": 12.491,
+          "end": 12.601
+        },
+        {
+          "word": "it",
+          "start": 12.63,
+          "end": 12.68
+        },
+        {
+          "word": "hits",
+          "start": 12.71,
+          "end": 12.851
+        },
+        {
+          "word": "still",
+          "start": 12.871,
+          "end": 13.091
+        },
+        {
+          "word": "air,",
+          "start": 13.151,
+          "end": 13.481
+        },
+        {
+          "word": "it",
+          "start": 13.661,
+          "end": 13.772
+        },
+        {
+          "word": "forms",
+          "start": 13.811,
+          "end": 14.041
+        },
+        {
+          "word": "a",
+          "start": 14.072,
+          "end": 14.102
+        },
+        {
+          "word": "flat",
+          "start": 14.172,
+          "end": 14.412
+        },
+        {
+          "word": "shockwave",
+          "start": 14.472,
+          "end": 14.922
+        },
+        {
+          "word": "above",
+          "start": 14.953,
+          "end": 15.122
+        },
+        {
+          "word": "the",
+          "start": 15.153,
+          "end": 15.213
+        },
+        {
+          "word": "neck.",
+          "start": 15.263,
+          "end": 15.583
+        },
+        {
+          "word": "That's",
+          "start": 16.284,
+          "end": 16.494
+        },
+        {
+          "word": "a",
+          "start": 16.514,
+          "end": 16.544
+        },
+        {
+          "word": "Mach",
+          "start": 16.584,
+          "end": 16.754
+        },
+        {
+          "word": "disk,",
+          "start": 16.804,
+          "end": 17.165
+        },
+        {
+          "word": "the",
+          "start": 17.375,
+          "end": 17.484
+        },
+        {
+          "word": "exact",
+          "start": 17.534,
+          "end": 17.815
+        },
+        {
+          "word": "same",
+          "start": 17.855,
+          "end": 18.045
+        },
+        {
+          "word": "shock",
+          "start": 18.085,
+          "end": 18.316
+        },
+        {
+          "word": "diamond",
+          "start": 18.376,
+          "end": 18.596
+        },
+        {
+          "word": "behind",
+          "start": 18.635,
+          "end": 18.836
+        },
+        {
+          "word": "a",
+          "start": 18.876,
+          "end": 18.906
+        },
+        {
+          "word": "rocket",
+          "start": 18.946,
+          "end": 19.166
+        },
+        {
+          "word": "engine.",
+          "start": 19.206,
+          "end": 19.48
+        }
+      ],
+      "place_at": 12.938,
+      "end_at": 32.418
+    },
+    {
+      "vo_id": "VO-03",
+      "beat": "Adiabatic Cooling & Microscopic Dry Ice",
+      "file": "04_voiceover/stems/VO-03.wav",
+      "duration_sec": 8.793,
+      "word_count": 30,
+      "wpm": 204.7,
+      "tempo_applied": 1.16,
+      "text": "But expanding that fast steals heat instantly. So for a split second, the plume plunges to minus one hundred thirty degrees Celsius, freezing microscopic dry ice right in your room.",
+      "words": [
+        {
+          "word": "But",
+          "start": 0.0,
+          "end": 0.169
+        },
+        {
+          "word": "expanding",
+          "start": 0.209,
+          "end": 0.64
+        },
+        {
+          "word": "that",
+          "start": 0.679,
+          "end": 0.79
+        },
+        {
+          "word": "fast",
+          "start": 0.849,
+          "end": 1.15
+        },
+        {
+          "word": "steals",
+          "start": 1.22,
+          "end": 1.51
+        },
+        {
+          "word": "heat",
+          "start": 1.57,
+          "end": 1.721
+        },
+        {
+          "word": "instantly.",
+          "start": 1.78,
+          "end": 2.331
+        },
+        {
+          "word": "So",
+          "start": 2.541,
+          "end": 2.681
+        },
+        {
+          "word": "for",
+          "start": 2.731,
+          "end": 2.831
+        },
+        {
+          "word": "a",
+          "start": 2.871,
+          "end": 2.902
+        },
+        {
+          "word": "split",
+          "start": 2.961,
+          "end": 3.221
+        },
+        {
+          "word": "second,",
+          "start": 3.282,
+          "end": 3.562
+        },
+        {
+          "word": "the",
+          "start": 3.582,
+          "end": 3.642
+        },
+        {
+          "word": "plume",
+          "start": 3.682,
+          "end": 3.903
+        },
+        {
+          "word": "plunges",
+          "start": 3.922,
+          "end": 4.203
+        },
+        {
+          "word": "to",
+          "start": 4.242,
+          "end": 4.303
+        },
+        {
+          "word": "minus",
+          "start": 4.372,
+          "end": 4.643
+        },
+        {
+          "word": "one",
+          "start": 4.713,
+          "end": 4.863
+        },
+        {
+          "word": "hundred",
+          "start": 4.893,
+          "end": 5.093
+        },
+        {
+          "word": "thirty",
+          "start": 5.123,
+          "end": 5.323
+        },
+        {
+          "word": "degrees",
+          "start": 5.364,
+          "end": 5.623
+        },
+        {
+          "word": "Celsius,",
+          "start": 5.653,
+          "end": 6.244
+        },
+        {
+          "word": "freezing",
+          "start": 6.524,
+          "end": 6.834
+        },
+        {
+          "word": "microscopic",
+          "start": 6.895,
+          "end": 7.435
+        },
+        {
+          "word": "dry",
+          "start": 7.485,
+          "end": 7.696
+        },
+        {
+          "word": "ice",
+          "start": 7.765,
+          "end": 7.965
+        },
+        {
+          "word": "right",
+          "start": 8.046,
+          "end": 8.265
+        },
+        {
+          "word": "in",
+          "start": 8.306,
+          "end": 8.356
+        },
+        {
+          "word": "your",
+          "start": 8.396,
+          "end": 8.486
+        },
+        {
+          "word": "room.",
+          "start": 8.526,
+          "end": 8.793
+        }
+      ],
+      "place_at": 32.558,
+      "end_at": 41.351
+    },
+    {
+      "vo_id": "VO-04",
+      "beat": "Honest Catch (<1ms Vanish)",
+      "file": "04_voiceover/stems/VO-04.wav",
+      "duration_sec": 7.576,
+      "word_count": 26,
+      "wpm": 205.9,
+      "tempo_applied": 1.1281,
+      "text": "The catch? That supersonic shockwave vanishes in under a millisecond, far too fast for your eyes. All you get is the pop, and a tiny cloud.",
+      "words": [
+        {
+          "word": "The",
+          "start": 0.0,
+          "end": 0.093
+        },
+        {
+          "word": "catch?",
+          "start": 0.134,
+          "end": 0.607
+        },
+        {
+          "word": "That",
+          "start": 1.143,
+          "end": 1.339
+        },
+        {
+          "word": "supersonic",
+          "start": 1.41,
+          "end": 1.956
+        },
+        {
+          "word": "shockwave",
+          "start": 1.997,
+          "end": 2.44
+        },
+        {
+          "word": "vanishes",
+          "start": 2.48,
+          "end": 2.893
+        },
+        {
+          "word": "in",
+          "start": 2.964,
+          "end": 3.057
+        },
+        {
+          "word": "under",
+          "start": 3.109,
+          "end": 3.252
+        },
+        {
+          "word": "a",
+          "start": 3.304,
+          "end": 3.334
+        },
+        {
+          "word": "millisecond,",
+          "start": 3.397,
+          "end": 3.911
+        },
+        {
+          "word": "far",
+          "start": 3.953,
+          "end": 4.127
+        },
+        {
+          "word": "too",
+          "start": 4.168,
+          "end": 4.261
+        },
+        {
+          "word": "fast",
+          "start": 4.313,
+          "end": 4.478
+        },
+        {
+          "word": "for",
+          "start": 4.509,
+          "end": 4.58
+        },
+        {
+          "word": "your",
+          "start": 4.611,
+          "end": 4.704
+        },
+        {
+          "word": "eyes.",
+          "start": 4.766,
+          "end": 5.157
+        },
+        {
+          "word": "All",
+          "start": 5.496,
+          "end": 5.681
+        },
+        {
+          "word": "you",
+          "start": 5.733,
+          "end": 5.795
+        },
+        {
+          "word": "get",
+          "start": 5.857,
+          "end": 5.96
+        },
+        {
+          "word": "is",
+          "start": 6.0,
+          "end": 6.062
+        },
+        {
+          "word": "the",
+          "start": 6.093,
+          "end": 6.155
+        },
+        {
+          "word": "pop,",
+          "start": 6.186,
+          "end": 6.577
+        },
+        {
+          "word": "and",
+          "start": 6.679,
+          "end": 6.803
+        },
+        {
+          "word": "a",
+          "start": 6.855,
+          "end": 6.885
+        },
+        {
+          "word": "tiny",
+          "start": 6.916,
+          "end": 7.163
+        },
+        {
+          "word": "cloud.",
+          "start": 7.215,
+          "end": 7.576
+        }
+      ],
+      "place_at": 41.511,
+      "end_at": 49.087
+    },
+    {
+      "vo_id": "VO-05a",
+      "beat": "Warm New Year Rocket Build-Up",
+      "file": "04_voiceover/stems/VO-05a.wav",
+      "duration_sec": 3.17,
+      "word_count": 9,
+      "wpm": 170.4,
+      "tempo_applied": 1.16,
+      "text": "So tonight, enjoy launching a pocket-sized rocket at midnight.",
+      "words": [
+        {
+          "word": "So",
+          "start": 0.0,
+          "end": 0.166
+        },
+        {
+          "word": "tonight,",
+          "start": 0.226,
+          "end": 0.666
+        },
+        {
+          "word": "enjoy",
+          "start": 0.847,
+          "end": 1.157
+        },
+        {
+          "word": "launching",
+          "start": 1.227,
+          "end": 1.507
+        },
+        {
+          "word": "a",
+          "start": 1.557,
+          "end": 1.587
+        },
+        {
+          "word": "pocket-sized",
+          "start": 1.667,
+          "end": 2.298
+        },
+        {
+          "word": "rocket",
+          "start": 2.358,
+          "end": 2.618
+        },
+        {
+          "word": "at",
+          "start": 2.658,
+          "end": 2.718
+        },
+        {
+          "word": "midnight.",
+          "start": 2.768,
+          "end": 3.17
+        }
+      ],
+      "place_at": 49.267,
+      "end_at": 52.437
+    },
+    {
+      "vo_id": "VO-05b",
+      "beat": "Big Celebratory 2027 Payoff",
+      "file": "04_voiceover/stems/VO-05b.wav",
+      "duration_sec": 2.106,
+      "word_count": 5,
+      "wpm": 142.5,
+      "tempo_applied": 1.0,
+      "text": "Happy New Year, twenty twenty-seven!",
+      "words": [
+        {
+          "word": "Happy",
+          "start": 0.0,
+          "end": 0.354
+        },
+        {
+          "word": "New",
+          "start": 0.423,
+          "end": 0.562
+        },
+        {
+          "word": "Year,",
+          "start": 0.621,
+          "end": 0.876
+        },
+        {
+          "word": "twenty",
+          "start": 0.911,
+          "end": 1.224
+        },
+        {
+          "word": "twenty-seven!",
+          "start": 1.294,
+          "end": 2.106
+        }
+      ],
+      "place_at": 52.957,
+      "end_at": 55.063
+    }
+  ],
+  "all_words": [
+    {
+      "vo_id": "VO-01",
+      "word": "If",
+      "start": 0.04,
+      "end": 0.137
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "you",
+      "start": 0.167,
+      "end": 0.237
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "shake",
+      "start": 0.308,
+      "end": 0.508
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "a",
+      "start": 0.528,
+      "end": 0.558
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "soda",
+      "start": 0.597,
+      "end": 0.798
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "can,",
+      "start": 0.848,
+      "end": 1.198
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "you",
+      "start": 1.379,
+      "end": 1.448
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "get",
+      "start": 1.498,
+      "end": 1.589
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "a",
+      "start": 1.619,
+      "end": 1.649
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "sticky",
+      "start": 1.669,
+      "end": 1.909
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "mess.",
+      "start": 1.959,
+      "end": 2.369
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "If",
+      "start": 3.07,
+      "end": 3.18
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "you",
+      "start": 3.21,
+      "end": 3.28
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "fire",
+      "start": 3.35,
+      "end": 3.6
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "a",
+      "start": 3.63,
+      "end": 3.66
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "rocket,",
+      "start": 3.73,
+      "end": 4.181
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "you",
+      "start": 4.361,
+      "end": 4.441
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "get",
+      "start": 4.501,
+      "end": 4.601
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "supersonic",
+      "start": 4.641,
+      "end": 5.122
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "shockwaves.",
+      "start": 5.162,
+      "end": 5.742
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "If",
+      "start": 6.443,
+      "end": 6.553
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "you",
+      "start": 6.583,
+      "end": 6.653
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "expand",
+      "start": 6.713,
+      "end": 7.043
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "gas",
+      "start": 7.093,
+      "end": 7.293
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "fast",
+      "start": 7.354,
+      "end": 7.584
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "enough,",
+      "start": 7.624,
+      "end": 7.914
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "you",
+      "start": 8.064,
+      "end": 8.144
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "get",
+      "start": 8.204,
+      "end": 8.294
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "freezing",
+      "start": 8.344,
+      "end": 8.635
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "dry",
+      "start": 8.665,
+      "end": 8.835
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "ice.",
+      "start": 8.905,
+      "end": 9.285
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "So",
+      "start": 10.246,
+      "end": 10.376
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "what",
+      "start": 10.426,
+      "end": 10.536
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "happens",
+      "start": 10.577,
+      "end": 10.857
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "when",
+      "start": 10.886,
+      "end": 10.987
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "you",
+      "start": 11.016,
+      "end": 11.077
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "pop",
+      "start": 11.137,
+      "end": 11.317
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "a",
+      "start": 11.377,
+      "end": 11.407
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "New",
+      "start": 11.497,
+      "end": 11.597
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "Year's",
+      "start": 11.628,
+      "end": 11.808
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "champagne",
+      "start": 11.847,
+      "end": 12.247
+    },
+    {
+      "vo_id": "VO-01",
+      "word": "bottle?",
+      "start": 12.278,
+      "end": 12.558
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "Somehow,",
+      "start": 12.938,
+      "end": 13.359
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "you",
+      "start": 13.409,
+      "end": 13.479
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "get",
+      "start": 13.539,
+      "end": 13.639
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "all",
+      "start": 13.679,
+      "end": 13.769
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "three.",
+      "start": 13.819,
+      "end": 14.189
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "Inside",
+      "start": 14.519,
+      "end": 14.92
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "a",
+      "start": 14.94,
+      "end": 14.97
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "room-temperature",
+      "start": 15.0,
+      "end": 15.53
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "bottle,",
+      "start": 15.56,
+      "end": 15.971
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "trapped",
+      "start": 16.121,
+      "end": 16.421
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "carbon",
+      "start": 16.471,
+      "end": 16.711
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "dioxide",
+      "start": 16.751,
+      "end": 17.222
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "packs",
+      "start": 17.252,
+      "end": 17.472
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "roughly",
+      "start": 17.522,
+      "end": 17.772
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "three",
+      "start": 17.822,
+      "end": 17.992
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "times",
+      "start": 18.032,
+      "end": 18.233
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "the",
+      "start": 18.253,
+      "end": 18.313
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "pressure",
+      "start": 18.342,
+      "end": 18.583
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "of",
+      "start": 18.603,
+      "end": 18.643
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "a",
+      "start": 18.673,
+      "end": 18.703
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "car",
+      "start": 18.723,
+      "end": 18.853
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "tire.",
+      "start": 18.904,
+      "end": 19.304
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "But",
+      "start": 20.124,
+      "end": 20.254
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "the",
+      "start": 20.285,
+      "end": 20.354
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "instant",
+      "start": 20.435,
+      "end": 20.725
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "the",
+      "start": 20.745,
+      "end": 20.804
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "cork",
+      "start": 20.845,
+      "end": 21.035
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "pops",
+      "start": 21.095,
+      "end": 21.345
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "free,",
+      "start": 21.395,
+      "end": 21.805
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "that",
+      "start": 22.016,
+      "end": 22.166
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "gas",
+      "start": 22.216,
+      "end": 22.386
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "blasts",
+      "start": 22.466,
+      "end": 22.777
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "out",
+      "start": 22.806,
+      "end": 22.907
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "faster",
+      "start": 22.957,
+      "end": 23.227
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "than",
+      "start": 23.257,
+      "end": 23.347
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "the",
+      "start": 23.377,
+      "end": 23.437
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "speed",
+      "start": 23.457,
+      "end": 23.657
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "of",
+      "start": 23.687,
+      "end": 23.737
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "sound.",
+      "start": 23.787,
+      "end": 24.247
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "So",
+      "start": 25.208,
+      "end": 25.379
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "when",
+      "start": 25.429,
+      "end": 25.539
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "it",
+      "start": 25.568,
+      "end": 25.618
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "hits",
+      "start": 25.648,
+      "end": 25.789
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "still",
+      "start": 25.809,
+      "end": 26.029
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "air,",
+      "start": 26.089,
+      "end": 26.419
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "it",
+      "start": 26.599,
+      "end": 26.71
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "forms",
+      "start": 26.749,
+      "end": 26.979
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "a",
+      "start": 27.01,
+      "end": 27.04
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "flat",
+      "start": 27.11,
+      "end": 27.35
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "shockwave",
+      "start": 27.41,
+      "end": 27.86
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "above",
+      "start": 27.891,
+      "end": 28.06
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "the",
+      "start": 28.091,
+      "end": 28.151
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "neck.",
+      "start": 28.201,
+      "end": 28.521
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "That's",
+      "start": 29.222,
+      "end": 29.432
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "a",
+      "start": 29.452,
+      "end": 29.482
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "Mach",
+      "start": 29.522,
+      "end": 29.692
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "disk,",
+      "start": 29.742,
+      "end": 30.103
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "the",
+      "start": 30.313,
+      "end": 30.422
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "exact",
+      "start": 30.472,
+      "end": 30.753
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "same",
+      "start": 30.793,
+      "end": 30.983
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "shock",
+      "start": 31.023,
+      "end": 31.254
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "diamond",
+      "start": 31.314,
+      "end": 31.534
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "behind",
+      "start": 31.573,
+      "end": 31.774
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "a",
+      "start": 31.814,
+      "end": 31.844
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "rocket",
+      "start": 31.884,
+      "end": 32.104
+    },
+    {
+      "vo_id": "VO-02",
+      "word": "engine.",
+      "start": 32.144,
+      "end": 32.418
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "But",
+      "start": 32.558,
+      "end": 32.727
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "expanding",
+      "start": 32.767,
+      "end": 33.198
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "that",
+      "start": 33.237,
+      "end": 33.348
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "fast",
+      "start": 33.407,
+      "end": 33.708
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "steals",
+      "start": 33.778,
+      "end": 34.068
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "heat",
+      "start": 34.128,
+      "end": 34.279
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "instantly.",
+      "start": 34.338,
+      "end": 34.889
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "So",
+      "start": 35.099,
+      "end": 35.239
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "for",
+      "start": 35.289,
+      "end": 35.389
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "a",
+      "start": 35.429,
+      "end": 35.46
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "split",
+      "start": 35.519,
+      "end": 35.779
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "second,",
+      "start": 35.84,
+      "end": 36.12
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "the",
+      "start": 36.14,
+      "end": 36.2
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "plume",
+      "start": 36.24,
+      "end": 36.461
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "plunges",
+      "start": 36.48,
+      "end": 36.761
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "to",
+      "start": 36.8,
+      "end": 36.861
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "minus",
+      "start": 36.93,
+      "end": 37.201
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "one",
+      "start": 37.271,
+      "end": 37.421
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "hundred",
+      "start": 37.451,
+      "end": 37.651
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "thirty",
+      "start": 37.681,
+      "end": 37.881
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "degrees",
+      "start": 37.922,
+      "end": 38.181
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "Celsius,",
+      "start": 38.211,
+      "end": 38.802
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "freezing",
+      "start": 39.082,
+      "end": 39.392
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "microscopic",
+      "start": 39.453,
+      "end": 39.993
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "dry",
+      "start": 40.043,
+      "end": 40.254
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "ice",
+      "start": 40.323,
+      "end": 40.523
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "right",
+      "start": 40.604,
+      "end": 40.823
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "in",
+      "start": 40.864,
+      "end": 40.914
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "your",
+      "start": 40.954,
+      "end": 41.044
+    },
+    {
+      "vo_id": "VO-03",
+      "word": "room.",
+      "start": 41.084,
+      "end": 41.351
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "The",
+      "start": 41.511,
+      "end": 41.604
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "catch?",
+      "start": 41.645,
+      "end": 42.118
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "That",
+      "start": 42.654,
+      "end": 42.85
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "supersonic",
+      "start": 42.921,
+      "end": 43.467
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "shockwave",
+      "start": 43.508,
+      "end": 43.951
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "vanishes",
+      "start": 43.991,
+      "end": 44.404
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "in",
+      "start": 44.475,
+      "end": 44.568
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "under",
+      "start": 44.62,
+      "end": 44.763
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "a",
+      "start": 44.815,
+      "end": 44.845
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "millisecond,",
+      "start": 44.908,
+      "end": 45.422
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "far",
+      "start": 45.464,
+      "end": 45.638
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "too",
+      "start": 45.679,
+      "end": 45.772
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "fast",
+      "start": 45.824,
+      "end": 45.989
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "for",
+      "start": 46.02,
+      "end": 46.091
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "your",
+      "start": 46.122,
+      "end": 46.215
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "eyes.",
+      "start": 46.277,
+      "end": 46.668
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "All",
+      "start": 47.007,
+      "end": 47.192
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "you",
+      "start": 47.244,
+      "end": 47.306
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "get",
+      "start": 47.368,
+      "end": 47.471
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "is",
+      "start": 47.511,
+      "end": 47.573
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "the",
+      "start": 47.604,
+      "end": 47.666
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "pop,",
+      "start": 47.697,
+      "end": 48.088
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "and",
+      "start": 48.19,
+      "end": 48.314
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "a",
+      "start": 48.366,
+      "end": 48.396
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "tiny",
+      "start": 48.427,
+      "end": 48.674
+    },
+    {
+      "vo_id": "VO-04",
+      "word": "cloud.",
+      "start": 48.726,
+      "end": 49.087
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "So",
+      "start": 49.267,
+      "end": 49.433
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "tonight,",
+      "start": 49.493,
+      "end": 49.933
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "enjoy",
+      "start": 50.114,
+      "end": 50.424
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "launching",
+      "start": 50.494,
+      "end": 50.774
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "a",
+      "start": 50.824,
+      "end": 50.854
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "pocket-sized",
+      "start": 50.934,
+      "end": 51.565
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "rocket",
+      "start": 51.625,
+      "end": 51.885
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "at",
+      "start": 51.925,
+      "end": 51.985
+    },
+    {
+      "vo_id": "VO-05a",
+      "word": "midnight.",
+      "start": 52.035,
+      "end": 52.437
+    },
+    {
+      "vo_id": "VO-05b",
+      "word": "Happy",
+      "start": 52.957,
+      "end": 53.311
+    },
+    {
+      "vo_id": "VO-05b",
+      "word": "New",
+      "start": 53.38,
+      "end": 53.519
+    },
+    {
+      "vo_id": "VO-05b",
+      "word": "Year,",
+      "start": 53.578,
+      "end": 53.833
+    },
+    {
+      "vo_id": "VO-05b",
+      "word": "twenty",
+      "start": 53.868,
+      "end": 54.181
+    },
+    {
+      "vo_id": "VO-05b",
+      "word": "twenty-seven!",
+      "start": 54.251,
+      "end": 55.063
+    }
+  ]
+}

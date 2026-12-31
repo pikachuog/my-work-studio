@@ -1,0 +1,34 @@
+{
+  "final_mp4": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\agent_meltdowns\\assets_final\\agent_meltdowns_1080x1920_30fps.mp4",
+  "size_mb": 30.92,
+  "render_elapsed_sec": 1180.4,
+  "format_duration": "59.666341",
+  "streams": [
+    {
+      "codec_type": "video",
+      "codec_name": "h264",
+      "width": 1080,
+      "height": 1920,
+      "r_frame_rate": "30/1",
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "sample_rate": null,
+      "duration": "59.666341"
+    },
+    {
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "width": null,
+      "height": null,
+      "r_frame_rate": "0/0",
+      "pix_fmt": null,
+      "color_space": null,
+      "sample_rate": "48000",
+      "duration": "59.648000"
+    }
+  ],
+  "blackdetect_hits": [],
+  "freezedetect_hits": [],
+  "ebur128_summary": "  Integrated loudness:\n    I:         -14.2 LUFS\n    Threshold: -24.4 LUFS\n\n  Loudness range:\n    LRA:         2.6 LU\n    Threshold: -34.5 LUFS\n    LRA low:   -15.8 LUFS\n    LRA high:  -13.2 LUFS\n\n  True peak:\n    Peak:       -1.1 dBFS\n[out#0/null @ 0000029436242780] video:741KiB audio:11184KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe= 1790 fps= 82 q=-0.0 Lsize=N/A time=00:00:59.66 bitrate=N/A speed=2.73x elapsed=0:00:21.88    ",
+  "final_audit_sheet": "C:\\Users\\hp\\Desktop\\My stuff\\Work\\My Work Studio\\studio_pipeline\\projects\\agent_meltdowns\\06_qa_reports\\final_mp4_audit_sheet.png"
+}

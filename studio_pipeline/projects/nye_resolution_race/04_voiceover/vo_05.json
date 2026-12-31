@@ -1,0 +1,82 @@
+[
+  {
+    "word": "By",
+    "start": 0.0,
+    "end": 0.221
+  },
+  {
+    "word": "autumn,",
+    "start": 0.302,
+    "end": 0.615
+  },
+  {
+    "word": "that",
+    "start": 0.639,
+    "end": 0.789
+  },
+  {
+    "word": "boring",
+    "start": 0.871,
+    "end": 1.207
+  },
+  {
+    "word": "little",
+    "start": 1.254,
+    "end": 1.44
+  },
+  {
+    "word": "habit",
+    "start": 1.474,
+    "end": 1.741
+  },
+  {
+    "word": "isn't",
+    "start": 1.8,
+    "end": 2.009
+  },
+  {
+    "word": "small",
+    "start": 2.067,
+    "end": 2.357
+  },
+  {
+    "word": "anymore.",
+    "start": 2.403,
+    "end": 2.891
+  },
+  {
+    "word": "Consistency",
+    "start": 3.587,
+    "end": 4.354
+  },
+  {
+    "word": "quietly",
+    "start": 4.435,
+    "end": 4.876
+  },
+  {
+    "word": "laps",
+    "start": 4.934,
+    "end": 5.178
+  },
+  {
+    "word": "intensity",
+    "start": 5.224,
+    "end": 5.77
+  },
+  {
+    "word": "every",
+    "start": 5.886,
+    "end": 6.177
+  },
+  {
+    "word": "single",
+    "start": 6.235,
+    "end": 6.525
+  },
+  {
+    "word": "time.",
+    "start": 6.56,
+    "end": 7.198
+  }
+]

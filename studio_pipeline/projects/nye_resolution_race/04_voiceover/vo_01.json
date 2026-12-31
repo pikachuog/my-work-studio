@@ -1,0 +1,52 @@
+[
+  {
+    "word": "Every",
+    "start": 0.0,
+    "end": 0.279
+  },
+  {
+    "word": "January",
+    "start": 0.337,
+    "end": 0.778
+  },
+  {
+    "word": "first,",
+    "start": 0.859,
+    "end": 1.161
+  },
+  {
+    "word": "two",
+    "start": 1.184,
+    "end": 1.347
+  },
+  {
+    "word": "people",
+    "start": 1.405,
+    "end": 1.66
+  },
+  {
+    "word": "start",
+    "start": 1.695,
+    "end": 1.916
+  },
+  {
+    "word": "the",
+    "start": 1.962,
+    "end": 2.032
+  },
+  {
+    "word": "exact",
+    "start": 2.09,
+    "end": 2.485
+  },
+  {
+    "word": "same",
+    "start": 2.531,
+    "end": 2.752
+  },
+  {
+    "word": "year.",
+    "start": 2.798,
+    "end": 3.344
+  }
+]

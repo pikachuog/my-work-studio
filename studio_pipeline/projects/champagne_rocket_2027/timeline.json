@@ -1,0 +1,493 @@
+{
+  "project_id": "CR2027-001",
+  "slug": "champagne_rocket_2027",
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "duration_sec": 56.913,
+  "shots": [
+    {
+      "id": "SH-01",
+      "name": "Hook 1 - Soda Can Mess",
+      "start": 0.0,
+      "end": 3.04
+    },
+    {
+      "id": "SH-02",
+      "name": "Hook 2 - Rocket Shockwaves",
+      "start": 3.04,
+      "end": 6.413
+    },
+    {
+      "id": "SH-03",
+      "name": "Hook 3 - Freezing Dry Ice",
+      "start": 6.413,
+      "end": 10.216
+    },
+    {
+      "id": "SH-04",
+      "name": "Champagne Reveal + All Three",
+      "start": 10.216,
+      "end": 14.479
+    },
+    {
+      "id": "SH-05",
+      "name": "X-Ray Pressure vs 3x Car Tire",
+      "start": 14.479,
+      "end": 20.084
+    },
+    {
+      "id": "SH-06A",
+      "name": "Supersonic Cork Blast Cutaway",
+      "start": 20.084,
+      "end": 25.168
+    },
+    {
+      "id": "SH-06B",
+      "name": "Mach Disk + Rocket Comparison",
+      "start": 25.168,
+      "end": 32.508
+    },
+    {
+      "id": "SH-07",
+      "name": "Adiabatic -130C Dry Ice Plume",
+      "start": 32.508,
+      "end": 41.461
+    },
+    {
+      "id": "SH-08",
+      "name": "Honest Catch <1ms Vanish",
+      "start": 41.461,
+      "end": 49.217
+    },
+    {
+      "id": "SH-09",
+      "name": "Midnight Rocket + 2027 Confetti",
+      "start": 49.217,
+      "end": 56.913
+    }
+  ],
+  "cues": {
+    "soda_spray": 1.549,
+    "rocket_fire": 4.391,
+    "gas_freeze": 8.144,
+    "bottle_pop_tease": 11.137,
+    "pause1_start": 12.558,
+    "pause1_end": 12.938,
+    "all_three": 13.669,
+    "tire_compare": 18.154,
+    "cork_blast": 21.015,
+    "mach_disk": 29.422,
+    "rocket_inlay": 30.392,
+    "minus_130": 36.81,
+    "dry_ice_freeze": 39.002,
+    "millisecond_flash": 44.688,
+    "soft_puff": 47.647,
+    "pause2_start": 52.437,
+    "midnight_pop": 52.517,
+    "happy_new_year": 52.957,
+    "happy_new_year_end": 55.063
+  },
+  "vo_parts": [
+    {
+      "vo_id": "VO-01",
+      "file": "04_voiceover/stems/VO-01.wav",
+      "place_at": 0.04,
+      "end_at": 12.558,
+      "duration_sec": 12.518,
+      "wpm": 201.3
+    },
+    {
+      "vo_id": "VO-02",
+      "file": "04_voiceover/stems/VO-02.wav",
+      "place_at": 12.938,
+      "end_at": 32.418,
+      "duration_sec": 19.48,
+      "wpm": 203.3
+    },
+    {
+      "vo_id": "VO-03",
+      "file": "04_voiceover/stems/VO-03.wav",
+      "place_at": 32.558,
+      "end_at": 41.351,
+      "duration_sec": 8.793,
+      "wpm": 204.7
+    },
+    {
+      "vo_id": "VO-04",
+      "file": "04_voiceover/stems/VO-04.wav",
+      "place_at": 41.511,
+      "end_at": 49.087,
+      "duration_sec": 7.576,
+      "wpm": 205.9
+    },
+    {
+      "vo_id": "VO-05a",
+      "file": "04_voiceover/stems/VO-05a.wav",
+      "place_at": 49.267,
+      "end_at": 52.437,
+      "duration_sec": 3.17,
+      "wpm": 170.4
+    },
+    {
+      "vo_id": "VO-05b",
+      "file": "04_voiceover/stems/VO-05b.wav",
+      "place_at": 52.957,
+      "end_at": 55.063,
+      "duration_sec": 2.106,
+      "wpm": 142.5
+    }
+  ],
+  "caption_groups": [
+    {
+      "text": "If you shake",
+      "start": 0.04,
+      "end": 0.518
+    },
+    {
+      "text": "a soda can,",
+      "start": 0.528,
+      "end": 1.369
+    },
+    {
+      "text": "you get a",
+      "start": 1.379,
+      "end": 1.659
+    },
+    {
+      "text": "sticky mess.",
+      "start": 1.669,
+      "end": 2.369
+    },
+    {
+      "text": "If you fire",
+      "start": 3.07,
+      "end": 3.62
+    },
+    {
+      "text": "a rocket,",
+      "start": 3.63,
+      "end": 4.351
+    },
+    {
+      "text": "you get supersonic",
+      "start": 4.361,
+      "end": 5.152
+    },
+    {
+      "text": "shockwaves.",
+      "start": 5.162,
+      "end": 5.742
+    },
+    {
+      "text": "If you expand",
+      "start": 6.443,
+      "end": 7.083
+    },
+    {
+      "text": "gas fast enough,",
+      "start": 7.093,
+      "end": 8.054
+    },
+    {
+      "text": "you get freezing",
+      "start": 8.064,
+      "end": 8.655
+    },
+    {
+      "text": "dry ice.",
+      "start": 8.665,
+      "end": 9.285
+    },
+    {
+      "text": "So what happens",
+      "start": 10.246,
+      "end": 10.876
+    },
+    {
+      "text": "when you pop",
+      "start": 10.886,
+      "end": 11.367
+    },
+    {
+      "text": "a New Year's",
+      "start": 11.377,
+      "end": 11.837
+    },
+    {
+      "text": "champagne bottle?",
+      "start": 11.847,
+      "end": 12.658
+    },
+    {
+      "text": "Somehow,",
+      "start": 12.938,
+      "end": 13.399
+    },
+    {
+      "text": "you get all",
+      "start": 13.409,
+      "end": 13.809
+    },
+    {
+      "text": "three.",
+      "start": 13.819,
+      "end": 14.189
+    },
+    {
+      "text": "Inside a room-temperature",
+      "start": 14.519,
+      "end": 15.55
+    },
+    {
+      "text": "bottle,",
+      "start": 15.56,
+      "end": 16.111
+    },
+    {
+      "text": "trapped carbon dioxide",
+      "start": 16.121,
+      "end": 17.242
+    },
+    {
+      "text": "packs roughly three",
+      "start": 17.252,
+      "end": 18.022
+    },
+    {
+      "text": "times the pressure",
+      "start": 18.032,
+      "end": 18.593
+    },
+    {
+      "text": "of a car",
+      "start": 18.603,
+      "end": 18.894
+    },
+    {
+      "text": "tire.",
+      "start": 18.904,
+      "end": 19.304
+    },
+    {
+      "text": "But the instant",
+      "start": 20.124,
+      "end": 20.735
+    },
+    {
+      "text": "the cork pops",
+      "start": 20.745,
+      "end": 21.385
+    },
+    {
+      "text": "free,",
+      "start": 21.395,
+      "end": 22.006
+    },
+    {
+      "text": "that gas blasts",
+      "start": 22.016,
+      "end": 22.796
+    },
+    {
+      "text": "out faster than",
+      "start": 22.806,
+      "end": 23.367
+    },
+    {
+      "text": "the speed of",
+      "start": 23.377,
+      "end": 23.777
+    },
+    {
+      "text": "sound.",
+      "start": 23.787,
+      "end": 24.247
+    },
+    {
+      "text": "So when it",
+      "start": 25.208,
+      "end": 25.638
+    },
+    {
+      "text": "hits still air,",
+      "start": 25.648,
+      "end": 26.589
+    },
+    {
+      "text": "it forms a",
+      "start": 26.599,
+      "end": 27.1
+    },
+    {
+      "text": "flat shockwave above",
+      "start": 27.11,
+      "end": 28.081
+    },
+    {
+      "text": "the neck.",
+      "start": 28.091,
+      "end": 28.521
+    },
+    {
+      "text": "That's a Mach",
+      "start": 29.222,
+      "end": 29.732
+    },
+    {
+      "text": "disk,",
+      "start": 29.742,
+      "end": 30.303
+    },
+    {
+      "text": "the exact same",
+      "start": 30.313,
+      "end": 31.013
+    },
+    {
+      "text": "shock diamond behind",
+      "start": 31.023,
+      "end": 31.804
+    },
+    {
+      "text": "a rocket engine.",
+      "start": 31.814,
+      "end": 32.518
+    },
+    {
+      "text": "But expanding that",
+      "start": 32.558,
+      "end": 33.397
+    },
+    {
+      "text": "fast steals heat",
+      "start": 33.407,
+      "end": 34.328
+    },
+    {
+      "text": "instantly.",
+      "start": 34.338,
+      "end": 35.089
+    },
+    {
+      "text": "So for a",
+      "start": 35.099,
+      "end": 35.509
+    },
+    {
+      "text": "split second,",
+      "start": 35.519,
+      "end": 36.13
+    },
+    {
+      "text": "the plume plunges",
+      "start": 36.14,
+      "end": 36.79
+    },
+    {
+      "text": "to minus one",
+      "start": 36.8,
+      "end": 37.441
+    },
+    {
+      "text": "hundred thirty degrees",
+      "start": 37.451,
+      "end": 38.201
+    },
+    {
+      "text": "Celsius,",
+      "start": 38.211,
+      "end": 38.802
+    },
+    {
+      "text": "freezing microscopic",
+      "start": 39.082,
+      "end": 40.033
+    },
+    {
+      "text": "dry ice right",
+      "start": 40.043,
+      "end": 40.854
+    },
+    {
+      "text": "in your room.",
+      "start": 40.864,
+      "end": 41.451
+    },
+    {
+      "text": "The catch?",
+      "start": 41.511,
+      "end": 42.118
+    },
+    {
+      "text": "That supersonic",
+      "start": 42.654,
+      "end": 43.498
+    },
+    {
+      "text": "shockwave vanishes",
+      "start": 43.508,
+      "end": 44.465
+    },
+    {
+      "text": "in under a",
+      "start": 44.475,
+      "end": 44.898
+    },
+    {
+      "text": "millisecond,",
+      "start": 44.908,
+      "end": 45.454
+    },
+    {
+      "text": "far too fast",
+      "start": 45.464,
+      "end": 46.01
+    },
+    {
+      "text": "for your eyes.",
+      "start": 46.02,
+      "end": 46.668
+    },
+    {
+      "text": "All you get",
+      "start": 47.007,
+      "end": 47.501
+    },
+    {
+      "text": "is the pop,",
+      "start": 47.511,
+      "end": 48.18
+    },
+    {
+      "text": "and a tiny",
+      "start": 48.19,
+      "end": 48.716
+    },
+    {
+      "text": "cloud.",
+      "start": 48.726,
+      "end": 49.187
+    },
+    {
+      "text": "So tonight,",
+      "start": 49.267,
+      "end": 50.104
+    },
+    {
+      "text": "enjoy launching",
+      "start": 50.114,
+      "end": 50.814
+    },
+    {
+      "text": "a pocket-sized rocket",
+      "start": 50.824,
+      "end": 51.915
+    },
+    {
+      "text": "at midnight.",
+      "start": 51.925,
+      "end": 52.537
+    }
+  ]
+}

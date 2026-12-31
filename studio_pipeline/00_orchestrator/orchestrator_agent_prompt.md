@@ -20,7 +20,8 @@ Also confirm `assembly_target` (`capcut` / `remotion` / `threejs` / `blender` / 
 Follow this exact execution sequence—**never skip ahead**. **`qa_director_agent` must approve every stage before the next begins.**
 
 ```text
-Script
+[Pre-Prod] Viral Opportunity Intelligence (VOIA — Modes A–J, 100-pt scoring, publishing windows)
+  → Script
   → Character Design          [Consistency CHK-01] → QA Approval
   → Environment                                      → QA Approval
   → Storyboard                [Consistency CHK-02] → QA Approval
@@ -51,7 +52,8 @@ Script
 | **10** | `editor_agent` | `11_editor_assembly/` | `assembly_timeline.json`, `exports/` | — |
 | **11** | `qa_director_agent` | `06_qa_reports/` | Approves **every stage**, runs `validate_pipeline.ps1`, updates `qa_log.json`, Final Release | Audits all |
 | **Cross-cut** | `consistency_agent` | `12_consistency_librarian/` | `asset_registry.json`, `consistency_audit_log.json` | Owns `CHK-01/02/03` |
-| **Cross-cut** | `content_publishing_agent` | `13_content_publishing/` | Topic intelligence, ideation angles, multi-platform packaging, 3-option thumbnails, `publishing_registry.json` | Invocable at any stage |
+| **Cross-cut** | `content_publishing_agent` | `13_content_publishing/` | Packaging angles, final titles, descriptions, tags, multi-platform captions, mandatory 3-option thumbnails, mandatory inline post conclusion, analytics (`publishing_registry.json`) | Invocable at any stage |
+| **Pre-prod / Cross-cut** | `voia_agent` *(VOIA)* | `14_viral_opportunity_intelligence/` | Dedicated topic discovery, real-time trend intelligence, publishing-window forecasting (`24h–30d`), 100-point opportunity scoring, saturation analysis, Modes A–J (`opportunity_registry.json`) | Upstream of Stage 0/1 |
 
 ## 4. Per-Stage Approval Lock
 Before invoking Stage `N+1`:

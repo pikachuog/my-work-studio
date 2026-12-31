@@ -1,0 +1,27 @@
+[
+  {
+    "word": "Happy",
+    "start": 0.0,
+    "end": 0.372
+  },
+  {
+    "word": "New",
+    "start": 0.441,
+    "end": 0.58
+  },
+  {
+    "word": "Year,",
+    "start": 0.639,
+    "end": 0.894
+  },
+  {
+    "word": "twenty",
+    "start": 0.929,
+    "end": 1.242
+  },
+  {
+    "word": "twenty-seven!",
+    "start": 1.312,
+    "end": 2.368
+  }
+]

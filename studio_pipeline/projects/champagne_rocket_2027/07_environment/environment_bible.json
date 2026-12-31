@@ -1,0 +1,35 @@
+{
+  "project_id": "CR2027-001",
+  "environments": [
+    {
+      "id": "ENV-01",
+      "name": "Sunlit Studio Science Tabletop",
+      "shots": ["SH-01", "SH-02", "SH-03"],
+      "sky_hex": "#ABDBF1",
+      "table_hex": "#EEDDBF",
+      "accent_grid_hex": "#D8C29D",
+      "target_luminance": "150-170/255",
+      "notes": "Bright clean daylight diorama tabletop with subtle matte wood-grain and soft contact shadows"
+    },
+    {
+      "id": "ENV-02",
+      "name": "Cozy New Year Tabletop Cutaway Lab",
+      "shots": ["SH-04", "SH-05", "SH-06", "SH-07", "SH-08"],
+      "sky_hex": "#C9E5E8",
+      "table_hex": "#EEDDBF",
+      "context_props": ["two stemmed champagne flutes", "miniature analog table clock nearing 12:00", "gold paper coasters"],
+      "target_luminance": "145-168/255",
+      "notes": "Maintains bright Crisp Toon-3D daylight readability while adding unmistakable New Year party context"
+    },
+    {
+      "id": "ENV-03",
+      "name": "Celebratory Midnight 2027 Confetti Stage",
+      "shots": ["SH-09"],
+      "sky_hex": "#28406B",
+      "stage_hex": "#EEDDBF",
+      "gold_trim_hex": "#F7D33E",
+      "target_luminance": "100-130/255",
+      "notes": "Lifted festive twilight indigo with warm golden rim light, glowing party bokeh orbs, and dense multicolor 3D + 2D confetti shower"
+    }
+  ]
+}

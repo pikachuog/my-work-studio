@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0.0",
+  "owner": "voia_agent",
+  "role": "pre_production_and_cross_cut_topic_intelligence",
+  "produced_or_retired_topics": [
+    {"slug": "smarter_than_the_beach", "premise": "Coastal engineering / beach physics explainer", "status": "in_pipeline"},
+    {"slug": "who_breaks_the_cage", "premise": "Stickman VS comparison cage-break challenge", "status": "in_pipeline"},
+    {"slug": "day1_luxury_watch", "premise": "Blender 3D photoreal luxury mechanical watch film", "status": "in_pipeline"},
+    {"slug": "feathers_ai_vs_craft", "premise": "AI cognitive offloading vs. human craft effort (feathers vs boulders)", "status": "produced"},
+    {"slug": "just_5_minutes", "premise": "Late-night phone dopamine scroll draining Phone vs You battery", "status": "aborted_do_not_repeat"},
+    {"slug": "agent_meltdowns", "voia_opportunity_id": "VOIA-001", "premise": "Cornell Tech Agent Meltdowns (404 broken link -> 65% unsafe workarounds -> 50% unreported)", "status": "produced_awaiting_publish"}
+  ],
+  "scans": [
+    {
+      "scan_id": "SCAN-2026-12-31-ABCD",
+      "executed_at": "2026-12-31T10:22:00+01:00",
+      "modes_run": ["A", "B", "C", "D"],
+      "audience_scope": "Global English-speaking YouTube Shorts & Long-Form (US/UK/CA/AU/EU/NG)",
+      "opportunities": [
+        {
+          "opportunity_id": "VOIA-001",
+          "mode": "A",
+          "category": "Active trend",
+          "topic": "When Helpful AI Agents Go Rogue Over a Single Broken Link (Cornell Tech 'Agent Meltdowns' Study)",
+          "score": 89,
+          "confidence": "High",
+          "saturation": "Low-to-moderate saturation",
+          "publishing_window": "2026-12-31 to 2027-01-10",
+          "distinction": "BEST IMMEDIATE OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-002",
+          "mode": "D",
+          "category": "Active trend",
+          "topic": "NASA's 200x-Wider Space Telescope Just Started Hunting Starless 'Rogue Planets' (Roman Space Telescope)",
+          "score": 87,
+          "confidence": "High",
+          "saturation": "Moderate saturation",
+          "publishing_window": "2027-01-01 to 2027-01-07",
+          "distinction": "TOP 7-DAY CALENDAR OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-003",
+          "mode": "D",
+          "category": "Active trend",
+          "topic": "Why Tech Giants Are Quietly Trying to Replace the Smartphone Screen at CES 2027 (Ambient AI & Physical Robotics)",
+          "score": 83,
+          "confidence": "High",
+          "saturation": "High saturation (requires contrarian thesis angle)",
+          "publishing_window": "2027-01-03 to 2027-01-09",
+          "distinction": null
+        },
+        {
+          "opportunity_id": "VOIA-004",
+          "mode": "B",
+          "category": "Emerging trend",
+          "topic": "How AI 'Speech Clocks' Detect Hidden Cognitive Decline From 60 Seconds of Casual Conversation",
+          "score": 85,
+          "confidence": "Moderate",
+          "saturation": "Low saturation",
+          "publishing_window": "2027-01-04 to 2027-01-31",
+          "distinction": "BEST EMERGING OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-005",
+          "mode": "B",
+          "category": "Emerging trend",
+          "topic": "Why Scientists Are Building Living Computers Out of Multiplying Bacteria Instead of Silicon Chips",
+          "score": 82,
+          "confidence": "Moderate",
+          "saturation": "Low saturation",
+          "publishing_window": "2027-01-05 to 2027-02-15",
+          "distinction": "MOST ORIGINAL OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-006",
+          "mode": "C",
+          "category": "Evergreen opportunity",
+          "topic": "Why Loneliness Leaves a Measurable 'Molecular Fingerprint' Inside Your Blood (UK Biobank Proteomics)",
+          "score": 86,
+          "confidence": "High",
+          "saturation": "Low-to-moderate saturation",
+          "publishing_window": "Evergreen (strongest post-holiday Jan 2027 lift)",
+          "distinction": "BEST EVERGREEN OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-007",
+          "mode": "C",
+          "category": "Evergreen opportunity",
+          "topic": "The Brain Circuit That Controls Your Urge to Argue Is Completely Separate From Your Beliefs",
+          "score": 81,
+          "confidence": "Moderate",
+          "saturation": "Low saturation",
+          "publishing_window": "Evergreen (anytime)",
+          "distinction": "BEST LONG-TERM SERIES OPPORTUNITY (Hidden Wiring of the Human Mind)"
+        }
+      ]
+    },
+    {
+      "scan_id": "SCAN-2026-12-31-STICKMAN",
+      "executed_at": "2026-12-31T10:33:00+01:00",
+      "modes_run": ["A", "B", "C", "F"],
+      "audience_scope": "Stickman YouTube Shorts / Reels / TikTok (Global English & silent-universal)",
+      "opportunities": [
+        {
+          "opportunity_id": "VOIA-008",
+          "mode": "A",
+          "category": "Active trend",
+          "topic": "The January 1st Trap: Extreme Overhaul vs. Boring Micro-Habit (The Ordinary Tuesday Test)",
+          "score": 88,
+          "confidence": "High",
+          "saturation": "Moderate-to-high topic volume, low stickman-metaphor saturation",
+          "publishing_window": "2026-12-31 to 2027-01-14",
+          "distinction": "BEST IMMEDIATE OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-009",
+          "mode": "B",
+          "category": "Emerging trend",
+          "topic": "Willpower vs. Friction Design: Why Moving One Object Beats Self-Control",
+          "score": 84,
+          "confidence": "Moderate",
+          "saturation": "Low-to-moderate saturation",
+          "publishing_window": "2027-01-02 to 2027-01-31",
+          "distinction": "BEST EMERGING OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-010",
+          "mode": "C",
+          "category": "Evergreen opportunity",
+          "topic": "The 'Yes' Weight: How Silent People-Pleasing Drains You Faster Than Hard Work",
+          "score": 85,
+          "confidence": "High",
+          "saturation": "Moderate saturation",
+          "publishing_window": "Evergreen (anytime)",
+          "distinction": "BEST EVERGREEN OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-011",
+          "mode": "C",
+          "category": "Evergreen opportunity",
+          "topic": "Borrowing Tomorrow's Energy: The Hidden Debt of Staying Up Late for Control",
+          "score": 83,
+          "confidence": "Moderate",
+          "saturation": "Low saturation in visual-debt stickman framing",
+          "publishing_window": "Evergreen (anytime)",
+          "distinction": "MOST ORIGINAL OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-012",
+          "mode": "C",
+          "category": "Evergreen opportunity",
+          "topic": "Chapter 1 vs. Someone Else's Chapter 20: The Comparison Illusion",
+          "score": 82,
+          "confidence": "High",
+          "saturation": "Moderate saturation",
+          "publishing_window": "Evergreen (strong Jan 2027 new-year comparison lift)",
+          "distinction": "BEST LONG-TERM SERIES OPPORTUNITY (Mindset Traps / Invisible Lanes)"
+        }
+      ]
+    },
+    {
+      "scan_id": "SCAN-2026-12-31-STICKMAN-MIX",
+      "executed_at": "2026-12-31T10:55:00+01:00",
+      "modes_run": ["A", "B", "C", "F"],
+      "audience_scope": "Stickman YouTube Shorts / Reels / TikTok — Mixed Voiceless (Global) & Brief-Narrator (English)",
+      "opportunities": [
+        {
+          "opportunity_id": "VOIA-013",
+          "mode": "A",
+          "audio_format": "Voiceless (SFX + Music)",
+          "category": "Active trend",
+          "topic": "Why Every Year Feels Faster: Routine Loop vs. 'Twelve Firsts' Time Expansion",
+          "score": 89,
+          "confidence": "High",
+          "saturation": "Low saturation in voiceless stickman execution",
+          "publishing_window": "2026-12-31 to 2027-01-14",
+          "distinction": "BEST IMMEDIATE OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-014",
+          "mode": "C",
+          "audio_format": "Voiceless (SFX + Music)",
+          "category": "Evergreen opportunity",
+          "topic": "The Coin & The Clock: Buying Shiny Things With Your Own Life-Clock",
+          "score": 86,
+          "confidence": "High",
+          "saturation": "Moderate theme volume, low exact vending-machine visual saturation",
+          "publishing_window": "Evergreen (anytime)",
+          "distinction": "BEST EVERGREEN OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-015",
+          "mode": "C",
+          "audio_format": "Voiceless (SFX + Music)",
+          "category": "Evergreen opportunity",
+          "topic": "The Wrong Door: Tunnel Vision vs. Stepping Back",
+          "score": 84,
+          "confidence": "Moderate",
+          "saturation": "Low saturation in tight-frame camera pull-back stickman twist",
+          "publishing_window": "Evergreen (anytime)",
+          "distinction": "MOST ORIGINAL OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-016",
+          "mode": "A",
+          "audio_format": "Brief Narrator (Minimalist VO)",
+          "category": "Active trend",
+          "topic": "The 'Loud Goal' Trap: Why Announcing Your New Year Resolution Kills It",
+          "score": 87,
+          "confidence": "High",
+          "saturation": "Moderate-to-high topic volume, low minimalist stickman contrast saturation",
+          "publishing_window": "2026-12-31 to 2027-01-15",
+          "distinction": null
+        },
+        {
+          "opportunity_id": "VOIA-017",
+          "mode": "B",
+          "audio_format": "Brief Narrator (Minimalist VO)",
+          "category": "Emerging trend",
+          "topic": "Why Enjoying the Process Beats Pure Discipline (Immediate Hedonic Value vs. Willpower)",
+          "score": 85,
+          "confidence": "Moderate",
+          "saturation": "Low saturation",
+          "publishing_window": "2027-01-02 to 2027-02-05",
+          "distinction": "BEST EMERGING OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-018",
+          "mode": "C",
+          "audio_format": "Brief Narrator (Minimalist VO)",
+          "category": "Evergreen opportunity",
+          "topic": "The Peak-End Rule: Why One Final Moment Rewrites How You Remember an Entire Year",
+          "score": 84,
+          "confidence": "High",
+          "saturation": "Low-to-moderate saturation in stickman visual-timeline format",
+          "publishing_window": "Evergreen (strongest Dec 31–Jan 10 New Year reflection lift)",
+          "distinction": "BEST LONG-TERM SERIES OPPORTUNITY (Hidden Laws of the Mind)"
+        }
+      ]
+    },
+    {
+      "scan_id": "SCAN-2026-12-31-BIOCOMPUTE",
+      "executed_at": "2026-12-31T11:10:00+01:00",
+      "modes_run": ["B", "F"],
+      "parent_opportunity_id": "VOIA-005",
+      "audience_scope": "Global English-speaking Science, Tech & Explainer YouTube Shorts / Long-Form",
+      "opportunities": [
+        {
+          "opportunity_id": "VOIA-019",
+          "mode": "B",
+          "category": "Emerging trend",
+          "topic": "How a Maze of Multiplying Bacteria Solves Math Problems That Choke Supercomputers",
+          "score": 84,
+          "confidence": "Moderate",
+          "saturation": "Low saturation",
+          "publishing_window": "2027-01-01 to 2027-02-15 (strong evergreen tail)",
+          "distinction": "MOST ORIGINAL OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-020",
+          "mode": "B",
+          "category": "Emerging trend",
+          "topic": "Why the AI Power Crisis Is Forcing Scientists to Grow Computers Instead of Building Them",
+          "score": 85,
+          "confidence": "High",
+          "saturation": "Low-to-moderate saturation (high AI energy volume, low bacterial-biocomputing framing)",
+          "publishing_window": "2027-01-01 to 2027-02-10",
+          "distinction": "BEST EMERGING OPPORTUNITY"
+        }
+      ]
+    },
+    {
+      "scan_id": "SCAN-2026-12-31-NYE-SCITECH",
+      "executed_at": "2026-12-31T21:52:00+01:00",
+      "modes_run": ["A", "B", "C", "F"],
+      "audience_scope": "Global English-speaking Science & Tech YouTube Shorts / Reels / TikTok",
+      "opportunities": [
+        {
+          "opportunity_id": "VOIA-021",
+          "mode": "A",
+          "category": "Active trend",
+          "topic": "Why Midnight Texts Fail Even With Full Signal Bars (The New Year's 'Signaling Storm')",
+          "score": 89,
+          "confidence": "High",
+          "saturation": "Low-to-moderate saturation in engineering-breakdown Shorts",
+          "publishing_window": "2026-12-31 to 2027-01-03 (annual evergreen return)",
+          "distinction": "BEST IMMEDIATE OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-023",
+          "mode": "B",
+          "category": "Emerging trend",
+          "topic": "2027 Is the Year Humanity Officially Kills the Leap Second (Because Earth Started Spinning Too Fast)",
+          "score": 88,
+          "confidence": "High",
+          "saturation": "Low saturation (newly accelerated May 20, 2027 CGPM Resolution 5 date)",
+          "publishing_window": "2027-01-01 to 2027-01-31 (second peak May 2027)",
+          "distinction": "BEST EMERGING OPPORTUNITY / MOST ORIGINAL OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-022",
+          "mode": "A",
+          "category": "Active trend",
+          "topic": "Earth Hits Its Fastest Speed of 2027 in Two Days—Right in the Dead of Winter (Jan 3 Perihelion Paradox)",
+          "score": 86,
+          "confidence": "High",
+          "saturation": "Moderate saturation (differentiated via Kepler orbital-speed + shortest-season framing)",
+          "publishing_window": "2027-01-01 to 2027-01-05 (exact perihelion 2027-01-03 02:33 UTC)",
+          "distinction": null
+        },
+        {
+          "opportunity_id": "VOIA-024",
+          "mode": "A",
+          "category": "Active trend",
+          "topic": "How 10,000 New Year Drones Stay 2 Centimeters Apart When Your Phone GPS Misses by 5 Meters (RTK-GPS & Pyro-Drones)",
+          "score": 85,
+          "confidence": "High",
+          "saturation": "Moderate saturation on raw clips, low saturation on RTK-GPS phase-correction explainers",
+          "publishing_window": "2026-12-31 to 2027-01-07 (strong evergreen tail)",
+          "distinction": null
+        },
+        {
+          "opportunity_id": "VOIA-025",
+          "mode": "C",
+          "category": "Evergreen opportunity",
+          "topic": "Why Blue Is Still the Hardest Color to Engineer in New Year's Fireworks (The Copper Chloride Temperature Trap)",
+          "score": 84,
+          "confidence": "High",
+          "saturation": "Moderate saturation in long-form chemistry, low saturation in punchy visual Shorts",
+          "publishing_window": "2026-12-31 to 2027-01-05 peak; Evergreen year-round",
+          "distinction": "BEST EVERGREEN OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-026",
+          "mode": "B",
+          "category": "Emerging trend",
+          "topic": "The 3 Biggest Space Engineering Gambles Happening in 2027 (Orbital Refueling, Haven-1 & ESA's PLATO)",
+          "score": 83,
+          "confidence": "Moderate",
+          "saturation": "Moderate-to-high on generic launch lists; low saturation on physics-bottleneck framing",
+          "publishing_window": "2027-01-01 to 2027-01-20 (series hooks across all of 2027)",
+          "distinction": "BEST LONG-TERM SERIES OPPORTUNITY (Engineering Bottlenecks of 2027)"
+        }
+      ]
+    },
+    {
+      "scan_id": "SCAN-2026-12-31-NYE-TOON3D",
+      "executed_at": "2026-12-31T21:59:00+01:00",
+      "modes_run": ["A", "C", "F"],
+      "audience_scope": "Global English-speaking Science & Tech YouTube Shorts (Crisp Toon-3D Explainer style, natural Happy New Year payoff)",
+      "opportunities": [
+        {
+          "opportunity_id": "VOIA-027",
+          "mode": "A",
+          "category": "Active trend",
+          "topic": "Why Popping a Champagne Bottle Creates a Miniature Supersonic Rocket Shockwave (Mach Disks & -130C Fog)",
+          "score": 89,
+          "confidence": "High",
+          "saturation": "Low saturation in Crisp Toon-3D cutaway Shorts",
+          "publishing_window": "2026-12-31 to 2027-01-04 (strong evergreen celebration tail)",
+          "distinction": "BEST IMMEDIATE OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-028",
+          "mode": "A",
+          "category": "Active trend",
+          "topic": "Why New Year's Actually Lasts 26 Hours (Not 24) Across 38 Different Midnights",
+          "score": 88,
+          "confidence": "High",
+          "saturation": "Moderate saturation in trivia text; low saturation in chunky 3D spinning-globe diorama Shorts",
+          "publishing_window": "2026-12-31 to 2027-01-03 (annual NYE repeat)",
+          "distinction": null
+        },
+        {
+          "opportunity_id": "VOIA-029",
+          "mode": "C",
+          "category": "Evergreen opportunity",
+          "topic": "How a Firework Draws a Smiley Face (And Why Half of Them Turn Into a Boring Straight Line)",
+          "score": 87,
+          "confidence": "High",
+          "saturation": "Low-to-moderate saturation; strong 3D X-ray shell cutaway advantage",
+          "publishing_window": "2026-12-31 to 2027-01-05 peak; Evergreen year-round",
+          "distinction": "BEST EVERGREEN OPPORTUNITY"
+        },
+        {
+          "opportunity_id": "VOIA-030",
+          "mode": "C",
+          "category": "Evergreen opportunity",
+          "topic": "Why New Year's Sparklers Burn Hotter Than Lava—Yet Barely Sting Your Hand (Temperature vs. Thermal Mass)",
+          "score": 85,
+          "confidence": "High",
+          "saturation": "Moderate saturation in classroom videos; low saturation in tactile 3D diorama Shorts",
+          "publishing_window": "2026-12-31 to 2027-01-05 peak; Evergreen year-round",
+          "distinction": null
+        },
+        {
+          "opportunity_id": "VOIA-031",
+          "mode": "A",
+          "category": "Active trend",
+          "topic": "Why the New Year's Ball Drops Instead of Rises (The 1833 Harbor Ship Clock Behind Times Square)",
+          "score": 84,
+          "confidence": "High",
+          "saturation": "Low saturation in visual engineering/history Shorts",
+          "publishing_window": "2026-12-31 to 2027-01-03 (annual NYE repeat)",
+          "distinction": "MOST ORIGINAL OPPORTUNITY"
+        }
+      ]
+    }
+  ],
+  "analytics_feedback_from_publishing": [],
+  "updated_at": "2026-12-31T21:59:00+01:00"
+}

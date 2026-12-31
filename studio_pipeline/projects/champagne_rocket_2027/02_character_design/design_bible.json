@@ -1,0 +1,51 @@
+{
+  "project_id": "CR2027-001",
+  "style": "Crisp Toon-3D Explainer (reduced_diorama_v3)",
+  "ink_outline_hex": "#15171C",
+  "shading": "2-step / 3-step NearestFilter cel ramp + subtle 18% matte micro-grain",
+  "glass_outline_rule": "NEVER use BackSide inverted-hull black outlines on transparent champagne glass or acrylic domes; use crisp rim torus rings + thin translucent specular highlight strips so X-ray interiors remain 100% clear.",
+  "hero_assets": [
+    {
+      "id": "PROP-01",
+      "name": "Chunky Red Soda Can",
+      "colors": {"body": "#D64F39", "stripe": "#F8FAFC", "rim": "#CBD5E1", "foam": "#FFF8E7"},
+      "notes": "Compact cylinder with beveled rim, animated pull-tab, high-pressure rattle squash-and-stretch, erupting foam spheres"
+    },
+    {
+      "id": "PROP-02",
+      "name": "Miniature Rocket Thruster Rig",
+      "colors": {"body": "#F8FAFC", "fins": "#F26C21", "nozzle": "#3C4343", "plume": "#F7D33E", "mach_diamonds": "#52BBF3"},
+      "notes": "Tabletop rocket test stand blasting translucent exhaust cone containing 3 glowing Mach shock diamonds"
+    },
+    {
+      "id": "PROP-03",
+      "name": "Pressurized CO2 Frost Cylinder",
+      "colors": {"tank": "#52BBF3", "valve": "#D64F39", "gauge": "#F7D33E", "dry_ice": "#E0F7FF"},
+      "notes": "Chunky industrial gas cylinder with red wheel valve spinning open and spraying hexagonal dry-ice crystals"
+    },
+    {
+      "id": "PROP-04",
+      "name": "Hero New Year 2027 Champagne Bottle",
+      "colors": {"glass_solid": "#1F6B48", "glass_xray": "#59B387", "foil": "#F4C323", "label": "#F8FAFC", "cork": "#C88E56", "liquid": "#F7D33E"},
+      "notes": "Signature hero asset with X-ray transparency toggle, removable wire cage, launching cork, internal swarming CO2 bubbles, Mach disk shockwave ring, and frost overlay"
+    },
+    {
+      "id": "PROP-05",
+      "name": "Miniature Car Tire & Dual Pressure Gauges",
+      "colors": {"rubber": "#3C4343", "hub": "#CBD5E1", "dial": "#F8FAFC", "needle_red": "#D64F39"},
+      "notes": "Everyday midpoint analogy showing 2.2 bar tire vs 7.5 bar (~3x) champagne bottle gauge slamming red"
+    },
+    {
+      "id": "PROP-06",
+      "name": "Chunky Thermometer & Millisecond Stopwatch",
+      "colors": {"casing": "#F8FAFC", "mercury_cold": "#52BBF3", "mercury_hot": "#D64F39", "bezel": "#3C4343"},
+      "notes": "Thermometer plunges to -130C with frost crystals; stopwatch flashes 0.001s before Mach disk vanishes"
+    },
+    {
+      "id": "PROP-07",
+      "name": "Celebratory 3D '2027' Emblem + Champagne Flutes + Confetti System",
+      "colors": {"gold": "#F7D33E", "confetti": ["#F7D33E", "#D64F39", "#52BBF3", "#6AB647", "#FF6B9D", "#F8FAFC"]},
+      "notes": "260+ spinning 3D confetti cards/stars/ribbons + 2D HUD curling streamers + chunky cel-shaded 2027 celebration centerpiece"
+    }
+  ]
+}

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>NYE Resolution Race — True 3D Stickman Diorama</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #141b38;
+    font-family: 'Segoe UI', 'Arial Black', Impact, system-ui, sans-serif;
+  }
+  #stage {
+    position: relative;
+    width: 100vw; height: 100vh;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+    width: 100%; height: 100%;
+  }
+  #caption-wrap {
+    position: absolute;
+    left: 5%; right: 5%;
+    bottom: 12.5%;
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+  #caption-text {
+    display: inline-block;
+    color: #ffffff;
+    font-weight: 900;
+    font-size: clamp(22px, 5.4vw, 60px);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    -webkit-text-stroke: 2.2px #101522;
+    paint-order: stroke fill;
+    text-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.72),
+      0 0 2px rgba(16, 21, 34, 0.95);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="caption-wrap"><span id="caption-text"></span></div>
+</div>
+
+<script type="module">
+import * as THREE from './three.module.js';
+import { createStickman3D } from './stickman_3d.js';
+
+const params = new URLSearchParams(window.location.search);
+const W = parseInt(params.get('w') || '540', 10);
+const H = parseInt(params.get('h') || '960', 10);
+
+const stageEl = document.getElementById('stage');
+const captionEl = document.getElementById('caption-text');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+stageEl.insertBefore(renderer.domElement, stageEl.firstChild);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdce8f8);
+scene.fog = new THREE.Fog(0xdce8f8, 18, 38);
+
+const camera = new THREE.PerspectiveCamera(36, W / H, 0.1, 100);
+camera.position.set(0, 3.0, 14.2);
+camera.lookAt(0, 1.9, 0);
+
+// === LIGHTING ===
+const hemiLight = new THREE.HemisphereLight(0xf4f8ff, 0x7a8ca8, 0.95);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight(0xfff6ea, 1.55);
+keyLight.position.set(4.5, 9.5, 7.5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+keyLight.shadow.camera.near = 1;
+keyLight.shadow.camera.far = 26;
+keyLight.shadow.camera.left = -5.5;
+keyLight.shadow.camera.right = 5.5;
+keyLight.shadow.camera.top = 6.5;
+keyLight.shadow.camera.bottom = -2.5;
+keyLight.shadow.bias = -0.0008;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight(0xaad4ff, 0.65);
+rimLight.position.set(-5.0, 5.5, -5.0);
+scene.add(rimLight);
+
+const goldAuraLight = new THREE.PointLight(0xffb703, 0, 6);
+goldAuraLight.position.set(1.25, 2.2, 0.5);
+scene.add(goldAuraLight);
+
+const tvGlowLight = new THREE.PointLight(0x38bdf8, 0, 4.5);
+tvGlowLight.position.set(-1.25, 0.9, 0.9);
+scene.add(tvGlowLight);
+
+// === HELPER: CRISP CANVAS TEXTURE ===
+function makeSignTexture(w, h, drawFn) {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext('2d');
+  drawFn(ctx, w, h);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+// === SPLIT-STAGE 3D STUDIO DIORAMA ===
+const stageGroup = new THREE.Group();
+scene.add(stageGroup);
+
+// Studio floor base (subtle dark surround)
+const studioFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(40, 40),
+  new THREE.MeshStandardMaterial({ color: 0xcbd8ea, roughness: 0.88, metalness: 0.02 })
+);
+studioFloor.rotation.x = -Math.PI / 2;
+studioFloor.position.y = -0.36;
+studioFloor.receiveShadow = true;
+stageGroup.add(studioFloor);
+
+// Left Platform (Hype Guy - Crimson Trim)
+const platGeo = new THREE.BoxGeometry(2.34, 0.36, 3.4);
+const leftPlatMat = new THREE.MeshStandardMaterial({ color: 0xedf1f7, roughness: 0.55, metalness: 0.05 });
+const leftPlat = new THREE.Mesh(platGeo, leftPlatMat);
+leftPlat.position.set(-1.25, -0.18, 0);
+leftPlat.receiveShadow = true;
+leftPlat.castShadow = true;
+stageGroup.add(leftPlat);
+
+const leftTrim = new THREE.Mesh(
+  new THREE.BoxGeometry(2.38, 0.08, 3.44),
+  new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.35, emissive: 0x3b070c, emissiveIntensity: 0.3 })
+);
+leftTrim.position.set(-1.25, -0.06, 0);
+stageGroup.add(leftTrim);
+
+// Right Platform (Tiny Habit Guy - Gold Trim)
+const rightPlatMat = new THREE.MeshStandardMaterial({ color: 0xf4f3ee, roughness: 0.52, metalness: 0.05 });
+const rightPlat = new THREE.Mesh(platGeo, rightPlatMat);
+rightPlat.position.set(1.25, -0.18, 0);
+rightPlat.receiveShadow = true;
+rightPlat.castShadow = true;
+stageGroup.add(rightPlat);
+
+const rightTrim = new THREE.Mesh(
+  new THREE.BoxGeometry(2.38, 0.08, 3.44),
+  new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, emissive: 0x4a2a00, emissiveIntensity: 0.3 })
+);
+rightTrim.position.set(1.25, -0.06, 0);
+stageGroup.add(rightTrim);
+
+// Translucent Vertical Glass Divider (NO BackSide outline; sleek glowing edge rails!)
+const dividerGroup = new THREE.Group();
+const glassPane = new THREE.Mesh(
+  new THREE.BoxGeometry(0.045, 4.15, 3.35),
+  new THREE.MeshPhysicalMaterial({
+    color: 0xdcf4ff,
+    transparent: true,
+    opacity: 0.24,
+    roughness: 0.12,
+    metalness: 0.05,
+    depthWrite: false,
+  })
+);
+glassPane.position.set(0, 2.08, 0);
+dividerGroup.add(glassPane);
+
+const railMat = new THREE.MeshStandardMaterial({
+  color: 0x94a3b8,
+  emissive: 0x38bdf8,
+  emissiveIntensity: 0.45,
+  roughness: 0.25,
+  metalness: 0.65,
+});
+const frontRail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 4.2, 0.06), railMat);
+frontRail.position.set(0, 2.1, 1.68);
+dividerGroup.add(frontRail);
+const backRail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 4.2, 0.06), railMat);
+backRail.position.set(0, 2.1, -1.68);
+dividerGroup.add(backRail);
+const topRail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 3.42), railMat);
+topRail.position.set(0, 4.2, 0);
+dividerGroup.add(topRail);
+stageGroup.add(dividerGroup);
+
+// Lane Nameplates on front edge of platforms
+function makeLanePlate(text, bgHex, fgHex) {
+  const tex = makeSignTexture(512, 110, (ctx, w, h) => {
+    ctx.fillStyle = bgHex;
+    ctx.beginPath();
+    ctx.roundRect(6, 6, w - 12, h - 12, 18);
+    ctx.fill();
+    ctx.fillStyle = fgHex;
+    ctx.font = '900 50px "Segoe UI", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, w / 2, h / 2 + 2);
+  });
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.75, 0.36),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true })
+  );
+  return m;
+}
+const leftNamePlate = makeLanePlate('HYPE GUY', '#C81E2B', '#FFFFFF');
+leftNamePlate.position.set(-1.25, -0.18, 1.74);
+stageGroup.add(leftNamePlate);
+
+const rightNamePlate = makeLanePlate('TINY HABIT', '#D97706', '#FFFFFF');
+rightNamePlate.position.set(1.25, -0.18, 1.74);
+stageGroup.add(rightNamePlate);
+
+// === OVERHEAD 3D CALENDAR BANNER ===
+const bannerGroup = new THREE.Group();
+bannerGroup.position.set(0, 4.75, -0.4);
+scene.add(bannerGroup);
+
+const bannerFrame = new THREE.Mesh(
+  new THREE.BoxGeometry(4.45, 0.92, 0.20),
+  new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.35, metalness: 0.4 })
+);
+bannerFrame.castShadow = true;
+bannerGroup.add(bannerFrame);
+
+const bannerScreenMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+const bannerScreen = new THREE.Mesh(new THREE.PlaneGeometry(4.24, 0.74), bannerScreenMat);
+bannerScreen.position.z = 0.11;
+bannerGroup.add(bannerScreen);
+
+// Support struts for banner
+for (const sx of [-1.85, 1.85]) {
+  const rod = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.035, 0.035, 2.2, 8),
+    new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.3 })
+  );
+  rod.position.set(sx, 1.5, 0);
+  bannerGroup.add(rod);
+}
+
+const bannerTextures = {};
+function getBannerTexture(key, mainText, subText, accentHex, bgHex = '#0F172A') {
+  if (bannerTextures[key]) return bannerTextures[key];
+  const tex = makeSignTexture(1024, 184, (ctx, w, h) => {
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, w, h);
+    // Top & bottom accent bar
+    ctx.fillStyle = accentHex;
+    ctx.fillRect(0, 0, w, 14);
+    ctx.fillRect(0, h - 14, w, 14);
+    if (subText) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 72px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(mainText, w / 2, h * 0.42);
+      ctx.fillStyle = accentHex;
+      ctx.font = '800 34px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(subText, w / 2, h * 0.78);
+    } else {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 84px "Segoe UI", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(mainText, w / 2, h / 2 + 2);
+    }
+  });
+  bannerTextures[key] = tex;
+  return tex;
+}
+
+// === CHARACTERS ===
+const redGuy = createStickman3D({ bandColor: 0xe63946, bandEmissive: 0x550810 });
+redGuy.root.position.set(-1.25, 0, 0.25);
+scene.add(redGuy.root);
+
+const goldGuy = createStickman3D({ bandColor: 0xf59e0b, bandEmissive: 0x5c3400 });
+goldGuy.root.position.set(1.25, 0, 0.25);
+scene.add(goldGuy.root);
+
+// === LEFT LANE PROPS ===
+// 1. Giant Neon Resolution Board (S01)
+const neonBoardGroup = new THREE.Group();
+const neonTex = makeSignTexture(512, 720, (ctx, w, h) => {
+  ctx.fillStyle = '#141824';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#FF3B5C';
+  ctx.lineWidth = 18;
+  ctx.strokeRect(14, 14, w - 28, h - 28);
+  ctx.fillStyle = '#FF3B5C';
+  ctx.font = '900 54px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('2027 PLAN!!', w / 2, 100);
+  const items = ['✓ 5:00 AM', '✓ 2HR GYM', '✓ NO SUGAR', '✓ 10K RUN', '✓ READ 2HR'];
+  ctx.textAlign = 'left';
+  ctx.font = '900 52px "Segoe UI", Arial, sans-serif';
+  items.forEach((it, i) => {
+    ctx.fillStyle = i % 2 === 0 ? '#FFFFFF' : '#FFD166';
+    ctx.fillText(it, 52, 215 + i * 96);
+  });
+});
+const neonBoardMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(1.18, 1.92, 0.12),
+  [
+    new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.4 }),
+    new THREE.MeshBasicMaterial({ map: neonTex }),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 }),
+  ]
+);
+neonBoardMesh.position.y = 1.38;
+neonBoardMesh.castShadow = true;
+neonBoardGroup.add(neonBoardMesh);
+// Stand legs
+for (const lx of [-0.42, 0.42]) {
+  const leg = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.04, 0.04, 0.45, 8),
+    new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6 })
+  );
+  leg.position.set(lx, 0.22, 0);
+  neonBoardGroup.add(leg);
+}
+neonBoardGroup.position.set(-1.86, 0, -0.88);
+neonBoardGroup.rotation.y = 0.28;
+scene.add(neonBoardGroup);
+
+// 2. Oversized 3D Barbell (S02 lifted, S03 dropped on floor)
+const barbellGroup = new THREE.Group();
+const barMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.2 });
+const barShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 2.15, 14), barMat);
+barShaft.rotation.z = Math.PI / 2;
+barShaft.castShadow = true;
+barbellGroup.add(barShaft);
+const plateColors = [0xdc2626, 0x1e293b, 0xef4444];
+for (const side of [-1, 1]) {
+  [0.68, 0.82, 0.94].forEach((px, idx) => {
+    const r = 0.38 - idx * 0.045;
+    const plate = new THREE.Mesh(
+      new THREE.CylinderGeometry(r, r, 0.09, 20),
+      new THREE.MeshStandardMaterial({ color: plateColors[idx], roughness: 0.38, metalness: 0.2 })
+    );
+    plate.rotation.z = Math.PI / 2;
+    plate.position.x = side * px;
+    plate.castShadow = true;
+    barbellGroup.add(plate);
+  });
+}
+scene.add(barbellGroup);
+
+// 3. Giant Vibrating Red 5:00 AM Alarm Clock (S03)
+const alarmGroup = new THREE.Group();
+const alarmBody = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.42, 0.42, 0.24, 24),
+  new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3, metalness: 0.15 })
+);
+alarmBody.rotation.x = Math.PI / 2;
+alarmBody.position.y = 0.48;
+alarmBody.castShadow = true;
+alarmGroup.add(alarmBody);
+
+const clockTex = makeSignTexture(256, 256, (ctx, w, h) => {
+  ctx.fillStyle = '#FFFBEB';
+  ctx.beginPath();
+  ctx.arc(w / 2, h / 2, w * 0.46, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#DC2626';
+  ctx.font = '900 72px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('5:00', w / 2, h * 0.44);
+  ctx.font = '900 44px "Segoe UI", Arial, sans-serif';
+  ctx.fillStyle = '#1E293B';
+  ctx.fillText('AM!!', w / 2, h * 0.72);
+});
+const clockFace = new THREE.Mesh(
+  new THREE.CircleGeometry(0.36, 24),
+  new THREE.MeshBasicMaterial({ map: clockTex })
+);
+clockFace.position.set(0, 0.48, 0.125);
+alarmGroup.add(clockFace);
+
+// Twin bells on top
+const bellMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.75, roughness: 0.22 });
+for (const side of [-1, 1]) {
+  const bell = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.6), bellMat);
+  bell.position.set(side * 0.28, 0.86, 0);
+  bell.rotation.z = -side * 0.55;
+  alarmGroup.add(bell);
+  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.14, 8), bellMat);
+  foot.position.set(side * 0.22, 0.07, 0);
+  foot.rotation.z = side * 0.3;
+  alarmGroup.add(foot);
+}
+alarmGroup.position.set(-1.82, 0, 0.72);
+scene.add(alarmGroup);
+
+// 4. Cozy Blue 3D Couch + Stacked Pizza Boxes + Glowing TV (S03, S04, S05, S06)
+const couchGroup = new THREE.Group();
+const couchMat = new THREE.MeshStandardMaterial({ color: 0x3b6ea5, roughness: 0.78 });
+const cushionMat = new THREE.MeshStandardMaterial({ color: 0x4b83bf, roughness: 0.72 });
+const woodMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.65 });
+
+const couchBase = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.32, 0.86), couchMat);
+couchBase.position.set(0, 0.24, 0);
+couchBase.castShadow = true;
+couchBase.receiveShadow = true;
+couchGroup.add(couchBase);
+
+const couchCushion = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.14, 0.74), cushionMat);
+couchCushion.position.set(0, 0.43, 0.05);
+couchCushion.receiveShadow = true;
+couchGroup.add(couchCushion);
+
+const couchBack = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.62, 0.22), couchMat);
+couchBack.position.set(0, 0.68, -0.32);
+couchBack.castShadow = true;
+couchGroup.add(couchBack);
+
+for (const sx of [-0.80, 0.80]) {
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.44, 0.86), couchMat);
+  arm.position.set(sx, 0.44, 0);
+  arm.castShadow = true;
+  couchGroup.add(arm);
+}
+for (const lx of [-0.74, 0.74]) {
+  for (const lz of [-0.32, 0.32]) {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.03, 0.10, 8), woodMat);
+    leg.position.set(lx, 0.05, lz);
+    couchGroup.add(leg);
+  }
+}
+couchGroup.position.set(-1.26, 0, -0.42);
+scene.add(couchGroup);
+
+// Stacked Pizza Boxes
+const pizzaGroup = new THREE.Group();
+const pizzaTex = makeSignTexture(256, 256, (ctx, w, h) => {
+  ctx.fillStyle = '#E8C690';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#C81E2B';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(16, 16, w - 32, h - 32);
+  ctx.fillStyle = '#C81E2B';
+  ctx.font = '900 54px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('PIZZA', w / 2, h / 2);
+});
+const pizzaSideMat = new THREE.MeshStandardMaterial({ color: 0xdcb47a, roughness: 0.85 });
+const pizzaTopMat = new THREE.MeshStandardMaterial({ map: pizzaTex, roughness: 0.85 });
+for (let i = 0; i < 3; i++) {
+  const box = new THREE.Mesh(
+    new THREE.BoxGeometry(0.46, 0.08, 0.46),
+    [pizzaSideMat, pizzaSideMat, pizzaTopMat, pizzaSideMat, pizzaSideMat, pizzaSideMat]
+  );
+  box.position.set((i % 2) * 0.03, 0.04 + i * 0.082, 0);
+  box.rotation.y = (i - 1) * 0.16;
+  box.castShadow = true;
+  pizzaGroup.add(box);
+}
+pizzaGroup.position.set(-0.56, 0, 0.56);
+scene.add(pizzaGroup);
+
+// Glowing TV on stand (S05)
+const tvGroup = new THREE.Group();
+const tvStand = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.36, 0.32), woodMat);
+tvStand.position.y = 0.18;
+tvStand.castShadow = true;
+tvGroup.add(tvStand);
+const tvBody = new THREE.Mesh(
+  new THREE.BoxGeometry(0.92, 0.56, 0.10),
+  new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.4 })
+);
+tvBody.position.y = 0.68;
+tvBody.castShadow = true;
+tvGroup.add(tvBody);
+const tvScreen = new THREE.Mesh(
+  new THREE.PlaneGeometry(0.82, 0.46),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+);
+tvScreen.position.set(0, 0.68, -0.055);
+tvScreen.rotation.y = Math.PI;
+tvGroup.add(tvScreen);
+tvGroup.position.set(-1.35, 0, 1.15);
+tvGroup.rotation.y = 0.25;
+scene.add(tvGroup);
+
+// 5. Comedic "2028: 5 AM!!" Sign (S06)
+const sign2028Group = new THREE.Group();
+const sign2028Tex = makeSignTexture(512, 260, (ctx, w, h) => {
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#E63946';
+  ctx.lineWidth = 18;
+  ctx.strokeRect(12, 12, w - 24, h - 24);
+  ctx.fillStyle = '#E63946';
+  ctx.font = '900 84px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('2028:', w / 2, 102);
+  ctx.fillStyle = '#0F172A';
+  ctx.font = '900 82px "Segoe UI", Arial, sans-serif';
+  ctx.fillText('5 AM!!', w / 2, 200);
+});
+const sign2028Mesh = new THREE.Mesh(
+  new THREE.BoxGeometry(1.52, 0.78, 0.06),
+  [
+    new THREE.MeshStandardMaterial({ color: 0xe63946 }),
+    new THREE.MeshStandardMaterial({ color: 0xe63946 }),
+    new THREE.MeshStandardMaterial({ color: 0xe63946 }),
+    new THREE.MeshStandardMaterial({ color: 0xe63946 }),
+    new THREE.MeshBasicMaterial({ map: sign2028Tex }),
+    new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }),
+  ]
+);
+sign2028Mesh.castShadow = true;
+sign2028Group.add(sign2028Mesh);
+scene.add(sign2028Group);
+
+// === RIGHT LANE PROPS ===
+// 1. Tiny Yellow "10 PUSHUPS" Card (S01)
+const cardTex = makeSignTexture(384, 240, (ctx, w, h) => {
+  ctx.fillStyle = '#FEF08A';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#D97706';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(10, 10, w - 20, h - 20);
+  ctx.fillStyle = '#1E293B';
+  ctx.font = '900 72px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('10', w / 2, 95);
+  ctx.font = '900 54px "Segoe UI", Arial, sans-serif';
+  ctx.fillText('PUSHUPS', w / 2, 175);
+});
+const tinyCard = new THREE.Mesh(
+  new THREE.BoxGeometry(0.62, 0.40, 0.025),
+  [
+    new THREE.MeshStandardMaterial({ color: 0xfef08a }),
+    new THREE.MeshStandardMaterial({ color: 0xfef08a }),
+    new THREE.MeshStandardMaterial({ color: 0xfef08a }),
+    new THREE.MeshStandardMaterial({ color: 0xfef08a }),
+    new THREE.MeshBasicMaterial({ map: cardTex }),
+    new THREE.MeshStandardMaterial({ color: 0xfef08a }),
+  ]
+);
+tinyCard.castShadow = true;
+scene.add(tinyCard);
+
+// 2. Clean Blue Exercise Mat (S01..S04)
+const exerciseMat = new THREE.Mesh(
+  new THREE.BoxGeometry(1.48, 0.04, 0.88),
+  new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.72 })
+);
+exerciseMat.position.set(1.25, 0.02, 0.15);
+exerciseMat.receiveShadow = true;
+scene.add(exerciseMat);
+
+// 3. Growing Golden Daily Progress Cubes Tower (S04, S05, S06)
+const cubesGroup = new THREE.Group();
+scene.add(cubesGroup);
+
+const goldCubeMat = new THREE.MeshStandardMaterial({
+  color: 0xfbbf24,
+  emissive: 0xd97706,
+  emissiveIntensity: 0.28,
+  roughness: 0.24,
+  metalness: 0.62,
+});
+const goldCubeGeo = new THREE.BoxGeometry(0.30, 0.30, 0.30);
+
+// Pre-build a structured 3D golden pyramid/staircase of 34 cubes
+const cubeLayout = [];
+// Base layer 4x3 (12 cubes)
+for (let r = 0; r < 3; r++) {
+  for (let c = 0; c < 4; c++) {
+    cubeLayout.push([0.74 + c * 0.33, 0.15, -0.78 + r * 0.33]);
+  }
+}
+// Layer 2: 3x3 (9 cubes)
+for (let r = 0; r < 3; r++) {
+  for (let c = 0; c < 3; c++) {
+    cubeLayout.push([0.90 + c * 0.33, 0.46, -0.78 + r * 0.33]);
+  }
+}
+// Layer 3: 3x2 (6 cubes)
+for (let r = 0; r < 2; r++) {
+  for (let c = 0; c < 3; c++) {
+    cubeLayout.push([0.90 + c * 0.33, 0.77, -0.62 + r * 0.33]);
+  }
+}
+// Layer 4: 2x2 (4 cubes)
+for (let r = 0; r < 2; r++) {
+  for (let c = 0; c < 2; c++) {
+    cubeLayout.push([1.07 + c * 0.33, 1.08, -0.62 + r * 0.33]);
+  }
+}
+// Top crown (3 cubes)
+cubeLayout.push([1.07, 1.39, -0.46], [1.40, 1.39, -0.46], [1.235, 1.70, -0.46]);
+
+const goldCubes = cubeLayout.map(([x, y, z]) => {
+  const m = new THREE.Mesh(goldCubeGeo, goldCubeMat);
+  m.position.set(x, y, z);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  cubesGroup.add(m);
+  return m;
+});
+
+// Single golden cube held by Gold Guy in S04
+const heldGoldCube = new THREE.Mesh(goldCubeGeo, goldCubeMat);
+heldGoldCube.castShadow = true;
+scene.add(heldGoldCube);
+
+// Modest Golden Dumbbells for S05 (Right Guy lifting effortlessly)
+function makeDumbbell() {
+  const g = new THREE.Group();
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.30, 10), barMat);
+  handle.rotation.z = Math.PI / 2;
+  g.add(handle);
+  for (const s of [-0.14, 0.14]) {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.09, 14), goldCubeMat);
+    w.rotation.z = Math.PI / 2;
+    w.position.x = s;
+    w.castShadow = true;
+    g.add(w);
+  }
+  return g;
+}
+const dumbbellL = makeDumbbell();
+const dumbbellR = makeDumbbell();
+scene.add(dumbbellL, dumbbellR);
+
+// Golden Aura Ring (S05)
+const auraRing = new THREE.Mesh(
+  new THREE.TorusGeometry(0.75, 0.04, 12, 40),
+  new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.72 })
+);
+auraRing.rotation.x = Math.PI / 2;
+auraRing.position.set(1.25, 0.08, 0.38);
+scene.add(auraRing);
+
+// 365-Day Golden Podium (S06)
+const podiumGroup = new THREE.Group();
+const podiumBase = new THREE.Mesh(
+  new THREE.BoxGeometry(1.55, 1.35, 1.35),
+  goldCubeMat
+);
+podiumBase.position.y = 0.675;
+podiumBase.castShadow = true;
+podiumBase.receiveShadow = true;
+podiumGroup.add(podiumBase);
+
+const podiumStep = new THREE.Mesh(
+  new THREE.BoxGeometry(1.85, 0.28, 1.65),
+  new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3, metalness: 0.55 })
+);
+podiumStep.position.y = 0.14;
+podiumStep.receiveShadow = true;
+podiumGroup.add(podiumStep);
+
+const p365Tex = makeSignTexture(384, 240, (ctx, w, h) => {
+  ctx.fillStyle = '#1E293B';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = '#FDE047';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(10, 10, w - 20, h - 20);
+  ctx.fillStyle = '#FDE047';
+  ctx.font = '900 96px "Segoe UI", Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('365', w / 2, 118);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '900 44px "Segoe UI", Arial, sans-serif';
+  ctx.fillText('DAYS DONE', w / 2, 192);
+});
+const podiumPlaque = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.18, 0.72),
+  new THREE.MeshBasicMaterial({ map: p365Tex })
+);
+podiumPlaque.position.set(0, 0.74, 0.685);
+podiumGroup.add(podiumPlaque);
+podiumGroup.position.set(1.25, 0, -0.05);
+scene.add(podiumGroup);
+
+// === FLOATING STATUS BADGES (S04: QUIT DAY 9 vs DAY 32) ===
+function makeStatusBadge(text, bgHex, fgHex) {
+  const tex = makeSignTexture(440, 110, (ctx, w, h) => {
+    ctx.fillStyle = bgHex;
+    ctx.beginPath();
+    ctx.roundRect(8, 8, w - 16, h - 16, 22);
+    ctx.fill();
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 6;
+    ctx.stroke();
+    ctx.fillStyle = fgHex;
+    ctx.font = '900 48px "Segoe UI", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, w / 2, h / 2 + 2);
+  });
+  return new THREE.Mesh(
+    new THREE.PlaneGeometry(1.65, 0.42),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true })
+  );
+}
+const badgeQuit = makeStatusBadge('QUIT · DAY 9', '#B91C1C', '#FFFFFF');
+badgeQuit.position.set(-1.25, 2.75, 0.35);
+scene.add(badgeQuit);
+
+const badgeDay32 = makeStatusBadge('DAY 32 ✓', '#D97706', '#FFFFFF');
+badgeDay32.position.set(1.25, 2.75, 0.35);
+scene.add(badgeDay32);
+
+// === VFX: 420-PIECE INSTANCED 3D CONFETTI (S01 + MASSIVE S06 CELEBRATION), STORM (S03), 6-WAVE FIREWORKS (S06) ===
+const CONFETTI_COUNT = 420;
+const confettiGeo = new THREE.PlaneGeometry(0.11, 0.058);
+const confettiMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+const confettiInst = new THREE.InstancedMesh(confettiGeo, confettiMat, CONFETTI_COUNT);
+const confettiPalette = [
+  new THREE.Color(0xfde047), // gold
+  new THREE.Color(0xe63946), // crimson
+  new THREE.Color(0x38bdf8), // sky cyan
+  new THREE.Color(0x34d399), // emerald
+  new THREE.Color(0xc084fc), // violet
+  new THREE.Color(0xfb923c), // warm orange
+  new THREE.Color(0xffffff), // sparkling white
+];
+const confettiData = [];
+const _dummy = new THREE.Object3D();
+for (let i = 0; i < CONFETTI_COUNT; i++) {
+  confettiInst.setColorAt(i, confettiPalette[i % confettiPalette.length]);
+  const s1 = Math.sin(i * 12.9898 + 1.23) * 43758.5453;
+  const r1 = s1 - Math.floor(s1);
+  const s2 = Math.sin(i * 78.233 + 4.56) * 24634.6345;
+  const r2 = s2 - Math.floor(s2);
+  const s3 = Math.sin(i * 39.425 + 7.89) * 19384.2341;
+  const r3 = s3 - Math.floor(s3);
+  confettiData.push({
+    x: (r1 * 5.6) - 2.8,
+    y0: r2 * 5.8,
+    z: (r3 * 3.4) - 1.5,
+    sp: 0.72 + (i % 7) * 0.16,
+    sway: 0.16 + (i % 5) * 0.05,
+    phase: i * 1.37,
+    scale: 0.85 + (i % 4) * 0.22,
+  });
+}
+confettiInst.instanceColor.needsUpdate = true;
+scene.add(confettiInst);
+
+function updateConfetti(t, activeCount) {
+  confettiInst.visible = activeCount > 0;
+  if (activeCount <= 0) return;
+  confettiInst.count = Math.min(activeCount, CONFETTI_COUNT);
+  for (let i = 0; i < confettiInst.count; i++) {
+    const c = confettiData[i];
+    const yy = ((c.y0 - t * c.sp) % 5.8 + 5.8) % 5.8 + 0.15;
+    _dummy.position.set(
+      c.x + Math.sin(t * 2.6 + c.phase) * c.sway,
+      yy,
+      c.z + Math.cos(t * 2.0 + c.phase) * 0.10
+    );
+    _dummy.rotation.set(t * 3.4 + c.phase, t * 4.1 + c.phase * 0.7, t * 2.2);
+    _dummy.scale.setScalar(c.scale);
+    _dummy.updateMatrix();
+    confettiInst.setMatrixAt(i, _dummy.matrix);
+  }
+  confettiInst.instanceMatrix.needsUpdate = true;
+}
+
+// Storm Clouds + Rain Streaks (S03)
+const stormGroup = new THREE.Group();
+const cloudMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.92 });
+for (const [cx, cy, cz, sc] of [
+  [-1.55, 3.85, -0.5, 1.0],
+  [-0.95, 3.92, -0.4, 0.85],
+  [0.95, 3.88, -0.5, 0.95],
+  [1.65, 3.82, -0.4, 0.85],
+]) {
+  const c = new THREE.Mesh(new THREE.SphereGeometry(0.55 * sc, 14, 12), cloudMat);
+  c.scale.set(1.4, 0.65, 0.9);
+  c.position.set(cx, cy, cz);
+  stormGroup.add(c);
+}
+const rainMat = new THREE.MeshBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.62 });
+const rainDrops = [];
+for (let i = 0; i < 65; i++) {
+  const d = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 5), rainMat);
+  d.rotation.z = -0.14;
+  const seed = i * 7.91;
+  rainDrops.push({
+    mesh: d,
+    x: ((Math.sin(seed) * 0.5 + 0.5) * 5.0) - 2.5,
+    y0: (i / 65) * 4.2,
+    z: ((Math.cos(seed * 1.3) * 0.5 + 0.5) * 2.6) - 1.3,
+  });
+  stormGroup.add(d);
+}
+scene.add(stormGroup);
+
+// Multi-Wave 3D Fireworks (S06 — 6 rich celebratory bursts!)
+const fireworksGroup = new THREE.Group();
+const fwBursts = [
+  { cx: -1.65, cy: 3.75, cz: -1.6, color: 0xfde047, offset: 0.0,  maxR: 1.55 },
+  { cx:  1.55, cy: 3.95, cz: -1.7, color: 0x38bdf8, offset: 0.35, maxR: 1.65 },
+  { cx:  0.05, cy: 3.65, cz: -2.0, color: 0xf43f5e, offset: 0.72, maxR: 1.45 },
+  { cx: -0.95, cy: 4.35, cz: -2.2, color: 0x34d399, offset: 1.05, maxR: 1.35 },
+  { cx:  1.85, cy: 2.95, cz: -1.9, color: 0xfb923c, offset: 1.38, maxR: 1.30 },
+  { cx:  0.80, cy: 4.45, cz: -2.3, color: 0xe879f9, offset: 0.55, maxR: 1.40 },
+];
+const fwParticles = [];
+for (const b of fwBursts) {
+  const pMat = new THREE.MeshBasicMaterial({ color: b.color });
+  const sparks = [];
+  for (let i = 0; i < 24; i++) {
+    const phi = Math.acos(1 - 2 * (i + 0.5) / 24);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    const dir = new THREE.Vector3(
+      Math.sin(phi) * Math.cos(theta),
+      Math.cos(phi),
+      Math.sin(phi) * Math.sin(theta)
+    );
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.062, 8, 8), pMat);
+    fireworksGroup.add(m);
+    sparks.push({ mesh: m, dir });
+  }
+  fwParticles.push({ burst: b, sparks });
+}
+scene.add(fireworksGroup);
+
+// Podium Warm Golden Spotlight Halo (S06)
+const podiumHalo = new THREE.Mesh(
+  new THREE.RingGeometry(0.88, 1.18, 36),
+  new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
+);
+podiumHalo.rotation.x = -Math.PI / 2;
+podiumHalo.position.set(1.25, 0.015, -0.05);
+scene.add(podiumHalo);
+
+// === CAPTION HELPER (Synced to real ElevenLabs VO timings; HIDDEN in S04!) ===
+function getCaptionForTime(t) {
+  if (t >= 0.25 && t < 5.40) return 'Every Jan 1, two people start.';
+  if (t >= 6.05 && t < 12.40) return 'Overnight hype vs. tiny habit.';
+  if (t >= 13.10 && t < 20.80) return 'Then hits one rainy Tuesday.';
+  if (t >= 21.00 && t < 25.00) return ''; // TOTAL SILENCE BEAT — no caption!
+  if (t >= 25.25 && t < 33.80) return 'Consistency laps intensity.';
+  if (t >= 34.65 && t <= 41.60) return 'Keep one habit on a bad day.';
+  return '';
+}
+
+const _wPosL = new THREE.Vector3();
+const _wPosR = new THREE.Vector3();
+
+function lerp(a, b, k) { return a + (b - a) * k; }
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function easeInOutCubic(x) {
+  const t = clamp(x, 0, 1);
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+function smoothstep(x) {
+  const t = clamp(x, 0, 1);
+  return t * t * (3 - 2 * t);
+}
+
+// === MAIN DETERMINISTIC FRAME RENDERER ===
+window.renderFrame = function renderFrame(t) {
+  // Update caption
+  captionEl.textContent = getCaptionForTime(t);
+
+  // Reset visibility of all conditional props
+  neonBoardGroup.visible = false;
+  barbellGroup.visible = false;
+  alarmGroup.visible = false;
+  couchGroup.visible = false;
+  pizzaGroup.visible = false;
+  tvGroup.visible = false;
+  sign2028Group.visible = false;
+  tinyCard.visible = false;
+  exerciseMat.visible = false;
+  cubesGroup.visible = false;
+  heldGoldCube.visible = false;
+  dumbbellL.visible = false;
+  dumbbellR.visible = false;
+  auraRing.visible = false;
+  podiumGroup.visible = false;
+  badgeQuit.visible = false;
+  badgeDay32.visible = false;
+  confettiInst.visible = false;
+  podiumHalo.visible = false;
+  stormGroup.visible = false;
+  fireworksGroup.visible = false;
+  goldAuraLight.intensity = 0;
+  tvGlowLight.intensity = 0;
+  cubesGroup.position.set(0, 0, 0);
+  pizzaGroup.position.set(-0.56, 0, 0.56);
+
+  // Reset default lighting & daylight studio mood
+  scene.background.setHex(0xdce8f8);
+  scene.fog.color.setHex(0xdce8f8);
+  studioFloor.material.color.setHex(0xcbd8ea);
+  hemiLight.intensity = 0.95;
+  hemiLight.color.setHex(0xf4f8ff);
+  keyLight.intensity = 1.55;
+  keyLight.color.setHex(0xfff6ea);
+  bannerGroup.position.set(0, 4.72, -0.4);
+  bannerGroup.scale.set(1, 1, 1);
+
+  // Reset default character placement
+  redGuy.root.position.set(-1.25, 0, 0.28);
+  redGuy.root.rotation.set(0, 0.14, 0);
+  goldGuy.root.position.set(1.25, 0, 0.28);
+  goldGuy.root.rotation.set(0, -0.14, 0);
+
+  // === SHOT ROUTING (0..42s) ===
+  if (t < 6.0) {
+    // S01 (0.0 - 6.0): Festive JAN 1 Kickoff — smooth welcoming push-in
+    const p = easeInOutCubic(t / 6.0);
+    bannerScreenMat.map = getBannerTexture('jan1', '2027 · JAN 1', 'NEW YEAR RESOLUTIONS', '#F59E0B');
+    bannerScreenMat.needsUpdate = true;
+
+    camera.position.set(lerp(-0.22, 0.14, p), lerp(3.15, 2.82, p), lerp(15.0, 13.8, p));
+    camera.lookAt(0, 1.95, 0);
+
+    neonBoardGroup.visible = true;
+    tinyCard.visible = true;
+    exerciseMat.visible = true;
+    updateConfetti(t, 120);
+
+    // Red Guy shifted cleanly right so his flexing arm NEVER overlaps any text line!
+    redGuy.root.position.set(-0.56, 0, 0.56);
+    redGuy.root.rotation.y = 0.06;
+    redGuy.setPose('flex', t);
+
+    goldGuy.root.position.set(1.25, 0, 0.35);
+    goldGuy.root.rotation.y = -0.14;
+    goldGuy.setPose('holdCard', t);
+
+    tinyCard.position.set(1.42, 1.32 + Math.sin(t * 2.8) * 0.02, 0.86);
+    tinyCard.rotation.set(-0.08, -0.18, 0.04);
+  } else if (t < 13.0) {
+    // S02 (6.0 - 13.0): Overnight Hype vs Tiny Habit — smooth contrast glide
+    const tl = t - 6.0;
+    const p = easeInOutCubic(tl / 7.0);
+    bannerScreenMat.map = getBannerTexture('jan3', '2027 · JAN 3', 'DAY 3 OF THE PLAN', '#38BDF8');
+    bannerScreenMat.needsUpdate = true;
+
+    camera.position.set(lerp(0.14, -0.08, p), lerp(2.85, 2.48, p), lerp(13.8, 12.6, p));
+    camera.lookAt(0, lerp(1.90, 1.78, p), 0);
+
+    barbellGroup.visible = true;
+    exerciseMat.visible = true;
+
+    redGuy.root.position.set(-1.25, 0, 0.25);
+    redGuy.root.rotation.y = 0.06;
+    redGuy.setPose('liftStrain', tl);
+
+    // Exact world-space hand lock onto barbell shaft (ZERO air gap on every frame!)
+    redGuy.root.updateMatrixWorld(true);
+    redGuy.armL.wrist.getWorldPosition(_wPosL);
+    redGuy.armR.wrist.getWorldPosition(_wPosR);
+    const shake = Math.sin(tl * 42.0) * 0.026;
+    barbellGroup.position.set(
+      (_wPosL.x + _wPosR.x) * 0.5,
+      (_wPosL.y + _wPosR.y) * 0.5 + 0.02,
+      (_wPosL.z + _wPosR.z) * 0.5
+    );
+    barbellGroup.rotation.set(0, 0.06, shake * 1.1);
+
+    // Gold Guy calmly doing crisp pushups on blue mat, then standing up smiling at tl > 5.2
+    if (tl < 5.2) {
+      goldGuy.root.position.set(1.25, 0.04, 0.22);
+      goldGuy.root.rotation.y = -0.52;
+      goldGuy.setPose('pushup', tl);
+    } else {
+      goldGuy.root.position.set(1.25, 0.04, 0.22);
+      goldGuy.root.rotation.y = -0.15;
+      goldGuy.setPose('idle', tl);
+      goldGuy.setExpression('happy');
+    }
+  } else if (t < 21.0) {
+    // S03 (13.0 - 21.0): Moody Rainy Tuesday Storm — smooth push + physical barbell drop micro-shake
+    const tl = t - 13.0;
+    const p = smoothstep(tl / 8.0);
+    bannerScreenMat.map = getBannerTexture('jan12', 'JAN 12 · RAINY TUE', 'MOTIVATION FADES', '#EF4444', '#1E293B');
+    bannerScreenMat.needsUpdate = true;
+
+    scene.background.setHex(0x475569);
+    scene.fog.color.setHex(0x475569);
+    studioFloor.material.color.setHex(0x334155);
+    hemiLight.intensity = 0.65;
+    hemiLight.color.setHex(0x93c5fd);
+    keyLight.intensity = 1.05;
+    keyLight.color.setHex(0xcbd5e1);
+
+    // Brief physical impact micro-shake right when barbell crashes down (tl 1.35..2.05)
+    const shakeAmp = (tl > 1.35 && tl < 2.05) ? Math.sin(tl * 52) * 0.095 * (1 - (tl - 1.35) / 0.70) : 0;
+    camera.position.set(shakeAmp, lerp(2.82, 2.66, p) + Math.abs(shakeAmp) * 0.35, lerp(13.9, 13.2, p));
+    camera.lookAt(0, 1.85, 0);
+
+    stormGroup.visible = true;
+    barbellGroup.visible = true;
+    alarmGroup.visible = true;
+    couchGroup.visible = true;
+    pizzaGroup.visible = true;
+    exerciseMat.visible = true;
+
+    // Clean spatial separation: foreground alarm left, barbell mid-left, pizza front-right, couch back!
+    const vib = Math.sin(tl * 55) * 0.045;
+    alarmGroup.position.set(-1.90 + vib * 0.35, Math.abs(vib) * 0.6, 1.12);
+    alarmGroup.rotation.set(0, 0.22, vib * 1.8);
+
+    // Barbell drops & bounces at tl = 0.9..1.4s then rests cleanly separated from alarm & pizza
+    const dropK = clamp((tl - 0.85) / 0.50, 0, 1);
+    const barY = dropK < 1 ? lerp(1.75, 0.38, dropK * dropK) : 0.38 + Math.max(0, Math.sin((tl - 1.35) * 18) * 0.08 * Math.exp(-(tl - 1.35) * 6));
+    barbellGroup.position.set(-1.12, barY, 0.36);
+    barbellGroup.rotation.set(0, 0.28, 0);
+
+    pizzaGroup.position.set(-0.46, 0, 0.96);
+
+    // Red Guy slumped cleanly on couch cushions
+    redGuy.root.position.set(-0.96, 0, -0.34);
+    redGuy.root.rotation.set(0, 0.05, 0);
+    redGuy.setPose('couchSleep', tl);
+
+    // Gold Guy calmly finishing his 10 pushups in the rain
+    goldGuy.root.position.set(1.25, 0.04, 0.22);
+    goldGuy.root.rotation.y = -0.52;
+    goldGuy.setPose('pushup', tl);
+
+    for (const d of rainDrops) {
+      const yy = ((d.y0 - tl * 4.8) % 4.0 + 4.0) % 4.0 + 0.1;
+      d.mesh.position.set(d.x, yy, d.z);
+    }
+  } else if (t < 25.0) {
+    // S04 (21.0 - 25.0): TOTAL SILENCE BEAT — Dead-steady comedic split hold
+    const tl = t - 21.0;
+    bannerScreenMat.map = getBannerTexture('feb1', '2027 · FEB 1', 'ONE MONTH LATER', '#F59E0B');
+    bannerScreenMat.needsUpdate = true;
+
+    const slam = tl < 0.42 ? 1 + Math.sin((tl / 0.42) * Math.PI) * 0.11 : 1;
+    bannerGroup.scale.set(slam, slam, 1);
+
+    // Dead-steady camera for comedic silence beat
+    camera.position.set(0, 2.85, 13.7);
+    camera.lookAt(0, 1.90, 0);
+
+    couchGroup.visible = true;
+    pizzaGroup.visible = true;
+    exerciseMat.visible = true;
+    cubesGroup.visible = true;
+    heldGoldCube.visible = true;
+    badgeQuit.visible = true;
+    badgeDay32.visible = true;
+
+    pizzaGroup.position.set(-0.52, 0, 0.72);
+    cubesGroup.position.set(0, 0, -0.10);
+    goldCubes.forEach((c, idx) => { c.visible = idx < 15; });
+
+    redGuy.root.position.set(-0.96, 0, -0.34);
+    redGuy.root.rotation.set(0, 0.05, 0);
+    redGuy.setPose('couchSleep', tl);
+
+    goldGuy.root.position.set(1.60, 0, 0.62);
+    goldGuy.root.rotation.y = -0.56;
+    goldGuy.setPose('stackCube', tl);
+    const liftY = 1.05 + (0.5 + 0.5 * Math.sin(tl * 2.8)) * 0.30;
+    heldGoldCube.position.set(1.32, liftY, 0.18);
+    heldGoldCube.rotation.y = tl * 0.6;
+  } else if (t < 34.5) {
+    // S05 (25.0 - 34.5): Smooth ascending 3D orbit sweep (MAR -> JUL -> OCT)
+    const tl = t - 25.0;
+    const p = easeInOutCubic(tl / 9.5);
+
+    scene.background.setHex(0xe8e0d2);
+    scene.fog.color.setHex(0xe8e0d2);
+    studioFloor.material.color.setHex(0xd6ccbc);
+    keyLight.color.setHex(0xffeed6);
+    goldAuraLight.intensity = 2.6;
+    tvGlowLight.intensity = 1.9;
+
+    if (tl < 3.0) {
+      bannerScreenMat.map = getBannerTexture('mar', '2027 · MAR 15', 'DAY 74 · COMPOUNDING', '#F59E0B');
+    } else if (tl < 6.0) {
+      bannerScreenMat.map = getBannerTexture('jul', '2027 · JUL 4', 'DAY 185 · UNSTOPPABLE', '#F59E0B');
+    } else {
+      bannerScreenMat.map = getBannerTexture('oct', '2027 · OCT 15', 'DAY 288 · MOMENTUM', '#F59E0B');
+    }
+    bannerScreenMat.needsUpdate = true;
+
+    // Smooth ascending 3D orbit sweep
+    const orbitX = lerp(-0.85, 1.05, p);
+    camera.position.set(orbitX, lerp(2.82, 3.55, p), lerp(13.8, 14.4, p));
+    camera.lookAt(lerp(0.0, 0.12, p), lerp(1.92, 2.15, p), 0);
+
+    couchGroup.visible = true;
+    pizzaGroup.visible = true;
+    tvGroup.visible = true;
+    cubesGroup.visible = true;
+    dumbbellL.visible = true;
+    dumbbellR.visible = true;
+    auraRing.visible = true;
+
+    pizzaGroup.position.set(-0.48, 0, 0.62);
+    cubesGroup.position.set(0, 0, -0.22);
+    goldCubes.forEach((c) => { c.visible = true; });
+    auraRing.position.set(1.25, 0.06, 0.68);
+    auraRing.scale.setScalar(1 + Math.sin(tl * 4.0) * 0.08);
+
+    // Red Guy lounging cleanly on front cushion watching angled glowing TV
+    redGuy.root.position.set(-1.24, 0, -0.34);
+    redGuy.root.rotation.set(0, 0.06, 0);
+    redGuy.setPose('couchLounge', tl);
+    tvGroup.position.set(-1.32, 0, 1.18);
+    tvGroup.rotation.y = 0.30;
+    tvScreen.material.color.setHSL(0.55 + Math.sin(tl * 5.0) * 0.08, 0.85, 0.62);
+
+    // Gold Guy cleanly forward of tower lifting golden dumbbells effortlessly
+    goldGuy.root.position.set(1.25, 0, 0.68);
+    goldGuy.root.rotation.y = -0.18;
+    goldGuy.setPose('liftEasy', tl);
+
+    const curl = 0.5 + 0.5 * Math.sin(tl * 3.8);
+    const dbY = 1.25 + curl * 0.72;
+    dumbbellL.position.set(0.88, dbY, 0.88);
+    dumbbellR.position.set(1.62, dbY, 0.76);
+    dumbbellL.rotation.y = -0.18;
+    dumbbellR.rotation.y = -0.18;
+  } else {
+    // S06 (34.5 - 42.0): ULTRA-CELEBRATORY DEC 31 · 2027 FINALE + 420 CONFETTI + 6-WAVE FIREWORKS!
+    const tl = t - 34.5;
+    const p = easeInOutCubic(tl / 7.5);
+
+    scene.background.setHex(0x111834);
+    scene.fog.color.setHex(0x111834);
+    studioFloor.material.color.setHex(0x1b2648);
+    hemiLight.intensity = 0.90;
+    hemiLight.color.setHex(0xdbeafe);
+    keyLight.intensity = 1.75;
+    keyLight.color.setHex(0xfff1d0);
+    goldAuraLight.intensity = 4.0;
+    goldAuraLight.position.set(1.25, 3.2, 0.8);
+
+    bannerScreenMat.map = getBannerTexture('dec31', 'DEC 31 · 2027', 'HAPPY NEW YEAR!!', '#FDE047', '#1E1B4B');
+    bannerScreenMat.needsUpdate = true;
+
+    // Epic celebratory crane pull-back revealing full fireworks + dense confetti shower
+    camera.position.set(lerp(0.25, 0.0, p), lerp(2.95, 3.72, p), lerp(13.9, 15.5, p));
+    camera.lookAt(0, lerp(2.05, 2.38, p), 0);
+
+    couchGroup.visible = true;
+    podiumGroup.visible = true;
+    podiumHalo.visible = true;
+    sign2028Group.visible = true;
+    fireworksGroup.visible = true;
+    updateConfetti(tl + 4.0, 420); // Massive 420-piece celebratory confetti shower!
+
+    podiumHalo.scale.setScalar(1.0 + Math.sin(tl * 5.0) * 0.08);
+
+    // Right Guy stands victorious atop his glowing 365-day golden podium
+    goldGuy.root.position.set(1.25, 1.35, -0.05);
+    goldGuy.root.rotation.y = -0.14;
+    goldGuy.setPose('victoryPodium', tl);
+
+    // Left Guy jumps off couch holding giant fresh "2028: 5 AM!!" sign tightly in both hands
+    redGuy.root.position.set(-1.25, 0, 0.56);
+    redGuy.root.rotation.y = 0.14;
+    redGuy.setPose('holdSign', tl);
+
+    // Exact world-space hand lock onto "2028: 5 AM!!" sign bottom edge
+    redGuy.root.updateMatrixWorld(true);
+    redGuy.armL.wrist.getWorldPosition(_wPosL);
+    redGuy.armR.wrist.getWorldPosition(_wPosR);
+    sign2028Group.position.set(
+      (_wPosL.x + _wPosR.x) * 0.5,
+      (_wPosL.y + _wPosR.y) * 0.5 + 0.34,
+      (_wPosL.z + _wPosR.z) * 0.5 + 0.03
+    );
+    sign2028Group.rotation.set(0, 0.14, Math.sin(tl * 6.5) * 0.05);
+
+    // Animate 6-Wave 3D Fireworks
+    for (const fw of fwParticles) {
+      const cyc = ((tl + fw.burst.offset) % 1.75) / 1.75;
+      const rad = 0.18 + Math.pow(cyc, 0.55) * fw.burst.maxR;
+      const sc = Math.max(0.01, 1.45 - cyc * 1.25);
+      for (const sp of fw.sparks) {
+        sp.mesh.position.set(
+          fw.burst.cx + sp.dir.x * rad,
+          fw.burst.cy + sp.dir.y * rad - cyc * cyc * 0.48,
+          fw.burst.cz + sp.dir.z * rad
+        );
+        sp.mesh.scale.setScalar(sc);
+      }
+    }
+  }
+
+  renderer.render(scene, camera);
+};
+
+// Initial frame & readiness flag
+window.renderFrame(2.6);
+window.__READY__ = true;
+</script>
+</body>
+</html>

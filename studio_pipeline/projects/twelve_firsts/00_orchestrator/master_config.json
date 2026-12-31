@@ -1,0 +1,31 @@
+{
+  "project_id": "twelve_firsts",
+  "voia_opportunity_id": "VOIA-013",
+  "title": "Why Every Year Feels Faster: Routine Loop vs. Twelve Firsts",
+  "platform": "9:16",
+  "resolution": [1080, 1920],
+  "preview_resolution": [540, 960],
+  "fps": 60,
+  "preview_fps": 24,
+  "target_duration_sec": 45.0,
+  "preview_duration_sec": 10.0,
+  "style_lock": "Style 3 — Clean White-World Silent Metaphor",
+  "audio_mode": "voiceless_sfx_music",
+  "palette": {
+    "bg_paper": "#F6F4EE",
+    "ink_black": "#15171C",
+    "routine_grey": "#B8B5AD",
+    "routine_dark": "#6E6C66",
+    "gold_payoff": "#E8A825",
+    "monthly_blooms": [
+      "#E85D4A", "#F28F3B", "#E8B931", "#5BB36A",
+      "#2E9E8F", "#3A86C8", "#5B67C9", "#8F5EC4",
+      "#D4578C", "#E06D44", "#3FA3B5", "#E8A825"
+    ]
+  },
+  "gates": {
+    "visual_storyboard_approved": false,
+    "ten_sec_draft_preview_approved": false,
+    "full_render_completed": false
+  }
+}
